@@ -80,9 +80,9 @@ const seasonEndDate = new Date(`${currentYear}-08-31`);
                         </P>
                     </div>
                 </div>
-                <div class="md:col-span-1">
-                    <H2 id="next-dates">Prochaines dates</H2>
-                    <div data-testid="next-dates-list" class="mt-6 flex w-full flex-col gap-2">
+                <div class="md:sticky md:top-20 md:col-span-1 md:flex md:max-h-[calc(100vh-6rem)] md:flex-col md:self-start">
+                    <H2 id="next-dates" class="md:shrink-0">Prochaines dates</H2>
+                    <div data-testid="next-dates-list" class="mt-6 flex w-full flex-col gap-2 md:min-h-0 md:flex-1 md:overflow-y-auto">
                         <div v-if="events.length" class="flex w-full flex-col gap-2">
                             <AppEventCard v-for="event in events" :key="event.id" :event="event" :short="true" />
                         </div>
