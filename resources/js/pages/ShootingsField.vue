@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
-import AppEventCard from '@/components/AppEventCard.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
 import TextLink from '@/components/TextLink.vue';
 import { H2 } from '@/components/typography/headings';
@@ -8,6 +7,7 @@ import { OrderedList, P } from '@/components/typography/texts';
 import WebLayout from '@/layouts/WebLayout.vue';
 import { contactHref } from '@/lib/utils';
 import { Event } from '@/types';
+import AppNextDatesPanel from '@/components/AppNextDatesPanel.vue';
 
 defineProps<{
     events: Event[];
@@ -77,20 +77,7 @@ defineProps<{
                         </P>
                     </div>
                 </div>
-                <div class="md:col-span-1">
-                    <H2 id="next-dates">Prochaines dates</H2>
-                    <div data-testid="next-dates-list" class="mt-6 flex w-full flex-col gap-2">
-                        <div v-if="events.length" class="flex w-full flex-col gap-2">
-                            <AppEventCard v-for="event in events" :key="event.id" :event="event" :short="true" />
-                        </div>
-                        <template v-else>
-                            <P v-if="new Date().getTime() < new Date('2025-08-31').getTime()" data-testid="no-dates-message">
-                                Aucune date disponible pour le moment.
-                            </P>
-                            <P v-else data-testid="no-dates-season-message"> Plus aucune date pour la saison {{ new Date().getFullYear() }}. </P>
-                        </template>
-                    </div>
-                </div>
+                <AppNextDatesPanel :events="events" class="md:col-span-1" />
             </div>
         </section>
     </WebLayout>
