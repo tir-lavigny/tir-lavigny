@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
-import AppEventCard from '@/components/AppEventCard.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
 import TextLink from '@/components/TextLink.vue';
 import { H2 } from '@/components/typography/headings';
@@ -8,13 +7,11 @@ import { OrderedList, P } from '@/components/typography/texts';
 import WebLayout from '@/layouts/WebLayout.vue';
 import { contactHref } from '@/lib/utils';
 import { Event } from '@/types';
+import AppNextDatesPanel from '@/components/AppNextDatesPanel.vue';
 
 defineProps<{
     events: Event[];
 }>();
-
-const currentYear = new Date().getFullYear();
-const seasonEndDate = new Date(`${currentYear}-08-31`);
 </script>
 
 <template>
@@ -80,20 +77,7 @@ const seasonEndDate = new Date(`${currentYear}-08-31`);
                         </P>
                     </div>
                 </div>
-                <div class="md:sticky md:top-20 md:col-span-1 md:flex md:max-h-[calc(100vh-6rem)] md:flex-col md:self-start">
-                    <H2 id="next-dates" class="md:shrink-0">Prochaines dates</H2>
-                    <div data-testid="next-dates-list" class="mt-6 flex w-full flex-col gap-2 md:min-h-0 md:flex-1 md:overflow-y-auto">
-                        <div v-if="events.length" class="flex w-full flex-col gap-2">
-                            <AppEventCard v-for="event in events" :key="event.id" :event="event" :short="true" />
-                        </div>
-                        <template v-else>
-                            <P v-if="new Date().getTime() < seasonEndDate.getTime()" data-testid="no-dates-message">
-                                Aucune date disponible pour le moment.
-                            </P>
-                            <P v-else data-testid="no-dates-season-message"> Plus aucune date pour la saison {{ new Date().getFullYear() }}. </P>
-                        </template>
-                    </div>
-                </div>
+                <AppNextDatesPanel :events="events" class="md:col-span-1" />
             </div>
         </section>
     </WebLayout>
