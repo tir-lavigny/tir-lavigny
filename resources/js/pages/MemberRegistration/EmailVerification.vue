@@ -94,8 +94,7 @@ const resend = () => {
             <H1 class="text-2xl font-bold sm:text-3xl">Vérifiez votre email</H1>
             <P class="text-muted-foreground mt-2">
                 Un code à 6 chiffres a été envoyé à
-                <span class="font-medium">{{ maskedEmail ?? 'votre adresse email' }}</span
-                >. Saisissez-le ci-dessous pour confirmer votre inscription.
+                <span class="font-medium">{{ maskedEmail ?? 'votre adresse email' }}</span>. Saisissez-le ci-dessous pour confirmer votre inscription.
             </P>
         </div>
 
