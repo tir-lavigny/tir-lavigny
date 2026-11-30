@@ -426,8 +426,7 @@ const handleMemberFilterChange = () => {
                 <DialogHeader>
                     <DialogTitle>Restaurer cet élément ?</DialogTitle>
                     <DialogDescription>
-                        Vous êtes sur le point de restaurer <strong>{{ restoreDialog.label }}</strong
-                        >.
+                        Vous êtes sur le point de restaurer <strong>{{ restoreDialog.label }}</strong>.
                     </DialogDescription>
                 </DialogHeader>
                 <div v-if="restoreDialog.willRestore.length > 0" class="mt-4">
@@ -456,8 +455,8 @@ const handleMemberFilterChange = () => {
                 <DialogHeader>
                     <DialogTitle>Supprimer définitivement ?</DialogTitle>
                     <DialogDescription>
-                        Vous êtes sur le point de supprimer définitivement <strong>{{ forceDeleteDialog.label }}</strong
-                        >. Cette action est irréversible.
+                        Vous êtes sur le point de supprimer définitivement <strong>{{ forceDeleteDialog.label }}</strong>. Cette action est
+                        irréversible.
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
