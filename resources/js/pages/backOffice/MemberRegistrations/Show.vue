@@ -252,8 +252,7 @@ const displayUrl = flash?.form_url ?? props.formUrl;
                         <a v-if="avsConflict.member_url" :href="avsConflict.member_url" class="font-medium underline">
                             {{ avsConflict.member_name }}
                         </a>
-                        <span v-else class="font-medium">{{ avsConflict.member_name }}</span
-                        >.
+                        <span v-else class="font-medium">{{ avsConflict.member_name }}</span>.
                     </P>
                     <P class="text-sm">Numéro concerné : {{ avsConflict.avs }}</P>
                     <P class="text-sm">Corrigez le numéro ci-dessous ou modifiez le membre concerné avant de valider l'inscription.</P>
