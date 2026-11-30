@@ -111,24 +111,56 @@ defineExpose({ form });
             <template v-else>
                 <div class="grid gap-2">
                     <Label for="first_name">Prénom</Label>
-                    <Input id="first_name" v-model="form.first_name" type="text" placeholder="Prénom" maxlength="255" required :disabled="identityLocked" />
+                    <Input
+                        id="first_name"
+                        v-model="form.first_name"
+                        type="text"
+                        placeholder="Prénom"
+                        maxlength="255"
+                        required
+                        :disabled="identityLocked"
+                    />
                     <InputError :message="form.errors.first_name" />
                 </div>
                 <div class="grid gap-2">
                     <Label for="last_name">Nom</Label>
-                    <Input id="last_name" v-model="form.last_name" type="text" placeholder="Nom" maxlength="255" required :disabled="identityLocked" />
+                    <Input
+                        id="last_name"
+                        v-model="form.last_name"
+                        type="text"
+                        placeholder="Nom"
+                        maxlength="255"
+                        required
+                        :disabled="identityLocked"
+                    />
                     <InputError :message="form.errors.last_name" />
                 </div>
             </template>
 
             <div class="grid gap-2 md:col-span-2">
                 <Label for="address">Adresse</Label>
-                <Input id="address" v-model="form.address" type="text" placeholder="Rue et numéro" maxlength="255" required :disabled="identityLocked" />
+                <Input
+                    id="address"
+                    v-model="form.address"
+                    type="text"
+                    placeholder="Rue et numéro"
+                    maxlength="255"
+                    required
+                    :disabled="identityLocked"
+                />
                 <InputError :message="form.errors.address" />
             </div>
             <div class="grid gap-2">
                 <Label for="postal_code">Code postal</Label>
-                <Input id="postal_code" v-model="form.postal_code" type="text" placeholder="1000" maxlength="20" required :disabled="identityLocked" />
+                <Input
+                    id="postal_code"
+                    v-model="form.postal_code"
+                    type="text"
+                    placeholder="1000"
+                    maxlength="20"
+                    required
+                    :disabled="identityLocked"
+                />
                 <InputError :message="form.errors.postal_code" />
             </div>
             <div class="grid gap-2">
