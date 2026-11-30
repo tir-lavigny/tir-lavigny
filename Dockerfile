@@ -63,7 +63,7 @@ WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN corepack enable \
+RUN npm install -g "pnpm@$(node -p "require('./package.json').devEngines.packageManager.version")" \
     && pnpm install --frozen-lockfile
 
 COPY . .
