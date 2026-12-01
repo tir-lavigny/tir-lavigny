@@ -16,7 +16,7 @@ class SeoTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('<html lang="fr"', false)
-            ->assertSee('<title data-inertia="server-head-0">'.config('app.name').'</title>', false)
+            ->assertSee('<title data-inertia="server-head-0">'.config('seo.title').'</title>', false)
             ->assertSee('name="description"', false)
             ->assertSee('name="robots" content="noindex,nofollow"', false)
             ->assertSee('rel="canonical" href="'.url('/').'"', false)
@@ -45,7 +45,7 @@ class SeoTest extends TestCase
 
         $this->get(route('events.show', $event))
             ->assertOk()
-            ->assertSee('<title data-inertia="server-head-0">Tir obligatoire de printemps - '.config('app.name').'</title>', false)
+            ->assertSee('<title data-inertia="server-head-0">Tir obligatoire de printemps'.config('seo.separator').config('seo.title').'</title>', false)
             ->assertSee('"@type":"Event"', false)
             ->assertSee('"@type":"BreadcrumbList"', false)
             ->assertSee('"name":"Tir obligatoire de printemps"', false);
@@ -60,7 +60,7 @@ class SeoTest extends TestCase
 
         $this->get(route('posts.show', $post->public_id))
             ->assertOk()
-            ->assertSee('<title data-inertia="server-head-0">Ouverture de la saison - '.config('app.name').'</title>', false)
+            ->assertSee('<title data-inertia="server-head-0">Ouverture de la saison'.config('seo.separator').config('seo.title').'</title>', false)
             ->assertSee('"@type":"BlogPosting"', false)
             ->assertSee('"headline":"Ouverture de la saison"', false)
             ->assertSee('"author":{"@type":"Organization"', false);
@@ -196,7 +196,7 @@ class SeoTest extends TestCase
         $this->get('/missing-page')
             ->assertNotFound()
             ->assertSee('name="robots" content="noindex,nofollow"', false)
-            ->assertSee('<title data-inertia="server-head-0">Erreur 404 - '.config('app.name').'</title>', false);
+            ->assertSee('<title data-inertia="server-head-0">Erreur 404'.config('seo.separator').config('seo.title').'</title>', false);
     }
 
     public function test_public_page_titles_include_the_brand_once(): void
