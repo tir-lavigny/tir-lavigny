@@ -20,8 +20,8 @@ class EventController extends Controller
         return $this->renderInertia('Events', [
             'events' => $events,
             'og' => [
-                'title' => 'Événements - '.config('app.name'),
-                'description' => 'Consultez le calendrier des événements de la Société de tir de Lavigny: tirs obligatoires, compétitions et activités.',
+                'title' => 'Événements'.config('seo.separator').config('seo.title'),
+                'description' => 'Consultez le calendrier des événements de la Société de tir de Lavigny : tirs obligatoires, compétitions, tir en campagne et activités de la société.',
                 'image' => asset('/images/hero.webp'),
                 'type' => 'website',
             ],

@@ -103,7 +103,7 @@ class InertiaRenderTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->component('BecomeMember')
                 ->has('og')
-                ->where('og.title', 'Devenir membre - Société de tir de Lavigny')
+                ->where('og.title', 'Devenir membre'.config('seo.separator').config('seo.title'))
             );
     }
 
@@ -113,7 +113,7 @@ class InertiaRenderTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->component('ShootingInitiation')
                 ->has('og')
-                ->where('og.title', 'Initiation au tir - Société de tir de Lavigny')
+                ->where('og.title', 'Initiation au tir'.config('seo.separator').config('seo.title'))
             );
     }
 
@@ -123,7 +123,7 @@ class InertiaRenderTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->component('PrivacyPolicy')
                 ->has('og')
-                ->where('og.title', 'Déclaration de protection des données - Société de tir de Lavigny')
+                ->where('og.title', 'Déclaration de protection des données'.config('seo.separator').config('seo.title'))
             );
     }
 
