@@ -11,7 +11,7 @@ class BecomeMemberController extends Controller
         return $this->renderInertia('BecomeMember', [
             'og' => [
                 'title' => 'Devenir membre - Société de tir de Lavigny',
-                'description' => 'Rejoignez la Société de tir de Lavigny : le plaisir du tir, sans contraintes.',
+                'description' => 'Vous souhaitez pratiquer le tir sportif dans la région de Morges ? Découvrez comment rejoindre la Société de tir de Lavigny et participer à ses activités.',
                 'image' => asset('/images/hero.webp'),
                 'type' => 'website',
             ],

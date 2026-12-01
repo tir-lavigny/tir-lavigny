@@ -47,7 +47,7 @@ class MemberRegistrationController extends Controller
                 ? 0
                 : $verification->secondsUntilResendAllowed($registration),
             'og' => [
-                'title' => config('app.name'),
+                'title' => 'Inscription membre - Société de tir de Lavigny',
                 'description' => 'Formulaire d\'inscription pour devenir membre de la Société de tir de Lavigny.',
                 'image' => asset('/images/hero.webp'),
                 'type' => 'website',

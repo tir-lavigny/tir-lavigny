@@ -25,8 +25,8 @@ class ShootingController extends Controller
         return $this->renderInertia('Shootings', [
             'events' => $events,
             'og' => [
-                'title' => 'Tirs militaires - '.config('app.name'),
-                'description' => 'Venez effectuer vos tirs obligatoires au stand de Lavigny.',
+                'title' => 'Tirs militaires - Société de tir de Lavigny',
+                'description' => 'Effectuez votre tir obligatoire à Lavigny. Retrouvez les informations pratiques, les dates, les horaires et les modalités.',
                 'image' => asset('/images/tirMilitaire.webp'),
                 'type' => 'website',
             ],
@@ -44,8 +44,8 @@ class ShootingController extends Controller
         return $this->renderInertia('ShootingsField', [
             'events' => $events,
             'og' => [
-                'title' => 'Tir fédéral en campagne - '.config('app.name'),
-                'description' => 'Le tir fédéral est la plus grande fête de tir au monde. Participez sous les couleurs de la Société de tir de Lavigny.',
+                'title' => 'Tir fédéral en campagne - Société de tir de Lavigny',
+                'description' => 'Découvrez le tir fédéral en campagne avec la Société de tir de Lavigny. Retrouvez les informations sur la participation et l\'organisation.',
                 'image' => asset('/images/tirCampagne.webp'),
                 'type' => 'website',
             ],
