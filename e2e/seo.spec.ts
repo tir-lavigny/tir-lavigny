@@ -26,7 +26,7 @@ test.describe('SEO metadata', () => {
 
         await expect(page).toHaveURL(/\/events\/\d+$/);
         await expect(page).not.toHaveTitle(initialTitle);
-        await expect(page).toHaveTitle(/ - Tir Lavigny$/);
+        await expect(page).toHaveTitle(/ - Société de tir de Lavigny$/);
         await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', initialDescription ?? '');
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', page.url());
         await expect(page.locator('nav[aria-label="breadcrumb"]')).toContainText('Événements');

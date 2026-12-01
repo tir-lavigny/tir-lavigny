@@ -24,8 +24,8 @@ class HomeController extends Controller
             'posts' => $posts,
             'nextShootingEvent' => $nextShootingEvent,
             'og' => [
-                'title' => config('app.name'),
-                'description' => 'Société de tir de Lavigny - Tirs militaire, campagne et sportif',
+                'title' => 'Société de tir de Lavigny',
+                'description' => 'Société de tir de Lavigny : découvrez le tir sportif à 300 m et 10 m, nos initiations, nos activités et comment rejoindre notre société.',
                 'image' => asset('/images/hero.webp'),
                 'type' => 'website',
             ],

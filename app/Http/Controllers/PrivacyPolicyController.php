@@ -10,7 +10,7 @@ class PrivacyPolicyController extends Controller
     {
         return $this->renderInertia('PrivacyPolicy', [
             'og' => [
-                'title' => 'Déclaration de protection des données - Société de tir de Lavigny',
+                'title' => 'Déclaration de protection des données'.config('seo.separator').config('seo.title'),
                 'description' => 'Déclaration de protection des données de la Société de tir de Lavigny.',
                 'image' => asset('/images/hero.webp'),
                 'type' => 'website',

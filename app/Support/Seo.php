@@ -32,21 +32,23 @@ class Seo
     public static function title(?string $title): string
     {
         $title = trim((string) $title);
-        $appName = (string) config('app.name');
+        $brand = self::brand();
+        $separator = (string) config('seo.separator', ' - ');
 
         if ($title === '') {
-            return $appName;
+            return $brand;
         }
 
-        $brandNames = array_filter([$appName, 'Société de tir de Lavigny']);
-
-        foreach ($brandNames as $brandName) {
-            if (Str::contains(Str::lower($title), Str::lower($brandName))) {
-                return $title;
-            }
+        if (Str::contains(Str::lower($title), Str::lower($brand))) {
+            return $title;
         }
 
-        return "{$title} - {$appName}";
+        return "{$title}{$separator}{$brand}";
+    }
+
+    public static function brand(): string
+    {
+        return (string) config('seo.title', config('app.name'));
     }
 
     public static function robots(): string
@@ -105,7 +107,7 @@ class Seo
         }
 
         if ($og !== []) {
-            $ogTitle = (string) ($og['title'] ?? config('app.name'));
+            $ogTitle = (string) ($og['title'] ?? self::brand());
             $ogDescription = (string) ($og['description'] ?? '');
             $ogImage = (string) ($og['image'] ?? asset('/images/hero.webp'));
             $ogType = (string) ($og['type'] ?? 'website');
@@ -116,7 +118,7 @@ class Seo
             $tags[] = '<meta property="og:type" content="'.e($ogType).'">';
             $tags[] = '<meta property="og:url" content="'.e(url()->current()).'">';
             $tags[] = '<meta property="og:locale" content="'.e(self::ogLocale()).'">';
-            $tags[] = '<meta property="og:site_name" content="'.e((string) config('app.name')).'">';
+            $tags[] = '<meta property="og:site_name" content="'.e(self::brand()).'">';
             $tags[] = '<meta name="twitter:card" content="summary_large_image">';
             $tags[] = '<meta name="twitter:title" content="'.e($ogTitle).'">';
             $tags[] = '<meta name="twitter:description" content="'.e($ogDescription).'">';
@@ -169,7 +171,7 @@ class Seo
             '@context' => 'https://schema.org',
             '@type' => 'SportsOrganization',
             '@id' => url('/').'#organization',
-            'name' => config('app.name'),
+            'name' => self::brand(),
             'url' => url('/'),
             'logo' => asset('favicon-32x32.png'),
             'image' => asset('images/hero.webp'),
@@ -197,7 +199,7 @@ class Seo
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
             '@id' => url('/').'#website',
-            'name' => config('app.name'),
+            'name' => self::brand(),
             'url' => url('/'),
             'inLanguage' => self::inLanguage(),
             'publisher' => [
@@ -272,7 +274,7 @@ class Seo
             'inLanguage' => self::inLanguage(),
             'author' => [
                 '@type' => 'Organization',
-                'name' => config('app.name'),
+                'name' => self::brand(),
                 'url' => url('/'),
             ],
             'publisher' => [

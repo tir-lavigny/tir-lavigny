@@ -123,6 +123,8 @@ class RbacTest extends TestCase
 
     public function test_events_crud_ok_permissions()
     {
+        $this->freezeTime();
+
         $createUser = User::factory()->create()->givePermissionTo('access backoffice');
         $createUser->givePermissionTo('create event');
 
