@@ -5,8 +5,12 @@ on:
   workflow_call:
 
 jobs:
-  ci:
+  php:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
 
     steps:
       - name: Checkout
@@ -16,17 +20,6 @@ jobs:
         with:
           php-version: 8.4
           tools: composer:v2
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
-      - name: Install Node Dependencies
-        run: pnpm install --frozen-lockfile
 
       - name: Install Dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
@@ -43,32 +36,22 @@ jobs:
       - name: Publish Ziggy Configuration
         run: php artisan ziggy:generate
 
-      - name: Build Assets
-        run: pnpm run build
-        env:
-          APP_ENV: testing
-
-      - name: Verify no source maps in build
-        run: test -z "$(find public/build -name '*.map' -print -quit)"
-
-      - name: Type Check
-        run: pnpm run tsc
-
-      - name: Frontend Tests
-        run: pnpm test
-
       - name: Restore PHPUnit result cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .phpunit.cache
-          key: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-${{ github.ref_name }}
-          restore-keys: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-
+          key: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-${{ github.ref_name }}-${{ matrix.shard }}
+          restore-keys: |
+            phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-${{ github.ref_name }}-
+            phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-
 
       - name: Tests
         run: |
           mkdir -p build
           echo "cores: $(nproc)"
-          ./vendor/bin/paratest --processes=auto --max-processes=4 --no-coverage \
+          ./vendor/bin/paratest --shard=${{ matrix.shard }}/2 \
+            --shard-test-distribution=duration \
+            --processes=auto --max-processes=4 --no-coverage \
             --order-by=defects --log-junit build/junit.xml
 
       - name: Publish slowest tests
@@ -94,3 +77,35 @@ jobs:
             fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: pnpm
+
+      - name: Install Node Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Assets
+        run: pnpm run build
+        env:
+          APP_ENV: testing
+
+      - name: Verify no source maps in build
+        run: test -z "$(find public/build -name '*.map' -print -quit)"
+
+      - name: Type Check
+        run: pnpm run tsc
+
+      - name: Frontend Tests
+        run: pnpm test
