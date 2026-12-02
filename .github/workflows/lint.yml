@@ -34,8 +34,15 @@ jobs:
           composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
           pnpm install --frozen-lockfile
 
+      - name: Restore Pint cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .pint.cache
+          key: pint-${{ runner.os }}-${{ github.ref_name }}
+          restore-keys: pint-${{ runner.os }}-
+
       - name: Check PHP formatting (Pint)
-        run: vendor/bin/pint --test
+        run: vendor/bin/pint --test --parallel --cache-file=.pint.cache
 
       - name: Run PHPStan
         run: vendor/bin/phpstan analyse --memory-limit=2G
