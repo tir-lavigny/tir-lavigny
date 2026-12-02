@@ -109,8 +109,10 @@ jobs:
           restore-keys: trivy-db-${{ runner.os }}-
 
       - name: Scan images
+        id: scan
         env:
           VERSION: ${{ steps.env.outputs.version }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           APP="ghcr.io/tir-lavigny/laravel-app:${VERSION}"
@@ -137,10 +139,48 @@ jobs:
             done
           } >> "$GITHUB_STEP_SUMMARY"
 
+          DB_SUMMARY="$(jq -r '"published \(.UpdatedAt), next update \(.NextUpdate)"' \
+            "${XDG_CACHE_HOME:-$HOME/.cache}/trivy/db/metadata.json" 2>/dev/null \
+            || echo "metadata unavailable")"
+
+          cat > "$OUT/secret-issues.jq" <<'JQ'
+          [ .Results[] | select(.Class == "secret") | .Target as $target
+            | .Secrets[] | {rule: .RuleID, title: .Title, path: $target,
+                            severity: .Severity, line: .StartLine} ]
+          | group_by("\(.rule)|\(.path)")
+          | map(.[0] as $first | {
+              title: "[secret] \($first.rule) in \($first.path) (\($image))",
+              body: (
+                "Secret detected by the container image scan gate.\n\n"
+                + "- **Image**: `\($ref)`\n"
+                + "- **Rule**: `\($first.rule)` — \($first.title)\n"
+                + "- **Path**: `\($first.path)`\n"
+                + "- **Findings**:\n"
+                + ([.[] | "  - `\(.path):\(.line)` — \(.severity)"] | join("\n"))
+                + "\n- **Vulnerability DB**: \($db)\n"
+                + "- **Run**: \($run_url)\n\n"
+                + "The matched value is intentionally not reproduced here; see the run summary.\n\n"
+                + "Checklist:\n"
+                + "- [ ] Rotate the credential\n"
+                + "- [ ] Remove the source from the build context (`Dockerfile` / `.dockerignore`)\n"
+                + "- [ ] Rebuild — this issue closes automatically once the scan is clean\n"
+              )
+            })
+          JQ
+
+          declare -A IMAGE_REFS=([app]="$APP" [web]="$WEB")
+
+          total_secrets=0
           fail=0
           for name in app web; do
+            jq -f "$OUT/secret-issues.jq" --arg image "$name" \
+              --arg ref "${IMAGE_REFS[$name]}" \
+              --arg db "$DB_SUMMARY" --arg run_url "$RUN_URL" \
+              "${OUT}/${name}.json" > "${OUT}/secret-issues-${name}.json"
+
             vulns="$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "CRITICAL")] | length' "${OUT}/${name}.json")"
             secrets="$(jq '[.Results[]?.Secrets[]?] | length' "${OUT}/${name}.json")"
+            total_secrets=$((total_secrets + secrets))
             if (( vulns > 0 )); then
               echo "::error::${name}: ${vulns} fixable CRITICAL — deploy blocked"
               fail=1
@@ -150,7 +190,31 @@ jobs:
               fail=1
             fi
           done
+
+          jq -s 'add // []' "${OUT}"/secret-issues-app.json "${OUT}"/secret-issues-web.json \
+            > "${OUT}/secret-issues.json"
+          echo "secret_count=${total_secrets}" >> "$GITHUB_OUTPUT"
+
           exit "$fail"
+
+      - name: Checkout CI actions
+        if: always() && steps.scan.outputs.secret_count != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .ci-actions
+
+      - name: Sync secret issues
+        if: always() && steps.scan.outputs.secret_count != ''
+        uses: ./.ci-actions/.github/actions/planning-issue-sync
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          label: security-secret
+          label-description: Secret detected in a published container image
+          label-color: b60205
+          issues-file: ${{ runner.temp }}/trivy/secret-issues.json
+          close-missing: 'true'
 
   deploy-staging:
     needs: docker
