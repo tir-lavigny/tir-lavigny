@@ -1,0 +1,52 @@
+name: Planning sync smoke test
+
+# Temporary workflow used to verify .github/actions/planning-issue-sync against
+# the planning repository. Run it with mode=create, check the issue, then run it
+# again with mode=close. Delete this file once verified.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Create the smoke issue or close it again
+        required: true
+        type: choice
+        options:
+          - create
+          - close
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build payload
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/planning"
+          if [ "$MODE" = "create" ]; then
+            jq -n '[{
+              title: "[smoke] planning sync",
+              body: "Temporary issue created by the planning sync smoke test. It is closed by running the same workflow with mode=close."
+            }]' > "$RUNNER_TEMP/planning/smoke.json"
+          else
+            echo '[]' > "$RUNNER_TEMP/planning/smoke.json"
+          fi
+
+      - name: Sync planning issues
+        uses: ./.github/actions/planning-issue-sync
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          label: smoke-test
+          label-description: Temporary label used by the planning sync smoke test
+          label-color: '5319e7'
+          issues-file: ${{ runner.temp }}/planning/smoke.json
+          close-missing: 'true'
