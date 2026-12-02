@@ -101,19 +101,11 @@ jobs:
       needs.build-staging.result != 'cancelled'
     runs-on: ubuntu-latest
     steps:
-      - name: Generate app token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        with:
-          client-id: ${{ secrets.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: planning
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Upsert review issue
+      - name: Build review issue payload
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          GH_REPO: tir-lavigny/planning
           SOURCE_REPO: ${{ github.repository }}
           PROD: ${{ needs.rebuild-tags.outputs.prod }}
           STAGING: ${{ needs.rebuild-tags.outputs.staging }}
@@ -122,10 +114,6 @@ jobs:
           TITLE: '[rev] tir-lavigny — production image ready for review'
         run: |
           set -euo pipefail
-          gh label create rebuild-review --repo "$GH_REPO" \
-            --description "Weekly rebuild awaiting production review" \
-            --color 0e8a16 --force >/dev/null 2>&1 || true
-
           if [ -n "$STAGING" ]; then
             STAGING_LINE="- **Staging tag**: \`${STAGING}\` — deployed automatically; verify at https://staging.tir-lavigny.ch"
           else
@@ -148,13 +136,16 @@ jobs:
           Body refreshes on every rebuild while open; closing after deployment re-notifies on the next cycle.
           EOF
           )"
-          existing="$(gh issue list --repo "$GH_REPO" --state open --json number,title \
-            --jq ".[] | select(.title == \"${TITLE}\") | .number" | head -1)"
-          if [ -n "$existing" ]; then
-            gh issue edit "$existing" --repo "$GH_REPO" --body "$BODY" --add-assignee zurfjereluhmie
-            echo "issue updated ${GH_REPO}#${existing}"
-          else
-            gh issue create --repo "$GH_REPO" --title "$TITLE" --body "$BODY" \
-              --assignee zurfjereluhmie --label rebuild-review
-            echo "issue created in ${GH_REPO}"
-          fi
+          mkdir -p "$RUNNER_TEMP/planning"
+          jq -n --arg title "$TITLE" --arg body "$BODY" \
+            '[{title: $title, body: $body}]' > "$RUNNER_TEMP/planning/review-issue.json"
+
+      - name: Sync review issue
+        uses: ./.github/actions/planning-issue-sync
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          label: rebuild-review
+          label-description: Weekly rebuild awaiting production review
+          label-color: '0e8a16'
+          issues-file: ${{ runner.temp }}/planning/review-issue.json
