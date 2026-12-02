@@ -13,6 +13,7 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
 
         Sleep::fake();
+        $this->withoutVite();
     }
 
     protected function toUtc(?string $localDatetime): ?string
