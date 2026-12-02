@@ -67,7 +67,8 @@ jobs:
       - name: Tests
         run: |
           mkdir -p build
-          ./vendor/bin/paratest --processes=4 --no-coverage \
+          echo "cores: $(nproc)"
+          ./vendor/bin/paratest --processes=auto --max-processes=4 --no-coverage \
             --order-by=defects --log-junit build/junit.xml
 
       - name: Publish slowest tests
