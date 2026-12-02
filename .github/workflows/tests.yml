@@ -16,7 +16,6 @@ jobs:
         with:
           php-version: 8.4
           tools: composer:v2
-          coverage: pcov
 
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -58,24 +57,38 @@ jobs:
       - name: Frontend Tests
         run: pnpm test
 
+      - name: Restore PHPUnit result cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .phpunit.cache
+          key: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-${{ github.ref_name }}
+          restore-keys: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-
+
       - name: Tests
         run: |
-          mkdir -p build/logs
-          ./vendor/bin/phpunit \
-            --coverage-text=build/coverage.txt \
-            --coverage-clover=build/logs/clover.xml
+          mkdir -p build
+          ./vendor/bin/phpunit --order-by=defects --log-junit build/junit.xml
 
-      - name: Publish coverage summary
+      - name: Publish slowest tests
         if: always()
         run: |
           {
-            echo '## PHPUnit coverage'
+            echo '## Slowest PHPUnit tests'
             echo ''
             echo '```'
-            if [ -f build/coverage.txt ]; then
-              cat build/coverage.txt
+            if [ -f build/junit.xml ]; then
+              python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          cases = [
+              (float(tc.get('time', 0)), tc.get('class') or '', tc.get('name'))
+              for tc in ET.parse('build/junit.xml').getroot().iter('testcase')
+          ]
+          for time, klass, name in sorted(cases, reverse=True)[:20]:
+              print(f'{time:7.3f}s  {klass}::{name}')
+          PY
             else
-              echo 'No coverage report produced.'
+              echo 'No JUnit report produced.'
             fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
