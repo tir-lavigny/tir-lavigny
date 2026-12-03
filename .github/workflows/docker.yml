@@ -16,10 +16,20 @@ on:
       version:
         required: true
         type: string
+    secrets:
+      VPS_SSH_USER:
+        required: true
+      VPS_SSH_HOST:
+        required: true
+      VPS_SSH_PRIVATE_KEY:
+        required: true
+      APP_CLIENT_ID:
+        required: true
+      APP_PRIVATE_KEY:
+        required: true
 
 permissions:
   contents: read
-  packages: write
 
 env:
   REGISTRY: ghcr.io
@@ -29,6 +39,9 @@ env:
 jobs:
   docker:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     outputs:
       version: ${{ steps.env.outputs.version }}
       is_dev: ${{ steps.env.outputs.is_dev }}
@@ -38,11 +51,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ inputs.version || github.ref }}
+          persist-credentials: false
 
       - name: Determine environment
         id: env
+        env:
+          VERSION: ${{ inputs.version || github.ref_name }}
         run: |
-          VERSION="${{ inputs.version || github.ref_name }}"
           SHORT_SHA=$(git rev-parse --short=7 HEAD)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "sha_tag=$SHORT_SHA" >> "$GITHUB_OUTPUT"
@@ -100,13 +115,6 @@ jobs:
         with:
           version: v0.76.1
           cache: true
-
-      - name: Restore Trivy vulnerability DB cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/trivy
-          key: trivy-db-${{ runner.os }}-${{ github.run_id }}
-          restore-keys: trivy-db-${{ runner.os }}-
 
       - name: Scan images
         id: scan
@@ -197,16 +205,9 @@ jobs:
 
           exit "$fail"
 
-      - name: Checkout CI actions
-        if: always() && steps.scan.outputs.secret_count != ''
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          path: .ci-actions
-
       - name: Sync secret issues
         if: always() && steps.scan.outputs.secret_count != ''
-        uses: ./.ci-actions/.github/actions/planning-issue-sync
+        uses: $/.github/actions/planning-issue-sync
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
@@ -220,6 +221,8 @@ jobs:
     needs: docker
     if: needs.docker.outputs.is_dev == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     environment:
       name: staging
       url: https://staging.tir-lavigny.ch/
@@ -235,17 +238,29 @@ jobs:
           log-public-key: false
 
       - name: Add VPS to known_hosts
-        run: ssh-keyscan -H ${{ secrets.VPS_SSH_HOST }} >> ~/.ssh/known_hosts
+        env:
+          SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
+        run: ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
       - name: Deploy to VPS (staging)
+        env:
+          SSH_USER: ${{ secrets.VPS_SSH_USER }}
+          SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
+          VERSION: ${{ needs.docker.outputs.version }}
         run: |
-          ssh ${{ secrets.VPS_SSH_USER }}@${{ secrets.VPS_SSH_HOST }} \
-            "sudo /usr/local/sbin/tir-lavigny-deploy-staging ${{ needs.docker.outputs.version }}"
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(dev|rev)\.[0-9]+)?$ ]]; then
+            echo "::error::invalid version '$VERSION'"
+            exit 1
+          fi
+          printf '%s\n' "$VERSION" | ssh "$SSH_USER@$SSH_HOST" \
+            'sudo /usr/local/sbin/tir-lavigny-deploy-staging "$(cat)"'
 
   dev-release:
     needs: docker
     if: needs.docker.outputs.is_dev == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Generate app token
@@ -254,14 +269,16 @@ jobs:
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
 
       - name: Create dev release
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.docker.outputs.version }}
         run: |
-          gh release view "${{ needs.docker.outputs.version }}" >/dev/null 2>&1 || \
-          gh release create "${{ needs.docker.outputs.version }}" \
-            --title "${{ needs.docker.outputs.version }}" \
+          gh release view "$VERSION" >/dev/null 2>&1 || \
+          gh release create "$VERSION" \
+            --title "$VERSION" \
             --prerelease \
             --generate-notes
