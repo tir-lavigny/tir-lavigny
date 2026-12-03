@@ -9,14 +9,15 @@ on:
   push:
     branches: [prod]
 
-permissions:
-  contents: write
-  pull-requests: read
+permissions: {}
 
 jobs:
   release:
     name: Tag and release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
     steps:
       - name: Generate app token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -24,18 +25,22 @@ jobs:
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: read
 
       - name: Checkout prod
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0
+          persist-credentials: true
 
       - name: Create release tag and GitHub Release
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
           PUSH_SHA: ${{ github.sha }}
+          INSTALLATION_ID: ${{ steps.app-token.outputs.installation-id }}
         run: |
           set -euo pipefail
 
@@ -97,7 +102,7 @@ jobs:
           fi
 
           git config user.name "tir-lavigny-cd[bot]"
-          git config user.email "${{ steps.app-token.outputs.installation-id }}+tir-lavigny-cd[bot]@users.noreply.github.com"
+          git config user.email "${INSTALLATION_ID}+tir-lavigny-cd[bot]@users.noreply.github.com"
           git tag -a "$version" -m "Release ${version}"
           git push origin "$version"
 

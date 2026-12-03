@@ -32,6 +32,8 @@ jobs:
         run: ssh-keyscan -H ${{ secrets.VPS_SSH_HOST }} >> ~/.ssh/known_hosts
 
       - name: Deploy to VPS (production)
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
           ssh ${{ secrets.VPS_SSH_USER }}@${{ secrets.VPS_SSH_HOST }} \
-            "sudo /usr/local/sbin/tir-lavigny-deploy-production ${{ inputs.version }} --allow-rev"
+            "sudo /usr/local/sbin/tir-lavigny-deploy-production $VERSION --allow-rev"

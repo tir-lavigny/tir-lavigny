@@ -10,6 +10,9 @@ on:
       - prod
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   changes:
     if: github.event_name == 'pull_request'
@@ -20,6 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Detect image-relevant changes
         id: filter
         run: |
@@ -32,10 +36,14 @@ jobs:
           fi
 
   tests:
-    uses: ./.github/workflows/tests.yml
+    permissions:
+      contents: read
+    uses: $/.github/workflows/tests.yml
 
   lint:
-    uses: ./.github/workflows/lint.yml
+    permissions:
+      contents: read
+    uses: $/.github/workflows/lint.yml
 
   build-image:
     if: github.event_name == 'pull_request' && needs.changes.outputs.image == 'true'
@@ -43,4 +51,18 @@ jobs:
       - tests
       - lint
       - changes
-    uses: ./.github/workflows/build-image.yml
+    permissions:
+      contents: read
+    uses: $/.github/workflows/build-image.yml
+
+  dev-tag:
+    if: github.event_name == 'push'
+    needs:
+      - tests
+      - lint
+    permissions:
+      contents: read
+    uses: $/.github/workflows/dev-tag.yml
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
