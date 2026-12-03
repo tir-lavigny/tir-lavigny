@@ -242,10 +242,16 @@ jobs:
 
       - name: Deploy to VPS (staging)
         env:
+          SSH_USER: ${{ secrets.VPS_SSH_USER }}
+          SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
           VERSION: ${{ needs.docker.outputs.version }}
         run: |
-          ssh ${{ secrets.VPS_SSH_USER }}@${{ secrets.VPS_SSH_HOST }} \
-            "sudo /usr/local/sbin/tir-lavigny-deploy-staging $VERSION"
+          case "$VERSION" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "::error::invalid version '$VERSION'"; exit 1 ;;
+          esac
+          printf '%s\n' "$VERSION" | ssh "$SSH_USER@$SSH_HOST" \
+            'sudo /usr/local/sbin/tir-lavigny-deploy-staging "$(cat)"'
 
   dev-release:
     needs: docker

@@ -72,7 +72,7 @@ jobs:
 
           # 1) Title carries a bump marker: compute, rename, refresh body marker
           bump=""
-          if printf '%s' "$PR_TITLE" | grep -qiE '#(major|minor|patch)'; then
+          if grep -qiE '#(major|minor|patch)' <<< "$PR_TITLE"; then
             bump=$(printf '%s' "$PR_TITLE" | grep -oiE '#(major|minor|patch)' | head -1 | tr '[:upper:]' '[:lower:]' | tr -d '#')
           fi
 
@@ -105,7 +105,7 @@ jobs:
 
           # 2) Title already carries a version (renamed by us or manually):
           #    keep the preview fresh using the body marker, never clobber edits
-          if printf '%s' "$PR_TITLE" | grep -qE 'v[0-9]+\.[0-9]+\.[0-9]+'; then
+          if grep -qE 'v[0-9]+\.[0-9]+\.[0-9]+' <<< "$PR_TITLE"; then
             body_bump=$(gh pr view "$PR_NUMBER" --json body -q '.body // ""' \
               | grep -oE '<!-- release-bump: (major|minor|patch) -->' \
               | sed -E 's/.*: ([a-z]+) -->/\1/' | head -1 || true)
