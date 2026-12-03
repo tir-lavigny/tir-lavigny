@@ -29,7 +29,9 @@ jobs:
           log-public-key: false
 
       - name: Add VPS to known_hosts
-        run: ssh-keyscan -H ${{ secrets.VPS_SSH_HOST }} >> ~/.ssh/known_hosts
+        env:
+          SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
+        run: ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
       - name: Deploy to VPS (production)
         env:
@@ -37,9 +39,9 @@ jobs:
           SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
           VERSION: ${{ inputs.version }}
         run: |
-          case "$VERSION" in
-            v[0-9]*.[0-9]*.[0-9]*) ;;
-            *) echo "::error::invalid version '$VERSION'"; exit 1 ;;
-          esac
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(dev|rev)\.[0-9]+)?$ ]]; then
+            echo "::error::invalid version '$VERSION'"
+            exit 1
+          fi
           printf '%s\n' "$VERSION" | ssh "$SSH_USER@$SSH_HOST" \
             'sudo /usr/local/sbin/tir-lavigny-deploy-production "$(cat)" --allow-rev'

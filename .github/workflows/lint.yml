@@ -19,9 +19,10 @@ jobs:
         with:
           version: 1.7.12
           pyflakes: false
+          # actionlint 1.7.12 predates GitHub's $/ self-repository syntax
           flags: >-
-            -ignore specifying\saction\s.\$/.*invalid\sformat
-            -ignore reusable\sworkflow\scall\s.\$/.*not\sfollowing
+            -ignore specifying\saction\s.\$/\.github/actions/.*invalid\sformat
+            -ignore reusable\sworkflow\scall\s.\$/\.github/workflows/.*not\sfollowing
 
   security:
     runs-on: ubuntu-latest
