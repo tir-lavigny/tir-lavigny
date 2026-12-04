@@ -1,5 +1,17 @@
 import type { GuideDocument } from '@/contents/newcomers/index';
 
+export interface SearchSegment {
+    text: string;
+    match: boolean;
+}
+
+export interface GuideSearchResult {
+    document: GuideDocument;
+    title: SearchSegment[];
+    description: SearchSegment[];
+    snippet: SearchSegment[] | null;
+}
+
 export function normalizeSearch(value: string): string {
     return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
@@ -21,14 +33,13 @@ export function searchableText(document: GuideDocument): string {
     return normalizeSearch([document.title, document.description ?? '', document.slug, plainText(document.content)].join(' '));
 }
 
-export function searchGuide(documents: GuideDocument[], query: string, limit = 8): GuideDocument[] {
+export function searchGuide(documents: GuideDocument[], query: string, limit = 8): GuideSearchResult[] {
     const normalizedQuery = normalizeSearch(query.trim());
+    const terms = normalizedQuery === '' ? [] : normalizedQuery.split(/\s+/).filter(Boolean);
 
-    if (normalizedQuery === '') {
-        return documents.slice(0, 6);
+    if (terms.length === 0) {
+        return documents.slice(0, 6).map((document) => resultFor(document, terms));
     }
-
-    const terms = normalizedQuery.split(/\s+/).filter(Boolean);
 
     return documents
         .map((document) => {
@@ -66,18 +77,114 @@ export function searchGuide(documents: GuideDocument[], query: string, limit = 8
         .filter((result): result is { document: GuideDocument; score: number } => result !== null)
         .sort((left, right) => right.score - left.score || left.document.order - right.document.order)
         .slice(0, limit)
-        .map((result) => result.document);
+        .map((result) => resultFor(result.document, terms));
+}
+
+function resultFor(document: GuideDocument, terms: string[]): GuideSearchResult {
+    const titleMatched = terms.some((term) => termMatches(normalizeSearch(document.title), term));
+    const descriptionMatched = terms.some((term) => termMatches(normalizeSearch(document.description ?? ''), term));
+    const contentMatched = terms.some((term) => termMatches(normalizeSearch(plainText(document.content)), term));
+
+    return {
+        document,
+        title: highlightText(document.title, terms),
+        description: highlightText(document.description ?? '', terms),
+        snippet: !titleMatched && !descriptionMatched && contentMatched ? contentSnippet(document.content, terms) : null,
+    };
+}
+
+export function highlightText(text: string, terms: string[]): SearchSegment[] {
+    if (text === '') {
+        return [];
+    }
+
+    if (terms.length === 0) {
+        return [{ text, match: false }];
+    }
+
+    const parts = text.split(/([\p{L}\p{N}]+)/u);
+    const segments: SearchSegment[] = [];
+
+    parts.forEach((part, index) => {
+        if (part === '') {
+            return;
+        }
+
+        const match = index % 2 === 1 && terms.some((term) => termMatches(part, term));
+        const last = segments[segments.length - 1];
+
+        if (last && last.match === match) {
+            last.text += part;
+
+            return;
+        }
+
+        segments.push({ text: part, match });
+    });
+
+    return segments;
+}
+
+function contentSnippet(content: string, terms: string[]): SearchSegment[] | null {
+    const text = plainText(content);
+    const words = text.matchAll(/[\p{L}\p{N}]+/gu);
+
+    for (const word of words) {
+        if (!terms.some((term) => termMatches(word[0], term))) {
+            continue;
+        }
+
+        const index = word.index ?? 0;
+        let start = Math.max(0, index - 45);
+        let end = Math.min(text.length, index + word[0].length + 75);
+
+        if (start > 0) {
+            const space = text.indexOf(' ', start);
+
+            if (space !== -1 && space < index) {
+                start = space + 1;
+            }
+        }
+
+        if (end < text.length) {
+            const space = text.lastIndexOf(' ', end);
+
+            if (space > index + word[0].length) {
+                end = space;
+            }
+        }
+
+        const segments = highlightText(text.slice(start, end), terms);
+
+        if (start > 0) {
+            segments.unshift({ text: '… ', match: false });
+        }
+
+        if (end < text.length) {
+            segments.push({ text: ' …', match: false });
+        }
+
+        return segments;
+    }
+
+    return null;
 }
 
 function termMatches(text: string, term: string): boolean {
-    if (text.includes(term)) {
+    const normalizedText = normalizeSearch(text);
+    const normalizedTerm = singularize(term);
+
+    if (term.length <= 3) {
+        return (normalizedText.match(/[\p{L}\p{N}]+/gu) ?? []).some((word) => singularize(word) === normalizedTerm);
+    }
+
+    if (normalizedText.includes(term)) {
         return true;
     }
 
-    const normalizedTerm = singularize(term);
     const threshold = term.length >= 8 ? 2 : 1;
 
-    return text.split(/\s+/).some((word) => {
+    return normalizedText.split(/\s+/).some((word) => {
         const normalizedWord = singularize(word);
 
         if (normalizedWord === normalizedTerm || word.startsWith(term)) {

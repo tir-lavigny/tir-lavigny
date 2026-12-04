@@ -2,10 +2,11 @@
 import { computed } from 'vue';
 import { FileText } from '@lucide/vue';
 
+import GuideSearchHighlight from '@/components/guide/GuideSearchHighlight.vue';
 import { Muted } from '@/components/typography/texts';
 import { CommandGroup, CommandItem, CommandList } from '@/components/ui/command';
 import { getDocuments, type GuideDocument } from '@/contents/newcomers/index';
-import { searchableText, searchGuide } from '@/lib/guide-search';
+import { searchGuide } from '@/lib/guide-search';
 
 const props = defineProps<{
     query: string;
@@ -23,22 +24,31 @@ const results = computed(() => searchGuide(documents, props.query));
     <CommandList class="max-h-[60vh]">
         <CommandGroup v-if="results.length" heading="Pages du guide">
             <CommandItem
-                v-for="document in results"
-                :key="document.slug"
-                :value="document.slug"
-                class="cursor-pointer"
-                @select="emit('select', document)"
+                v-for="result in results"
+                :key="result.document.slug"
+                :value="result.document.slug"
+                class="cursor-pointer items-start"
+                @select="emit('select', result.document)"
             >
-                <FileText class="text-muted-foreground size-4" />
+                <FileText class="text-muted-foreground mt-0.5 size-4" />
 
                 <span class="flex min-w-0 flex-col">
-                    <span class="truncate">{{ document.title }}</span>
-                    <span class="text-muted-foreground truncate text-xs">
-                        {{ document.description ?? document.slug }}
+                    <span class="truncate">
+                        <GuideSearchHighlight :segments="result.title" />
+                    </span>
+
+                    <span v-if="result.snippet" class="text-muted-foreground line-clamp-2 text-xs">
+                        <GuideSearchHighlight :segments="result.snippet" />
+                    </span>
+
+                    <span v-else-if="result.document.description" class="text-muted-foreground truncate text-xs">
+                        <GuideSearchHighlight :segments="result.description" />
+                    </span>
+
+                    <span v-else class="text-muted-foreground truncate text-xs">
+                        {{ result.document.slug }}
                     </span>
                 </span>
-
-                <span class="sr-only">{{ searchableText(document) }}</span>
             </CommandItem>
         </CommandGroup>
 

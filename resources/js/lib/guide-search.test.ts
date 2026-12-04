@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { GuideDocument } from '@/contents/newcomers/index';
-import { normalizeSearch, plainText, searchableText, searchGuide } from './guide-search';
+import { highlightText, normalizeSearch, plainText, searchableText, searchGuide } from './guide-search';
 
 const document: GuideDocument = {
     slug: 'safety',
@@ -62,7 +62,7 @@ describe('guide search text helpers', () => {
 
         const results = searchGuide(documents, 'securite');
 
-        expect(results[0]?.slug).toBe('safety');
+        expect(results[0]?.document.slug).toBe('safety');
         expect(results).toHaveLength(2);
     });
 
@@ -78,10 +78,49 @@ describe('guide search text helpers', () => {
     });
 
     it('tolerates plural forms and small typos', () => {
-        expect(searchGuide([document], 'regle de')[0]?.slug).toBe('safety');
-        expect(searchGuide([document], 'regles de')[0]?.slug).toBe('safety');
-        expect(searchGuide([document], 'regle de securite')[0]?.slug).toBe('safety');
-        expect(searchGuide([document], 'regel de securite')[0]?.slug).toBe('safety');
+        expect(searchGuide([document], 'regle de')[0]?.document.slug).toBe('safety');
+        expect(searchGuide([document], 'regles de')[0]?.document.slug).toBe('safety');
+        expect(searchGuide([document], 'regle de securite')[0]?.document.slug).toBe('safety');
+        expect(searchGuide([document], 'regel de securite')[0]?.document.slug).toBe('safety');
         expect(searchGuide([document], 'zzzzzz')).toEqual([]);
+    });
+
+    it('marks matched words in the title', () => {
+        const result = searchGuide([document], 'regle de')[0];
+        const highlighted = result.title
+            .filter((segment) => segment.match)
+            .map((segment) => segment.text)
+            .join('');
+
+        expect(highlighted).toContain('règles');
+        expect(highlighted).toContain('de');
+    });
+
+    it('builds a highlighted snippet for content-only matches', () => {
+        const contentOnly: GuideDocument = {
+            slug: 'other',
+            title: 'Autre page',
+            description: 'Sans rapport',
+            order: 10,
+            content: 'La sécurité est une priorité absolue dans la pratique du tir.',
+        };
+
+        const result = searchGuide([contentOnly], 'securite')[0];
+
+        expect(result.snippet).not.toBeNull();
+        expect(result.snippet?.some((segment) => segment.match && segment.text.includes('sécurité'))).toBe(true);
+    });
+
+    it('does not match short stopwords inside longer words', () => {
+        const guideOnly = highlightText('Guide', ['de']);
+        const withStopword = highlightText('Guide de sécurité', ['de']);
+
+        expect(guideOnly.some((segment) => segment.match)).toBe(false);
+        expect(
+            withStopword
+                .filter((segment) => segment.match)
+                .map((segment) => segment.text)
+                .join(''),
+        ).toBe('de');
     });
 });

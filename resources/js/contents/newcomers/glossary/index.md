@@ -58,7 +58,7 @@ Espace du stand dans lequel se déroule la pratique du tir.
 
 ### Déroulement du tir
 
-**Passe**
+**Passe**  
 Ensemble des coups tirés selon un programme défini. Une passe correspond à une participation complète à un programme de tir donné.
 
 **Série**  
