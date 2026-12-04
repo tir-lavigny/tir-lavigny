@@ -24,6 +24,19 @@ class NewcomerGuideTest extends TestCase
             ->assertSee('name="description"', false);
     }
 
+    public function test_guide_breadcrumbs_skip_the_hero(): void
+    {
+        $guide = app(NewcomerGuide::class);
+        $document = collect($guide->all())->firstWhere('slug', 'becoming-independent/competitions/rankings');
+        $breadcrumbs = array_slice($guide->breadcrumbs($document), 1);
+
+        $this->assertNotEmpty($breadcrumbs);
+
+        foreach ($breadcrumbs as $breadcrumb) {
+            $this->assertStringEndsWith('#guide-content', $breadcrumb['href']);
+        }
+    }
+
     public function test_nested_guide_document_renders_metadata_and_breadcrumbs(): void
     {
         $guide = app(NewcomerGuide::class);

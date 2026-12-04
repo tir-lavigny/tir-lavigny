@@ -107,9 +107,10 @@ class NewcomerGuide
     {
         $bySlug = collect($this->all())->keyBy('slug');
         $breadcrumbs = [['title' => 'Accueil', 'href' => route('home')]];
+        $guideHref = fn (string $slug): string => $this->url($slug).'#guide-content';
 
         if ($root = $bySlug->get('')) {
-            $breadcrumbs[] = ['title' => $root['title'], 'href' => $this->url('').'#guide-content'];
+            $breadcrumbs[] = ['title' => $root['title'], 'href' => $guideHref('')];
         }
 
         if ($document['slug'] === '') {
@@ -122,7 +123,7 @@ class NewcomerGuide
             $current = $current === '' ? $segment : "{$current}/{$segment}";
 
             if ($ancestor = $bySlug->get($current)) {
-                $breadcrumbs[] = ['title' => $ancestor['title'], 'href' => $this->url($ancestor['slug'])];
+                $breadcrumbs[] = ['title' => $ancestor['title'], 'href' => $guideHref($ancestor['slug'])];
             }
         }
 
