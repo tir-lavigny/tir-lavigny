@@ -76,4 +76,12 @@ describe('guide search text helpers', () => {
 
         expect(searchGuide(documents, '').length).toBe(6);
     });
+
+    it('tolerates plural forms and small typos', () => {
+        expect(searchGuide([document], 'regle de')[0]?.slug).toBe('safety');
+        expect(searchGuide([document], 'regles de')[0]?.slug).toBe('safety');
+        expect(searchGuide([document], 'regle de securite')[0]?.slug).toBe('safety');
+        expect(searchGuide([document], 'regel de securite')[0]?.slug).toBe('safety');
+        expect(searchGuide([document], 'zzzzzz')).toEqual([]);
+    });
 });
