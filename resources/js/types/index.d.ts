@@ -11,6 +11,14 @@ export interface BreadcrumbItem {
     href: string;
 }
 
+export interface GuideDocumentSummary {
+    slug: string;
+    title: string;
+    description: string | null;
+    order: number;
+    children?: GuideDocumentSummary[];
+}
+
 export interface NavItem {
     title: string;
     href: string;
