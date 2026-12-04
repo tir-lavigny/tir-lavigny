@@ -65,6 +65,50 @@ class NewcomerGuideLinksTest extends TestCase
         }
     }
 
+    public function test_every_guide_document_is_linked_from_another_page(): void
+    {
+        $this->loadContents();
+        $slugs = collect(app(NewcomerGuide::class)->all())->pluck('slug')->all();
+        $incoming = array_fill_keys($slugs, []);
+
+        foreach ($this->contents as $sourceSlug => $content) {
+            foreach ($this->references($content) as $reference) {
+                if ($reference['kind'] !== 'href') {
+                    continue;
+                }
+
+                $targetSlug = $this->guideSlugForTarget($reference['target'], $sourceSlug);
+
+                if ($targetSlug === null || $targetSlug === $sourceSlug || ! in_array($targetSlug, $slugs, true)) {
+                    continue;
+                }
+
+                $incoming[$targetSlug][$sourceSlug] = true;
+            }
+        }
+
+        $orphans = collect($slugs)
+            ->filter(fn (string $slug): bool => $slug !== '' && count($incoming[$slug] ?? []) === 0)
+            ->values()
+            ->all();
+
+        $this->assertSame([], $orphans, "Orphan guide pages:\n".implode("\n", $orphans));
+    }
+
+    private function guideSlugForTarget(string $target, string $sourceSlug): ?string
+    {
+        $target = trim($target);
+
+        if ($target === '' || str_starts_with($target, '//') || preg_match('/^([a-z][a-z0-9+.-]*):/i', $target)) {
+            return null;
+        }
+
+        $path = (string) (parse_url($target, PHP_URL_PATH) ?? '');
+        $path = rawurldecode($this->resolvePath($path, $this->documentUrl($sourceSlug)));
+
+        return $this->isGuidePath($path) ? $this->guideSlug($path) : null;
+    }
+
     private function loadContents(): void
     {
         foreach ($this->guideFiles() as $file) {
