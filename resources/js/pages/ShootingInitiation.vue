@@ -67,7 +67,7 @@ const groupBenefits = [
         </AppHeroSection>
         <AppBreadcrumbs class="mt-96 pt-6" />
 
-        <article class="flex w-full flex-col gap-12 py-12">
+        <article class="flex w-full flex-col gap-12 pb-12">
             <section class="text-pretty">
                 <H2>Envie de découvrir le tir sportif&nbsp;?</H2>
                 <P>
