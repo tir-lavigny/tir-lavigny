@@ -12,6 +12,10 @@ Ta première séance est l'occasion de découvrir concrètement la pratique du t
 
 Ne t'inquiète pas si tu ne connais pas encore le fonctionnement du stand : un responsable aura été désigné lors de ta prise de contact par e-mail pour t'accueillir et t'accompagner.
 
+::contact-button
+Contacter la société par e-mail
+::
+
 ### Avant de commencer
 
 Si tu ne connais pas encore les lieux, commence par [découvrir le stand](/guide/the-range).

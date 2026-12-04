@@ -15,6 +15,10 @@ Avant ta première visite
 Nous te recommandons de prendre contact avec la société par e-mail avant de venir pour la première fois au stand. Cela permet de convenir d'une première visite et de s'assurer qu'un responsable sera présent pour t'accueillir et t'accompagner.
 ::
 
+::contact-button
+Contacter la société par e-mail
+::
+
 ### Où se trouve le stand ?
 
 Tu trouveras les informations concernant l'emplacement du stand, l'accès et le parking sur la [page d'accueil du site](/).

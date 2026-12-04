@@ -7,6 +7,7 @@ import { toAsciiSlug } from '@/lib/headings';
 import MarkdownAlert from './MarkdownAlert.vue';
 import MarkdownButton from './MarkdownButton.vue';
 import MarkdownCard from './MarkdownCard.vue';
+import MarkdownContactButton from './MarkdownContactButton.vue';
 import MarkdownFigure from './MarkdownFigure.vue';
 import MarkdownLink from './MarkdownLink.vue';
 import MarkdownTable from './MarkdownTable.vue';
@@ -20,6 +21,7 @@ const components = {
     alert: MarkdownAlert,
     button: MarkdownButton,
     card: MarkdownCard,
+    'contact-button': MarkdownContactButton,
     figure: MarkdownFigure,
     table: MarkdownTable,
 };
