@@ -6,6 +6,7 @@ import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
 import GuidePager from '@/components/guide/GuidePager.vue';
 import GuideSearchDialog from '@/components/guide/GuideSearchDialog.vue';
+import GuideSearchTrigger from '@/components/guide/GuideSearchTrigger.vue';
 import GuideSidebar from '@/components/guide/GuideSidebar.vue';
 import GuideToc from '@/components/guide/GuideToc.vue';
 import MarkdownContent from '@/components/markdown/MarkdownContent.vue';
@@ -59,21 +60,25 @@ const mobileNavOpen = ref(false);
             </aside>
 
             <div class="min-w-0">
-                <Sheet v-model:open="mobileNavOpen">
-                    <SheetTrigger :as-child="true">
-                        <Button variant="outline" class="mb-6 w-full justify-start lg:hidden">
-                            <Menu class="mr-2 h-4 w-4" />
-                            Sommaire du guide
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent side="left" class="w-[300px] p-6">
-                        <SheetTitle class="sr-only">Sommaire du guide</SheetTitle>
-                        <SheetDescription class="sr-only">Navigation dans le guide du nouveau tireur</SheetDescription>
-                        <ScrollArea class="mt-8 h-[calc(100vh-8rem)]" @click="mobileNavOpen = false">
-                            <GuideSidebar :documents="documents" :root="root" :current-slug="path" />
-                        </ScrollArea>
-                    </SheetContent>
-                </Sheet>
+                <div class="mb-6 flex gap-2 lg:hidden">
+                    <Sheet v-model:open="mobileNavOpen">
+                        <SheetTrigger :as-child="true">
+                            <Button variant="outline" class="flex-1 justify-start">
+                                <Menu class="mr-2 h-4 w-4" />
+                                Sommaire du guide
+                            </Button>
+                        </SheetTrigger>
+                        <SheetContent side="left" class="w-[300px] p-6">
+                            <SheetTitle class="sr-only">Sommaire du guide</SheetTitle>
+                            <SheetDescription class="sr-only">Navigation dans le guide du nouveau tireur</SheetDescription>
+                            <ScrollArea class="mt-8 h-[calc(100vh-8rem)]" @click="mobileNavOpen = false">
+                                <GuideSidebar :documents="documents" :root="root" :current-slug="path" />
+                            </ScrollArea>
+                        </SheetContent>
+                    </Sheet>
+
+                    <GuideSearchTrigger compact />
+                </div>
 
                 <Collapsible v-if="content" v-slot="{ open }" class="mb-8 xl:hidden">
                     <CollapsibleTrigger as-child>

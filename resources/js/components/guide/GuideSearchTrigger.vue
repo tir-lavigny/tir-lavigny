@@ -5,6 +5,15 @@ import { Search } from '@lucide/vue';
 import { Button } from '@/components/ui/button';
 import { useGuideSearch } from '@/composables/useGuideSearch';
 
+withDefaults(
+    defineProps<{
+        compact?: boolean;
+    }>(),
+    {
+        compact: false,
+    },
+);
+
 const { openSearch } = useGuideSearch();
 
 const shortcut = computed(() => {
@@ -17,7 +26,11 @@ const shortcut = computed(() => {
 </script>
 
 <template>
-    <Button variant="outline" class="text-muted-foreground w-full justify-between font-normal" @click="openSearch">
+    <Button v-if="compact" variant="outline" size="icon" aria-label="Rechercher dans le guide" @click="openSearch">
+        <Search class="size-4" />
+    </Button>
+
+    <Button v-else variant="outline" class="text-muted-foreground w-full justify-between font-normal" @click="openSearch">
         <span class="flex items-center gap-2">
             <Search class="size-4" />
             Rechercher…
