@@ -8,7 +8,11 @@ defineProps<{
     currentSlug: string;
 }>();
 
-const hrefFor = (slug: string): string => (slug === '' ? route('guide.show') : route('guide.show', { path: slug }));
+const hrefFor = (slug: string): string => {
+    const url = slug === '' ? route('guide.show') : route('guide.show', { path: slug });
+
+    return `${url}#guide-content`;
+};
 </script>
 
 <template>

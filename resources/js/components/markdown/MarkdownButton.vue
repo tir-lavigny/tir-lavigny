@@ -30,12 +30,25 @@ const props = withDefaults(
 
 const icon = computed(() => (props.icon ? icons[props.icon] : null));
 const isExternal = computed(() => /^https?:\/\//.test(props.href ?? ''));
+const resolvedHref = computed(() => {
+    const href = props.href ?? '';
+
+    if (href === '' || href.includes('#')) {
+        return href;
+    }
+
+    if (href.startsWith('/guide') || href.startsWith('./') || href.startsWith('../')) {
+        return `${href}#guide-content`;
+    }
+
+    return href;
+});
 </script>
 
 <template>
     <span class="not-prose inline-flex">
         <Button v-if="href && !isExternal" as-child :variant="variant" :size="size">
-            <Link :href="href">
+            <Link :href="resolvedHref">
                 <component :is="icon" v-if="icon" />
                 <slot />
             </Link>

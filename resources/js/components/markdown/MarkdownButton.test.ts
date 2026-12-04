@@ -12,7 +12,7 @@ describe('MarkdownButton.vue', () => {
 
         const link = wrapper.find('a');
 
-        expect(link.attributes('href')).toBe('/guide/safety');
+        expect(link.attributes('href')).toBe('/guide/safety#guide-content');
         expect(link.text()).toContain('Lire la suite');
         expect(wrapper.find('svg').exists()).toBe(true);
     });

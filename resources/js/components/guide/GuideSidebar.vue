@@ -26,7 +26,7 @@ defineProps<{
             class="h-auto w-full justify-start px-3 py-2 text-left whitespace-normal"
             :class="currentSlug === '' ? 'bg-muted text-foreground font-medium' : 'text-muted-foreground'"
         >
-            <Link :href="route('guide.show')">{{ root.title }}</Link>
+            <Link :href="`${route('guide.show')}#guide-content`">{{ root.title }}</Link>
         </Button>
 
         <GuideNavigation class="mt-4" :documents="documents" :current-slug="currentSlug" />

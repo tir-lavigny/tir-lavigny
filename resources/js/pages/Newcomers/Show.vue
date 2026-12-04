@@ -37,7 +37,7 @@ const mobileNavOpen = ref(false);
         </AppHeroSection>
         <AppBreadcrumbs class="mt-96 pt-6" />
 
-        <section class="grid gap-10 pb-12 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <section id="guide-content" class="grid scroll-mt-20 gap-10 pb-12 lg:grid-cols-[260px_minmax(0,1fr)]">
             <aside class="hidden lg:block">
                 <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
                     <GuideSidebar :documents="documents" :root="root" :current-slug="path" />

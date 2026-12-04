@@ -6,12 +6,14 @@ import { Spinner } from '@/components/ui/spinner';
 import MarkdownAlert from './MarkdownAlert.vue';
 import MarkdownButton from './MarkdownButton.vue';
 import MarkdownCard from './MarkdownCard.vue';
+import MarkdownLink from './MarkdownLink.vue';
 
 defineProps<{
     content: string;
 }>();
 
 const components = {
+    a: MarkdownLink,
     alert: MarkdownAlert,
     button: MarkdownButton,
     card: MarkdownCard,
