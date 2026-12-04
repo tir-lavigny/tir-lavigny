@@ -38,7 +38,7 @@ const mobileNavOpen = ref(false);
 
 <template>
     <WebLayout>
-        <AppHeroSection :title="heroTitle" image="/images/hero.webp">
+        <AppHeroSection :title="heroTitle" image="/images/hero.webp" class="print:hidden">
             <template v-if="document?.description || document?.updated_at" #description>
                 <P v-if="document?.description">{{ document.description }}</P>
 
@@ -47,20 +47,20 @@ const mobileNavOpen = ref(false);
                 </Small>
             </template>
         </AppHeroSection>
-        <AppBreadcrumbs class="mt-96 pt-6" />
+        <AppBreadcrumbs class="mt-96 pt-6 print:hidden" />
 
         <section
             id="guide-content"
             class="grid scroll-mt-20 gap-10 pb-12 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_220px]"
         >
-            <aside class="hidden lg:block">
+            <aside class="hidden lg:block print:hidden">
                 <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
                     <GuideSidebar :documents="documents" :root="root" :current-slug="path" />
                 </div>
             </aside>
 
             <div class="min-w-0">
-                <div class="mb-6 flex gap-2 lg:hidden">
+                <div class="mb-6 flex gap-2 lg:hidden print:hidden">
                     <Sheet v-model:open="mobileNavOpen">
                         <SheetTrigger :as-child="true">
                             <Button variant="outline" class="flex-1 justify-start">
@@ -80,7 +80,7 @@ const mobileNavOpen = ref(false);
                     <GuideSearchTrigger compact />
                 </div>
 
-                <Collapsible v-if="content" v-slot="{ open }" class="mb-8 xl:hidden">
+                <Collapsible v-if="content" v-slot="{ open }" class="mb-8 xl:hidden print:hidden">
                     <CollapsibleTrigger as-child>
                         <Button variant="outline" class="w-full justify-between">
                             <span class="flex items-center gap-2">
@@ -99,7 +99,7 @@ const mobileNavOpen = ref(false);
 
                 <template v-if="document && content">
                     <MarkdownContent :content="content" />
-                    <GuidePager :previous="previous" :next="next" />
+                    <GuidePager :previous="previous" :next="next" class="print:hidden" />
                 </template>
 
                 <Empty v-else-if="!document" class="border">
@@ -133,7 +133,7 @@ const mobileNavOpen = ref(false);
                 </Empty>
             </div>
 
-            <aside class="hidden xl:block">
+            <aside class="hidden xl:block print:hidden">
                 <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
                     <GuideToc v-if="content" :content="content" />
                 </div>
