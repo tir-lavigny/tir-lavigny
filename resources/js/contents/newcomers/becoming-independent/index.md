@@ -3,7 +3,7 @@ title: Devenir autonome
 description: Découvrir les programmes de tir et participer à la vie de la Société de Tir de Lavigny.
 published_at: 2026-12-04
 updated_at: 2026-12-04
-order: 40
+order: 50
 ---
 
 ## Devenir autonome

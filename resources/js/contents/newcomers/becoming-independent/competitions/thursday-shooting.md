@@ -3,7 +3,7 @@ title: Tir du jeudi
 description: Programme et règles du classement annuel du tir du jeudi.
 published_at: 2026-12-04
 updated_at: 2026-12-04
-order: 42
+order: 52
 ---
 
 ## Tir du jeudi

@@ -3,14 +3,14 @@ title: Les compétitions de la société
 description: Découvrir les différents programmes de tir et compétitions proposés par la Société de Tir de Lavigny.
 published_at: 2026-12-04
 updated_at: 2026-12-04
-order: 41
+order: 51
 ---
 
-# Les compétitions internes
+## Les compétitions internes
 
 Tout au long de la saison, la Société de Tir de Lavigny organise différentes compétitions. Elles permettent aux membres de pratiquer plusieurs programmes de tir, de progresser et de participer aux classements annuels.
 
-## En bref
+### En bref
 
 Voici les principales compétitions organisées au cours de la saison :
 
@@ -23,45 +23,45 @@ Voici les principales compétitions organisées au cours de la saison :
 | **Tir d'ouverture**               | Première compétition de la saison.         |
 | **Tir de clôture**                | Dernière compétition de la saison.         |
 
-## Les compétitions
+### Les compétitions
 
-### Tir du jeudi
+#### Tir du jeudi
 
 Une compétition régulière sur cible A10. Le classement annuel est établi sur la base des trois meilleures passes de chaque tireur.
 
 [Découvrir le programme et les règles du classement](/guide/becoming-independent/competitions/thursday-shooting)
 
-### Tirs militaires
+#### Tirs militaires
 
 Plusieurs exercices de tir sur différentes cibles, selon les programmes prévus.
 
 [Consulter le programme des tirs militaires](/shootings/ods)
 
-### Championnat suisse de groupes
+#### Championnat suisse de groupes
 
 Une compétition par équipes comprenant deux programmes, selon le type d'arme utilisé.
 
 [Découvrir les programmes du championnat](/guide/becoming-independent/competitions/swiss-group-championship)
 
-### Tir fédéral en campagne
+#### Tir fédéral en campagne
 
 Une compétition fédérale avec un programme spécifique sur cible B4.
 
 [Consulter le programme du Tir fédéral en campagne](/shootings/field)
 
-### Tir d'ouverture
+#### Tir d'ouverture
 
 Organisé au début de la saison, ce tir permet aux membres de participer à plusieurs passes. La meilleure passe de l'année est notamment prise en compte dans les classements.
 
 [Découvrir le programme et les règles](/guide/becoming-independent/competitions/opening-shooting)
 
-### Tir de clôture
+#### Tir de clôture
 
 Organisé en fin de saison, ce tir se déroule selon un programme spécifique et contribue au classement du Roi du Tir.
 
 [Découvrir le programme et les règles](/guide/becoming-independent/competitions/closing-shooting)
 
-## Les classements annuels
+### Les classements annuels
 
 Plusieurs classements permettent de récompenser les résultats obtenus au cours de la saison.
 

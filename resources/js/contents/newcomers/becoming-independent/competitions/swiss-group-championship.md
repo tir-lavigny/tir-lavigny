@@ -3,7 +3,7 @@ title: Championnat suisse de groupes
 description: Présentation des programmes A et D du Championnat suisse de groupes.
 published_at: 2026-12-04
 updated_at: 2026-12-04
-order: 43
+order: 53
 ---
 
 ## Championnat suisse de groupes

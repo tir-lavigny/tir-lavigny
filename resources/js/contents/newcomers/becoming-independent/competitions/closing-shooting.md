@@ -3,7 +3,7 @@ title: Tir de clôture
 description: Programme et règles du tir de clôture de la saison.
 published_at: 2026-12-04
 updated_at: 2026-12-04
-order: 45
+order: 55
 ---
 
 ## Tir de clôture

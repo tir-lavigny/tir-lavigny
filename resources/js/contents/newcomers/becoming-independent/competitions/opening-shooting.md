@@ -3,7 +3,7 @@ title: Tir d'ouverture
 description: Programme et récompenses du tir d'ouverture de la saison.
 published_at: 2026-12-04
 updated_at: 2026-12-04
-order: 44
+order: 54
 ---
 
 ## Tir d'ouverture
