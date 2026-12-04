@@ -18,11 +18,14 @@ Que tu sois débutant ou que tu aies déjà une expérience du tir sportif, tu t
 
 Le guide suit les différentes étapes de ton arrivée dans la société :
 
-1. **Rejoindre la société** : découvrir la société et les premières démarches.
-2. **Préparer sa première venue** : savoir où aller et ce qu'il faut prévoir.
-3. **Découvrir le stand** : se familiariser avec les installations.
-4. **Participer à sa première séance** : comprendre le déroulement d'une séance et les règles à respecter.
-5. **Devenir autonome** : découvrir les programmes de tir et la vie de la société.
+1. **[Rejoindre la société](/become-member)** : découvrir la société et les premières démarches.
+2. **[Préparer sa première venue](/guide/first-visit)** : savoir où aller et ce qu'il faut prévoir.
+3. **[Découvrir le stand](/guide/the-range)** : se familiariser avec les installations.
+4. **[Participer à sa première séance](/guide/first-session)** : comprendre le déroulement d'une séance.
+5. **[Connaître les règles de sécurité](/guide/safety)** : apprendre les consignes à respecter au stand.
+6. **[Devenir autonome](/guide/becoming-independent)** : découvrir les programmes de tir et les [compétitions](/guide/becoming-independent/competitions).
+7. **[Participer à la vie de la société](/guide/society-life)** : retrouver les événements et rendez-vous de l'année.
+8. **[Consulter le glossaire](/guide/glossary)** : comprendre le vocabulaire utilisé au stand et dans les compétitions.
 
 Tu peux parcourir les différentes sections dans l'ordre ou consulter directement le sujet qui t'intéresse.
 

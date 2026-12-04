@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { FileQuestion, Menu } from '@lucide/vue';
+import { ChevronDown, FileQuestion, ListTree, Menu } from '@lucide/vue';
 
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
+import GuidePager from '@/components/guide/GuidePager.vue';
 import GuideSidebar from '@/components/guide/GuideSidebar.vue';
+import GuideToc from '@/components/guide/GuideToc.vue';
 import MarkdownContent from '@/components/markdown/MarkdownContent.vue';
-import { P } from '@/components/typography/texts';
+import { P, Small } from '@/components/typography/texts';
 import { Button } from '@/components/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import WebLayout from '@/layouts/WebLayout.vue';
+import { formatDate } from '@/lib/utils';
 import { getDocument } from '@/contents/newcomers/index';
 import type { GuideDocumentSummary } from '@/types';
 import { Link } from '@inertiajs/vue3';
@@ -21,6 +25,8 @@ const props = defineProps<{
     document: GuideDocumentSummary | null;
     documents: GuideDocumentSummary[];
     root: GuideDocumentSummary | null;
+    previous: GuideDocumentSummary | null;
+    next: GuideDocumentSummary | null;
 }>();
 
 const content = computed(() => getDocument(props.path)?.content ?? '');
@@ -31,13 +37,20 @@ const mobileNavOpen = ref(false);
 <template>
     <WebLayout>
         <AppHeroSection :title="heroTitle" image="/images/hero.webp">
-            <template v-if="document?.description" #description>
-                <P>{{ document.description }}</P>
+            <template v-if="document?.description || document?.updated_at" #description>
+                <P v-if="document?.description">{{ document.description }}</P>
+
+                <Small v-if="document?.updated_at" class="mt-1 block text-white/80">
+                    Mis à jour le {{ formatDate(document.updated_at, 'DD MMMM YYYY') }}
+                </Small>
             </template>
         </AppHeroSection>
         <AppBreadcrumbs class="mt-96 pt-6" />
 
-        <section id="guide-content" class="grid scroll-mt-20 gap-10 pb-12 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <section
+            id="guide-content"
+            class="grid scroll-mt-20 gap-10 pb-12 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_220px]"
+        >
             <aside class="hidden lg:block">
                 <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
                     <GuideSidebar :documents="documents" :root="root" :current-slug="path" />
@@ -61,7 +74,27 @@ const mobileNavOpen = ref(false);
                     </SheetContent>
                 </Sheet>
 
-                <MarkdownContent v-if="document && content" :content="content" />
+                <Collapsible v-if="content" v-slot="{ open }" class="mb-8 xl:hidden">
+                    <CollapsibleTrigger as-child>
+                        <Button variant="outline" class="w-full justify-between">
+                            <span class="flex items-center gap-2">
+                                <ListTree class="size-4" />
+                                Sur cette page
+                            </span>
+
+                            <ChevronDown class="size-4 transition-transform" :class="{ 'rotate-180': open }" />
+                        </Button>
+                    </CollapsibleTrigger>
+
+                    <CollapsibleContent>
+                        <GuideToc :content="content" :show-title="false" class="mt-3" />
+                    </CollapsibleContent>
+                </Collapsible>
+
+                <template v-if="document && content">
+                    <MarkdownContent :content="content" />
+                    <GuidePager :previous="previous" :next="next" />
+                </template>
 
                 <Empty v-else-if="!document" class="border">
                     <EmptyHeader>
@@ -93,6 +126,12 @@ const mobileNavOpen = ref(false);
                     </EmptyContent>
                 </Empty>
             </div>
+
+            <aside class="hidden xl:block">
+                <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
+                    <GuideToc v-if="content" :content="content" />
+                </div>
+            </aside>
         </section>
     </WebLayout>
 </template>

@@ -73,6 +73,25 @@ class NewcomerGuide
     }
 
     /**
+     * @return array{previous: array{slug: string, title: string, description: string|null, order: int, published_at: string|null, updated_at: string|null}|null, next: array{slug: string, title: string, description: string|null, order: int, published_at: string|null, updated_at: string|null}|null}
+     */
+    public function neighbours(string $slug): array
+    {
+        foreach ($this->all() as $index => $document) {
+            if ($document['slug'] !== $slug) {
+                continue;
+            }
+
+            return [
+                'previous' => $this->all()[$index - 1] ?? null,
+                'next' => $this->all()[$index + 1] ?? null,
+            ];
+        }
+
+        return ['previous' => null, 'next' => null];
+    }
+
+    /**
      * @return array<int, array{slug: string, title: string, description: string|null, order: int, published_at: string|null, updated_at: string|null, children: array<int, mixed>}>
      */
     public function tree(): array

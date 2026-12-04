@@ -24,6 +24,8 @@ class NewcomerGuideController extends Controller
                 'document' => null,
                 'documents' => $this->guide->tree(),
                 'root' => $root,
+                'previous' => null,
+                'next' => null,
                 'head' => Seo::head(title: 'Document introuvable', noindex: true, includeCanonical: false),
             ])
                 ->toResponse($request)
@@ -32,12 +34,15 @@ class NewcomerGuideController extends Controller
 
         $url = $this->guide->url($document['slug']);
         $description = $document['description'] ?? $root['description'] ?? null;
+        $neighbours = $this->guide->neighbours($document['slug']);
 
         return $this->renderInertia('Newcomers/Show', [
             'path' => $slug,
             'document' => $document,
             'documents' => $this->guide->tree(),
             'root' => $root,
+            'previous' => $neighbours['previous'],
+            'next' => $neighbours['next'],
             'og' => [
                 'title' => $document['title'].config('seo.separator').config('seo.title'),
                 'description' => $description,

@@ -27,7 +27,7 @@ N'hésite pas à demander conseil à un responsable pour savoir quels programmes
 
 Les différents programmes de tir permettent de suivre sa progression et de se fixer des objectifs personnels.
 
-Avec la pratique, tu découvriras les classements, les distinctions et les récompenses associés aux différentes compétitions.
+Avec la pratique, tu découvriras les classements, les distinctions et les récompenses associés aux différentes compétitions. Consulte les [compétitions et classements](/guide/becoming-independent/competitions) pour en savoir plus.
 
 Les autres membres et les responsables pourront t'expliquer leur fonctionnement et te conseiller sur les possibilités qui s'offrent à toi.
 
@@ -35,7 +35,7 @@ Les autres membres et les responsables pourront t'expliquer leur fonctionnement 
 
 La vie de la société ne se limite pas aux séances de tir.
 
-Tout au long de l'année, plusieurs rendez-vous rythment la saison : événements sportifs, rencontres entre sociétés, activités collectives et moments de convivialité.
+Tout au long de l'année, plusieurs rendez-vous rythment la saison : événements sportifs, rencontres entre sociétés, activités collectives et moments de convivialité. Retrouve ces moments dans [la vie de la société](/guide/society-life).
 
 Consulte régulièrement le [calendrier des événements](/events) pour connaître les prochaines dates.
 

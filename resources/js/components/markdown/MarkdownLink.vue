@@ -2,6 +2,8 @@
 import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 
+import { toAsciiSlug } from '@/lib/headings';
+
 defineOptions({
     inheritAttrs: false,
 });
@@ -19,8 +21,22 @@ const isInternal = computed(() => {
 const resolvedHref = computed(() => {
     const href = props.href ?? '';
 
-    if (href === '' || href.includes('#')) {
+    if (href === '') {
         return href;
+    }
+
+    if (href.includes('#')) {
+        return href.replace(/#(.*)$/, (_match, hash: string) => {
+            let decoded = hash;
+
+            try {
+                decoded = decodeURIComponent(hash);
+            } catch {
+                // Keep the raw hash when it is not valid percent-encoded text.
+            }
+
+            return `#${toAsciiSlug(decoded)}`;
+        });
     }
 
     if (href.startsWith('/guide') || href.startsWith('./') || href.startsWith('../')) {
@@ -36,7 +52,7 @@ const resolvedHref = computed(() => {
         <slot />
     </Link>
 
-    <a v-else v-bind="$attrs" :href="href">
+    <a v-else v-bind="$attrs" :href="resolvedHref">
         <slot />
     </a>
 </template>

@@ -14,6 +14,8 @@ Ne t'inquiète pas si tu ne connais pas encore le fonctionnement du stand : un r
 
 ### Avant de commencer
 
+Si tu ne connais pas encore les lieux, commence par [découvrir le stand](/guide/the-range).
+
 À ton arrivée, retrouve la personne responsable avec laquelle tu as convenu de ta première visite.
 
 Elle t'accompagnera dans tes premiers pas et t'expliquera le fonctionnement du stand.

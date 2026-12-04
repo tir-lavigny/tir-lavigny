@@ -29,12 +29,15 @@ class NewcomerGuideTest extends TestCase
         $guide = app(NewcomerGuide::class);
         $document = collect($guide->all())->firstWhere('slug', 'first-session')
             ?? collect($guide->all())->first(fn (array $document): bool => $document['slug'] !== '');
+        $neighbours = $guide->neighbours($document['slug']);
 
         $this->get($guide->url($document['slug']))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Newcomers/Show')
                 ->where('document.title', $document['title'])
+                ->where('previous', $neighbours['previous'])
+                ->where('next', $neighbours['next'])
                 ->where('breadcrumbs', $guide->breadcrumbs($document))
             )
             ->assertSee('"@type":"Article"', false)

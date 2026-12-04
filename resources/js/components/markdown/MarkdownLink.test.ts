@@ -31,4 +31,13 @@ describe('MarkdownLink.vue', () => {
 
         expect(wrapper.find('a').attributes('href')).toBe('#section');
     });
+
+    it('normalizes accented fragments', () => {
+        const wrapper = mount(MarkdownLink, {
+            props: { href: '#à-ton-arrivée' },
+            slots: { default: 'À ton arrivée' },
+        });
+
+        expect(wrapper.find('a').attributes('href')).toBe('#a-ton-arrivee');
+    });
 });

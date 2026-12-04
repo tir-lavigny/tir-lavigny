@@ -31,3 +31,5 @@ Dès son entrée dans le stand, le tireur doit respecter les consignes suivantes
 - **Point blanc :** il doit toujours être visible dès l'entrée dans le stand.
 
 Ces consignes doivent être respectées pendant tous les déplacements dans le stand.
+
+Pour le déroulement de ta première séance, consulte [Participer à sa première séance](/guide/first-session).

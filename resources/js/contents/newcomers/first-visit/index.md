@@ -17,9 +17,9 @@ Nous te recommandons de prendre contact avec la société par e-mail avant de ve
 
 ### Où se trouve le stand ?
 
-Tu trouveras les informations concernant l'emplacement du stand, l'accès et le parking sur la [page d'accueil du site](https://tir-lavigny.ch/).
+Tu trouveras les informations concernant l'emplacement du stand, l'accès et le parking sur la [page d'accueil du site](/).
 
-Pense également à consulter le [calendrier des événements](https://tir-lavigny.ch/events) pour connaître les prochains jours de tir.
+Pense également à consulter le [calendrier des événements](/events) pour connaître les prochains jours de tir.
 
 ### Que faut-il prendre avec soi ?
 
@@ -36,7 +36,7 @@ Prévois simplement une tenue confortable et adaptée à la saison.
 
 Aucune expérience préalable n'est nécessaire pour découvrir le tir sportif.
 
-La société propose une [initiation au tir](https://tir-lavigny.ch/shooting-initiation) pour permettre aux débutants de découvrir cette activité et de se familiariser avec ses bases.
+La société propose une [initiation au tir](/shooting-initiation) pour permettre aux débutants de découvrir cette activité et de se familiariser avec ses bases.
 
 Les modalités et les informations concernant l'initiation sont présentées sur cette page.
 

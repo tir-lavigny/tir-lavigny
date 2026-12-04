@@ -54,7 +54,7 @@ class NewcomerGuideLinksTest extends TestCase
         $slugs = collect(app(NewcomerGuide::class)->all())->pluck('slug')->all();
         $validate = new \ReflectionMethod($this, 'validateReference');
 
-        $this->assertNull($validate->invoke($this, './first-visit#préparer-sa-première-venue', 'href', 'first-session', $slugs));
+        $this->assertNull($validate->invoke($this, './first-visit#preparer-sa-premiere-venue', 'href', 'first-session', $slugs));
         $this->assertSame('heading not found: #lorem', $validate->invoke($this, './first-visit#lorem', 'href', 'first-session', $slugs));
     }
 
@@ -174,7 +174,17 @@ class NewcomerGuideLinksTest extends TestCase
 
     private function validateExternalUrl(string $target): ?string
     {
-        return filter_var($target, FILTER_VALIDATE_URL) === false ? 'invalid external URL' : null;
+        if (filter_var($target, FILTER_VALIDATE_URL) === false) {
+            return 'invalid external URL';
+        }
+
+        $host = parse_url($target, PHP_URL_HOST);
+
+        if (is_string($host) && in_array(strtolower($host), ['tir-lavigny.ch', 'www.tir-lavigny.ch'], true)) {
+            return 'internal site link must be relative';
+        }
+
+        return null;
     }
 
     private function validateSource(string $path): ?string
@@ -260,8 +270,10 @@ class NewcomerGuideLinksTest extends TestCase
 
     private function slugify(string $text): string
     {
-        $slug = \Normalizer::normalize($text, \Normalizer::FORM_C) ?: $text;
+        $slug = \Normalizer::normalize($text, \Normalizer::FORM_D) ?: $text;
         $slug = strtolower(trim($slug));
+        $slug = str_replace(['œ', 'æ', 'ß'], ['oe', 'ae', 'ss'], $slug);
+        $slug = (string) preg_replace('/\p{M}+/u', '', $slug);
         $slug = (string) preg_replace('/\s+/u', '-', $slug);
         $slug = (string) preg_replace('/[^\p{L}\p{M}\p{Nd}\p{Nl}_-]+/u', '', $slug);
         $slug = (string) preg_replace('/-{2,}/', '-', $slug);
