@@ -62,21 +62,21 @@ Espace du stand dans lequel se déroule la pratique du tir.
 Ensemble des coups tirés selon un programme défini. Une passe correspond à une participation complète à un programme de tir donné.
 
 **Série**  
-Groupe de coups tirés selon les modalités et le nombre de coups prévus par le programme. Une série peut notamment être tirée en un temps déterminé.
+Groupe de coups tirés successivement sans affichage individuel des impacts sur le moniteur électronique. Les résultats ne sont affichés qu'une fois la série terminée.
 
 **Coup par coup**  
-Mode de tir dans lequel chaque coup est tiré individuellement, avec une interruption entre les coups.
+Mode de tir dans lequel chaque impact est affiché sur le moniteur électronique après chaque coup, permettant au tireur de voir immédiatement où il a touché.
 
 **Coup d'essai**  
-Coup tiré avant une passe de compétition, permettant au tireur de vérifier son réglage et ses sensations. Il n'entre pas dans le résultat de la passe.
+Coup tiré avant une passe, permettant au tireur de vérifier son réglage et ses sensations. Il n'entre pas dans le résultat de la passe.
 
 ### Types de cibles
 
-**Cible A10**  
-Cible de précision comportant des zones de points numérotées de 1 à 10.
-
 **Cible A5**  
 Cible de précision comportant des zones de points numérotées de 1 à 5.
+
+**Cible A10**  
+Cible de précision comportant des zones de points numérotées de 1 à 10.
 
 **Cible A100**  
 Cible de précision avec un système de marquage allant jusqu'à 100 points.
