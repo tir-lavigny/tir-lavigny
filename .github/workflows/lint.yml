@@ -12,16 +12,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Lint GitHub Actions workflows
         uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2.2.0
         with:
           version: 1.7.12
           pyflakes: false
+          # actionlint 1.7.12 predates $/; names listed so new refs fail lint
+          flags: >-
+            -ignore specifying\saction\s.\$/\.github/actions/planning-issue-sync.*invalid\sformat
+            -ignore reusable\sworkflow\scall\s.\$/\.github/workflows/(tests|lint|build-image|dev-tag|docker)\.yml.*not\sfollowing
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          persona: regular
+          advanced-security: false
+          annotations: true
 
   quality:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
@@ -34,8 +56,15 @@ jobs:
           composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
           pnpm install --frozen-lockfile
 
+      - name: Restore Pint cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .pint.cache
+          key: pint-${{ runner.os }}-${{ github.ref_name }}
+          restore-keys: pint-${{ runner.os }}-
+
       - name: Check PHP formatting (Pint)
-        run: vendor/bin/pint --test
+        run: vendor/bin/pint --test --parallel --cache-file=.pint.cache
 
       - name: Run PHPStan
         run: vendor/bin/phpstan analyse --memory-limit=2G

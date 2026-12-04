@@ -12,9 +12,7 @@ on:
   pull_request:
     types: [opened, edited, synchronize]
 
-permissions:
-  pull-requests: write
-  contents: read
+permissions: {}
 
 concurrency:
   group: release-pr-${{ github.event.pull_request.number }}
@@ -25,6 +23,9 @@ jobs:
     name: Compute release version
     if: github.base_ref == 'prod'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - name: Generate app token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -32,12 +33,15 @@ jobs:
         with:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: read
+          permission-pull-requests: write
 
       - name: Checkout (full history + tags)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Compute version and rename PR
         env:
@@ -68,7 +72,7 @@ jobs:
 
           # 1) Title carries a bump marker: compute, rename, refresh body marker
           bump=""
-          if printf '%s' "$PR_TITLE" | grep -qiE '#(major|minor|patch)'; then
+          if grep -qiE '#(major|minor|patch)' <<< "$PR_TITLE"; then
             bump=$(printf '%s' "$PR_TITLE" | grep -oiE '#(major|minor|patch)' | head -1 | tr '[:upper:]' '[:lower:]' | tr -d '#')
           fi
 
@@ -101,7 +105,7 @@ jobs:
 
           # 2) Title already carries a version (renamed by us or manually):
           #    keep the preview fresh using the body marker, never clobber edits
-          if printf '%s' "$PR_TITLE" | grep -qE 'v[0-9]+\.[0-9]+\.[0-9]+'; then
+          if grep -qE 'v[0-9]+\.[0-9]+\.[0-9]+' <<< "$PR_TITLE"; then
             body_bump=$(gh pr view "$PR_NUMBER" --json body -q '.body // ""' \
               | grep -oE '<!-- release-bump: (major|minor|patch) -->' \
               | sed -E 's/.*: ([a-z]+) -->/\1/' | head -1 || true)

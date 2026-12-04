@@ -7,6 +7,7 @@ use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Sleep;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureIdempotentRequest
@@ -159,7 +160,7 @@ class EnsureIdempotentRequest
     private function waitForCompletion(User $user, string $key): ?IdempotencyKey
     {
         for ($i = 0; $i < self::POLL_ATTEMPTS; $i++) {
-            usleep(self::POLL_INTERVAL_MICROSECONDS);
+            Sleep::usleep(self::POLL_INTERVAL_MICROSECONDS);
 
             $record = $this->findRecord($user, $key);
 

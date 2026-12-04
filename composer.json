@@ -24,6 +24,7 @@
         "tightenco/ziggy": "^2.6.4"
     },
     "require-dev": {
+        "brianium/paratest": "^7.29",
         "fakerphp/faker": "^1.24.1",
         "larastan/larastan": "^3.12.2",
         "laravel-lang/common": "^6.8.0",
@@ -74,7 +75,9 @@
             "pnpm run build:ssr",
             "Composer\\Config::disableProcessTimeout",
             "pnpm exec concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"php artisan inertia:start-ssr\" --names=server,queue,logs,ssr"
-        ]
+        ],
+        "test": "phpunit",
+        "test:parallel": "paratest --processes=4"
     },
     "extra": {
         "laravel": {
