@@ -9,10 +9,10 @@ const { openSearch } = useGuideSearch();
 
 const shortcut = computed(() => {
     if (typeof navigator === 'undefined') {
-        return 'Ctrl K';
+        return 'Ctrl + K';
     }
 
-    return /mac|iphone|ipad/i.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+    return /mac|iphone|ipad/i.test(navigator.platform) ? '⌘ + K' : 'Ctrl + K';
 });
 </script>
 
