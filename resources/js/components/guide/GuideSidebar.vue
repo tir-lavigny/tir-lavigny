@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import GuideNavigation from '@/components/guide/GuideNavigation.vue';
+import GuideSearchTrigger from '@/components/guide/GuideSearchTrigger.vue';
 import { P } from '@/components/typography/texts';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -15,6 +16,8 @@ defineProps<{
 
 <template>
     <nav aria-label="Sommaire du guide" class="text-sm">
+        <GuideSearchTrigger class="mb-4" />
+
         <P class="text-muted-foreground mb-2 px-3 text-xs font-semibold tracking-wide uppercase">Sommaire</P>
 
         <Separator class="mb-2" />

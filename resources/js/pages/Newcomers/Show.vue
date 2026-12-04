@@ -5,6 +5,7 @@ import { ChevronDown, FileQuestion, ListTree, Menu } from '@lucide/vue';
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
 import GuidePager from '@/components/guide/GuidePager.vue';
+import GuideSearchDialog from '@/components/guide/GuideSearchDialog.vue';
 import GuideSidebar from '@/components/guide/GuideSidebar.vue';
 import GuideToc from '@/components/guide/GuideToc.vue';
 import MarkdownContent from '@/components/markdown/MarkdownContent.vue';
@@ -133,5 +134,7 @@ const mobileNavOpen = ref(false);
                 </div>
             </aside>
         </section>
+
+        <GuideSearchDialog />
     </WebLayout>
 </template>
