@@ -6,11 +6,11 @@ updated_at: 2026-12-04
 order: 90
 ---
 
-# Glossaire du tir sportif
+## Glossaire du tir sportif
 
 Tu trouveras ici les principaux termes et expressions utilisés à la Société de Tir de Lavigny. Ce glossaire t'aidera à comprendre le vocabulaire technique et les programmes de tir.
 
-## Armes et matériel
+### Armes et matériel
 
 **FASS90**  
 Fusil d'assaut 90, également appelé SIG SG 550. C'est l'arme personnelle réglementaire de l'armée suisse.
@@ -45,7 +45,7 @@ Arme de tir sportif conçue pour la précision, utilisée dans certaines compét
 **Arme d'ordonnance**  
 Arme réglementaire ou issue d'un modèle réglementaire, utilisée dans les compétitions de tir avec les conditions prévues par le programme.
 
-## Installation et stand
+### Installation et stand
 
 **Stalle**  
 Emplacement individuel depuis lequel le tireur effectue ses tirs.
@@ -56,7 +56,7 @@ Ligne matérialisant la position depuis laquelle les tireurs effectuent leurs ti
 **Zone de tir**  
 Espace du stand dans lequel se déroule la pratique du tir.
 
-## Déroulement du tir
+### Déroulement du tir
 
 **Passe**  
 Ensemble des coups tirés selon un programme défini. Une passe correspond à une participation complète à un programme de tir donné.
@@ -70,7 +70,7 @@ Mode de tir dans lequel chaque coup est tiré individuellement, avec une interru
 **Coup d'essai**  
 Coup tiré avant une passe de compétition, permettant au tireur de vérifier son réglage et ses sensations. Il n'entre pas dans le résultat de la passe.
 
-## Types de cibles
+### Types de cibles
 
 **Cible A10**  
 Cible de précision comportant des zones de points numérotées de 1 à 10.
