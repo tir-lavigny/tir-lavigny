@@ -109,7 +109,7 @@ class NewcomerGuide
         $breadcrumbs = [['title' => 'Accueil', 'href' => route('home')]];
 
         if ($root = $bySlug->get('')) {
-            $breadcrumbs[] = ['title' => $root['title'], 'href' => $this->url('')];
+            $breadcrumbs[] = ['title' => $root['title'], 'href' => $this->url('').'#guide-content'];
         }
 
         if ($document['slug'] === '') {
