@@ -29,7 +29,7 @@ Voici les principales compétitions organisées au cours de la saison :
 
 Une compétition régulière sur cible A10. Le classement annuel est établi sur la base des trois meilleures passes de chaque tireur.
 
-[Découvrir le programme et les règles du classement](./thursday-shooting)
+[Découvrir le programme et les règles du classement](/guide/becoming-independent/competitions/thursday-shooting)
 
 ### Tirs militaires
 
@@ -41,7 +41,7 @@ Plusieurs exercices de tir sur différentes cibles, selon les programmes prévus
 
 Une compétition par équipes comprenant deux programmes, selon le type d'arme utilisé.
 
-[Découvrir les programmes du championnat](./swiss-group-championship)
+[Découvrir les programmes du championnat](/guide/becoming-independent/competitions/swiss-group-championship)
 
 ### Tir fédéral en campagne
 
@@ -53,13 +53,13 @@ Une compétition fédérale avec un programme spécifique sur cible B4.
 
 Organisé au début de la saison, ce tir permet aux membres de participer à plusieurs passes. La meilleure passe de l'année est notamment prise en compte dans les classements.
 
-[Découvrir le programme et les règles](./opening-shooting)
+[Découvrir le programme et les règles](/guide/becoming-independent/competitions/opening-shooting)
 
 ### Tir de clôture
 
 Organisé en fin de saison, ce tir se déroule selon un programme spécifique et contribue au classement du Roi du Tir.
 
-[Découvrir le programme et les règles](./closing-shooting)
+[Découvrir le programme et les règles](/guide/becoming-independent/competitions/closing-shooting)
 
 ## Les classements annuels
 
@@ -69,7 +69,7 @@ Plusieurs classements permettent de récompenser les résultats obtenus au cours
 - **Challenge populaire** : combine les résultats des tirs militaires, du Tir fédéral en campagne et du tir d'ouverture.
 - **Roi du Tir** : classement général qui prend en compte plusieurs compétitions de la saison.
 
-[Découvrir les classements et leurs règles](./rankings)
+[Découvrir les classements et leurs règles](/guide/becoming-independent/competitions/rankings)
 
 ---
 

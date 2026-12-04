@@ -42,7 +42,6 @@ La sécurité est une priorité absolue dans la pratique du tir sportif.
 
 Avant de participer à tes premières séances, prends connaissance des règles de sécurité et des consignes applicables au stand.
 
-[Découvrir les règles de sécurité](../guide/safety/index)
 
 ### Une question ?
 

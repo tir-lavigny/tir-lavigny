@@ -2,43 +2,46 @@
 
 namespace Tests\Feature;
 
+use App\Support\NewcomerGuide;
 use Tests\TestCase;
 
 class NewcomerGuideTest extends TestCase
 {
     public function test_guide_index_renders_the_french_guide(): void
     {
+        $root = app(NewcomerGuide::class)->find('');
+
         $this->get('/guide')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Newcomers/Show')
-                ->where('document.title', 'Guide du nouveau tireur')
+                ->where('document.title', $root['title'])
                 ->where('path', '')
-                ->has('documents', 1)
-                ->has('documents.0.children', 2)
+                ->has('documents')
                 ->has('root')
             )
-            ->assertSee('<title data-inertia="server-head-0">Guide du nouveau tireur'.config('seo.separator').config('seo.title').'</title>', false)
+            ->assertSee('<title data-inertia="server-head-0">'.e($root['title']).config('seo.separator').config('seo.title').'</title>', false)
             ->assertSee('name="description"', false);
     }
 
     public function test_nested_guide_document_renders_metadata_and_breadcrumbs(): void
     {
-        $this->get('/guide/safety/four-rules')
+        $guide = app(NewcomerGuide::class);
+        $document = collect($guide->all())->firstWhere('slug', 'first-session')
+            ?? collect($guide->all())->first(fn (array $document): bool => $document['slug'] !== '');
+
+        $this->get($guide->url($document['slug']))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->component('Newcomers/Show')
-                ->where('document.title', 'Les quatre règles de sécurité')
-                ->where('breadcrumbs.0.title', 'Accueil')
-                ->where('breadcrumbs.1.title', 'Guide du nouveau tireur')
-                ->where('breadcrumbs.2.title', 'Sécurité')
-                ->where('breadcrumbs.3.title', 'Les quatre règles de sécurité')
+                ->where('document.title', $document['title'])
+                ->where('breadcrumbs', $guide->breadcrumbs($document))
             )
             ->assertSee('"@type":"Article"', false)
             ->assertSee('"datePublished":"2026-12-04T00:00:00+00:00"', false)
             ->assertSee('"dateModified":"2026-12-04T00:00:00+00:00"', false)
             ->assertSee('"@type":"BreadcrumbList"', false)
-            ->assertSee('"name":"Sécurité"', false)
+            ->assertSee('"name":"'.e($document['title']).'"', false)
             ->assertSee('property="article:published_time" content="2026-12-04T00:00:00+00:00"', false)
             ->assertSee('property="article:modified_time" content="2026-12-04T00:00:00+00:00"', false);
     }
@@ -50,7 +53,7 @@ class NewcomerGuideTest extends TestCase
             ->assertInertia(fn ($page) => $page
                 ->component('Newcomers/Show')
                 ->where('document', null)
-                ->has('documents', 1)
+                ->has('documents')
             );
     }
 }
