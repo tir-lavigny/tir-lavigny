@@ -193,3 +193,26 @@
         @apply bg-background text-foreground;
     }
 }
+
+@keyframes guide-anchor-highlight {
+    0% {
+        background-color: color-mix(in oklab, var(--primary) 16%, transparent);
+        box-shadow: 0 0 0 10px color-mix(in oklab, var(--primary) 16%, transparent);
+    }
+
+    100% {
+        background-color: transparent;
+        box-shadow: 0 0 0 10px transparent;
+    }
+}
+
+.prose :where(h2, h3, h4):target {
+    border-radius: 0.25rem;
+    animation: guide-anchor-highlight 0.9s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prose :where(h2, h3, h4):target {
+        animation: none;
+    }
+}
