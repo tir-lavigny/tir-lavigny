@@ -12,6 +12,8 @@ La vie de la Société de Tir de Lavigny ne se limite pas aux séances de tir. T
 
 Voici les principaux rendez-vous qui rythment l'année.
 
+Ces rendez-vous sont complétés par les [compétitions](/guide/becoming-independent/competitions). Les dates à venir sont dans le [calendrier des événements](/events).
+
 ### Assemblée générale
 
 Avant le début de la saison de tir, les membres se retrouvent pour l'assemblée générale annuelle. C'est l'occasion de faire le point sur la vie de la société et d'aborder les sujets importants qui la concernent.
@@ -48,6 +50,6 @@ La saison se termine lors d'une dernière journée de tir, organisée un samedi.
 
 ### Soirée palmarès
 
-La soirée palmarès clôture l'année sportive. Les membres s'y retrouvent pour découvrir les résultats des différentes compétitions et recevoir les prix remportés durant la saison.
+La soirée palmarès clôture l'année sportive. Les membres s'y retrouvent pour découvrir les résultats des [différentes compétitions](/guide/becoming-independent/competitions) et recevoir les prix remportés durant la saison.
 
 C'est aussi un moment convivial pour partager les souvenirs de l'année et célébrer les performances des tireurs.
