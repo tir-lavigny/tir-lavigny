@@ -8,9 +8,12 @@ order: 10
 
 ## Préparer sa première venue
 
-Nous te recommandons de prendre contact avec la société par e-mail avant de venir pour la première fois au stand.
-
-Cela permet de convenir d'une première visite et de s'assurer qu'un responsable sera présent pour t'accueillir et t'accompagner.
+::alert{variant="info"}
+#title
+Avant ta première visite
+#description
+Nous te recommandons de prendre contact avec la société par e-mail avant de venir pour la première fois au stand. Cela permet de convenir d'une première visite et de s'assurer qu'un responsable sera présent pour t'accueillir et t'accompagner.
+::
 
 ### Où se trouve le stand ?
 
@@ -50,4 +53,9 @@ Lors de ta première venue :
 
 Ne te précipite pas : il est tout à fait normal de découvrir progressivement le fonctionnement du stand.
 
-**Le plus important est de prendre contact avant ta venue. Nous nous occuperons de t'accueillir dans les meilleures conditions&nbsp;!**
+::alert{variant="success"}
+#title
+À retenir
+#description
+Le plus important est de prendre contact avant ta venue. Nous nous occuperons de t'accueillir dans les meilleures conditions&nbsp;!
+::

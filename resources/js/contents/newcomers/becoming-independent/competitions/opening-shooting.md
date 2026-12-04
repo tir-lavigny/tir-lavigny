@@ -20,7 +20,12 @@ Le tir d'ouverture marque le début de la saison. Il permet aux membres de réal
 
 Le nombre de passes est illimité.
 
-**Important :** le tir d'ouverture doit être effectué avant toute autre passe de la saison.
+::alert{variant="warning"}
+#title
+Important
+#description
+Le tir d'ouverture doit être effectué avant toute autre passe de la saison.
+::
 
 ### Participation
 

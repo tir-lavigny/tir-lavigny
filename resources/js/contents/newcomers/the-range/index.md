@@ -24,7 +24,12 @@ La zone de tir est séparée de la buvette par une porte insonorisée, accessibl
 
 Cette séparation permet notamment de limiter la propagation du bruit vers les espaces communs.
 
-**Attention :** cette porte mène à une zone où des armes à feu sont utilisées. Des autocollants de signalisation et d'avertissement permettent d'identifier clairement cet accès.
+::alert{variant="warning"}
+#title
+Attention
+#description
+Cette porte mène à une zone où des armes à feu sont utilisées. Des autocollants de signalisation et d'avertissement permettent d'identifier clairement cet accès.
+::
 
 Ne franchis cette porte que lorsque tu es autorisé à accéder à la zone de tir et que tu connais les consignes applicables.
 

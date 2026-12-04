@@ -28,7 +28,12 @@ Le responsable désigné t'accompagnera dans la découverte du matériel et du d
 
 Prends le temps d'écouter les explications et de demander des précisions si nécessaire.
 
+::alert{variant="warning"}
+#title
+Sécurité
+#description
 Ne manipule jamais une arme sans y avoir été autorisé et sans avoir reçu les instructions correspondantes.
+::
 
 ### Après la séance
 
@@ -42,7 +47,7 @@ La sécurité est une priorité absolue dans la pratique du tir sportif.
 
 Avant de participer à tes premières séances, prends connaissance des règles de sécurité et des consignes applicables au stand.
 
-[Découvrir les règles de sécurité](/guide/newcomers/safety)
+[Découvrir les règles de sécurité](/guide/safety)
 
 ### Une question ?
 
