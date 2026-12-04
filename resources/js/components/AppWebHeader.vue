@@ -18,7 +18,7 @@ import { useAppearance } from '@/composables/useAppearance';
 import { getInitials } from '@/composables/useInitials';
 import type { NavItem, SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
-import { Calendar, Crosshair, House, LayoutDashboard, Menu, Moon, Sun, Target, UserPlus } from '@lucide/vue';
+import { BookOpen, Calendar, Crosshair, House, LayoutDashboard, Menu, Moon, Sun, Target, UserPlus } from '@lucide/vue';
 import { computed } from 'vue';
 
 const page = usePage<SharedData>();
@@ -58,6 +58,11 @@ const mainNavItems: NavItem[] = [
         title: 'Initiation au tir',
         href: 'shooting-initiation',
         icon: Crosshair,
+    },
+    {
+        title: 'Guide',
+        href: 'guide.show',
+        icon: BookOpen,
     },
     {
         title: 'Devenir membre',
