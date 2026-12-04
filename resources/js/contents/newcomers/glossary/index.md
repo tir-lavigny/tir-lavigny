@@ -12,17 +12,17 @@ Tu trouveras ici les principaux termes et expressions utilisés à la Société 
 
 ### Armes et matériel
 
-**FASS90**  
+**FASS 90**  
 Fusil d'assaut 90, également appelé SIG SG 550. C'est l'arme personnelle réglementaire de l'armée suisse.
 
-**FAS57**  
+**FASS 57**  
 Fusil d'assaut 57, également appelé SIG SG 510. Il s'agit de la génération précédente du fusil d'assaut suisse.
 
 **GP90**  
-Désignation de la munition de calibre 5,6 mm utilisée avec le FASS90.
+Désignation de la munition de calibre 5,6 mm utilisée avec le FASS 90.
 
 **GP11**  
-Désignation de la munition de calibre 7,5 mm utilisée notamment avec le FAS57.
+Désignation de la munition de calibre 7,5 mm utilisée notamment avec le FASS 57.
 
 **Crosse pistolet**  
 Partie de la crosse d'une arme dont la forme permet de saisir la poignée avec la main, comme sur un pistolet.
@@ -58,7 +58,7 @@ Espace du stand dans lequel se déroule la pratique du tir.
 
 ### Déroulement du tir
 
-**Passe**  
+**Passe**
 Ensemble des coups tirés selon un programme défini. Une passe correspond à une participation complète à un programme de tir donné.
 
 **Série**  
