@@ -3,14 +3,18 @@ import { Markdown } from '@comark/vue';
 
 import { Muted } from '@/components/typography/texts';
 import { Spinner } from '@/components/ui/spinner';
-import Callout from './Callout.vue';
+import MarkdownAlert from './MarkdownAlert.vue';
+import MarkdownButton from './MarkdownButton.vue';
+import MarkdownCard from './MarkdownCard.vue';
 
 defineProps<{
     content: string;
 }>();
 
 const components = {
-    callout: Callout,
+    alert: MarkdownAlert,
+    button: MarkdownButton,
+    card: MarkdownCard,
 };
 </script>
 
