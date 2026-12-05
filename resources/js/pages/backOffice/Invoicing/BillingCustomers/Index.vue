@@ -227,6 +227,9 @@ const goToPage = (pageNumber: number) => {
                                 {{ member.first_name }} {{ member.last_name }}
                                 <span v-if="member.email">· {{ member.email }}</span>
                             </SelectItem>
+                            <div v-if="members.length === 0" class="text-muted-foreground px-2 py-1.5 text-sm">
+                                Aucun membre disponible à facturer.
+                            </div>
                         </SelectContent>
                     </Select>
                     <p v-if="syncForm.errors.member_id" class="text-destructive text-sm">{{ syncForm.errors.member_id }}</p>
