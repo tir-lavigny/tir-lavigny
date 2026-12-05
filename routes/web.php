@@ -20,6 +20,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\MemberRegistrationController;
+use App\Http\Controllers\NewcomerGuideController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PrivacyPolicyController;
 use App\Http\Controllers\ShootingController;
@@ -45,6 +46,10 @@ Route::redirect('/shootings', '/shootings/ods', 308);
 Route::get('/shootings/ods', [ShootingController::class, 'indexODS'])->name('shootings');
 
 Route::get('/shootings/field', [ShootingController::class, 'indexField'])->name('shootings.field');
+
+Route::get('/guide/{path?}', NewcomerGuideController::class)
+    ->where('path', '.*')
+    ->name('guide.show');
 
 Route::get('/member-registration/{form_uuid}', [MemberRegistrationController::class, 'show'])->name('member-registration.show');
 Route::post('/member-registration', [MemberRegistrationController::class, 'store'])->name('member-registration.store');

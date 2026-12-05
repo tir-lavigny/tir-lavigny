@@ -1,4 +1,5 @@
 import '../css/app.css';
+import '../css/print.css';
 
 import type { SharedData } from '@/types';
 import { createInertiaApp, router } from '@inertiajs/vue3';

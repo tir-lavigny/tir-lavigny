@@ -1,0 +1,53 @@
+@media print {
+    @page {
+        margin: 1.5cm;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    #guide-content {
+        display: block !important;
+    }
+
+    .prose {
+        max-width: none !important;
+        color: #000 !important;
+        font-size: 11pt;
+    }
+
+    .prose :where(h1, h2, h3, h4, h5, h6) {
+        break-after: avoid;
+    }
+
+    .prose :where(table, figure, pre, blockquote) {
+        break-inside: avoid;
+    }
+
+    .prose a {
+        color: #000 !important;
+        text-decoration: underline;
+    }
+
+    .prose a[href^='http']::after {
+        content: ' (' attr(href) ')';
+        font-size: 0.85em;
+        word-break: break-all;
+    }
+
+    .prose img {
+        max-width: 100% !important;
+    }
+
+    [data-slot='dialog-content'],
+    [data-sonner-toaster] {
+        display: none !important;
+    }
+
+    * {
+        box-shadow: none !important;
+    }
+}

@@ -18,7 +18,7 @@ import { useAppearance } from '@/composables/useAppearance';
 import { getInitials } from '@/composables/useInitials';
 import type { NavItem, SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
-import { Calendar, Crosshair, House, LayoutDashboard, Menu, Moon, Sun, Target, UserPlus } from '@lucide/vue';
+import { BookOpen, Calendar, Crosshair, House, LayoutDashboard, Menu, Moon, Sun, Target, UserPlus } from '@lucide/vue';
 import { computed } from 'vue';
 
 const page = usePage<SharedData>();
@@ -60,6 +60,11 @@ const mainNavItems: NavItem[] = [
         icon: Crosshair,
     },
     {
+        title: 'Guide',
+        href: 'guide.show',
+        icon: BookOpen,
+    },
+    {
         title: 'Devenir membre',
         href: 'become-member',
         icon: UserPlus,
@@ -76,7 +81,7 @@ const rightNavItems: NavItem[] = [
 </script>
 
 <template>
-    <div class="bg-background fixed top-0 z-50 w-full border-b">
+    <div class="bg-background fixed top-0 z-50 w-full border-b print:hidden">
         <div class="border-sidebar-border/80 border-b">
             <div class="mx-auto flex h-16 items-center px-4 md:max-w-7xl">
                 <!-- Mobile Menu -->
