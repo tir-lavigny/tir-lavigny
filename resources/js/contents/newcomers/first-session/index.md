@@ -24,6 +24,11 @@ Si tu ne connais pas encore les lieux, commence par [découvrir le stand](/guide
 
 Elle t'accompagnera dans tes premiers pas et t'expliquera le fonctionnement du stand.
 
+::figure{src="/images/tirCampagne.webp" alt="Un responsable accompagnant des tireurs sur le pas de tir"}
+#caption
+Un responsable accompagne les tireurs lors d'une séance.
+::
+
 Pour les questions concernant les passes de tir et les boissons, tu peux t'adresser au chef de stand, au guichet situé au fond de la buvette.
 
 ### Pendant la séance
