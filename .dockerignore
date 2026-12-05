@@ -30,6 +30,7 @@ test-results/
 e2e/
 
 **/*.md
+!resources/js/contents/**/*.md
 docs/
 LICENSE
 .agents/

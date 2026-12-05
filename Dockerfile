@@ -66,6 +66,8 @@ RUN npm install -g "pnpm@$(node -p "require('./package.json').devEngines.package
 
 COPY . .
 
+RUN test -f resources/js/contents/newcomers/index.md
+
 COPY --from=composer-deps /var/www/vendor ./vendor
 
 RUN pnpm run build \
