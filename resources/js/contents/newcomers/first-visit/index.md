@@ -23,6 +23,11 @@ Contacter la société par e-mail
 
 Tu trouveras les informations concernant l'emplacement du stand, l'accès et le parking sur la [page d'accueil du site](/).
 
+::figure{src="/images/guide/stand-entree.webp" alt="Entrée du stand de tir de Lavigny avec son auvent en bois"}
+#caption
+Entrée et zone d'accès du stand de tir de Lavigny.
+::
+
 Pense également à consulter le [calendrier des événements](/events) pour connaître les prochains jours de tir.
 
 ### Que faut-il prendre avec soi ?
