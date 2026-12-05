@@ -19,7 +19,7 @@ const safeSrc = computed(() => safeUrl(props.src, { allowDataImage: true }));
             :alt="alt ?? ''"
             loading="lazy"
             decoding="async"
-            class="border-border w-full rounded-lg border object-cover"
+            class="border-border mx-auto max-h-[70vh] w-auto max-w-full rounded-lg border"
         />
 
         <figcaption v-if="$slots.caption" class="text-muted-foreground mt-2 text-sm">

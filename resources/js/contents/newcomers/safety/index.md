@@ -30,6 +30,11 @@ Dès son entrée dans le stand, le tireur doit respecter les consignes suivantes
 - **Sécurité :** la culasse doit rester verrouillée en arrière.
 - **Point blanc :** il doit toujours être visible dès l'entrée dans le stand.
 
+::figure{src="/images/guide/position-securite.webp" alt="Tireur portant un fusil le long du corps, canon vers le haut et culasse ouverte"}
+#caption
+Position de transport sûre dans le stand. Illustration générée par IA.
+::
+
 Ces consignes doivent être respectées pendant tous les déplacements dans le stand.
 
 Pour le déroulement de ta première séance, consulte [Participer à sa première séance](/guide/first-session).
