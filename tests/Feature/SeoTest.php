@@ -87,7 +87,7 @@ class SeoTest extends TestCase
             ->assertSee(route('shootings.field'), false)
             ->assertSee(route('shooting-initiation'), false)
             ->assertSee(route('guide.show'), false)
-            ->assertSee(route('guide.show', ['path' => 'safety/four-rules']), false)
+            ->assertSee(route('guide.show', ['path' => 'becoming-independent/competitions/rankings']), false)
             ->assertDontSee(route('posts.show', $post->public_id), false)
             ->assertDontSee(route('privacy-policy'), false)
             ->assertDontSee('/back-office', false)
