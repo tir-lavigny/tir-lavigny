@@ -60,7 +60,7 @@ class BillingCustomerController extends Controller
             'deliveryMethods' => $this->deliveryOptions(),
             'members' => $request->user()->can('create', BillingCustomer::class)
                 ? Member::query()
-                    ->active()
+                    ->whereNull('anonymized_at')
                     ->whereDoesntHave('billingCustomer')
                     ->orderByName()
                     ->get(['id', 'first_name', 'last_name', 'email'])
