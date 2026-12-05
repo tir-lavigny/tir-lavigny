@@ -39,6 +39,28 @@ class BillingCustomerControllerTest extends TestCase
         );
     }
 
+    public function test_index_member_options_include_active_and_passive_members_only(): void
+    {
+        $this->actingAsAdmin();
+        $active = Member::factory()->create(['first_name' => 'Active', 'last_name' => 'Alpha']);
+        $passive = Member::factory()->passive()->create(['first_name' => 'Passive', 'last_name' => 'Beta']);
+        $linked = Member::factory()->create(['first_name' => 'Linked', 'last_name' => 'Gamma']);
+        BillingCustomer::factory()->forMember($linked)->create();
+        Member::factory()->create([
+            'first_name' => 'Anonymized',
+            'last_name' => 'Delta',
+            'anonymized_at' => now(),
+        ]);
+
+        $response = $this->get(route('bo.invoicing.billing-customers.index'));
+
+        $response->assertInertia(fn (Assert $page) => $page
+            ->has('members', 2)
+            ->where('members.0.id', $active->id)
+            ->where('members.1.id', $passive->id)
+        );
+    }
+
     public function test_index_can_search_organization_without_accents(): void
     {
         $this->actingAsAdmin();
