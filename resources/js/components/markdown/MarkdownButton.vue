@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { ArrowRight, BookOpen, ChevronRight, ExternalLink, ShieldCheck } from '@lucide/vue';
 
 import { Button, type ButtonVariants } from '@/components/ui/button';
+import { safeUrl } from '@/lib/safe-url';
 import { Link } from '@inertiajs/vue3';
 
 const icons = {
@@ -43,19 +44,21 @@ const resolvedHref = computed(() => {
 
     return href;
 });
+
+const safeHref = computed(() => safeUrl(resolvedHref.value));
 </script>
 
 <template>
     <span class="not-prose inline-flex">
-        <Button v-if="href && !isExternal" as-child :variant="variant" :size="size">
-            <Link :href="resolvedHref">
+        <Button v-if="safeHref && !isExternal" as-child :variant="variant" :size="size">
+            <Link :href="safeHref">
                 <component :is="icon" v-if="icon" />
                 <slot />
             </Link>
         </Button>
 
-        <Button v-else-if="href" as-child :variant="variant" :size="size">
-            <a :href="href" target="_blank" rel="noopener noreferrer">
+        <Button v-else-if="safeHref" as-child :variant="variant" :size="size">
+            <a :href="safeHref" target="_blank" rel="noopener noreferrer">
                 <component :is="icon" v-if="icon" />
                 <slot />
             </a>

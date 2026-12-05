@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 
 import { toAsciiSlug } from '@/lib/headings';
+import { safeUrl } from '@/lib/safe-url';
 
 defineOptions({
     inheritAttrs: false,
@@ -45,14 +46,16 @@ const resolvedHref = computed(() => {
 
     return href;
 });
+
+const safeHref = computed(() => safeUrl(resolvedHref.value));
 </script>
 
 <template>
-    <Link v-if="isInternal && href" v-bind="$attrs" :href="resolvedHref">
+    <Link v-if="isInternal && safeHref" v-bind="$attrs" :href="safeHref">
         <slot />
     </Link>
 
-    <a v-else v-bind="$attrs" :href="resolvedHref">
+    <a v-else v-bind="$attrs" :href="safeHref">
         <slot />
     </a>
 </template>

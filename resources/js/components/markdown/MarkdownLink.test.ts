@@ -40,4 +40,13 @@ describe('MarkdownLink.vue', () => {
 
         expect(wrapper.find('a').attributes('href')).toBe('#a-ton-arrivee');
     });
+
+    it('drops unsafe link protocols', () => {
+        const wrapper = mount(MarkdownLink, {
+            props: { href: 'javascript:alert(1)' },
+            slots: { default: 'Lien dangereux' },
+        });
+
+        expect(wrapper.find('a').attributes('href')).toBeUndefined();
+    });
 });

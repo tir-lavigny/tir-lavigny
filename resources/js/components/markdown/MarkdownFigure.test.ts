@@ -28,4 +28,12 @@ describe('MarkdownFigure.vue', () => {
 
         expect(wrapper.find('figcaption').exists()).toBe(false);
     });
+
+    it('rejects unsafe image sources', () => {
+        const wrapper = mount(MarkdownFigure, {
+            props: { src: 'javascript:alert(1)' },
+        });
+
+        expect(wrapper.find('img').exists()).toBe(false);
+    });
 });

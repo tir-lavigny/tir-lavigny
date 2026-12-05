@@ -37,4 +37,14 @@ describe('MarkdownButton.vue', () => {
 
         expect(wrapper.find('button').text()).toContain('Action');
     });
+
+    it('drops unsafe button links', () => {
+        const wrapper = mount(MarkdownButton, {
+            props: { href: 'javascript:alert(1)' },
+            slots: { default: 'Action dangereuse' },
+        });
+
+        expect(wrapper.find('a').exists()).toBe(false);
+        expect(wrapper.find('button').text()).toContain('Action dangereuse');
+    });
 });

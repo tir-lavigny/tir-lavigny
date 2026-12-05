@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Markdown, type NodeTransform } from '@comark/vue';
+import security from 'comark/plugins/security';
 
 import { Muted } from '@/components/typography/texts';
 import { Spinner } from '@/components/ui/spinner';
@@ -15,6 +16,14 @@ import MarkdownTable from './MarkdownTable.vue';
 defineProps<{
     content: string;
 }>();
+
+const plugins = [
+    security({
+        blockedTags: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'textarea', 'select', 'meta', 'link', 'base', 'svg'],
+        allowedProtocols: ['http', 'https', 'mailto', 'tel'],
+        allowDataImages: false,
+    }),
+];
 
 const components = {
     a: MarkdownLink,
@@ -38,7 +47,7 @@ const transformNode: NodeTransform = ({ tag, props }) => {
 <template>
     <article class="prose dark:prose-invert max-w-none [&_.comark-content>:first-child]:mt-0 [&_h2]:scroll-mt-20 [&_h3]:scroll-mt-20">
         <Suspense>
-            <Markdown :components="components" :transform-node="transformNode">
+            <Markdown :components="components" :plugins="plugins" :transform-node="transformNode">
                 {{ content }}
             </Markdown>
 
