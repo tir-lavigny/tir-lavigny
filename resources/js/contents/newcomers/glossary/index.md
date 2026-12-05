@@ -67,7 +67,7 @@ Groupe de coups tirés successivement sans affichage individuel des impacts sur 
 **Coup par coup**  
 Mode de tir dans lequel chaque impact est affiché sur le moniteur électronique après chaque coup, permettant au tireur de voir immédiatement où il a touché.
 
-**Coup d'essai**  
+**Coup d'essai et exercices**  
 Coup tiré avant une passe, permettant au tireur de vérifier son réglage et ses sensations. Il n'entre pas dans le résultat de la passe.
 
 ### Types de cibles
