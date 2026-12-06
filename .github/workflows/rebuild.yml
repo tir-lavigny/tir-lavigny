@@ -13,72 +13,12 @@ concurrency:
 
 jobs:
   rebuild-tags:
-    runs-on: ubuntu-latest
     permissions:
-      contents: write
-    outputs:
-      prod: ${{ steps.compute.outputs.prod }}
-      staging: ${{ steps.compute.outputs.staging }}
-    steps:
-      - name: Generate app token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        with:
-          client-id: ${{ secrets.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          permission-contents: write
-
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          fetch-depth: 0
-          persist-credentials: true
-
-      - name: Compute and create rev tags
-        id: compute
-        env:
-          INSTALLATION_ID: ${{ steps.app-token.outputs.installation-id }}
-        run: |
-          set -euo pipefail
-          DATE=$(date -u +%Y%m%d)
-
-          LATEST=$(git tag -l 'v*' | grep -vE '\-(dev|rev)' | sort -V | tail -1)
-          if [ -z "$LATEST" ]; then echo "::error::no release tag found"; exit 1; fi
-          PROD="${LATEST}-rev.${DATE}"
-
-          LATEST_DEV=$(git tag -l 'v*' | grep -v rev | grep -E '\-dev\.' | sort -V | tail -1 || true)
-          STAGING=""
-          if [ -n "$LATEST_DEV" ]; then
-            STAGING="${LATEST_DEV}-rev.${DATE}"
-          else
-            echo "::warning::no dev tag found — staging rebuild skipped"
-          fi
-
-          echo "prod=${PROD}" >> "$GITHUB_OUTPUT"
-          echo "staging=${STAGING}" >> "$GITHUB_OUTPUT"
-
-          git config user.name "tir-lavigny-cd[bot]"
-          git config user.email "${INSTALLATION_ID}+tir-lavigny-cd[bot]@users.noreply.github.com"
-          PROD_COMMIT=$(git rev-parse "${LATEST}^{commit}")
-          STAGING_COMMIT=""
-          if [ -n "$LATEST_DEV" ]; then
-            STAGING_COMMIT=$(git rev-parse "${LATEST_DEV}^{commit}")
-          fi
-          tag_commit() {
-            local tag="$1" commit="$2"
-            if git rev-parse "$tag" >/dev/null 2>&1; then
-              echo "tag exists: $tag"
-            else
-              git tag -a "$tag" "$commit" -m "Weekly rebuild"
-              git push origin "$tag"
-              echo "created: $tag -> $(git rev-parse --short "$commit")"
-            fi
-          }
-          tag_commit "$PROD" "$PROD_COMMIT"
-          if [ -n "$STAGING" ]; then
-            tag_commit "$STAGING" "$STAGING_COMMIT"
-          fi
+      contents: read
+    uses: tir-lavigny/ci/.github/workflows/rebuild-tags.yml@03b28bc3f0f42ad024cd21e95a1f0e0bfc7e3be8 # untagged 2026-12-06
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
 
   build-staging:
     needs: rebuild-tags
@@ -119,57 +59,15 @@ jobs:
       needs.build-production.result == 'success' &&
       needs.build-staging.result != 'failure' &&
       needs.build-staging.result != 'cancelled'
-    runs-on: ubuntu-latest
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Build review issue payload
-        env:
-          SOURCE_REPO: ${{ github.repository }}
-          PROD: ${{ needs.rebuild-tags.outputs.prod }}
-          STAGING: ${{ needs.rebuild-tags.outputs.staging }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          DEPLOY_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/deploy-production.yml
-          TITLE: '[rev] tir-lavigny — production image ready for review'
-        run: |
-          set -euo pipefail
-          if [ -n "$STAGING" ]; then
-            STAGING_LINE="- **Staging tag**: \`${STAGING}\` — deployed automatically; verify at https://staging.tir-lavigny.ch"
-          else
-            STAGING_LINE="- **Staging**: skipped this cycle (no dev tag)"
-          fi
-          BODY="$(cat <<EOF
-          Weekly rebuild ready for production review.
-
-          - **Source repo**: [\`${SOURCE_REPO}\`](https://github.com/${SOURCE_REPO})
-          - **Production tag**: \`${PROD}\` (images built + scan-gated, NOT deployed)
-          ${STAGING_LINE}
-          - **Scan**: gate passed (no fixable CRITICAL) — full report in the [build run](${RUN_URL}) step summary
-
-          Checklist:
-          - [ ] Review scan summary + staging
-          - [ ] Deploy: run [Deploy to production](${DEPLOY_URL}) with version \`${PROD}\`
-          - [ ] Verify https://tir-lavigny.ch + /up
-          - [ ] Close this issue
-
-          Body refreshes on every rebuild while open; closing after deployment re-notifies on the next cycle.
-          EOF
-          )"
-          mkdir -p "$RUNNER_TEMP/planning"
-          jq -n --arg title "$TITLE" --arg body "$BODY" \
-            '[{title: $title, body: $body}]' > "$RUNNER_TEMP/planning/review-issue.json"
-
-      - name: Sync review issue
-        uses: $/.github/actions/planning-issue-sync
-        with:
-          client-id: ${{ secrets.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          label: rebuild-review
-          label-description: Weekly rebuild awaiting production review
-          label-color: '0e8a16'
-          issues-file: ${{ runner.temp }}/planning/review-issue.json
+    uses: tir-lavigny/ci/.github/workflows/review-issue.yml@03b28bc3f0f42ad024cd21e95a1f0e0bfc7e3be8 # untagged 2026-12-06
+    with:
+      title: '[rev] tir-lavigny — production image ready for review'
+      production_url: https://tir-lavigny.ch
+      staging_url: https://staging.tir-lavigny.ch
+      prod: ${{ needs.rebuild-tags.outputs.prod }}
+      staging: ${{ needs.rebuild-tags.outputs.staging }}
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
