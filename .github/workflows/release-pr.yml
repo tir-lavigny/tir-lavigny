@@ -6,10 +6,6 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: release-pr-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   release-version:
     name: Compute release version
