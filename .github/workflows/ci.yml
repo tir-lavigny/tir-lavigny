@@ -18,7 +18,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     outputs:
-      image: ${{ steps.filter.outputs.image }}
+      image: ${{ steps.filter.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -26,14 +26,10 @@ jobs:
           persist-credentials: false
       - name: Detect image-relevant changes
         id: filter
-        run: |
-          if files=$(.github/scripts/image-relevant-changes.sh "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"); then
-            printf '%s\n' "$files"
-            echo "image=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "No image-relevant changes"
-            echo "image=false" >> "$GITHUB_OUTPUT"
-          fi
+        uses: tir-lavigny/ci/.github/actions/image-changes@cd9b5d6496c9c9abfff21cb1a646c9c347e6ef2c # untagged 2026-12-06
+        with:
+          base: ${{ github.event.pull_request.base.sha }}
+          head: ${{ github.event.pull_request.head.sha }}
 
   tests:
     permissions:
@@ -62,7 +58,7 @@ jobs:
       - lint
     permissions:
       contents: read
-    uses: $/.github/workflows/dev-tag.yml
+    uses: tir-lavigny/ci/.github/workflows/dev-tag.yml@cd9b5d6496c9c9abfff21cb1a646c9c347e6ef2c # untagged 2026-12-06
     secrets:
       APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
