@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: tir-lavigny/ci/.github/workflows/release-pr.yml@6517220301d97a41dd7718f8cab8b87c413a798c # untagged 2026-12-06
+    uses: tir-lavigny/ci/.github/workflows/release-pr.yml@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
     secrets:
       APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
