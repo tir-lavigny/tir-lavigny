@@ -111,7 +111,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=laravel-web
 
       - name: Scan images
-        uses: tir-lavigny/ci/.github/actions/trivy-scan@03b28bc3f0f42ad024cd21e95a1f0e0bfc7e3be8 # untagged 2026-12-06
+        uses: tir-lavigny/ci/.github/actions/trivy-scan@6517220301d97a41dd7718f8cab8b87c413a798c # untagged 2026-12-06
         with:
           version: ${{ steps.env.outputs.version }}
           images: |
@@ -130,7 +130,7 @@ jobs:
     concurrency:
       group: laravel-staging-deploy
       cancel-in-progress: false
-    uses: tir-lavigny/ci/.github/workflows/deploy.yml@03b28bc3f0f42ad024cd21e95a1f0e0bfc7e3be8 # untagged 2026-12-06
+    uses: tir-lavigny/ci/.github/workflows/deploy.yml@6517220301d97a41dd7718f8cab8b87c413a798c # untagged 2026-12-06
     with:
       version: ${{ needs.docker.outputs.version }}
       environment: staging
