@@ -105,7 +105,7 @@ const shootingLinks = [
                         Un stand de 300 m et 10 m, des moniteurs, et des séances de tir le jeudi. Que tu fasses tes tirs obligatoires, que tu veuilles
                         essayer ou que tu cherches une société où pratiquer à ton rythme, tu es au bon endroit.
                     </P>
-                    <Button as-child variant="link" size="lg" class="justify-start px-0">
+                    <Button as-child variant="link" size="lg" class="justify-start self-start px-0 has-[>svg]:pl-0">
                         <Link :href="route('events')" class="flex items-center"> <CalendarDays class="mr-2 h-4 w-4" /> Voir l’agenda </Link>
                     </Button>
                 </div>
