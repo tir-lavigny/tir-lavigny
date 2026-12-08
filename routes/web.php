@@ -49,6 +49,7 @@ Route::get('/shootings/field', [ShootingController::class, 'indexField'])->name(
 
 Route::get('/guide/{path?}', NewcomerGuideController::class)
     ->where('path', '.*')
+    ->middleware('feature:guide')
     ->name('guide.show');
 
 Route::get('/member-registration/{form_uuid}', [MemberRegistrationController::class, 'show'])->name('member-registration.show');
