@@ -41,7 +41,8 @@
     {!! \App\Support\Seo::heroPreload() !!}
 
     <link rel="preload" href="{{ asset('fonts/instrument-sans/instrument-sans-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ asset('fonts/instrument-sans/instrument-sans-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/instrument-sans/instrument-sans-latin-500-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/instrument-sans/instrument-sans-latin-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     @vite(['resources/js/app.ts'])
 </head>
