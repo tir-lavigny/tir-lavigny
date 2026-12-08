@@ -17,12 +17,6 @@ on:
         required: true
         type: string
     secrets:
-      VPS_SSH_USER:
-        required: true
-      VPS_SSH_HOST:
-        required: true
-      VPS_SSH_PRIVATE_KEY:
-        required: true
       APP_CLIENT_ID:
         required: true
       APP_PRIVATE_KEY:
