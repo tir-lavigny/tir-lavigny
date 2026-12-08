@@ -127,7 +127,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Commit staging state to ops
-        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@35d83c77acc68b495735327dde08ccfb43663acd
+        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@131402174fc26c5b313b329d941c0ff74c413f58
         with:
           app: app
           mode: commit
@@ -165,17 +165,17 @@ jobs:
 
   open-deploy-pr:
     needs: docker
-    if: needs.docker.outputs.is_dev == 'false' && !contains(needs.docker.outputs.version, '-rev')
+    if: needs.docker.outputs.is_dev == 'false'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - name: Open deploy PR in ops
-        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@35d83c77acc68b495735327dde08ccfb43663acd
+        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@131402174fc26c5b313b329d941c0ff74c413f58
         with:
           app: app
           mode: pr
           version: ${{ needs.docker.outputs.version }}
           app-client-id: ${{ secrets.APP_CLIENT_ID }}
           app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          release-url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.docker.outputs.version }}
+          release-url: ${{ contains(needs.docker.outputs.version, '-rev') && format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) || format('{0}/{1}/releases/tag/{2}', github.server_url, github.repository, needs.docker.outputs.version) }}
