@@ -12,7 +12,7 @@ class BecomeMemberController extends Controller
             'og' => [
                 'title' => 'Devenir membre'.config('seo.separator').config('seo.title'),
                 'description' => 'Vous souhaitez pratiquer le tir sportif dans la région de Morges ? Découvrez comment rejoindre la Société de tir de Lavigny et participer à ses activités.',
-                'image' => asset('/images/hero.webp'),
+                'image' => asset('/images/og-front-drone.webp'),
                 'type' => 'website',
             ],
             'breadcrumbs' => [

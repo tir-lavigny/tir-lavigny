@@ -49,7 +49,7 @@ class MemberRegistrationController extends Controller
             'og' => [
                 'title' => 'Inscription membre'.config('seo.separator').config('seo.title'),
                 'description' => 'Formulaire d\'inscription pour devenir membre de la Société de tir de Lavigny.',
-                'image' => asset('/images/hero.webp'),
+                'image' => asset('/images/og-front-drone.webp'),
                 'type' => 'website',
             ],
         ]);

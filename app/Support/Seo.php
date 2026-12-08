@@ -111,12 +111,18 @@ class Seo
         if ($og !== []) {
             $ogTitle = (string) ($og['title'] ?? self::brand());
             $ogDescription = (string) ($og['description'] ?? '');
-            $ogImage = (string) ($og['image'] ?? asset('/images/hero.webp'));
+            $ogImage = (string) ($og['image'] ?? asset('/images/og-front-drone.webp'));
+            $ogImageWidth = (int) ($og['image_width'] ?? 1200);
+            $ogImageHeight = (int) ($og['image_height'] ?? 630);
+            $ogImageAlt = (string) ($og['image_alt'] ?? self::brand());
             $ogType = (string) ($og['type'] ?? 'website');
 
             $tags[] = '<meta property="og:title" content="'.e($ogTitle).'">';
             $tags[] = '<meta property="og:description" content="'.e($ogDescription).'">';
             $tags[] = '<meta property="og:image" content="'.e($ogImage).'">';
+            $tags[] = '<meta property="og:image:width" content="'.$ogImageWidth.'">';
+            $tags[] = '<meta property="og:image:height" content="'.$ogImageHeight.'">';
+            $tags[] = '<meta property="og:image:alt" content="'.e($ogImageAlt).'">';
             $tags[] = '<meta property="og:type" content="'.e($ogType).'">';
             $tags[] = '<meta property="og:url" content="'.e(url()->current()).'">';
             $tags[] = '<meta property="og:locale" content="'.e(self::ogLocale()).'">';
@@ -139,6 +145,7 @@ class Seo
             $tags[] = '<meta name="twitter:title" content="'.e($ogTitle).'">';
             $tags[] = '<meta name="twitter:description" content="'.e($ogDescription).'">';
             $tags[] = '<meta name="twitter:image" content="'.e($ogImage).'">';
+            $tags[] = '<meta name="twitter:image:alt" content="'.e($ogImageAlt).'">';
         }
 
         $structuredData = array_merge([self::organization(), self::website()], $jsonLd);
@@ -190,7 +197,7 @@ class Seo
             'name' => self::brand(),
             'url' => url('/'),
             'logo' => asset('favicon-32x32.png'),
-            'image' => asset('images/hero.webp'),
+            'image' => asset('images/og-front-drone.webp'),
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => 'GC2C+J3',
@@ -238,7 +245,7 @@ class Seo
             'url' => route('events.show', $event),
             'eventStatus' => 'https://schema.org/EventScheduled',
             'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
-            'image' => asset('images/hero.webp'),
+            'image' => asset('images/og-front-drone.webp'),
             'organizer' => [
                 '@id' => url('/').'#organization',
             ],
@@ -286,7 +293,7 @@ class Seo
                 '@type' => 'WebPage',
                 '@id' => $url,
             ],
-            'image' => asset('images/hero.webp'),
+            'image' => asset('images/og-front-drone.webp'),
             'inLanguage' => self::inLanguage(),
             'author' => [
                 '@type' => 'Organization',
@@ -325,7 +332,7 @@ class Seo
                 '@type' => 'WebPage',
                 '@id' => $url,
             ],
-            'image' => asset('images/hero.webp'),
+            'image' => asset('images/og-front-drone.webp'),
             'inLanguage' => self::inLanguage(),
             'author' => [
                 '@type' => 'Organization',

@@ -12,7 +12,7 @@ class ShootingInitiationController extends Controller
             'og' => [
                 'title' => 'Initiation au tir'.config('seo.separator').config('seo.title'),
                 'description' => 'Découvrez le tir sportif à Lavigny : initiation à 300 m au Fass 90 ou à 10 m avec une carabine à air comprimé, encadrée par un moniteur.',
-                'image' => asset('/images/hero.webp'),
+                'image' => asset('/images/og-front-drone.webp'),
                 'type' => 'website',
             ],
             'breadcrumbs' => [
