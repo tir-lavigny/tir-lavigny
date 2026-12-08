@@ -12,6 +12,8 @@ Nous sommes heureux de t'accueillir parmi nous !
 
 Ce guide a été conçu pour t'accompagner dans tes premiers pas au sein de la société. Tu y trouveras les informations utiles pour découvrir le stand, participer à tes premières séances de tir et progressivement prendre tes marques.
 
+Dans ce guide, le masculin est employé à titre générique afin d'en faciliter la lecture et s'applique tant aux femmes qu'aux hommes.
+
 Que tu sois débutant ou que tu aies déjà une expérience du tir sportif, tu trouveras ici des informations pour faciliter ton intégration.
 
 ### Comment utiliser ce guide ?

@@ -27,7 +27,7 @@ Dès son entrée dans le stand, le tireur doit respecter les consignes suivantes
 
 - **Position du fusil :** tenir le fusil le long du corps, avec une main placée sous la crosse pistolet.
 - **Orientation :** garder le canon dirigé vers le haut et appuyé contre la clavicule.
-- **Sécurité :** la culasse doit rester verrouillée en arrière.
+- **Sécurité :** la culasse doit rester bloquée en arrière et le sélecteur de tir doit être sur la position de sécurité.
 - **Point blanc :** il doit toujours être visible dès l'entrée dans le stand.
 
 ::figure{src="/images/guide/position-securite.webp" alt="Tireur portant un fusil le long du corps, canon vers le haut et culasse ouverte"}
