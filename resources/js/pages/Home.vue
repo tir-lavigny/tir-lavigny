@@ -12,7 +12,7 @@ import { contactHref, formatDate } from '@/lib/utils';
 import { Event, Post } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { ArrowRight, CalendarDays, Mail, MapPin } from '@lucide/vue';
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps<{
     events: Event[];
@@ -22,6 +22,40 @@ const props = defineProps<{
 
 const hasPosts = computed(() => props.posts.length > 0);
 const hasEvents = computed(() => props.events.length > 0);
+
+const mapContainer = ref<HTMLElement | null>(null);
+const showMap = ref(false);
+let mapObserver: IntersectionObserver | undefined;
+
+const loadMap = () => {
+    showMap.value = true;
+    mapObserver?.disconnect();
+};
+
+onMounted(() => {
+    if (!mapContainer.value) {
+        return;
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+        loadMap();
+
+        return;
+    }
+
+    mapObserver = new IntersectionObserver(
+        ([entry]) => {
+            if (entry?.isIntersecting) {
+                loadMap();
+            }
+        },
+        { rootMargin: '300px' },
+    );
+
+    mapObserver.observe(mapContainer.value);
+});
+
+onBeforeUnmount(() => mapObserver?.disconnect());
 
 const shootingLinks = [
     {
@@ -111,8 +145,9 @@ const shootingLinks = [
         <section data-testid="home-range-section" class="mt-12 flex flex-col gap-8">
             <H2>Stand de tir</H2>
             <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
-                <div class="h-80 overflow-hidden rounded-lg border md:h-96">
+                <div ref="mapContainer" class="h-80 overflow-hidden rounded-lg border md:h-96">
                     <iframe
+                        v-if="showMap"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3247.660305123527!2d6.4171308425140134!3d46.502018652577554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c4979d60ac46f%3A0xc33a5df5bcc8807b!2sStand%20de%20tir%20de%20Lavigny!5e0!3m2!1sfr!2suk!4v1653593277476!5m2!1sfr!2suk"
                         title="Plan du stand de tir de Lavigny"
                         class="h-full w-full"
@@ -120,6 +155,16 @@ const shootingLinks = [
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
                     ></iframe>
+                    <button
+                        v-else
+                        type="button"
+                        class="bg-muted text-muted-foreground flex h-full w-full flex-col items-center justify-center gap-2"
+                        aria-label="Charger la carte du stand de tir"
+                        @click="loadMap"
+                    >
+                        <MapPin class="size-6" />
+                        <span>Charger la carte</span>
+                    </button>
                 </div>
                 <figure class="relative h-80 overflow-hidden rounded-lg border md:h-96">
                     <ResponsiveImage
