@@ -4,13 +4,7 @@ import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import {
-    NavigationMenu,
-    NavigationMenuItem,
-    NavigationMenuLink,
-    NavigationMenuList,
-    navigationMenuTriggerStyle,
-} from '@/components/ui/navigation-menu';
+import { NavigationMenu, NavigationMenuItem, NavigationMenuList, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import UserMenuContent from '@/components/UserMenuContent.vue';
@@ -29,6 +23,8 @@ const isCurrentRoute = computed(() => (url: string) => route().current() === url
 const activeItemStyles = computed(
     () => (url: string) => (isCurrentRoute.value(url) ? 'text-neutral-900 bg-neutral-100 dark:bg-neutral-800 dark:text-neutral-100' : ''),
 );
+
+const desktopActiveItemStyles = computed(() => (url: string) => (isCurrentRoute.value(url) ? 'text-neutral-900 dark:text-neutral-100' : ''));
 
 const { appearance, updateAppearance } = useAppearance();
 const handleToggleAppearance = () => updateAppearance(appearance.value === 'light' ? 'dark' : 'light');
@@ -139,14 +135,12 @@ const rightNavItems: NavItem[] = [
                     <NavigationMenu class="ml-10 flex h-full items-stretch">
                         <NavigationMenuList class="flex h-full items-stretch space-x-2">
                             <NavigationMenuItem v-for="(item, index) in mainNavItems" :key="index" class="relative flex h-full items-center">
-                                <NavigationMenuLink
-                                    as-child
-                                    :class="[navigationMenuTriggerStyle(), activeItemStyles(item.href), 'h-9 cursor-pointer flex-row gap-0 px-3']"
+                                <Link
+                                    :href="route(item.href)"
+                                    :class="[navigationMenuTriggerStyle(), desktopActiveItemStyles(item.href), 'h-9 px-3']"
                                 >
-                                    <Link :href="route(item.href)" class="flex h-full items-center">
-                                        {{ item.title }}
-                                    </Link>
-                                </NavigationMenuLink>
+                                    {{ item.title }}
+                                </Link>
                                 <div
                                     v-if="isCurrentRoute(item.href)"
                                     class="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black dark:bg-white"
