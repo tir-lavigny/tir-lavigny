@@ -91,7 +91,7 @@ const rightNavItems: NavItem[] = [
                 <div class="lg:hidden">
                     <Sheet>
                         <SheetTrigger :as-child="true">
-                            <Button variant="ghost" size="icon" class="mr-2 h-9 w-9">
+                            <Button variant="ghost" size="icon" class="mr-2 h-9 w-9" aria-label="Ouvrir le menu">
                                 <Menu class="h-5 w-5" />
                             </Button>
                         </SheetTrigger>

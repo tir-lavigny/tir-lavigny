@@ -114,9 +114,9 @@ const shootingLinks = [
                 <div class="h-80 overflow-hidden rounded-lg border md:h-96">
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3247.660305123527!2d6.4171308425140134!3d46.502018652577554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c4979d60ac46f%3A0xc33a5df5bcc8807b!2sStand%20de%20tir%20de%20Lavigny!5e0!3m2!1sfr!2suk!4v1653593277476!5m2!1sfr!2suk"
+                        title="Plan du stand de tir de Lavigny"
                         class="h-full w-full"
                         style="border: 0"
-                        allowfullscreen="false"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
                     ></iframe>
