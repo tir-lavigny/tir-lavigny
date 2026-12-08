@@ -74,6 +74,12 @@
                 }
             ]
         },
+        "/images/logo.webp": {
+            "width": 256,
+            "height": 324,
+            "source_hash": "5d75c9f55483e4f2277ec0b13861fe65cd04f6e7523dd2e21a28c11ac75319eb",
+            "variants": []
+        },
         "/images/tirCampagne.webp": {
             "width": 1200,
             "height": 750,
