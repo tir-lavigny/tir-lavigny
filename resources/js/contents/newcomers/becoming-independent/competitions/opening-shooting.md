@@ -1,6 +1,6 @@
 ---
 title: Tir d'ouverture
-description: Programme et récompenses du tir d'ouverture de la saison.
+description: Programme et récompenses du tir d'ouverture.
 published_at: 2026-12-04
 updated_at: 2026-12-04
 order: 54
@@ -8,7 +8,7 @@ order: 54
 
 ## Tir d'ouverture
 
-Le tir d'ouverture marque le début de la saison. Il permet aux membres de réaliser plusieurs passes et de tenter d'obtenir leur meilleur résultat.
+Le tir d'ouverture marque le début de la séance de tir. Il permet aux membres de réaliser une passe et de tenter d'obtenir leur meilleur résultat.
 
 ### Programme
 
@@ -24,7 +24,7 @@ Le nombre de passes est illimité.
 #title
 Important
 #description
-Le tir d'ouverture doit être effectué avant toute autre passe de la saison.
+Le tir d'ouverture doit être effectué avant toute autre passe ou exercices de la séance de tir.
 ::
 
 ### Participation

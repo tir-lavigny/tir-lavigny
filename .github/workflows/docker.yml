@@ -17,12 +17,6 @@ on:
         required: true
         type: string
     secrets:
-      VPS_SSH_USER:
-        required: true
-      VPS_SSH_HOST:
-        required: true
-      VPS_SSH_PRIVATE_KEY:
-        required: true
       APP_CLIENT_ID:
         required: true
       APP_PRIVATE_KEY:
@@ -122,24 +116,24 @@ jobs:
           app-client-id: ${{ secrets.APP_CLIENT_ID }}
           app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
-  deploy-staging:
+  update-staging-state:
     needs: docker
     if: needs.docker.outputs.is_dev == 'true'
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     concurrency:
-      group: laravel-staging-deploy
+      group: laravel-staging-state
       cancel-in-progress: false
-    uses: tir-lavigny/ci/.github/workflows/deploy.yml@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
-    with:
-      version: ${{ needs.docker.outputs.version }}
-      environment: staging
-      environment_url: https://staging.tir-lavigny.ch/
-      script: tir-lavigny-deploy-staging
-    secrets:
-      VPS_SSH_USER: ${{ secrets.VPS_SSH_USER }}
-      VPS_SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
-      VPS_SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+    steps:
+      - name: Commit staging state to ops
+        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@35d83c77acc68b495735327dde08ccfb43663acd
+        with:
+          app: app
+          mode: commit
+          version: ${{ needs.docker.outputs.version }}
+          app-client-id: ${{ secrets.APP_CLIENT_ID }}
+          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
   dev-release:
     needs: docker
@@ -168,3 +162,20 @@ jobs:
             --title "$VERSION" \
             --prerelease \
             --generate-notes
+
+  open-deploy-pr:
+    needs: docker
+    if: needs.docker.outputs.is_dev == 'false' && !contains(needs.docker.outputs.version, '-rev')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Open deploy PR in ops
+        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@35d83c77acc68b495735327dde08ccfb43663acd
+        with:
+          app: app
+          mode: pr
+          version: ${{ needs.docker.outputs.version }}
+          app-client-id: ${{ secrets.APP_CLIENT_ID }}
+          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          release-url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.docker.outputs.version }}
