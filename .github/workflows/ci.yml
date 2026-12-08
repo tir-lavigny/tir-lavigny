@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - name: Detect image-relevant changes
         id: filter
-        uses: tir-lavigny/ci/.github/actions/image-changes@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
+        uses: tir-lavigny/ci/.github/actions/image-changes@131402174fc26c5b313b329d941c0ff74c413f58 # v1.1.0
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}
@@ -108,7 +108,7 @@ jobs:
       - lint
     permissions:
       contents: read
-    uses: tir-lavigny/ci/.github/workflows/dev-tag.yml@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
+    uses: tir-lavigny/ci/.github/workflows/dev-tag.yml@131402174fc26c5b313b329d941c0ff74c413f58 # v1.1.0
     secrets:
       APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}

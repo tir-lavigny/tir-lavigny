@@ -105,7 +105,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=laravel-web
 
       - name: Scan images
-        uses: tir-lavigny/ci/.github/actions/trivy-scan@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
+        uses: tir-lavigny/ci/.github/actions/trivy-scan@131402174fc26c5b313b329d941c0ff74c413f58 # v1.1.0
         with:
           version: ${{ steps.env.outputs.version }}
           images: |
@@ -127,7 +127,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Commit staging state to ops
-        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@131402174fc26c5b313b329d941c0ff74c413f58
+        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@131402174fc26c5b313b329d941c0ff74c413f58 # v1.1.0
         with:
           app: app
           mode: commit
@@ -171,7 +171,7 @@ jobs:
       contents: read
     steps:
       - name: Open deploy PR in ops
-        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@131402174fc26c5b313b329d941c0ff74c413f58
+        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@131402174fc26c5b313b329d941c0ff74c413f58 # v1.1.0
         with:
           app: app
           mode: pr
