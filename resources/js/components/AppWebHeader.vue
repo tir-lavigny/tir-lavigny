@@ -18,7 +18,7 @@ import { useAppearance } from '@/composables/useAppearance';
 import { getInitials } from '@/composables/useInitials';
 import type { NavItem, SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
-import { Calendar, Crosshair, House, LayoutDashboard, Menu, Moon, Sun, Target, UserPlus } from '@lucide/vue';
+import { BookOpen, Calendar, Crosshair, House, LayoutDashboard, Menu, Moon, Sun, Target, UserPlus } from '@lucide/vue';
 import { computed } from 'vue';
 
 const page = usePage<SharedData>();
@@ -33,38 +33,46 @@ const activeItemStyles = computed(
 const { appearance, updateAppearance } = useAppearance();
 const handleToggleAppearance = () => updateAppearance(appearance.value === 'light' ? 'dark' : 'light');
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Accueil',
-        href: 'home',
-        icon: House,
-    },
-    {
-        title: 'Événements',
-        href: 'events',
-        icon: Calendar,
-    },
-    {
-        title: 'Tirs militaires',
-        href: 'shootings',
-        icon: Target,
-    },
-    {
-        title: 'Tir fédéral en campagne',
-        href: 'shootings.field',
-        icon: Target,
-    },
-    {
-        title: 'Initiation au tir',
-        href: 'shooting-initiation',
-        icon: Crosshair,
-    },
-    {
-        title: 'Devenir membre',
-        href: 'become-member',
-        icon: UserPlus,
-    },
-];
+const mainNavItems = computed<NavItem[]>(() =>
+    [
+        {
+            title: 'Accueil',
+            href: 'home',
+            icon: House,
+        },
+        {
+            title: 'Événements',
+            href: 'events',
+            icon: Calendar,
+        },
+        {
+            title: 'Tirs militaires',
+            href: 'shootings',
+            icon: Target,
+        },
+        {
+            title: 'Tir fédéral en campagne',
+            href: 'shootings.field',
+            icon: Target,
+        },
+        {
+            title: 'Initiation au tir',
+            href: 'shooting-initiation',
+            icon: Crosshair,
+        },
+        {
+            title: 'Guide',
+            href: 'guide.show',
+            icon: BookOpen,
+            feature: 'guide',
+        },
+        {
+            title: 'Devenir membre',
+            href: 'become-member',
+            icon: UserPlus,
+        },
+    ].filter((item) => !item.feature || page.props.features[item.feature]),
+);
 
 const rightNavItems: NavItem[] = [
     {
@@ -76,7 +84,7 @@ const rightNavItems: NavItem[] = [
 </script>
 
 <template>
-    <div class="bg-background fixed top-0 z-50 w-full border-b">
+    <div class="bg-background fixed top-0 z-50 w-full border-b print:hidden">
         <div class="border-sidebar-border/80 border-b">
             <div class="mx-auto flex h-16 items-center px-4 md:max-w-7xl">
                 <!-- Mobile Menu -->

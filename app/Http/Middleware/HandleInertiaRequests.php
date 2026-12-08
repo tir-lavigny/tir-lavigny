@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Feature;
 use App\Support\Seo;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
@@ -20,6 +21,8 @@ class HandleInertiaRequests extends Middleware
      * @var string
      */
     protected $rootView = 'app';
+
+    public function __construct(private Feature $features) {}
 
     /**
      * Determines the current asset version.
@@ -55,6 +58,7 @@ class HandleInertiaRequests extends Middleware
                 'location' => $request->url(),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'features' => $this->features->all(),
             'head' => Seo::defaultHead(),
         ];
     }

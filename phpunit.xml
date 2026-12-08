@@ -24,6 +24,7 @@
         <server name="APP_ENV" value="testing"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="FEATURE_GUIDE" value="true"/>
         <env name="APP_USER_EMAIL" value="test@email.com"/>
         <env name="MEMBER_DATA_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
         <env name="BCRYPT_ROUNDS" value="4"/>

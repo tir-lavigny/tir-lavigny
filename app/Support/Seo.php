@@ -4,7 +4,9 @@ namespace App\Support;
 
 use App\Models\Event;
 use App\Models\Post;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
+use Throwable;
 
 class Seo
 {
@@ -119,6 +121,20 @@ class Seo
             $tags[] = '<meta property="og:url" content="'.e(url()->current()).'">';
             $tags[] = '<meta property="og:locale" content="'.e(self::ogLocale()).'">';
             $tags[] = '<meta property="og:site_name" content="'.e(self::brand()).'">';
+
+            if ($ogType === 'article') {
+                $publishedTime = self::iso8601($og['published_time'] ?? null);
+                $modifiedTime = self::iso8601($og['modified_time'] ?? null) ?? $publishedTime;
+
+                if ($publishedTime !== null) {
+                    $tags[] = '<meta property="article:published_time" content="'.e($publishedTime).'">';
+                }
+
+                if ($modifiedTime !== null) {
+                    $tags[] = '<meta property="article:modified_time" content="'.e($modifiedTime).'">';
+                }
+            }
+
             $tags[] = '<meta name="twitter:card" content="summary_large_image">';
             $tags[] = '<meta name="twitter:title" content="'.e($ogTitle).'">';
             $tags[] = '<meta name="twitter:description" content="'.e($ogDescription).'">';
@@ -293,6 +309,65 @@ class Seo
         }
 
         return $data;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function article(string $title, string $url, ?string $description = null, ?string $publishedAt = null, ?string $modifiedAt = null): array
+    {
+        $data = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Article',
+            'headline' => $title,
+            'url' => $url,
+            'mainEntityOfPage' => [
+                '@type' => 'WebPage',
+                '@id' => $url,
+            ],
+            'image' => asset('images/hero.webp'),
+            'inLanguage' => self::inLanguage(),
+            'author' => [
+                '@type' => 'Organization',
+                'name' => self::brand(),
+                'url' => url('/'),
+            ],
+            'publisher' => [
+                '@id' => url('/').'#organization',
+            ],
+        ];
+
+        if ($description) {
+            $data['description'] = $description;
+        }
+
+        $publishedAt = self::iso8601($publishedAt);
+        $modifiedAt = self::iso8601($modifiedAt) ?? $publishedAt;
+
+        if ($publishedAt !== null) {
+            $data['datePublished'] = $publishedAt;
+        }
+
+        if ($modifiedAt !== null) {
+            $data['dateModified'] = $modifiedAt;
+        }
+
+        return $data;
+    }
+
+    private static function iso8601(mixed $value): ?string
+    {
+        if (! is_string($value) || trim($value) === '') {
+            return null;
+        }
+
+        try {
+            $date = CarbonImmutable::parse($value, config('app.timezone'));
+
+            return (preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) ? $date->startOfDay() : $date)->toIso8601String();
+        } catch (Throwable) {
+            return null;
+        }
     }
 
     /**

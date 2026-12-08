@@ -110,18 +110,31 @@ const shootingLinks = [
         <section data-testid="home-range-section" class="mt-12 flex flex-col gap-8">
             <H2>Stand de tir</H2>
             <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
-                <div class="flex items-center justify-center p-4">
+                <div class="h-80 overflow-hidden rounded-lg border md:h-96">
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3247.660305123527!2d6.4171308425140134!3d46.502018652577554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c4979d60ac46f%3A0xc33a5df5bcc8807b!2sStand%20de%20tir%20de%20Lavigny!5e0!3m2!1sfr!2suk!4v1653593277476!5m2!1sfr!2suk"
-                        height="400"
-                        width="100%"
+                        class="h-full w-full"
                         style="border: 0"
                         allowfullscreen="false"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
                     ></iframe>
                 </div>
-                <div class="flex flex-col items-start gap-4 p-4">
+                <figure class="relative h-80 overflow-hidden rounded-lg border md:h-96">
+                    <img
+                        src="/images/guide/stand-entree.webp"
+                        alt="Entrée du stand de tir de Lavigny avec son auvent en bois"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-cover"
+                    />
+                    <figcaption class="text-muted-foreground bg-background/85 absolute inset-x-0 bottom-0 px-3 py-2 text-xs">
+                        Entrée du stand de tir de Lavigny.
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div class="flex flex-col items-start gap-2">
                     <Button variant="link" size="lg">
                         <a href="https://maps.app.goo.gl/N93Y7TnkXt5LjcXB6" rel="noreferrer" target="_blank" class="flex items-center">
                             <MapPin class="mr-2 h-4 w-4" /> GC2C+J3, 1175 Lavigny, Suisse
@@ -130,15 +143,15 @@ const shootingLinks = [
                     <Button variant="link" size="lg">
                         <a :href="contactHref" class="flex items-center"> <Mail class="mr-2 h-4 w-4" /> Contactez-nous par mail </a>
                     </Button>
-                    <div class="ml-6">
-                        <P> Caractéristiques du stand : </P>
-                        <List data-testid="range-characteristics-list" class="mt-0">
-                            <li>Distance : 300m et 10m</li>
-                            <li>Nombre de cibles : 6</li>
-                            <li>Type de cibles : Sius Ascor</li>
-                            <li>Commodités : Buvette intérieure, Toilettes H+F, Accès fauteuil roulant</li>
-                        </List>
-                    </div>
+                </div>
+                <div>
+                    <P> Caractéristiques du stand : </P>
+                    <List data-testid="range-characteristics-list" class="mt-2">
+                        <li>Distance : 300m et 10m</li>
+                        <li>Nombre de cibles : 6</li>
+                        <li>Type de cibles : Sius Ascor</li>
+                        <li>Commodités : Buvette intérieure, Toilettes H+F, Accès fauteuil roulant</li>
+                    </List>
                 </div>
             </div>
         </section>

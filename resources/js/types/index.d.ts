@@ -11,11 +11,22 @@ export interface BreadcrumbItem {
     href: string;
 }
 
+export interface GuideDocumentSummary {
+    slug: string;
+    title: string;
+    description: string | null;
+    order: number;
+    published_at: string | null;
+    updated_at: string | null;
+    children?: GuideDocumentSummary[];
+}
+
 export interface NavItem {
     title: string;
     href: string;
     icon?: LucideIcon;
     isActive?: boolean;
+    feature?: string;
 }
 
 export interface SharedData extends PageProps {
@@ -25,6 +36,7 @@ export interface SharedData extends PageProps {
     auth: Auth;
     ziggy: Config & { location: string };
     sidebarOpen: boolean;
+    features: Record<string, boolean>;
     breadcrumbs?: BreadcrumbItem[];
 }
 

@@ -110,150 +110,36 @@ jobs:
           cache-from: type=gha,scope=laravel-web
           cache-to: type=gha,mode=max,scope=laravel-web
 
-      - name: Set up Trivy
-        uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
-        with:
-          version: v0.76.1
-          cache: true
-
       - name: Scan images
-        id: scan
-        env:
-          VERSION: ${{ steps.env.outputs.version }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          APP="ghcr.io/tir-lavigny/laravel-app:${VERSION}"
-          WEB="ghcr.io/tir-lavigny/laravel-web:${VERSION}"
-          OUT="${RUNNER_TEMP}/trivy"
-          mkdir -p "$OUT"
-
-          trivy image --scanners vuln,secret --image-src remote --skip-check-update \
-            --skip-version-check --download-db-only --quiet --timeout 15m
-
-          for pair in "app:${APP}" "web:${WEB}"; do
-            trivy image --scanners vuln,secret --image-src remote --skip-check-update \
-              --skip-version-check --ignore-unfixed --severity HIGH,CRITICAL \
-              --timeout 15m --quiet --format json -o "${OUT}/${pair%%:*}.json" "${pair#*:}" &
-          done
-          wait
-
-          {
-            echo "## Trivy scan: ${VERSION}"
-            for name in app web; do
-              echo "### ${name}"
-              trivy convert --scanners vuln,secret --format table --severity HIGH,CRITICAL \
-                "${OUT}/${name}.json"
-            done
-          } >> "$GITHUB_STEP_SUMMARY"
-
-          DB_SUMMARY="$(jq -r '"published \(.UpdatedAt), next update \(.NextUpdate)"' \
-            "${XDG_CACHE_HOME:-$HOME/.cache}/trivy/db/metadata.json" 2>/dev/null \
-            || echo "metadata unavailable")"
-
-          cat > "$OUT/secret-issues.jq" <<'JQ'
-          [ .Results[] | select(.Class == "secret") | .Target as $target
-            | .Secrets[] | {rule: .RuleID, title: .Title, path: $target,
-                            severity: .Severity, line: .StartLine} ]
-          | group_by("\(.rule)|\(.path)")
-          | map(.[0] as $first | {
-              title: "[secret] \($first.rule) in \($first.path) (\($image))",
-              body: (
-                "Secret detected by the container image scan gate.\n\n"
-                + "- **Image**: `\($ref)`\n"
-                + "- **Rule**: `\($first.rule)` — \($first.title)\n"
-                + "- **Path**: `\($first.path)`\n"
-                + "- **Findings**:\n"
-                + ([.[] | "  - `\(.path):\(.line)` — \(.severity)"] | join("\n"))
-                + "\n- **Vulnerability DB**: \($db)\n"
-                + "- **Run**: \($run_url)\n\n"
-                + "The matched value is intentionally not reproduced here; see the run summary.\n\n"
-                + "Checklist:\n"
-                + "- [ ] Rotate the credential\n"
-                + "- [ ] Remove the source from the build context (`Dockerfile` / `.dockerignore`)\n"
-                + "- [ ] Rebuild — this issue closes automatically once the scan is clean\n"
-              )
-            })
-          JQ
-
-          declare -A IMAGE_REFS=([app]="$APP" [web]="$WEB")
-
-          total_secrets=0
-          fail=0
-          for name in app web; do
-            jq -f "$OUT/secret-issues.jq" --arg image "$name" \
-              --arg ref "${IMAGE_REFS[$name]}" \
-              --arg db "$DB_SUMMARY" --arg run_url "$RUN_URL" \
-              "${OUT}/${name}.json" > "${OUT}/secret-issues-${name}.json"
-
-            vulns="$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "CRITICAL")] | length' "${OUT}/${name}.json")"
-            secrets="$(jq '[.Results[]?.Secrets[]?] | length' "${OUT}/${name}.json")"
-            total_secrets=$((total_secrets + secrets))
-            if (( vulns > 0 )); then
-              echo "::error::${name}: ${vulns} fixable CRITICAL — deploy blocked"
-              fail=1
-            fi
-            if (( secrets > 0 )); then
-              echo "::error::${name}: ${secrets} secret(s) detected — deploy blocked"
-              fail=1
-            fi
-          done
-
-          jq -s 'add // []' "${OUT}"/secret-issues-app.json "${OUT}"/secret-issues-web.json \
-            > "${OUT}/secret-issues.json"
-          echo "secret_count=${total_secrets}" >> "$GITHUB_OUTPUT"
-
-          exit "$fail"
-
-      - name: Sync secret issues
-        if: always() && steps.scan.outputs.secret_count != ''
-        uses: $/.github/actions/planning-issue-sync
+        uses: tir-lavigny/ci/.github/actions/trivy-scan@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
         with:
-          client-id: ${{ secrets.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          label: security-secret
-          label-description: Secret detected in a published container image
-          label-color: b60205
-          issues-file: ${{ runner.temp }}/trivy/secret-issues.json
-          close-missing: 'true'
+          version: ${{ steps.env.outputs.version }}
+          images: |
+            [
+              {"name":"app","ref":"ghcr.io/tir-lavigny/laravel-app:${{ steps.env.outputs.version }}"},
+              {"name":"web","ref":"ghcr.io/tir-lavigny/laravel-web:${{ steps.env.outputs.version }}"}
+            ]
+          app-client-id: ${{ secrets.APP_CLIENT_ID }}
+          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
   deploy-staging:
     needs: docker
     if: needs.docker.outputs.is_dev == 'true'
-    runs-on: ubuntu-latest
     permissions:
       contents: read
-    environment:
-      name: staging
-      url: https://staging.tir-lavigny.ch/
     concurrency:
       group: laravel-staging-deploy
       cancel-in-progress: false
-
-    steps:
-      - name: Load SSH private key
-        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
-        with:
-          ssh-private-key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
-          log-public-key: false
-
-      - name: Add VPS to known_hosts
-        env:
-          SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
-        run: ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
-
-      - name: Deploy to VPS (staging)
-        env:
-          SSH_USER: ${{ secrets.VPS_SSH_USER }}
-          SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
-          VERSION: ${{ needs.docker.outputs.version }}
-        run: |
-          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(dev|rev)\.[0-9]+)?$ ]]; then
-            echo "::error::invalid version '$VERSION'"
-            exit 1
-          fi
-          printf '%s\n' "$VERSION" | ssh "$SSH_USER@$SSH_HOST" \
-            'sudo /usr/local/sbin/tir-lavigny-deploy-staging "$(cat)"'
+    uses: tir-lavigny/ci/.github/workflows/deploy.yml@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
+    with:
+      version: ${{ needs.docker.outputs.version }}
+      environment: staging
+      environment_url: https://staging.tir-lavigny.ch/
+      script: tir-lavigny-deploy-staging
+    secrets:
+      VPS_SSH_USER: ${{ secrets.VPS_SSH_USER }}
+      VPS_SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
+      VPS_SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
 
   dev-release:
     needs: docker
