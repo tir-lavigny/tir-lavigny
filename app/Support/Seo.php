@@ -31,6 +31,26 @@ class Seo
         '_boost/*',
     ];
 
+    private const NO_HERO_PATHS = [
+        'back-office',
+        'back-office/*',
+        'member-registration',
+        'member-registration/*',
+        'privacy-policy',
+        'login',
+        'register',
+        'forgot-password',
+        'reset-password',
+        'reset-password/*',
+        'verify-email',
+        'verify-email/*',
+        'confirm-password',
+        'api/*',
+        'docs/*',
+        '_scramble/*',
+        '_boost/*',
+    ];
+
     public static function title(?string $title): string
     {
         $title = trim((string) $title);
@@ -65,6 +85,15 @@ class Seo
     public static function canonical(): string
     {
         return url()->current();
+    }
+
+    public static function heroPreload(): string
+    {
+        if (request()->is(self::NO_HERO_PATHS)) {
+            return '';
+        }
+
+        return ResponsiveImage::preload('/images/hero.webp');
     }
 
     public static function ogLocale(): string
