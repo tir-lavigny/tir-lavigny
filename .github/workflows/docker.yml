@@ -168,3 +168,19 @@ jobs:
             --title "$VERSION" \
             --prerelease \
             --generate-notes
+
+  open-deploy-pr:
+    needs: docker
+    if: needs.docker.outputs.is_dev == 'false' && !contains(needs.docker.outputs.version, '-rev')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Open deploy PR in ops
+        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@b22ad988ef3ce55a2b60882aa9d7096be065606c
+        with:
+          app: app
+          version: ${{ needs.docker.outputs.version }}
+          app-client-id: ${{ secrets.APP_CLIENT_ID }}
+          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          release-url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.docker.outputs.version }}
