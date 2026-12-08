@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { safeUrl } from '@/lib/safe-url';
 
 const props = defineProps<{
@@ -13,10 +14,11 @@ const safeSrc = computed(() => safeUrl(props.src, { allowDataImage: true }));
 
 <template>
     <figure class="not-prose my-8">
-        <img
+        <ResponsiveImage
             v-if="safeSrc"
             :src="safeSrc"
             :alt="alt ?? ''"
+            sizes="(min-width: 1024px) 768px, 100vw"
             loading="lazy"
             decoding="async"
             class="border-border mx-auto max-h-[70vh] w-auto max-w-full rounded-lg border"

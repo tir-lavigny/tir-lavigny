@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
+import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import TextLink from '@/components/TextLink.vue';
 import { H2 } from '@/components/typography/headings';
 import { OrderedList, P } from '@/components/typography/texts';
@@ -41,9 +42,10 @@ defineProps<{
                             ensemble pour tirer, ce qui favorise la convivialité et les échanges entre tireurs. Il est donc tout à fait possible qu'un
                             tir en campagne ait lieu à Etoy, par exemple, tout en y participant sous les couleurs de la Société de tir de Lavigny.
                         </P>
-                        <img
+                        <ResponsiveImage
                             src="/images/tirCampagne.webp"
                             alt="Tir fédéral en campagne"
+                            sizes="(min-width: 768px) 66vw, 100vw"
                             class="mt-4 h-96 w-full rounded-lg object-cover object-center md:col-span-2 md:row-span-2"
                         />
                     </div>
@@ -62,9 +64,10 @@ defineProps<{
                                 </li>
                                 <li>Six coups sont tirés en 60 secondes. Affichage a lieu à la fin.</li>
                             </OrderedList>
-                            <img
+                            <ResponsiveImage
                                 src="/images/cibleB.webp"
                                 alt="Cible B"
+                                sizes="(min-width: 1024px) 33vw, 100vw"
                                 class="mt-4 h-96 w-full rounded-lg object-cover object-center md:col-span-2 md:row-span-2"
                             />
                         </div>

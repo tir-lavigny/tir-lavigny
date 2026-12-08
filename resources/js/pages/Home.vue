@@ -2,6 +2,7 @@
 import AppEventCard from '@/components/AppEventCard.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
 import AppPostCard from '@/components/AppPostCard.vue';
+import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { H2 } from '@/components/typography/headings';
 import { Large, List, Muted, P } from '@/components/typography/texts';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -121,11 +122,10 @@ const shootingLinks = [
                     ></iframe>
                 </div>
                 <figure class="relative h-80 overflow-hidden rounded-lg border md:h-96">
-                    <img
+                    <ResponsiveImage
                         src="/images/guide/stand-entree.webp"
                         alt="Entrée du stand de tir de Lavigny avec son auvent en bois"
-                        loading="lazy"
-                        decoding="async"
+                        sizes="(min-width: 768px) 50vw, 100vw"
                         class="h-full w-full object-cover"
                     />
                     <figcaption class="text-muted-foreground bg-background/85 absolute inset-x-0 bottom-0 px-3 py-2 text-xs">
