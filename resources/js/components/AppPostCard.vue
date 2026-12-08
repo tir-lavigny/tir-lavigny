@@ -22,8 +22,8 @@ defineProps<{
         <CardContent></CardContent>
         <CardFooter class="flex justify-between">
             <Muted> Publié le {{ formatDate(post.publish_at, 'DD MMMM YYYY') }} </Muted>
-            <Button variant="secondary" size="sm">
-                <Link class="flex items-center gap-2" :href="route('posts.show', post.public_id)">
+            <Button as-child variant="secondary" size="sm">
+                <Link class="flex items-center gap-2" :href="route('posts.show', post.public_id)" :aria-label="`Lire la suite : ${post.title}`">
                     Lire la suite <ArrowRight class="h-4 w-4" />
                 </Link>
             </Button>

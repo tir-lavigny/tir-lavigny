@@ -105,7 +105,7 @@ const shootingLinks = [
                         Un stand de 300 m et 10 m, des moniteurs, et des séances de tir le jeudi. Que tu fasses tes tirs obligatoires, que tu veuilles
                         essayer ou que tu cherches une société où pratiquer à ton rythme, tu es au bon endroit.
                     </P>
-                    <Button variant="link" size="lg" class="justify-start px-0">
+                    <Button as-child variant="link" size="lg" class="justify-start px-0">
                         <Link :href="route('events')" class="flex items-center"> <CalendarDays class="mr-2 h-4 w-4" /> Voir l’agenda </Link>
                     </Button>
                 </div>
@@ -126,7 +126,7 @@ const shootingLinks = [
         <section data-testid="home-events-section" class="mt-12 flex flex-col gap-8" v-if="hasEvents">
             <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <H2>Prochain{{ events.length > 1 ? 's' : '' }} événement{{ events.length > 1 ? 's' : '' }}</H2>
-                <Button variant="link" size="lg" class="px-0">
+                <Button as-child variant="link" size="lg" class="px-0">
                     <Link :href="route('events')" class="flex items-center"> <CalendarDays class="mr-2 h-4 w-4" /> Tous les événements </Link>
                 </Button>
             </div>
@@ -180,12 +180,12 @@ const shootingLinks = [
             </div>
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div class="flex flex-col items-start gap-2">
-                    <Button variant="link" size="lg">
+                    <Button as-child variant="link" size="lg">
                         <a href="https://maps.app.goo.gl/N93Y7TnkXt5LjcXB6" rel="noreferrer" target="_blank" class="flex items-center">
                             <MapPin class="mr-2 h-4 w-4" /> GC2C+J3, 1175 Lavigny, Suisse
                         </a>
                     </Button>
-                    <Button variant="link" size="lg">
+                    <Button as-child variant="link" size="lg">
                         <a :href="contactHref" class="flex items-center"> <Mail class="mr-2 h-4 w-4" /> Contactez-nous par mail </a>
                     </Button>
                 </div>

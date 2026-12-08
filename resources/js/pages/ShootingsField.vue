@@ -76,7 +76,7 @@ defineProps<{
                         <H2>Plus d'informations</H2>
                         <P>
                             Pour toute question concernant le tir fédéral en campagne, n'hésitez pas à nous contacter
-                            <a :href="contactHref" class="text-primary decoration-primary!"> par mail. </a>
+                            <a :href="contactHref" class="text-primary decoration-primary! inline-flex min-h-6 items-center"> par mail. </a>
                         </P>
                     </div>
                 </div>
