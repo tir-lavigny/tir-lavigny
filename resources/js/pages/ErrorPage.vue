@@ -43,7 +43,9 @@ const description = computed(() => {
             <H1>{{ title }}</H1>
             <P>{{ description }}</P>
             <div class="mt-6">
-                <Link href="/"> <Button class="w-full"> Retour à l'accueil </Button> </Link>
+                <Button as-child class="w-full">
+                    <Link href="/">Retour à l'accueil</Link>
+                </Button>
             </div>
         </div>
     </div>

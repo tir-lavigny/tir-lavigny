@@ -21,7 +21,7 @@ import { contactHref } from '@/lib/utils';
                     1143 Apples
                 </p>
                 <p>
-                    <a :href="contactHref" class="flex items-center"> E-mail </a>
+                    <a :href="contactHref" class="inline-flex min-h-6 items-center"> E-mail </a>
                 </p>
 
                 <h2>2. Données personnelles collectées</h2>

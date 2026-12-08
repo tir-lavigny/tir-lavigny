@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
+import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import TextLink from '@/components/TextLink.vue';
 import { H2 } from '@/components/typography/headings';
 import { List, P } from '@/components/typography/texts';
@@ -32,9 +33,10 @@ defineProps<{
                         </P>
                         <P> Le tir est gratuit, sauf la munition d'exercice, CHF 0.50 par coup. </P>
                         <P class="font-bold"> Important: La munition non tirée, doit être rendue à la fin du tir. </P>
-                        <img
+                        <ResponsiveImage
                             src="/images/tirMilitaire.webp"
                             alt="Tirs militaires"
+                            sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 100vw"
                             class="mt-4 h-96 w-full rounded-lg object-cover object-center md:col-span-2 md:row-span-2"
                         />
                     </div>

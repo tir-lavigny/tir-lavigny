@@ -46,7 +46,7 @@ class NewcomerGuideController extends Controller
             'og' => [
                 'title' => $document['title'].config('seo.separator').config('seo.title'),
                 'description' => $description,
-                'image' => asset('/images/hero.webp'),
+                'image' => asset('/images/og-front-drone.webp'),
                 'type' => 'article',
                 'published_time' => $document['published_at'],
                 'modified_time' => $document['updated_at'] ?? $document['published_at'],

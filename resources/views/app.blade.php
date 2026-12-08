@@ -38,13 +38,22 @@
         {!! $headTag !!}
     @endforeach
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+    {!! \App\Support\Seo::heroPreload() !!}
+
+    <link rel="preload" href="{{ asset('fonts/instrument-sans/instrument-sans-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/instrument-sans/instrument-sans-latin-500-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/instrument-sans/instrument-sans-latin-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     @vite(['resources/js/app.ts'])
 </head>
 
 <body class="font-sans antialiased">
+    @if (! app()->isProduction())
+        <div class="pointer-events-none fixed top-0 right-0 left-0 z-[9999] bg-yellow-500 py-0.5 text-center text-[10px] font-bold text-black print:hidden">
+            {{ config('app.env') === 'staging' ? 'STAGING' : 'DEV' }}
+        </div>
+    @endif
+
     @inertia
 </body>
 

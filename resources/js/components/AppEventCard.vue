@@ -58,8 +58,10 @@ withDefaults(
             </div>
         </CardContent>
         <CardFooter>
-            <Button variant="secondary" size="sm">
-                <Link class="flex items-center gap-2" :href="route('events.show', event.id)"> Voir l'événement <ArrowRight class="h-4 w-4" /> </Link>
+            <Button as-child variant="secondary" size="sm">
+                <Link class="flex items-center gap-2" :href="route('events.show', event.id)" :aria-label="`Voir l'événement ${event.title}`">
+                    Voir l'événement <ArrowRight class="h-4 w-4" />
+                </Link>
             </Button>
         </CardFooter>
     </Card>
@@ -68,8 +70,10 @@ withDefaults(
             <CardTitle>
                 {{ event.title }}
             </CardTitle>
-            <Button variant="secondary" size="icon">
-                <Link class="flex items-center gap-2" :href="route('events.show', event.id)"> <ArrowRight class="h-4 w-4" /> </Link>
+            <Button as-child variant="secondary" size="icon">
+                <Link class="flex items-center justify-center" :href="route('events.show', event.id)" :aria-label="`Voir l'événement ${event.title}`">
+                    <ArrowRight class="h-4 w-4" />
+                </Link>
             </Button>
         </CardHeader>
         <CardContent>

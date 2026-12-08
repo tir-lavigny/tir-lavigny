@@ -12,7 +12,7 @@ class PrivacyPolicyController extends Controller
             'og' => [
                 'title' => 'Déclaration de protection des données'.config('seo.separator').config('seo.title'),
                 'description' => 'Déclaration de protection des données de la Société de tir de Lavigny.',
-                'image' => asset('/images/hero.webp'),
+                'image' => asset('/images/og-front-drone.webp'),
                 'type' => 'website',
             ],
             'breadcrumbs' => [
