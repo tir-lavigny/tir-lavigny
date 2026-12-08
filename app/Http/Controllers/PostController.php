@@ -19,7 +19,7 @@ class PostController extends Controller
             'og' => [
                 'title' => $post->title,
                 'description' => $description,
-                'image' => asset('/images/hero.webp'),
+                'image' => asset('/images/og-front-drone.webp'),
                 'type' => 'article',
             ],
             'json_ld' => [

@@ -26,7 +26,7 @@ class HomeController extends Controller
             'og' => [
                 'title' => 'Société de tir de Lavigny',
                 'description' => 'Société de tir de Lavigny : découvrez le tir sportif à 300 m et 10 m, nos initiations, nos activités et comment rejoindre notre société.',
-                'image' => asset('/images/hero.webp'),
+                'image' => asset('/images/og-front-drone.webp'),
                 'type' => 'website',
             ],
         ]);

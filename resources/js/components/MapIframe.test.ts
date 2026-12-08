@@ -18,7 +18,7 @@ describe('MapIframe.vue', () => {
         expect(wrapper.element.style.width).toBe('100%');
     });
 
-    it('initializes Leaflet map on mount', () => {
+    it('initializes Leaflet map when the map enters the viewport', async () => {
         mount(MapIframe, {
             props: {
                 latitude: 46.5,
@@ -26,9 +26,11 @@ describe('MapIframe.vue', () => {
             },
         });
 
-        expect(L.map).toHaveBeenCalled();
-        expect(L.tileLayer).toHaveBeenCalled();
-        expect(L.marker).toHaveBeenCalledWith([46.5, 6.5], expect.any(Object));
+        await vi.waitFor(() => {
+            expect(L.map).toHaveBeenCalled();
+            expect(L.tileLayer).toHaveBeenCalled();
+            expect(L.marker).toHaveBeenCalledWith([46.5, 6.5], expect.any(Object));
+        });
     });
 
     it('updates marker and view when props change', async () => {
@@ -39,12 +41,15 @@ describe('MapIframe.vue', () => {
             },
         });
 
+        await vi.waitFor(() => expect(L.marker).toHaveBeenCalled());
         await wrapper.setProps({ latitude: 47.0, longitude: 7.0 });
 
-        expect(L.marker).toHaveBeenLastCalledWith([47.0, 7.0], expect.any(Object));
+        await vi.waitFor(() => {
+            expect(L.marker).toHaveBeenLastCalledWith([47.0, 7.0], expect.any(Object));
+        });
     });
 
-    it('opens popup if title is provided', () => {
+    it('opens popup if title is provided', async () => {
         const markerMock = {
             addTo: vi.fn().mockReturnThis(),
             bindPopup: vi.fn().mockReturnThis(),
@@ -60,7 +65,9 @@ describe('MapIframe.vue', () => {
             },
         });
 
-        expect(markerMock.bindPopup).toHaveBeenCalled();
-        expect(markerMock.openPopup).toHaveBeenCalled();
+        await vi.waitFor(() => {
+            expect(markerMock.bindPopup).toHaveBeenCalled();
+            expect(markerMock.openPopup).toHaveBeenCalled();
+        });
     });
 });

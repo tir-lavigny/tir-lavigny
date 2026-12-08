@@ -4,13 +4,7 @@ import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import {
-    NavigationMenu,
-    NavigationMenuItem,
-    NavigationMenuLink,
-    NavigationMenuList,
-    navigationMenuTriggerStyle,
-} from '@/components/ui/navigation-menu';
+import { NavigationMenu, NavigationMenuItem, NavigationMenuList, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import UserMenuContent from '@/components/UserMenuContent.vue';
@@ -29,6 +23,8 @@ const isCurrentRoute = computed(() => (url: string) => route().current() === url
 const activeItemStyles = computed(
     () => (url: string) => (isCurrentRoute.value(url) ? 'text-neutral-900 bg-neutral-100 dark:bg-neutral-800 dark:text-neutral-100' : ''),
 );
+
+const desktopActiveItemStyles = computed(() => (url: string) => (isCurrentRoute.value(url) ? 'text-neutral-900 dark:text-neutral-100' : ''));
 
 const { appearance, updateAppearance } = useAppearance();
 const handleToggleAppearance = () => updateAppearance(appearance.value === 'light' ? 'dark' : 'light');
@@ -91,7 +87,7 @@ const rightNavItems: NavItem[] = [
                 <div class="lg:hidden">
                     <Sheet>
                         <SheetTrigger :as-child="true">
-                            <Button variant="ghost" size="icon" class="mr-2 h-9 w-9">
+                            <Button variant="ghost" size="icon" class="mr-2 h-9 w-9" aria-label="Ouvrir le menu">
                                 <Menu class="h-5 w-5" />
                             </Button>
                         </SheetTrigger>
@@ -139,13 +135,11 @@ const rightNavItems: NavItem[] = [
                     <NavigationMenu class="ml-10 flex h-full items-stretch">
                         <NavigationMenuList class="flex h-full items-stretch space-x-2">
                             <NavigationMenuItem v-for="(item, index) in mainNavItems" :key="index" class="relative flex h-full items-center">
-                                <Link :href="route(item.href)" class="flex h-full items-center">
-                                    <NavigationMenuLink
-                                        :class="[navigationMenuTriggerStyle(), activeItemStyles(item.href), 'h-9 cursor-pointer px-3']"
-                                    >
-                                        <component v-if="item.icon" :is="item.icon" class="mr-2 h-4 w-4" />
-                                        {{ item.title }}
-                                    </NavigationMenuLink>
+                                <Link
+                                    :href="route(item.href)"
+                                    :class="[navigationMenuTriggerStyle(), desktopActiveItemStyles(item.href), 'h-9 px-3']"
+                                >
+                                    {{ item.title }}
                                 </Link>
                                 <div
                                     v-if="isCurrentRoute(item.href)"

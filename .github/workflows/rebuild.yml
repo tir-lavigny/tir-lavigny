@@ -15,7 +15,7 @@ jobs:
   rebuild-tags:
     permissions:
       contents: read
-    uses: tir-lavigny/ci/.github/workflows/rebuild-tags.yml@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
+    uses: tir-lavigny/ci/.github/workflows/rebuild-tags.yml@099277c19df122ae88e66327cec9c1d326a943a3 # v1.1.1
     secrets:
       APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
@@ -55,13 +55,14 @@ jobs:
       needs.build-staging.result != 'cancelled'
     permissions:
       contents: read
-    uses: tir-lavigny/ci/.github/workflows/review-issue.yml@f330b472f163401cad8994ae29fc80868113388f # v1.0.0
+    uses: tir-lavigny/ci/.github/workflows/review-issue.yml@099277c19df122ae88e66327cec9c1d326a943a3 # v1.1.1
     with:
       title: '[rev] tir-lavigny — production image ready for review'
       production_url: https://tir-lavigny.ch
       staging_url: https://staging.tir-lavigny.ch
       prod: ${{ needs.rebuild-tags.outputs.prod }}
       staging: ${{ needs.rebuild-tags.outputs.staging }}
+      state_key: app
     secrets:
       APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}

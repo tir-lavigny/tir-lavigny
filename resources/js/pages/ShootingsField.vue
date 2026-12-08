@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
 import AppHeroSection from '@/components/AppHeroSection.vue';
+import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import TextLink from '@/components/TextLink.vue';
 import { H2 } from '@/components/typography/headings';
 import { OrderedList, P } from '@/components/typography/texts';
@@ -41,9 +42,10 @@ defineProps<{
                             ensemble pour tirer, ce qui favorise la convivialité et les échanges entre tireurs. Il est donc tout à fait possible qu'un
                             tir en campagne ait lieu à Etoy, par exemple, tout en y participant sous les couleurs de la Société de tir de Lavigny.
                         </P>
-                        <img
+                        <ResponsiveImage
                             src="/images/tirCampagne.webp"
                             alt="Tir fédéral en campagne"
+                            sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 100vw"
                             class="mt-4 h-96 w-full rounded-lg object-cover object-center md:col-span-2 md:row-span-2"
                         />
                     </div>
@@ -62,9 +64,10 @@ defineProps<{
                                 </li>
                                 <li>Six coups sont tirés en 60 secondes. Affichage a lieu à la fin.</li>
                             </OrderedList>
-                            <img
+                            <ResponsiveImage
                                 src="/images/cibleB.webp"
                                 alt="Cible B"
+                                sizes="(min-width: 1024px) 400px, 100vw"
                                 class="mt-4 h-96 w-full rounded-lg object-cover object-center md:col-span-2 md:row-span-2"
                             />
                         </div>
@@ -73,7 +76,7 @@ defineProps<{
                         <H2>Plus d'informations</H2>
                         <P>
                             Pour toute question concernant le tir fédéral en campagne, n'hésitez pas à nous contacter
-                            <a :href="contactHref" class="text-primary decoration-primary!"> par mail. </a>
+                            <a :href="contactHref" class="text-primary decoration-primary! inline-flex min-h-6 items-center"> par mail. </a>
                         </P>
                     </div>
                 </div>
