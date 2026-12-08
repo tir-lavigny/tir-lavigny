@@ -1,4 +1,4 @@
-.PHONY: help install \
+.PHONY: help install api-spec \
 	docker-dev-build docker-dev-setup docker-dev-up docker-dev-down docker-dev-logs docker-dev-shell docker-dev-artisan \
 
 
@@ -18,6 +18,9 @@ install: ## Install project dependencies
 	pnpm install --frozen-lockfile
 	pnpm run build
 	@echo "Installation complete"
+
+api-spec: ## Export the OpenAPI contract to openapi.json
+	APP_URL=http://localhost:8000 php artisan scramble:export --path=openapi.json --fail-on-unknown
 
 setup-dev: ## Set up the development environment (includes installation)
 setup-dev:	install

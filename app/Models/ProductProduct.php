@@ -2,17 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class ProductProduct extends Model
+class ProductProduct extends Pivot
 {
-    public $timestamps = false;
-
-    protected $fillable = [
-        'product_id',
-        'child_product_id',
-        'quantity',
-    ];
+    protected $table = 'product_product';
 
     protected $casts = [
         'quantity' => 'integer',

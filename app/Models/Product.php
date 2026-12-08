@@ -11,11 +11,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property-read Pivot|null $pivot
+ * @property-read ProductProduct|null $pivot
  * @property string $unit_price
  * @property int $unit_price_cents
  */
@@ -59,20 +58,22 @@ class Product extends Model
     }
 
     /**
-     * @return BelongsToMany<Product, $this>
+     * @return BelongsToMany<Product, $this, ProductProduct, 'pivot'>
      */
     public function childProducts(): BelongsToMany
     {
         return $this->belongsToMany(Product::class, 'product_product', 'product_id', 'child_product_id')
+            ->using(ProductProduct::class)
             ->withPivot('quantity');
     }
 
     /**
-     * @return BelongsToMany<Product, $this>
+     * @return BelongsToMany<Product, $this, ProductProduct, 'pivot'>
      */
     public function parentProducts(): BelongsToMany
     {
         return $this->belongsToMany(Product::class, 'product_product', 'child_product_id', 'product_id')
+            ->using(ProductProduct::class)
             ->withPivot('quantity');
     }
 

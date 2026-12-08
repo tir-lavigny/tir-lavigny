@@ -25,6 +25,12 @@ make docker-dev-up      # http://localhost:8000 — Vite 5173, Mailpit 8025
 make docker-dev-artisan CMD="migrate"
 ```
 
+## API contract
+
+`openapi.json` is the exported OpenAPI contract. Regenerate it with `make api-spec` after changing the register API and commit it with the change. CI regenerates the document and fails when the committed file is stale.
+
+The register client pins a specific commit of this file and verifies its generated code in CI.
+
 ## Tests
 
 - **Frontend** (Vue components): `pnpm test` — Vitest + Vue Test Utils; tests live next to the code as `*.test.ts`
