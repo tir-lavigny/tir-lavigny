@@ -1387,7 +1387,7 @@
                         "$ref": "#/components/schemas/CategoryResource"
                     },
                     "quantity": {
-                        "type": "string"
+                        "type": "integer"
                     }
                 },
                 "required": [
