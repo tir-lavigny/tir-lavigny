@@ -12,7 +12,7 @@ Le stand de tir dispose de plusieurs espaces ayant chacun leur fonction. Voici q
 
 ### La buvette
 
-La buvette est l'espace de rencontre et de convivialité de la société. Tu y trouveras des tables et des chaises où les membres peuvent se retrouver pour discuter, partager un verre et prolonger les moments passés ensemble après une séance de tir.
+La buvette est l'espace de rencontre et de convivialité de la société. Tu y trouveras des tables et des chaises où les membres peuvent se retrouver pour discuter, partager un verre, jouer aux cartes et prolonger les moments passés ensemble après une séance de tir.
 
 Au fond de la buvette se trouve le guichet. C'est à cet endroit que tu peux t'adresser au chef de stand, qui s'occupe notamment de la vente des passes de tir et des boissons.
 
