@@ -27,6 +27,7 @@ class BuildResponsiveImages extends Command
         }
 
         $this->generate($manifest);
+        $this->prune($manifest);
         $this->writeManifest($manifest);
 
         $this->info('Responsive images generated.');
@@ -52,11 +53,14 @@ class BuildResponsiveImages extends Command
 
             [$width, $height] = $source;
             $src = $this->publicUrl($file->getPathname());
+            $sourceHash = (string) hash_file('sha256', $file->getPathname());
+            $version = substr($sourceHash, 0, 12);
+            $sourceUrl = $src.'?v='.$version;
             $variants = [];
 
             if ($width <= (int) config('images.native_max_width')) {
                 $variants[] = [
-                    'path' => $src,
+                    'path' => $sourceUrl,
                     'width' => $width,
                     'height' => $height,
                     'generated' => false,
@@ -70,7 +74,7 @@ class BuildResponsiveImages extends Command
                     continue;
                 }
 
-                $path = $this->outputPath($file->getPathname(), $targetWidth);
+                $path = $this->outputPath($file->getPathname(), $targetWidth, $version);
 
                 $variants[] = [
                     'path' => $this->publicUrl($path),
@@ -85,7 +89,8 @@ class BuildResponsiveImages extends Command
             $images[$src] = [
                 'width' => $width,
                 'height' => $height,
-                'source_hash' => (string) hash_file('sha256', $file->getPathname()),
+                'source_hash' => $sourceHash,
+                'source_url' => $sourceUrl,
                 'variants' => $variants,
             ];
         }
@@ -93,7 +98,7 @@ class BuildResponsiveImages extends Command
         ksort($images);
 
         return [
-            'version' => 1,
+            'version' => 2,
             'images' => $images,
         ];
     }
@@ -165,7 +170,7 @@ class BuildResponsiveImages extends Command
         return '/'.str_replace('\\', '/', str_replace($public, '', $path));
     }
 
-    private function outputPath(string $source, int $width): string
+    private function outputPath(string $source, int $width, string $version): string
     {
         $output = rtrim((string) config('images.output'), DIRECTORY_SEPARATOR);
         $sourceRoot = rtrim((string) config('images.source_root'), DIRECTORY_SEPARATOR);
@@ -173,7 +178,7 @@ class BuildResponsiveImages extends Command
         $directory = dirname($sourceRelative);
         $filename = pathinfo($sourceRelative, PATHINFO_FILENAME);
 
-        return $output.DIRECTORY_SEPARATOR.($directory === '.' ? '' : $directory.DIRECTORY_SEPARATOR).$filename.'-'.$width.'.webp';
+        return $output.DIRECTORY_SEPARATOR.($directory === '.' ? '' : $directory.DIRECTORY_SEPARATOR).$filename.'-'.$width.'-'.$version.'.webp';
     }
 
     /**
@@ -193,6 +198,51 @@ class BuildResponsiveImages extends Command
                 $this->resize($source, $path, $variant['width']);
             }
         }
+    }
+
+    /**
+     * @param  array<string, mixed>  $manifest
+     */
+    private function prune(array $manifest): void
+    {
+        $expected = [];
+
+        foreach ($manifest['images'] as $entry) {
+            foreach ($entry['variants'] as $variant) {
+                if (($variant['generated'] ?? true) === true) {
+                    $expected[] = public_path(ltrim($variant['path'], '/'));
+                }
+            }
+        }
+
+        foreach ($this->generatedFiles() as $file) {
+            if (! in_array($file, $expected, true)) {
+                unlink($file);
+            }
+        }
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function generatedFiles(): array
+    {
+        $output = (string) config('images.output');
+
+        if (! is_dir($output)) {
+            return [];
+        }
+
+        $files = [];
+        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($output));
+
+        foreach ($iterator as $file) {
+            if ($file instanceof SplFileInfo && $file->isFile() && strtolower($file->getExtension()) === 'webp') {
+                $files[] = $file->getPathname();
+            }
+        }
+
+        return $files;
     }
 
     private function resize(string $source, string $destination, int $width): void
@@ -247,9 +297,27 @@ class BuildResponsiveImages extends Command
 
         foreach ($expected['images'] as $entry) {
             foreach ($entry['variants'] as $variant) {
-                if (! is_file(public_path(ltrim($variant['path'], '/')))) {
+                $path = parse_url($variant['path'], PHP_URL_PATH) ?: $variant['path'];
+
+                if (! is_file(public_path(ltrim($path, '/')))) {
                     $problems[] = "Missing variant: {$variant['path']}";
                 }
+            }
+        }
+
+        $expectedFiles = [];
+
+        foreach ($expected['images'] as $entry) {
+            foreach ($entry['variants'] as $variant) {
+                if (($variant['generated'] ?? true) === true) {
+                    $expectedFiles[] = public_path(ltrim($variant['path'], '/'));
+                }
+            }
+        }
+
+        foreach ($this->generatedFiles() as $file) {
+            if (! in_array($file, $expectedFiles, true)) {
+                $problems[] = 'Stale generated image: '.$this->publicUrl($file);
             }
         }
 

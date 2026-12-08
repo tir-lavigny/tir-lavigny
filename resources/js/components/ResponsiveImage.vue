@@ -11,6 +11,7 @@ interface ResponsiveImageVariant {
 interface ResponsiveImageEntry {
     width: number;
     height: number;
+    source_url: string;
     variants: ResponsiveImageVariant[];
 }
 
@@ -39,6 +40,7 @@ defineOptions({
 
 const images = (manifest as { images: Record<string, ResponsiveImageEntry> }).images;
 const entry = computed(() => images[props.src]);
+const source = computed(() => entry.value?.source_url ?? props.src);
 const srcset = computed(() => entry.value?.variants.map((variant) => `${variant.path} ${variant.width}w`).join(', '));
 const width = computed(() => props.width ?? entry.value?.width);
 const height = computed(() => props.height ?? entry.value?.height);
@@ -46,7 +48,7 @@ const height = computed(() => props.height ?? entry.value?.height);
 
 <template>
     <img
-        :src="src"
+        :src="source"
         :srcset="srcset || undefined"
         :sizes="srcset ? sizes : undefined"
         :alt="alt"

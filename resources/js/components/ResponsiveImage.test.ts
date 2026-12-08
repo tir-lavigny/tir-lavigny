@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import ResponsiveImage from './ResponsiveImage.vue';
 
 describe('ResponsiveImage.vue', () => {
-    it('builds a srcset from the generated manifest', () => {
+    it('builds a srcset from the versioned generated manifest', () => {
         const wrapper = mount(ResponsiveImage, {
             props: {
                 src: '/images/hero.webp',
@@ -12,9 +12,9 @@ describe('ResponsiveImage.vue', () => {
             },
         });
 
-        expect(wrapper.attributes('src')).toBe('/images/hero.webp');
-        expect(wrapper.attributes('srcset')).toContain('/images/responsive/hero-480.webp 480w');
-        expect(wrapper.attributes('srcset')).toContain('/images/responsive/hero-1920.webp 1920w');
+        expect(wrapper.attributes('src')).toMatch(/^\/images\/hero\.webp\?v=[a-f0-9]{12}$/);
+        expect(wrapper.attributes('srcset')).toMatch(/\/images\/responsive\/hero-480-[a-f0-9]{12}\.webp 480w/);
+        expect(wrapper.attributes('srcset')).toMatch(/\/images\/responsive\/hero-1920-[a-f0-9]{12}\.webp 1920w/);
         expect(wrapper.attributes('sizes')).toBe('100vw');
         expect(wrapper.attributes('width')).toBe('3840');
         expect(wrapper.attributes('height')).toBe('1321');
@@ -22,7 +22,7 @@ describe('ResponsiveImage.vue', () => {
         expect(wrapper.attributes('fetchpriority')).toBe('auto');
     });
 
-    it('includes the original source width as a candidate', () => {
+    it('includes the versioned original source width as a candidate', () => {
         const wrapper = mount(ResponsiveImage, {
             props: {
                 src: '/images/tirMilitaire.webp',
@@ -30,7 +30,8 @@ describe('ResponsiveImage.vue', () => {
             },
         });
 
-        expect(wrapper.attributes('srcset')).toContain('/images/tirMilitaire.webp 1200w');
+        expect(wrapper.attributes('src')).toMatch(/^\/images\/tirMilitaire\.webp\?v=[a-f0-9]{12}$/);
+        expect(wrapper.attributes('srcset')).toMatch(/\/images\/tirMilitaire\.webp\?v=[a-f0-9]{12} 1200w/);
         expect(wrapper.attributes('width')).toBe('1200');
         expect(wrapper.attributes('height')).toBe('750');
     });

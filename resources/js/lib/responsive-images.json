@@ -1,19 +1,20 @@
 {
-    "version": 1,
+    "version": 2,
     "images": {
         "/images/cibleB.webp": {
             "width": 560,
             "height": 560,
             "source_hash": "970b1d825735fc3c53078d2a35f43d8ac19531b71bd7c248e587befa6f74c0c4",
+            "source_url": "/images/cibleB.webp?v=970b1d825735",
             "variants": [
                 {
-                    "path": "/images/responsive/cibleB-480.webp",
+                    "path": "/images/responsive/cibleB-480-970b1d825735.webp",
                     "width": 480,
                     "height": 480,
                     "generated": true
                 },
                 {
-                    "path": "/images/cibleB.webp",
+                    "path": "/images/cibleB.webp?v=970b1d825735",
                     "width": 560,
                     "height": 560,
                     "generated": false
@@ -24,15 +25,16 @@
             "width": 830,
             "height": 1248,
             "source_hash": "27b18c34fba0dfe5808a04384e0d47fd17137a6acfe0f7570bd62e85e02ff96a",
+            "source_url": "/images/guide/position-securite.webp?v=27b18c34fba0",
             "variants": [
                 {
-                    "path": "/images/responsive/guide/position-securite-480.webp",
+                    "path": "/images/responsive/guide/position-securite-480-27b18c34fba0.webp",
                     "width": 480,
                     "height": 722,
                     "generated": true
                 },
                 {
-                    "path": "/images/guide/position-securite.webp",
+                    "path": "/images/guide/position-securite.webp?v=27b18c34fba0",
                     "width": 830,
                     "height": 1248,
                     "generated": false
@@ -43,27 +45,28 @@
             "width": 1920,
             "height": 1280,
             "source_hash": "3eeac5de57994dd3f064606cd660f3fdaa61260efdba819d6f25522519ceb0c2",
+            "source_url": "/images/guide/stand-entree.webp?v=3eeac5de5799",
             "variants": [
                 {
-                    "path": "/images/responsive/guide/stand-entree-480.webp",
+                    "path": "/images/responsive/guide/stand-entree-480-3eeac5de5799.webp",
                     "width": 480,
                     "height": 320,
                     "generated": true
                 },
                 {
-                    "path": "/images/responsive/guide/stand-entree-960.webp",
+                    "path": "/images/responsive/guide/stand-entree-960-3eeac5de5799.webp",
                     "width": 960,
                     "height": 640,
                     "generated": true
                 },
                 {
-                    "path": "/images/responsive/guide/stand-entree-1280.webp",
+                    "path": "/images/responsive/guide/stand-entree-1280-3eeac5de5799.webp",
                     "width": 1280,
                     "height": 853,
                     "generated": true
                 },
                 {
-                    "path": "/images/guide/stand-entree.webp",
+                    "path": "/images/guide/stand-entree.webp?v=3eeac5de5799",
                     "width": 1920,
                     "height": 1280,
                     "generated": false
@@ -74,33 +77,34 @@
             "width": 3840,
             "height": 1321,
             "source_hash": "4d5197131ed685d2599b24689e904d9f18efa9229e1f642e9ff38f943333da0a",
+            "source_url": "/images/hero.webp?v=4d5197131ed6",
             "variants": [
                 {
-                    "path": "/images/responsive/hero-480.webp",
+                    "path": "/images/responsive/hero-480-4d5197131ed6.webp",
                     "width": 480,
                     "height": 165,
                     "generated": true
                 },
                 {
-                    "path": "/images/responsive/hero-960.webp",
+                    "path": "/images/responsive/hero-960-4d5197131ed6.webp",
                     "width": 960,
                     "height": 330,
                     "generated": true
                 },
                 {
-                    "path": "/images/responsive/hero-1280.webp",
+                    "path": "/images/responsive/hero-1280-4d5197131ed6.webp",
                     "width": 1280,
                     "height": 440,
                     "generated": true
                 },
                 {
-                    "path": "/images/responsive/hero-1920.webp",
+                    "path": "/images/responsive/hero-1920-4d5197131ed6.webp",
                     "width": 1920,
                     "height": 661,
                     "generated": true
                 },
                 {
-                    "path": "/images/responsive/hero-2560.webp",
+                    "path": "/images/responsive/hero-2560-4d5197131ed6.webp",
                     "width": 2560,
                     "height": 881,
                     "generated": true
@@ -111,9 +115,10 @@
             "width": 256,
             "height": 324,
             "source_hash": "5d75c9f55483e4f2277ec0b13861fe65cd04f6e7523dd2e21a28c11ac75319eb",
+            "source_url": "/images/logo.webp?v=5d75c9f55483",
             "variants": [
                 {
-                    "path": "/images/logo.webp",
+                    "path": "/images/logo.webp?v=5d75c9f55483",
                     "width": 256,
                     "height": 324,
                     "generated": false
@@ -124,21 +129,22 @@
             "width": 1200,
             "height": 750,
             "source_hash": "75e46e8fbf48641c7c8866b802cf609940e08ffcb9fc3c93e8cb136ed6018a84",
+            "source_url": "/images/tirCampagne.webp?v=75e46e8fbf48",
             "variants": [
                 {
-                    "path": "/images/responsive/tirCampagne-480.webp",
+                    "path": "/images/responsive/tirCampagne-480-75e46e8fbf48.webp",
                     "width": 480,
                     "height": 300,
                     "generated": true
                 },
                 {
-                    "path": "/images/responsive/tirCampagne-960.webp",
+                    "path": "/images/responsive/tirCampagne-960-75e46e8fbf48.webp",
                     "width": 960,
                     "height": 600,
                     "generated": true
                 },
                 {
-                    "path": "/images/tirCampagne.webp",
+                    "path": "/images/tirCampagne.webp?v=75e46e8fbf48",
                     "width": 1200,
                     "height": 750,
                     "generated": false
@@ -149,21 +155,22 @@
             "width": 1200,
             "height": 750,
             "source_hash": "e3bb5444a58954de7f1246211162238c0d0b0cee375e46b1959e3447b335a8a5",
+            "source_url": "/images/tirMilitaire.webp?v=e3bb5444a589",
             "variants": [
                 {
-                    "path": "/images/responsive/tirMilitaire-480.webp",
+                    "path": "/images/responsive/tirMilitaire-480-e3bb5444a589.webp",
                     "width": 480,
                     "height": 300,
                     "generated": true
                 },
                 {
-                    "path": "/images/responsive/tirMilitaire-960.webp",
+                    "path": "/images/responsive/tirMilitaire-960-e3bb5444a589.webp",
                     "width": 960,
                     "height": 600,
                     "generated": true
                 },
                 {
-                    "path": "/images/tirMilitaire.webp",
+                    "path": "/images/tirMilitaire.webp?v=e3bb5444a589",
                     "width": 1200,
                     "height": 750,
                     "generated": false

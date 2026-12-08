@@ -21,7 +21,7 @@ class SeoTest extends TestCase
             ->assertSee('name="robots" content="noindex,nofollow"', false)
             ->assertSee('rel="canonical" href="'.url('/').'"', false)
             ->assertSee('rel="preload" as="image"', false)
-            ->assertSee('images/responsive/hero-1280.webp', false)
+            ->assertSee('images/responsive/hero-1280-', false)
             ->assertSee('imagesrcset=', false)
             ->assertSee('fetchpriority="high"', false)
             ->assertSee('property="og:locale" content="fr_CH"', false)
