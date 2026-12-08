@@ -47,6 +47,12 @@
 </head>
 
 <body class="font-sans antialiased">
+    @if (! app()->isProduction())
+        <div class="pointer-events-none fixed top-0 right-0 left-0 z-[9999] bg-yellow-500 py-0.5 text-center text-[10px] font-bold text-black print:hidden">
+            {{ config('app.env') === 'staging' ? 'STAGING' : 'DEV' }}
+        </div>
+    @endif
+
     @inertia
 </body>
 
