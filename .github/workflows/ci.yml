@@ -53,6 +53,7 @@ jobs:
           --health-retries=20
     env:
       APP_URL: http://localhost:8000
+      MEMBER_DATA_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       DB_CONNECTION: mariadb
       DB_HOST: 127.0.0.1
       DB_PORT: 3306
