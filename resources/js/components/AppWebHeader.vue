@@ -33,43 +33,46 @@ const activeItemStyles = computed(
 const { appearance, updateAppearance } = useAppearance();
 const handleToggleAppearance = () => updateAppearance(appearance.value === 'light' ? 'dark' : 'light');
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Accueil',
-        href: 'home',
-        icon: House,
-    },
-    {
-        title: 'Événements',
-        href: 'events',
-        icon: Calendar,
-    },
-    {
-        title: 'Tirs militaires',
-        href: 'shootings',
-        icon: Target,
-    },
-    {
-        title: 'Tir fédéral en campagne',
-        href: 'shootings.field',
-        icon: Target,
-    },
-    {
-        title: 'Initiation au tir',
-        href: 'shooting-initiation',
-        icon: Crosshair,
-    },
-    {
-        title: 'Guide',
-        href: 'guide.show',
-        icon: BookOpen,
-    },
-    {
-        title: 'Devenir membre',
-        href: 'become-member',
-        icon: UserPlus,
-    },
-];
+const mainNavItems = computed<NavItem[]>(() =>
+    [
+        {
+            title: 'Accueil',
+            href: 'home',
+            icon: House,
+        },
+        {
+            title: 'Événements',
+            href: 'events',
+            icon: Calendar,
+        },
+        {
+            title: 'Tirs militaires',
+            href: 'shootings',
+            icon: Target,
+        },
+        {
+            title: 'Tir fédéral en campagne',
+            href: 'shootings.field',
+            icon: Target,
+        },
+        {
+            title: 'Initiation au tir',
+            href: 'shooting-initiation',
+            icon: Crosshair,
+        },
+        {
+            title: 'Guide',
+            href: 'guide.show',
+            icon: BookOpen,
+            feature: 'guide',
+        },
+        {
+            title: 'Devenir membre',
+            href: 'become-member',
+            icon: UserPlus,
+        },
+    ].filter((item) => !item.feature || page.props.features[item.feature]),
+);
 
 const rightNavItems: NavItem[] = [
     {

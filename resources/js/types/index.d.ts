@@ -26,6 +26,7 @@ export interface NavItem {
     href: string;
     icon?: LucideIcon;
     isActive?: boolean;
+    feature?: string;
 }
 
 export interface SharedData extends PageProps {
@@ -35,6 +36,7 @@ export interface SharedData extends PageProps {
     auth: Auth;
     ziggy: Config & { location: string };
     sidebarOpen: boolean;
+    features: Record<string, boolean>;
     breadcrumbs?: BreadcrumbItem[];
 }
 

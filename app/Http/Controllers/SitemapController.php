@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Support\Feature;
 use App\Support\NewcomerGuide;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 
 class SitemapController extends Controller
 {
-    public function __invoke(NewcomerGuide $guide): Response
+    public function __invoke(NewcomerGuide $guide, Feature $features): Response
     {
         $eventsUpdatedAt = Event::max('updated_at');
 
@@ -20,12 +21,15 @@ class SitemapController extends Controller
             $this->url(route('shootings.field'), $eventsUpdatedAt),
             $this->url(route('shooting-initiation')),
             $this->url(route('become-member')),
-            $this->url(route('guide.show')),
         ];
 
-        foreach ($guide->all() as $document) {
-            if ($document['slug'] !== '') {
-                $urls[] = $this->url($guide->url($document['slug']));
+        if ($features->enabled('guide')) {
+            $urls[] = $this->url(route('guide.show'));
+
+            foreach ($guide->all() as $document) {
+                if ($document['slug'] !== '') {
+                    $urls[] = $this->url($guide->url($document['slug']));
+                }
             }
         }
 
