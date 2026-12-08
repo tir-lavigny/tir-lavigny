@@ -54,6 +54,15 @@ class BuildResponsiveImages extends Command
             $src = $this->publicUrl($file->getPathname());
             $variants = [];
 
+            if ($width <= (int) config('images.native_max_width')) {
+                $variants[] = [
+                    'path' => $src,
+                    'width' => $width,
+                    'height' => $height,
+                    'generated' => false,
+                ];
+            }
+
             foreach ((array) config('images.widths') as $targetWidth) {
                 $targetWidth = (int) $targetWidth;
 
@@ -67,8 +76,11 @@ class BuildResponsiveImages extends Command
                     'path' => $this->publicUrl($path),
                     'width' => $targetWidth,
                     'height' => max(1, (int) round($height * ($targetWidth / $width))),
+                    'generated' => true,
                 ];
             }
+
+            usort($variants, fn (array $a, array $b): int => $a['width'] <=> $b['width']);
 
             $images[$src] = [
                 'width' => $width,
@@ -173,6 +185,10 @@ class BuildResponsiveImages extends Command
             $source = public_path(ltrim($src, '/'));
 
             foreach ($entry['variants'] as $variant) {
+                if (($variant['generated'] ?? true) === false) {
+                    continue;
+                }
+
                 $path = public_path(ltrim($variant['path'], '/'));
                 $this->resize($source, $path, $variant['width']);
             }

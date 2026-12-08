@@ -36,7 +36,7 @@ defineProps<{
                         <ResponsiveImage
                             src="/images/tirMilitaire.webp"
                             alt="Tirs militaires"
-                            sizes="(min-width: 768px) 66vw, 100vw"
+                            sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 100vw"
                             class="mt-4 h-96 w-full rounded-lg object-cover object-center md:col-span-2 md:row-span-2"
                         />
                     </div>

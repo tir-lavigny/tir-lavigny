@@ -22,6 +22,19 @@ describe('ResponsiveImage.vue', () => {
         expect(wrapper.attributes('fetchpriority')).toBe('auto');
     });
 
+    it('includes the original source width as a candidate', () => {
+        const wrapper = mount(ResponsiveImage, {
+            props: {
+                src: '/images/tirMilitaire.webp',
+                alt: 'Tirs militaires',
+            },
+        });
+
+        expect(wrapper.attributes('srcset')).toContain('/images/tirMilitaire.webp 1200w');
+        expect(wrapper.attributes('width')).toBe('1200');
+        expect(wrapper.attributes('height')).toBe('750');
+    });
+
     it('falls back to a plain image when the source is not in the manifest', () => {
         const wrapper = mount(ResponsiveImage, {
             props: {

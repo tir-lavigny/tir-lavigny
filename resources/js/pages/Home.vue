@@ -170,7 +170,7 @@ const shootingLinks = [
                     <ResponsiveImage
                         src="/images/guide/stand-entree.webp"
                         alt="Entrée du stand de tir de Lavigny avec son auvent en bois"
-                        sizes="(min-width: 768px) 50vw, 100vw"
+                        sizes="(min-width: 1280px) 614px, (min-width: 768px) 50vw, 100vw"
                         class="h-full w-full object-cover"
                     />
                     <figcaption class="text-muted-foreground bg-background/85 absolute inset-x-0 bottom-0 px-3 py-2 text-xs">

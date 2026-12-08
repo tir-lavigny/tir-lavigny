@@ -45,7 +45,7 @@ defineProps<{
                         <ResponsiveImage
                             src="/images/tirCampagne.webp"
                             alt="Tir fédéral en campagne"
-                            sizes="(min-width: 768px) 66vw, 100vw"
+                            sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 100vw"
                             class="mt-4 h-96 w-full rounded-lg object-cover object-center md:col-span-2 md:row-span-2"
                         />
                     </div>
@@ -67,7 +67,7 @@ defineProps<{
                             <ResponsiveImage
                                 src="/images/cibleB.webp"
                                 alt="Cible B"
-                                sizes="(min-width: 1024px) 33vw, 100vw"
+                                sizes="(min-width: 1024px) 400px, 100vw"
                                 class="mt-4 h-96 w-full rounded-lg object-cover object-center md:col-span-2 md:row-span-2"
                             />
                         </div>

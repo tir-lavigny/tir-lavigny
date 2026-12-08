@@ -9,7 +9,14 @@
                 {
                     "path": "/images/responsive/cibleB-480.webp",
                     "width": 480,
-                    "height": 480
+                    "height": 480,
+                    "generated": true
+                },
+                {
+                    "path": "/images/cibleB.webp",
+                    "width": 560,
+                    "height": 560,
+                    "generated": false
                 }
             ]
         },
@@ -21,7 +28,14 @@
                 {
                     "path": "/images/responsive/guide/position-securite-480.webp",
                     "width": 480,
-                    "height": 722
+                    "height": 722,
+                    "generated": true
+                },
+                {
+                    "path": "/images/guide/position-securite.webp",
+                    "width": 830,
+                    "height": 1248,
+                    "generated": false
                 }
             ]
         },
@@ -33,17 +47,26 @@
                 {
                     "path": "/images/responsive/guide/stand-entree-480.webp",
                     "width": 480,
-                    "height": 320
+                    "height": 320,
+                    "generated": true
                 },
                 {
                     "path": "/images/responsive/guide/stand-entree-960.webp",
                     "width": 960,
-                    "height": 640
+                    "height": 640,
+                    "generated": true
                 },
                 {
                     "path": "/images/responsive/guide/stand-entree-1280.webp",
                     "width": 1280,
-                    "height": 853
+                    "height": 853,
+                    "generated": true
+                },
+                {
+                    "path": "/images/guide/stand-entree.webp",
+                    "width": 1920,
+                    "height": 1280,
+                    "generated": false
                 }
             ]
         },
@@ -55,22 +78,32 @@
                 {
                     "path": "/images/responsive/hero-480.webp",
                     "width": 480,
-                    "height": 165
+                    "height": 165,
+                    "generated": true
                 },
                 {
                     "path": "/images/responsive/hero-960.webp",
                     "width": 960,
-                    "height": 330
+                    "height": 330,
+                    "generated": true
                 },
                 {
                     "path": "/images/responsive/hero-1280.webp",
                     "width": 1280,
-                    "height": 440
+                    "height": 440,
+                    "generated": true
                 },
                 {
                     "path": "/images/responsive/hero-1920.webp",
                     "width": 1920,
-                    "height": 661
+                    "height": 661,
+                    "generated": true
+                },
+                {
+                    "path": "/images/responsive/hero-2560.webp",
+                    "width": 2560,
+                    "height": 881,
+                    "generated": true
                 }
             ]
         },
@@ -78,7 +111,14 @@
             "width": 256,
             "height": 324,
             "source_hash": "5d75c9f55483e4f2277ec0b13861fe65cd04f6e7523dd2e21a28c11ac75319eb",
-            "variants": []
+            "variants": [
+                {
+                    "path": "/images/logo.webp",
+                    "width": 256,
+                    "height": 324,
+                    "generated": false
+                }
+            ]
         },
         "/images/tirCampagne.webp": {
             "width": 1200,
@@ -88,12 +128,20 @@
                 {
                     "path": "/images/responsive/tirCampagne-480.webp",
                     "width": 480,
-                    "height": 300
+                    "height": 300,
+                    "generated": true
                 },
                 {
                     "path": "/images/responsive/tirCampagne-960.webp",
                     "width": 960,
-                    "height": 600
+                    "height": 600,
+                    "generated": true
+                },
+                {
+                    "path": "/images/tirCampagne.webp",
+                    "width": 1200,
+                    "height": 750,
+                    "generated": false
                 }
             ]
         },
@@ -105,12 +153,20 @@
                 {
                     "path": "/images/responsive/tirMilitaire-480.webp",
                     "width": 480,
-                    "height": 300
+                    "height": 300,
+                    "generated": true
                 },
                 {
                     "path": "/images/responsive/tirMilitaire-960.webp",
                     "width": 960,
-                    "height": 600
+                    "height": 600,
+                    "generated": true
+                },
+                {
+                    "path": "/images/tirMilitaire.webp",
+                    "width": 1200,
+                    "height": 750,
+                    "generated": false
                 }
             ]
         }
