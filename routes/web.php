@@ -15,6 +15,7 @@ use App\Http\Controllers\BackOffice\Stock\StockLossController;
 use App\Http\Controllers\BackOffice\Stock\StockTransferController;
 use App\Http\Controllers\BackOffice\UserController as BackOfficeUserController;
 use App\Http\Controllers\BecomeMemberController;
+use App\Http\Controllers\CommitteeController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
@@ -37,6 +38,8 @@ Route::get('/shooting-initiation', ShootingInitiationController::class)->name('s
 Route::get('/privacy-policy', PrivacyPolicyController::class)->name('privacy-policy');
 
 Route::get('/honorary-members', HonoraryMembersController::class)->name('honorary-members');
+
+Route::get('/committee', CommitteeController::class)->name('committee');
 
 Route::get('/events', [EventController::class, 'index'])->name('events');
 Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');

@@ -14,6 +14,29 @@ test.describe('Navigation', () => {
         await expect(page.getByRole('link', { name: 'Devenir membre', exact: true })).toBeVisible();
     });
 
+    test('each dropdown opens centred under its own trigger', async ({ page }) => {
+        const nav = page.locator('nav').first();
+        for (const name of ['Tir', 'Le club']) {
+            const trigger = nav.getByRole('button', { name, exact: true });
+            await trigger.click();
+            const viewport = page.locator('[data-slot="navigation-menu-viewport"]');
+            await expect(viewport).toBeVisible();
+            await expect
+                .poll(async () => {
+                    const triggerBox = await trigger.boundingBox();
+                    const viewportBox = await viewport.boundingBox();
+                    if (!triggerBox || !viewportBox) {
+                        return Number.POSITIVE_INFINITY;
+                    }
+                    const triggerCenter = triggerBox.x + triggerBox.width / 2;
+                    const viewportCenter = viewportBox.x + viewportBox.width / 2;
+                    return Math.abs(triggerCenter - viewportCenter);
+                })
+                .toBeLessThan(24);
+            await page.keyboard.press('Escape');
+        }
+    });
+
     test('shooting group opens a dropdown with its pages', async ({ page }) => {
         const nav = page.locator('nav').first();
         await nav.getByRole('button', { name: 'Tir', exact: true }).click();
@@ -47,8 +70,12 @@ test.describe('Navigation', () => {
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
 
-    test('menu link to honorary members page works', async ({ page }) => {
-        await page.locator('nav').first().getByRole('link', { name: "Membres d'honneur", exact: true }).click();
+    test('club dropdown opens the committee and honorary members pages', async ({ page }) => {
+        const nav = page.locator('nav').first();
+        await nav.getByRole('button', { name: 'Le club', exact: true }).click();
+        await expect(nav.getByRole('link', { name: 'Comité', exact: true })).toBeVisible();
+
+        await nav.getByRole('link', { name: "Membres d'honneur", exact: true }).click();
         await page.waitForLoadState('networkidle');
         await expect(page).toHaveURL(/\/honorary-members/);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText("Membres d'honneur");

@@ -41,6 +41,11 @@ export const webNavItems: WebNavItem[] = [
         icon: Users,
         children: [
             {
+                title: 'Comité',
+                href: 'committee',
+                icon: Users,
+            },
+            {
                 title: "Membres d'honneur",
                 href: 'honorary-members',
                 icon: Users,

@@ -155,6 +155,24 @@ class SeoTest extends TestCase
             ->assertSee('name="robots" content="noindex,nofollow"', false);
     }
 
+    public function test_honorary_members_and_committee_pages_are_noindex_in_production_but_listed_in_sitemap(): void
+    {
+        app()->detectEnvironment(fn () => 'production');
+
+        $this->get('/honorary-members')
+            ->assertOk()
+            ->assertSee('name="robots" content="noindex,nofollow"', false);
+
+        $this->get('/committee')
+            ->assertOk()
+            ->assertSee('name="robots" content="noindex,nofollow"', false);
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee(route('honorary-members'), false)
+            ->assertSee(route('committee'), false);
+    }
+
     public function test_posts_are_noindex_in_production(): void
     {
         app()->detectEnvironment(fn () => 'production');
