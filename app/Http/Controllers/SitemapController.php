@@ -21,6 +21,8 @@ class SitemapController extends Controller
             $this->url(route('shootings.field'), $eventsUpdatedAt),
             $this->url(route('shooting-initiation')),
             $this->url(route('become-member')),
+            $this->url(route('honorary-members')),
+            $this->url(route('committee')),
         ];
 
         if ($features->enabled('guide')) {

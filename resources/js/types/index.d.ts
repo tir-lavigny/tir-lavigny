@@ -29,6 +29,18 @@ export interface NavItem {
     feature?: string;
 }
 
+export interface WebNavItem {
+    title: string;
+    href?: string;
+    icon?: LucideIcon;
+    feature?: string;
+    /** Route name patterns that mark this item active, e.g. `['events', 'events.*']`. Defaults to `[href]`. */
+    match?: string[];
+    /** Rendered as a call to action on the right of the desktop bar. */
+    cta?: boolean;
+    children?: WebNavItem[];
+}
+
 export interface SharedData extends PageProps {
     name: string;
     quote: { message: string; author: string };
