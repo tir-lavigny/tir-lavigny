@@ -1,6 +1,6 @@
 import type { SharedData, WebNavItem } from '@/types';
 import { usePage } from '@inertiajs/vue3';
-import { BookOpen, Calendar, Crosshair, House, Target, UserPlus } from '@lucide/vue';
+import { BookOpen, Calendar, Crosshair, House, Target, UserPlus, Users } from '@lucide/vue';
 import { computed } from 'vue';
 
 export const webNavItems: WebNavItem[] = [
@@ -35,6 +35,17 @@ export const webNavItems: WebNavItem[] = [
         href: 'events',
         icon: Calendar,
         match: ['events', 'events.*'],
+    },
+    {
+        title: 'Le club',
+        icon: Users,
+        children: [
+            {
+                title: "Membres d'honneur",
+                href: 'honorary-members',
+                icon: Users,
+            },
+        ],
     },
     {
         title: 'Guide',

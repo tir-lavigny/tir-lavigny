@@ -47,6 +47,13 @@ test.describe('Navigation', () => {
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     });
 
+    test('menu link to honorary members page works', async ({ page }) => {
+        await page.locator('nav').first().getByRole('link', { name: "Membres d'honneur", exact: true }).click();
+        await page.waitForLoadState('networkidle');
+        await expect(page).toHaveURL(/\/honorary-members/);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText("Membres d'honneur");
+    });
+
     test('logo links back to home', async ({ page }) => {
         await page.goto('/events');
         await page.waitForLoadState('networkidle');
