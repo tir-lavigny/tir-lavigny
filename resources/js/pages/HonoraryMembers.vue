@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import AppBreadcrumbs from '@/components/AppBreadcrumbs.vue';
-import { H1 } from '@/components/typography/headings';
+import AppHeroSection from '@/components/AppHeroSection.vue';
+import { H2 } from '@/components/typography/headings';
+import { Large, P } from '@/components/typography/texts';
 import WebLayout from '@/layouts/WebLayout.vue';
 
 interface HonoraryMember {
@@ -18,39 +20,43 @@ const honoraryMembers: HonoraryMember[] = [
 
 <template>
     <WebLayout>
-        <AppBreadcrumbs class="mt-16" />
+        <AppHeroSection title="Membres d'honneur" image="/images/hero.webp">
+            <template #description>
+                <Large>Les personnes distinguées par la société&nbsp;!</Large>
+            </template>
+        </AppHeroSection>
+        <AppBreadcrumbs class="mt-96 pt-6" />
         <section class="flex flex-col gap-8 pb-12">
-            <H1>Membres d'honneur</H1>
-            <div class="prose dark:prose-invert xl:prose-xl max-w-full">
-                <p>La Société de tir de Lavigny honore les personnes qui se sont particulièrement engagées au service de la société.</p>
-                <div class="md:grid md:grid-cols-2 md:gap-16">
-                    <section>
-                        <h2>Président d'honneur</h2>
-                        <dl class="not-prose divide-sidebar-border/80 border-sidebar-border/80 divide-y border-y">
-                            <div
-                                v-for="president in honoraryPresident"
-                                :key="president.name + president.year"
-                                class="flex items-baseline justify-between gap-4 py-3"
-                            >
-                                <dt class="font-semibold">{{ president.name }}</dt>
-                                <dd class="text-muted-foreground m-0 text-sm whitespace-nowrap">Nommé en {{ president.year }}</dd>
-                            </div>
-                        </dl>
-                    </section>
-                    <section>
-                        <h2>Membres d'honneur</h2>
-                        <dl class="not-prose divide-sidebar-border/80 border-sidebar-border/80 divide-y border-y">
-                            <div
-                                v-for="member in honoraryMembers"
-                                :key="member.name + member.year"
-                                class="flex items-baseline justify-between gap-4 py-3"
-                            >
-                                <dt class="font-semibold">{{ member.name }}</dt>
-                                <dd class="text-muted-foreground m-0 text-sm whitespace-nowrap">Nommé en {{ member.year }}</dd>
-                            </div>
-                        </dl>
-                    </section>
-                </div>
+            <P>La Société de tir de Lavigny honore les personnes qui se sont particulièrement engagées au service de la société.</P>
+
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
+                <section class="flex flex-col gap-4">
+                    <H2>Président d'honneur</H2>
+                    <dl class="flex flex-col divide-y">
+                        <div
+                            v-for="president in honoraryPresident"
+                            :key="president.name + president.year"
+                            class="flex items-baseline justify-between gap-4 py-4"
+                        >
+                            <dt class="font-semibold">{{ president.name }}</dt>
+                            <dd class="text-muted-foreground m-0 text-sm whitespace-nowrap">Nommé en {{ president.year }}</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="flex flex-col gap-4">
+                    <H2>Membres d'honneur</H2>
+                    <dl class="flex flex-col divide-y">
+                        <div
+                            v-for="member in honoraryMembers"
+                            :key="member.name + member.year"
+                            class="flex items-baseline justify-between gap-4 py-4"
+                        >
+                            <dt class="font-semibold">{{ member.name }}</dt>
+                            <dd class="text-muted-foreground m-0 text-sm whitespace-nowrap">Nommé en {{ member.year }}</dd>
+                        </div>
+                    </dl>
+                </section>
             </div>
         </section>
     </WebLayout>
