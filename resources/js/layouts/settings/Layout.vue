@@ -16,6 +16,10 @@ const sidebarNavItems: NavItem[] = [
         href: route('password.edit'),
     },
     {
+        title: 'Sécurité',
+        href: route('security.edit'),
+    },
+    {
         title: 'Apparence',
         href: route('appearance'),
     },

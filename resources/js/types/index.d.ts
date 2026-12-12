@@ -62,6 +62,14 @@ export interface User {
     updated_at: string;
 }
 
+export interface Passkey {
+    id: number;
+    name: string;
+    authenticator: string | null;
+    created_at_diff: string;
+    last_used_at_diff: string | null;
+}
+
 export type BreadcrumbItemType = BreadcrumbItem;
 
 export interface Post {
