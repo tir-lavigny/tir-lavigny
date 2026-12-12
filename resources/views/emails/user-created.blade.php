@@ -132,7 +132,7 @@
             <a href="{{ route('login') }}" class="button">Se connecter</a>
 
             <p>Si vous n'avez pas demandé la création de ce compte ou si vous avez des questions, veuillez contacter
-                l'<a href="mailto:{{ env('APP_USER_EMAIL') }}">administrateur</a>.</p>
+                l'<a href="mailto:{{ config('app.user.email') }}">administrateur</a>.</p>
 
             <p>Cordialement,<br><strong>Le comité</strong></p>
         </div>
