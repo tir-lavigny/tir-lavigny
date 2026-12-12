@@ -104,7 +104,7 @@
                                 <tr>
                                     <td width="58" valign="middle">
                                         <img
-                                            src="{{ $message->embed(public_path('images/icon-512x512.png')) }}"
+                                            src="{{ $message->embed(resource_path('images/icon-512x512.png')) }}"
                                             width="52"
                                             height="52"
                                             alt="{{ $invoice->creditor_name }}"
