@@ -7,9 +7,13 @@ use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Inertia\Testing\AssertableInertia as Assert;
 use Laravel\Passkeys\Passkey;
+use RuntimeException;
 use Tests\TestCase;
 
 class UserControllerTest extends TestCase
@@ -129,6 +133,64 @@ class UserControllerTest extends TestCase
                 ->missing('paginatedUsers.data.0.two_factor_secret')
                 ->missing('paginatedUsers.data.0.two_factor_recovery_codes')
             );
+    }
+
+    public function test_admin_can_create_a_user_who_receives_a_temporary_password(): void
+    {
+        Mail::fake();
+
+        $response = $this->post(route('bo.users.store'), [
+            'name' => 'Nouvel Utilisateur',
+            'email' => 'nouveau@example.com',
+            'roles' => ['editor'],
+        ]);
+
+        $user = User::where('email', 'nouveau@example.com')->firstOrFail();
+        $response->assertRedirect(route('bo.users.show', $user->id));
+        $this->assertTrue($user->hasRole('editor'));
+        $this->assertNotNull($user->email_verified_at);
+        $this->assertFalse($user->hasEnabledTwoFactorAuthentication());
+        Mail::assertSent(UserCreated::class, fn (UserCreated $mail): bool => $mail->hasTo('nouveau@example.com')
+            && Hash::check($mail->password, $user->password));
+    }
+
+    public function test_creating_a_user_requires_a_name_an_email_and_roles(): void
+    {
+        $this->post(route('bo.users.store'), [])
+            ->assertSessionHasErrors(['name', 'email', 'roles']);
+
+        $this->assertDatabaseCount('users', 1);
+    }
+
+    public function test_users_without_create_permission_cannot_create_users(): void
+    {
+        $editor = User::factory()->create();
+        $editor->assignRole('editor');
+
+        $this->actingAs($editor)
+            ->post(route('bo.users.store'), [
+                'name' => 'Nouvel Utilisateur',
+                'email' => 'nouveau@example.com',
+                'roles' => ['editor'],
+            ])
+            ->assertForbidden();
+
+        $this->assertDatabaseMissing('users', ['email' => 'nouveau@example.com']);
+    }
+
+    public function test_the_user_is_created_even_when_the_welcome_email_cannot_be_sent(): void
+    {
+        Exceptions::fake();
+        Mail::shouldReceive('to')->andThrow(new RuntimeException('SMTP down'));
+
+        $this->post(route('bo.users.store'), [
+            'name' => 'Nouvel Utilisateur',
+            'email' => 'nouveau@example.com',
+            'roles' => ['editor'],
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('users', ['email' => 'nouveau@example.com']);
+        Exceptions::assertReported(RuntimeException::class);
     }
 
     public function test_welcome_email_announces_two_factor_and_links_the_administrator(): void
