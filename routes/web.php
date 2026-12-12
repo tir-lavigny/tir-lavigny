@@ -134,6 +134,8 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
         'update' => 'bo.users.update',
         'destroy' => 'bo.users.destroy',
     ]);
+    Route::post('users/{user}/two-factor/reset', [BackOfficeUserController::class, 'resetTwoFactor'])
+        ->name('bo.users.two-factor.reset');
 
     Route::middleware('permission:manage members')->prefix('dav')->group(function () {
         Route::get('/', [DavController::class, 'index'])->name('bo.dav.index');
