@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import InputError from '@/components/InputError.vue';
+import PasskeyVerify from '@/components/PasskeyVerify.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -26,6 +27,13 @@ const submit = () => {
         description="Ceci est une zone sécurisée de l'application. Veuillez confirmer votre mot de passe avant de continuer."
     >
         <Head title="Confirmer le mot de passe" />
+
+        <PasskeyVerify
+            :routes="{ options: route('passkey.confirm-options'), submit: route('passkey.confirm') }"
+            label="Confirmer avec une clé d'accès"
+            loading-label="Confirmation…"
+            separator="Ou avec votre mot de passe"
+        />
 
         <form @submit.prevent="submit">
             <div class="space-y-6">

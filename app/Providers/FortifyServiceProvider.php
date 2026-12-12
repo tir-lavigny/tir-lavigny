@@ -5,8 +5,10 @@ namespace App\Providers;
 use App\Actions\Fortify\AuthenticateBackOfficeUser;
 use App\Actions\Fortify\MarkPasswordAsConfirmed;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Enums\AppAccess;
 use App\Http\Responses\Fortify\FailedPasswordResetResponse;
 use App\Http\Responses\Fortify\PasswordResetLinkRequestedResponse;
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -26,6 +28,7 @@ use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 use Laravel\Fortify\LoginRateLimiter;
+use Laravel\Passkeys\Passkeys;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -61,10 +64,10 @@ class FortifyServiceProvider extends ServiceProvider
     /**
      * Configure how users are authenticated.
      *
-     * Only back-office users may sign in to the web application. The login
-     * pipeline mirrors Fortify's default one but always keeps the per
-     * email|ip lockout, on top of the per-IP "login" limiter applied to the
-     * route.
+     * Only back-office users may sign in to the web application, whatever the
+     * method (password or passkey). The login pipeline mirrors Fortify's
+     * default one but always keeps the per email|ip lockout, on top of the
+     * per-IP "login" limiter applied to the route.
      */
     private function configureAuthentication(): void
     {
@@ -78,6 +81,10 @@ class FortifyServiceProvider extends ServiceProvider
             PrepareAuthenticatedSession::class,
             MarkPasswordAsConfirmed::class,
         ])));
+
+        Passkeys::authorizeLoginUsing(
+            fn (Request $request, mixed $user): bool => $user instanceof User && $user->canAccessApp(AppAccess::BackOffice),
+        );
 
         Event::listen(function (Lockout $event): void {
             Log::warning('Login locked out', [
@@ -127,6 +134,12 @@ class FortifyServiceProvider extends ServiceProvider
     {
         RateLimiter::for('two-factor', fn (Request $request) => [
             Limit::perMinute(5)->by($request->session()->get('login.id')),
+        ]);
+
+        RateLimiter::for('passkeys', fn (Request $request) => [
+            Limit::perMinute(10)->by(
+                ($request->input('credential.id') ?: $request->session()->getId()).'|'.$request->ip(),
+            ),
         ]);
     }
 }
