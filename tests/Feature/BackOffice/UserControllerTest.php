@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\BackOffice;
 
+use App\Mail\UserCreated;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -128,6 +129,20 @@ class UserControllerTest extends TestCase
                 ->missing('paginatedUsers.data.0.two_factor_secret')
                 ->missing('paginatedUsers.data.0.two_factor_recovery_codes')
             );
+    }
+
+    public function test_welcome_email_announces_two_factor_and_links_the_administrator(): void
+    {
+        config(['app.user.email' => 'admin@example.com']);
+        $user = User::factory()->make(['name' => '<script>alert(1)</script>']);
+
+        $html = (new UserCreated($user, 'temporary-password'))->render();
+
+        $this->assertStringContainsString("configurer l'authentification à deux facteurs", $html);
+        $this->assertStringContainsString('mailto:admin@example.com', $html);
+        $this->assertStringContainsString('temporary-password', $html);
+        $this->assertStringContainsString('&lt;script&gt;', $html);
+        $this->assertStringNotContainsString('<script>alert(1)</script>', $html);
     }
 
     public function test_after_a_reset_the_user_signs_in_without_a_code_and_must_set_up_two_factor_again(): void
