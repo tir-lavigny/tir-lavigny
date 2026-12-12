@@ -59,6 +59,9 @@ const handleDelete = (id: number) => {
             <CardTitle class="flex items-center gap-2">
                 {{ user.name }}
                 <Badge v-if="isProtected" variant="secondary">Protégé</Badge>
+                <Badge v-if="!user.two_factor_confirmed_at" variant="outline" class="border-amber-500 text-amber-700 dark:text-amber-400">
+                    2FA non configurée
+                </Badge>
             </CardTitle>
             <div class="flex flex-row items-center gap-2">
                 <Tooltip v-if="actions.includes('edit')">

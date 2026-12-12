@@ -124,6 +124,23 @@ class SharedPropsTest extends TestCase
             );
     }
 
+    public function test_auth_user_two_factor_secrets_are_not_exposed(): void
+    {
+        $user = $this->backOfficeUser();
+        $user->forceFill([
+            'two_factor_secret' => encrypt('SECRETSECRETSECR'),
+            'two_factor_recovery_codes' => encrypt(json_encode(['code-one', 'code-two'])),
+            'two_factor_confirmed_at' => now(),
+        ])->save();
+
+        $this->actingAs($user)
+            ->get('/back-office/dashboard')
+            ->assertInertia(fn ($page) => $page
+                ->missing('auth.user.two_factor_secret')
+                ->missing('auth.user.two_factor_recovery_codes')
+            );
+    }
+
     // ─── ziggy ───────────────────────────────────────────────────────────────
 
     public function test_ziggy_prop_is_present(): void

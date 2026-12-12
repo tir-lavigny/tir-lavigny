@@ -5,7 +5,7 @@ namespace App\Http\Controllers\API;
 use App\DTOs\TokenData;
 use App\Enums\AppAccess;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\API\LoginRequest;
 use App\Http\Resources\TokenResource;
 use App\Http\Resources\UserResource;
 use App\Http\Responses\ApiResponse;

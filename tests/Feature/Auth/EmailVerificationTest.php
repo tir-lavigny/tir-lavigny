@@ -41,6 +41,12 @@ class EmailVerificationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false).'?verified=1');
     }
 
+    public function test_email_verification_urls_keep_their_legacy_paths()
+    {
+        $this->assertSame('/verify-email', route('verification.notice', absolute: false));
+        $this->assertStringStartsWith('/verify-email/1/hash', route('verification.verify', ['id' => 1, 'hash' => 'hash'], absolute: false));
+    }
+
     public function test_email_is_not_verified_with_invalid_hash()
     {
         $user = User::factory()->unverified()->create();

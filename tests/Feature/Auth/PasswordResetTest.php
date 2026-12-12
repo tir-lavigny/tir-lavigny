@@ -34,6 +34,18 @@ class PasswordResetTest extends TestCase
         Notification::assertSentTo($user, ResetPassword::class);
     }
 
+    public function test_reset_password_link_request_does_not_reveal_whether_account_exists()
+    {
+        Notification::fake();
+
+        $this->post('/forgot-password', ['email' => 'unknown@example.com'])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('status', __('A reset link will be sent if the account exists.'));
+
+        Notification::assertNothingSent();
+    }
+
     public function test_reset_password_screen_can_be_rendered()
     {
         Notification::fake();

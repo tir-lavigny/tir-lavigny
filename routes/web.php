@@ -25,8 +25,11 @@ use App\Http\Controllers\MemberRegistrationController;
 use App\Http\Controllers\NewcomerGuideController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PrivacyPolicyController;
+use App\Http\Controllers\Settings\TwoFactorSetupController;
 use App\Http\Controllers\ShootingController;
 use App\Http\Controllers\ShootingInitiationController;
+use App\Http\Middleware\EnsureTwoFactorAuthenticationIsEnabled;
+use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -70,10 +73,16 @@ Route::get('/member-registration', function () {
     abort(404);
 });
 
-Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access backoffice'])->group(function () {
+Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access backoffice', EnsureTwoFactorAuthenticationIsEnabled::class])->group(function () {
     Route::get('/', function () {
         return redirect()->route('dashboard');
     })->name('back-office');
+
+    // Mandatory two-factor setup: the only back-office screen reachable without 2FA.
+    Route::get('two-factor/setup', [TwoFactorSetupController::class, 'show'])
+        ->withoutMiddleware(EnsureTwoFactorAuthenticationIsEnabled::class)
+        ->middleware(RequirePassword::class)
+        ->name('two-factor.setup');
 
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -125,6 +134,8 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
         'update' => 'bo.users.update',
         'destroy' => 'bo.users.destroy',
     ]);
+    Route::post('users/{user}/two-factor/reset', [BackOfficeUserController::class, 'resetTwoFactor'])
+        ->name('bo.users.two-factor.reset');
 
     Route::middleware('permission:manage members')->prefix('dav')->group(function () {
         Route::get('/', [DavController::class, 'index'])->name('bo.dav.index');

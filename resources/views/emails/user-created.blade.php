@@ -129,10 +129,14 @@
                     mot de passe lors de votre première connexion.</p>
             </div>
 
+            <p>Lors de votre première connexion, vous devrez aussi configurer l'authentification à deux facteurs :
+                gardez à portée de main une application d'authentification (Google Authenticator, Microsoft
+                Authenticator, …) ou un gestionnaire de mots de passe (Bitwarden, 1Password, Proton Pass, …).</p>
+
             <a href="{{ route('login') }}" class="button">Se connecter</a>
 
             <p>Si vous n'avez pas demandé la création de ce compte ou si vous avez des questions, veuillez contacter
-                l'<a href="mailto:{{ env('APP_USER_EMAIL') }}">administrateur</a>.</p>
+                l'<a href="mailto:{{ config('app.user.email') }}">administrateur</a>.</p>
 
             <p>Cordialement,<br><strong>Le comité</strong></p>
         </div>
