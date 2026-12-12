@@ -9,7 +9,7 @@
         @if ($envelopeWindow === 'right')
             <table class="brand-left">
                 <tr>
-                    <td class="brand-logo">@inlinedImage(public_path('images/icon-512x512.png'))</td>
+                    <td class="brand-logo">@inlinedImage(resource_path('images/icon-512x512.png'))</td>
                     <td>
                         <div class="brand-name">{{ $invoice->creditor_name }}</div>
                         <div class="brand-meta">
@@ -31,7 +31,7 @@
                             {{ $invoice->creditor_country }} · {{ $invoice->creditor_iban }}
                         </div>
                     </td>
-                    <td class="brand-logo">@inlinedImage(public_path('images/icon-512x512.png'))</td>
+                    <td class="brand-logo">@inlinedImage(resource_path('images/icon-512x512.png'))</td>
                 </tr>
             </table>
         @endif
