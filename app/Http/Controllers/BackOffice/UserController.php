@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -18,6 +19,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
 use Spatie\Permission\Models\Role;
 
 class UserController extends Controller implements HasMiddleware
@@ -28,7 +30,7 @@ class UserController extends Controller implements HasMiddleware
     {
         return [
             new Middleware('permission:create user', only: ['create', 'store']),
-            new Middleware('permission:edit user', only: ['edit', 'update']),
+            new Middleware('permission:edit user', only: ['edit', 'update', 'resetTwoFactor']),
             new Middleware('permission:delete user', only: ['destroy']),
         ];
     }
@@ -210,5 +212,55 @@ class UserController extends Controller implements HasMiddleware
         ]);
 
         return redirect()->route('bo.users.index')->with('success', 'User deleted successfully.');
+    }
+
+    /**
+     * Reset the two-factor authentication of a user who lost their device.
+     *
+     * Everything the lost device may still hold is revoked: the user's
+     * passkeys (one may live on that device and would otherwise still sign
+     * in on its own), their open sessions and their "remember me" cookies.
+     * The user will have to sign in again and configure a new authenticator.
+     */
+    public function resetTwoFactor(User $user, DisableTwoFactorAuthentication $disableTwoFactorAuthentication): RedirectResponse
+    {
+        $disableTwoFactorAuthentication($user);
+        $removedPasskeys = $user->passkeys()->delete();
+
+        $user->setRememberToken(Str::random(60));
+        $user->save();
+        $revokedSessions = $this->revokeSessionsOf($user);
+
+        Log::info('User two-factor authentication reset', [
+            'user_id' => $user->id,
+            'removed_passkeys' => $removedPasskeys,
+            'revoked_sessions' => $revokedSessions,
+            'reset_by' => auth()->id(),
+        ]);
+
+        return back();
+    }
+
+    /**
+     * Delete the open sessions of a user and return how many were deleted.
+     *
+     * Only the database session driver can find a user's sessions; with any
+     * other driver nothing is deleted and a warning is logged (null).
+     */
+    private function revokeSessionsOf(User $user): ?int
+    {
+        if (config('session.driver') !== 'database') {
+            Log::warning('Open sessions not revoked: the session driver cannot list them per user', [
+                'user_id' => $user->id,
+                'session_driver' => config('session.driver'),
+            ]);
+
+            return null;
+        }
+
+        return DB::connection(config('session.connection'))
+            ->table(config('session.table'))
+            ->where('user_id', $user->getAuthIdentifier())
+            ->delete();
     }
 }

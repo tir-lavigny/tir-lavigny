@@ -62,11 +62,11 @@ class CashMovementController extends Controller implements HasMiddleware
     }
 
     /**
-     * @return array{direction: string, amount: float, occurred_at: string, remark?: string|null}
+     * @return array{direction: string, amount: int|float|string, occurred_at: string, remark: string|null}
      */
     private function validateMovement(Request $request, Season $season): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'direction' => ['required', 'string', Rule::in(['in', 'out'])],
             'amount' => ['required', 'numeric', 'gt:0'],
             'occurred_at' => [
@@ -78,10 +78,17 @@ class CashMovementController extends Controller implements HasMiddleware
             ],
             'remark' => ['nullable', 'string', 'max:255'],
         ]);
+
+        return [
+            'direction' => $validated['direction'],
+            'amount' => $validated['amount'],
+            'occurred_at' => $validated['occurred_at'],
+            'remark' => $validated['remark'] ?? null,
+        ];
     }
 
     /**
-     * @param  array{direction: string, amount: float, occurred_at: string, remark?: string|null}  $validated
+     * @param  array{direction: string, amount: int|float|string, occurred_at: string, remark: string|null}  $validated
      * @return array{amount_cents: int, occurred_at: string, remark: string|null}
      */
     private function payload(array $validated): array

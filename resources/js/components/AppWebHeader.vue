@@ -3,72 +3,39 @@ import AppLogo from '@/components/AppLogo.vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { NavigationMenu, NavigationMenuItem, NavigationMenuList, navigationMenuTriggerStyle } from '@/components/ui/navigation-menu';
+import {
+    NavigationMenu,
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuList,
+    NavigationMenuTrigger,
+    navigationMenuTriggerStyle,
+} from '@/components/ui/navigation-menu';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import UserMenuContent from '@/components/UserMenuContent.vue';
 import { useAppearance } from '@/composables/useAppearance';
 import { getInitials } from '@/composables/useInitials';
-import type { NavItem, SharedData } from '@/types';
+import { useWebNavigation } from '@/composables/useWebNavigation';
+import type { NavItem, SharedData, WebNavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, Calendar, Crosshair, House, LayoutDashboard, Menu, Moon, Sun, Target, UserPlus } from '@lucide/vue';
+import { ChevronDown, LayoutDashboard, Menu, Moon, Sun } from '@lucide/vue';
 import { computed } from 'vue';
 
 const page = usePage<SharedData>();
 const auth = computed(() => page.props.auth);
 
-const isCurrentRoute = computed(() => (url: string) => route().current() === url);
+const { primaryItems, ctaItems, isItemActive } = useWebNavigation();
+const mobileNavItems = computed<WebNavItem[]>(() => [...primaryItems.value, ...ctaItems.value]);
 
-const activeItemStyles = computed(
-    () => (url: string) => (isCurrentRoute.value(url) ? 'text-neutral-900 bg-neutral-100 dark:bg-neutral-800 dark:text-neutral-100' : ''),
-);
+const activeLinkClass = (item: WebNavItem) => (isItemActive(item) ? 'text-neutral-900 bg-neutral-100 dark:bg-neutral-800 dark:text-neutral-100' : '');
 
-const desktopActiveItemStyles = computed(() => (url: string) => (isCurrentRoute.value(url) ? 'text-neutral-900 dark:text-neutral-100' : ''));
+const desktopActiveClass = (item: WebNavItem) => (isItemActive(item) ? 'text-neutral-900 dark:text-neutral-100' : '');
 
 const { appearance, updateAppearance } = useAppearance();
 const handleToggleAppearance = () => updateAppearance(appearance.value === 'light' ? 'dark' : 'light');
-
-const mainNavItems = computed<NavItem[]>(() =>
-    [
-        {
-            title: 'Accueil',
-            href: 'home',
-            icon: House,
-        },
-        {
-            title: 'Événements',
-            href: 'events',
-            icon: Calendar,
-        },
-        {
-            title: 'Tirs militaires',
-            href: 'shootings',
-            icon: Target,
-        },
-        {
-            title: 'Tir fédéral en campagne',
-            href: 'shootings.field',
-            icon: Target,
-        },
-        {
-            title: 'Initiation au tir',
-            href: 'shooting-initiation',
-            icon: Crosshair,
-        },
-        {
-            title: 'Guide',
-            href: 'guide.show',
-            icon: BookOpen,
-            feature: 'guide',
-        },
-        {
-            title: 'Devenir membre',
-            href: 'become-member',
-            icon: UserPlus,
-        },
-    ].filter((item) => !item.feature || page.props.features[item.feature]),
-);
 
 const rightNavItems: NavItem[] = [
     {
@@ -99,16 +66,38 @@ const rightNavItems: NavItem[] = [
                             </SheetHeader>
                             <div class="flex h-full flex-1 flex-col justify-between space-y-4 py-6">
                                 <nav class="-mx-3 space-y-1">
-                                    <Link
-                                        v-for="item in mainNavItems"
-                                        :key="item.title"
-                                        :href="route(item.href)"
-                                        class="hover:bg-accent flex items-center gap-x-3 rounded-lg px-3 py-2 text-sm font-medium"
-                                        :class="activeItemStyles(item.href)"
-                                    >
-                                        <component v-if="item.icon" :is="item.icon" class="h-5 w-5" />
-                                        {{ item.title }}
-                                    </Link>
+                                    <template v-for="item in mobileNavItems" :key="item.title">
+                                        <Collapsible v-if="item.children" :default-open="isItemActive(item)" class="space-y-1">
+                                            <CollapsibleTrigger
+                                                class="group hover:bg-accent flex w-full items-center gap-x-3 rounded-lg px-3 py-2 text-sm font-medium"
+                                            >
+                                                <component v-if="item.icon" :is="item.icon" class="h-5 w-5" />
+                                                <span class="flex-1 text-left">{{ item.title }}</span>
+                                                <ChevronDown class="h-4 w-4 transition-transform group-data-[state=open]:rotate-180" />
+                                            </CollapsibleTrigger>
+                                            <CollapsibleContent class="space-y-1 pl-11">
+                                                <template v-for="child in item.children" :key="child.title">
+                                                    <Link
+                                                        v-if="child.href"
+                                                        :href="route(child.href)"
+                                                        class="hover:bg-accent block rounded-lg px-3 py-2 text-sm font-medium"
+                                                        :class="activeLinkClass(child)"
+                                                    >
+                                                        {{ child.title }}
+                                                    </Link>
+                                                </template>
+                                            </CollapsibleContent>
+                                        </Collapsible>
+                                        <Link
+                                            v-else-if="item.href"
+                                            :href="route(item.href)"
+                                            class="hover:bg-accent flex items-center gap-x-3 rounded-lg px-3 py-2 text-sm font-medium"
+                                            :class="activeLinkClass(item)"
+                                        >
+                                            <component v-if="item.icon" :is="item.icon" class="h-5 w-5" />
+                                            {{ item.title }}
+                                        </Link>
+                                    </template>
                                 </nav>
                                 <div class="flex flex-col space-y-4">
                                     <Link
@@ -134,15 +123,35 @@ const rightNavItems: NavItem[] = [
                 <div class="hidden h-full lg:flex lg:flex-1">
                     <NavigationMenu class="ml-10 flex h-full items-stretch">
                         <NavigationMenuList class="flex h-full items-stretch space-x-2">
-                            <NavigationMenuItem v-for="(item, index) in mainNavItems" :key="index" class="relative flex h-full items-center">
+                            <NavigationMenuItem v-for="item in primaryItems" :key="item.title" class="relative flex h-full items-center">
+                                <template v-if="item.children">
+                                    <NavigationMenuTrigger :class="['h-9 px-3', desktopActiveClass(item)]">
+                                        {{ item.title }}
+                                    </NavigationMenuTrigger>
+                                    <NavigationMenuContent>
+                                        <ul class="grid w-60 gap-1">
+                                            <li v-for="child in item.children" :key="child.title">
+                                                <Link
+                                                    v-if="child.href"
+                                                    :href="route(child.href)"
+                                                    class="hover:bg-accent block rounded-md px-3 py-2 text-sm font-medium"
+                                                    :class="activeLinkClass(child)"
+                                                >
+                                                    {{ child.title }}
+                                                </Link>
+                                            </li>
+                                        </ul>
+                                    </NavigationMenuContent>
+                                </template>
                                 <Link
+                                    v-else-if="item.href"
                                     :href="route(item.href)"
-                                    :class="[navigationMenuTriggerStyle(), desktopActiveItemStyles(item.href), 'h-9 px-3']"
+                                    :class="[navigationMenuTriggerStyle(), desktopActiveClass(item), 'h-9 px-3']"
                                 >
                                     {{ item.title }}
                                 </Link>
                                 <div
-                                    v-if="isCurrentRoute(item.href)"
+                                    v-if="isItemActive(item)"
                                     class="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black dark:bg-white"
                                 ></div>
                             </NavigationMenuItem>
@@ -151,6 +160,10 @@ const rightNavItems: NavItem[] = [
                 </div>
 
                 <div class="ml-auto flex items-center space-x-2">
+                    <Button v-for="item in ctaItems" :key="item.title" as-child size="sm" class="hidden lg:inline-flex">
+                        <Link v-if="item.href" :href="route(item.href)">{{ item.title }}</Link>
+                    </Button>
+
                     <div class="relative flex items-center space-x-1">
                         <TooltipProvider :delay-duration="0">
                             <Tooltip>

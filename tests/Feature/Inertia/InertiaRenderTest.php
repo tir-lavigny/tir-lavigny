@@ -127,6 +127,26 @@ class InertiaRenderTest extends TestCase
             );
     }
 
+    public function test_committee_page_renders_correct_component(): void
+    {
+        $this->get('/committee')
+            ->assertInertia(fn ($page) => $page
+                ->component('Committee')
+                ->has('og')
+                ->where('og.title', 'Comité'.config('seo.separator').config('seo.title'))
+            );
+    }
+
+    public function test_honorary_members_page_renders_correct_component(): void
+    {
+        $this->get('/honorary-members')
+            ->assertInertia(fn ($page) => $page
+                ->component('HonoraryMembers')
+                ->has('og')
+                ->where('og.title', "Membres d'honneur".config('seo.separator').config('seo.title'))
+            );
+    }
+
     // ─── auth pages ──────────────────────────────────────────────────────────
 
     public function test_login_renders_auth_login_component(): void

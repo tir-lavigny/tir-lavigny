@@ -15,6 +15,8 @@ class Seo
         'back-office/*',
         'member-registration',
         'member-registration/*',
+        'committee',
+        'honorary-members',
         'privacy-policy',
         'posts/*',
         'login',

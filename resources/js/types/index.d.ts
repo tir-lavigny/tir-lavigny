@@ -29,6 +29,18 @@ export interface NavItem {
     feature?: string;
 }
 
+export interface WebNavItem {
+    title: string;
+    href?: string;
+    icon?: LucideIcon;
+    feature?: string;
+    /** Route name patterns that mark this item active, e.g. `['events', 'events.*']`. Defaults to `[href]`. */
+    match?: string[];
+    /** Rendered as a call to action on the right of the desktop bar. */
+    cta?: boolean;
+    children?: WebNavItem[];
+}
+
 export interface SharedData extends PageProps {
     name: string;
     quote: { message: string; author: string };
@@ -45,9 +57,18 @@ export interface User {
     email: string;
     avatar?: string;
     email_verified_at: string | null;
+    two_factor_confirmed_at?: string | null;
     roles?: Role[];
     created_at: string;
     updated_at: string;
+}
+
+export interface Passkey {
+    id: number;
+    name: string;
+    authenticator: string | null;
+    created_at_diff: string;
+    last_used_at_diff: string | null;
 }
 
 export type BreadcrumbItemType = BreadcrumbItem;

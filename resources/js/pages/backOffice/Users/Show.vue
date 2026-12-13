@@ -9,8 +9,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, hasPermissionTo } from '@/lib/utils';
 import { User, type BreadcrumbItem, type SharedData } from '@/types';
-import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
-import { PenBox, Trash2 } from '@lucide/vue';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
+import { PenBox, ShieldOff, Trash2 } from '@lucide/vue';
 import { computed } from 'vue';
 import { toast } from 'vue-sonner';
 
@@ -60,6 +60,18 @@ const handleDelete = (id: number) => {
             form.reset();
         },
     });
+};
+
+const handleResetTwoFactor = () => {
+    router.post(
+        route('bo.users.two-factor.reset', props.user.id),
+        {},
+        {
+            preserveScroll: true,
+            onSuccess: () => toast.success('La double authentification a été réinitialisée.'),
+            onError: () => toast.error('Une erreur est survenue lors de la réinitialisation de la double authentification.'),
+        },
+    );
 };
 </script>
 
@@ -129,6 +141,29 @@ const handleDelete = (id: number) => {
                             <div class="col-span-2">
                                 <Badge v-if="user.email_verified_at" variant="secondary">Vérifié</Badge>
                                 <Badge v-else variant="outline">Non vérifié</Badge>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 items-center gap-2">
+                            <Small>Double authentification</Small>
+                            <div class="col-span-2 flex flex-wrap items-center gap-2">
+                                <Badge v-if="user.two_factor_confirmed_at" variant="secondary">Activée</Badge>
+                                <Badge v-else variant="outline">Non configurée</Badge>
+                                <AppAlertDialog
+                                    v-if="user.two_factor_confirmed_at && hasPermissionTo(currentUser, 'edit user')"
+                                    title="Réinitialiser la double authentification ?"
+                                    :description="`Toutes les sessions ouvertes de ${user.name} seront fermées et ses clés d'accès (passkeys) supprimées. Une nouvelle application d'authentification devra être configurée lors de la prochaine connexion. À utiliser en cas de perte de l'appareil et des codes de récupération.`"
+                                    cancelText="Annuler"
+                                >
+                                    <template #trigger>
+                                        <Button as="span" size="sm" variant="outline" data-test="reset-two-factor">
+                                            <ShieldOff />
+                                            Réinitialiser la 2FA
+                                        </Button>
+                                    </template>
+                                    <template #action>
+                                        <Button variant="destructive" @click="handleResetTwoFactor">Réinitialiser</Button>
+                                    </template>
+                                </AppAlertDialog>
                             </div>
                         </div>
                         <div class="grid grid-cols-3 items-center gap-2">

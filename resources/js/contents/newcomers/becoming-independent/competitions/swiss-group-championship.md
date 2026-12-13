@@ -10,7 +10,7 @@ order: 53
 
 Le Championnat suisse de groupes est une compétition par équipes. Il comprend deux programmes distincts, selon le type d'arme utilisé.
 
-### Programme A — Toutes armes
+### Programme A: Toutes armes
 
 Le programme A est ouvert à toutes les armes.
 
@@ -21,7 +21,7 @@ Il comprend deux tours :
 
 Total : 40 cartouches pour les deux tours.
 
-### Programme D — Armes d'ordonnance
+### Programme D: Armes d'ordonnance
 
 Le programme D est réservé aux armes d'ordonnance.
 
