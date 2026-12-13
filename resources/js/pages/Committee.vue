@@ -27,7 +27,7 @@ const committeeMembers: CommitteeMember[] = [
     <WebLayout>
         <AppHeroSection title="Comité" image="/images/hero.webp">
             <template #description>
-                <Large>Les personnes qui font vivre la société&nbsp;!</Large>
+                <Large>Au service des membres et du bon fonctionnement de la société.</Large>
             </template>
         </AppHeroSection>
         <AppBreadcrumbs class="mt-96 pt-6" />
