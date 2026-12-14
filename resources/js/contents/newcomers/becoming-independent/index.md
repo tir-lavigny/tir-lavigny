@@ -29,8 +29,7 @@ N'hésite pas à demander conseil à un responsable pour savoir quels programmes
 
 Les différents programmes de tir permettent de suivre sa progression et de se fixer des objectifs personnels.
 
-Ton ticket de résultats est ton meilleur outil pour suivre ta progression : il indique la valeur et la position de chaque coup.
-<!-- TODO: Add link to learn to read results guide -->
+Ton ticket de résultats est ton meilleur outil pour suivre ta progression : il indique la valeur et la position de chaque coup. Apprends à le lire dans [Comprendre ses résultats de tir](/guide/becoming-independent/reading-results).
 
 Ton moniteur de tir peut t’aider à travailler les bases de la précision : position, visée, respiration et lâcher du coup.
 
