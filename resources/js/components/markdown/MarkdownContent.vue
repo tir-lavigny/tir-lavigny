@@ -1,15 +1,19 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue';
 import { Markdown, type NodeTransform } from '@comark/vue';
+import { router } from '@inertiajs/vue3';
 import security from 'comark/plugins/security';
 
 import { Muted } from '@/components/typography/texts';
 import { Spinner } from '@/components/ui/spinner';
+import { highlightCurrentHash } from '@/lib/anchor-highlight';
 import { toAsciiSlug } from '@/lib/headings';
 import MarkdownAlert from './MarkdownAlert.vue';
 import MarkdownButton from './MarkdownButton.vue';
 import MarkdownCard from './MarkdownCard.vue';
 import MarkdownContactButton from './MarkdownContactButton.vue';
 import MarkdownFigure from './MarkdownFigure.vue';
+import MarkdownHeading from './MarkdownHeading.vue';
 import MarkdownLink from './MarkdownLink.vue';
 import MarkdownTable from './MarkdownTable.vue';
 
@@ -32,6 +36,9 @@ const components = {
     card: MarkdownCard,
     'contact-button': MarkdownContactButton,
     figure: MarkdownFigure,
+    h2: MarkdownHeading,
+    h3: MarkdownHeading,
+    h4: MarkdownHeading,
     table: MarkdownTable,
 };
 
@@ -42,6 +49,26 @@ const transformNode: NodeTransform = ({ tag, props }) => {
 
     return { props: { ...props, id: toAsciiSlug(props.id) } };
 };
+
+const article = useTemplateRef<HTMLElement>('article');
+
+function onHashChange(): void {
+    if (article.value) {
+        highlightCurrentHash(article.value);
+    }
+}
+
+let removeNavigateListener: (() => void) | undefined;
+
+onMounted(() => {
+    window.addEventListener('hashchange', onHashChange);
+    removeNavigateListener = router.on('navigate', onHashChange);
+});
+
+onBeforeUnmount(() => {
+    window.removeEventListener('hashchange', onHashChange);
+    removeNavigateListener?.();
+});
 </script>
 
 <template>
