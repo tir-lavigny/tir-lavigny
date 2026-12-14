@@ -131,7 +131,7 @@ Coup tiré avant une passe, permettant au tireur de vérifier son réglage et se
 
 #### Ticket de résultats
 
-Ticket imprimé à la fin d'une passe. Il indique la valeur et la position de chaque coup, ainsi que le total. Voir Comprendre ses résultats de tir.
+Ticket imprimé à la fin d'une passe. Il indique la valeur et la position de chaque coup, ainsi que le total. Voir [Comprendre ses résultats de tir](/guide/becoming-independent/reading-results).
 
 #### Total partiel
 
