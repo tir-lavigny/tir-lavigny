@@ -17,7 +17,14 @@ Le tir de clôture marque la fin de la saison. Il constitue également l'une des
 - **Munitions :** 5 cartouches
 - **Prix de la passe :** 10 CHF
 
-Une seule passe est autorisée, à effectuer lors du tir de clôture.
+<!--Une seule passe est autorisée, à effectuer lors du tir de clôture.-->
+
+::alert{variant="info"}
+#title
+Inclus dans ta cotisation
+#description
+Ta cotisation annuelle te permet de bénéficier de 1 passe pour le tir de clôture. Tu peux également acheter des passes supplémentaires auprès du chef de stand.
+::
 
 ### Participation
 

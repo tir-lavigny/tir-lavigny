@@ -37,7 +37,7 @@ Pour une première visite, il n'est pas nécessaire de posséder son propre équ
 La société peut mettre à ta disposition :
 
 - Un fusil pour découvrir et pratiquer le tir.
-- Des protections auditives.
+- Des protections auditives : des pamirs sont à disposition en libre-service au stand, également pour les visiteurs et les accompagnants.
 
 Prévois simplement une tenue confortable et adaptée à la saison.
 
@@ -51,7 +51,7 @@ Les modalités et les informations concernant l'initiation sont présentées sur
 
 ### À ton arrivée
 
-Un responsable sera présent pour t'accueillir et répondre à tes premières questions.
+Un responsable sera présent pour t'accueillir et répondre à tes premières questions. Pour tes premiers tirs, un moniteur de tir t’encadrera : il t’aidera à régler ton arme et veillera à ce que tu tires en sécurité.
 
 Lors de ta première venue :
 

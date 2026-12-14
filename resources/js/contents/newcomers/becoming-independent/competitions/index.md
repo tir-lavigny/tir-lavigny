@@ -6,7 +6,7 @@ updated_at: 2026-12-04
 order: 51
 ---
 
-## Les compétitions internes
+## Les compétitions de la société
 
 Tout au long de la saison, la Société de Tir de Lavigny organise différentes compétitions. Elles permettent aux membres de pratiquer plusieurs programmes de tir, de progresser et de participer aux classements annuels.
 

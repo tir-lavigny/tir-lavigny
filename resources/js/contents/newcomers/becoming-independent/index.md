@@ -18,14 +18,21 @@ La société participe à différents programmes de tir, chacun ayant ses propre
 
 Tu peux notamment découvrir :
 
+- [Les compétitions de la société](/guide/becoming-independent/competitions) : Tir du jeudi, tir d'ouverture, tir de clôture, Championnat suisse de groupes
 - [Le programme militaire](/shootings/ods)
 - [Le tir en campagne](/shootings/field)
+- [Les tirs extérieurs organisés par d'autres sociétés](/guide/society-life#tirs-organises-par-dautres-societes)
 
 N'hésite pas à demander conseil à un responsable pour savoir quels programmes correspondent à ton niveau et comment y participer.
 
 ### Progresser et se fixer des objectifs
 
 Les différents programmes de tir permettent de suivre sa progression et de se fixer des objectifs personnels.
+
+Ton ticket de résultats est ton meilleur outil pour suivre ta progression : il indique la valeur et la position de chaque coup.
+<!-- TODO: Add link to learn to read results guide -->
+
+Ton moniteur de tir peut t’aider à travailler les bases de la précision : position, visée, respiration et lâcher du coup.
 
 Avec la pratique, tu découvriras les classements, les distinctions et les récompenses associés aux différentes compétitions. Consulte les [compétitions et classements](/guide/becoming-independent/competitions) pour en savoir plus.
 

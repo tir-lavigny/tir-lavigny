@@ -18,7 +18,12 @@ Le tir d'ouverture marque le début de la séance de tir. Il permet aux membres 
 - **Munitions :** 12 cartouches
 - **Prix de la passe :** 10 CHF
 
-Le nombre de passes est illimité.
+::alert{variant="info"}
+#title
+Inclus dans ta cotisation
+#description
+Ta cotisation annuelle te permet de bénéficier de 1 passe pour le tir d'ouverture. Tu peux également acheter des passes supplémentaires auprès du chef de stand.
+::
 
 ::alert{variant="warning"}
 #title
