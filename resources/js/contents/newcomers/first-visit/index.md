@@ -66,5 +66,5 @@ Ne te précipite pas : il est tout à fait normal de découvrir progressivement 
 #title
 À retenir
 #description
-Le plus important est de prendre contact avant ta venue. Nous nous occuperons de t'accueillir dans les meilleures conditions&nbsp;!
+Le plus important est de prendre contact avant ta venue. Nous nous occuperons de t'accueillir dans les meilleures conditions !
 ::

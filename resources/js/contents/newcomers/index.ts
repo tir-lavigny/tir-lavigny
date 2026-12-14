@@ -1,5 +1,6 @@
 import { parse as parseYaml } from 'yaml';
 
+import { applyFrenchTypography } from './french-typography';
 import { sortDefinitions } from './sort-definitions';
 
 export interface GuideDocument {
@@ -29,7 +30,7 @@ function parseDocument(path: string, source: string): GuideDocument {
         .replace(/^index\.md$/, '')
         .replace(/\.md$/, '');
 
-    const body = match ? source.slice(match[0].length) : source;
+    const body = applyFrenchTypography(match ? source.slice(match[0].length) : source);
 
     return {
         slug,
