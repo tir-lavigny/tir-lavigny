@@ -36,6 +36,21 @@ Mécanisme mobile de l'arme qui permet notamment de chambrer une cartouche, de f
 **Détente**  
 Commande actionnée par le doigt du tireur pour déclencher le départ du coup.
 
+**Magasin**  
+Réservoir amovible dans lequel on place les cartouches pour alimenter l'arme.
+
+**Guidon**  
+Organe de visée situé à l'avant du fusil.
+
+**Vis de hausse**  
+Vis qui permet de régler la visée en hauteur.
+
+**Vis de dérive**  
+Vis qui permet de régler la visée latéralement, vers la gauche ou vers la droite.
+
+**Pamir**  
+Casque antibruit. Des pamirs sont à disposition en libre-service au stand.
+
 **Point blanc**  
 Repère visuel de sécurité présent sur le fusil. Il doit rester visible lors des déplacements dans le stand.
 
@@ -56,6 +71,21 @@ Ligne matérialisant la position depuis laquelle les tireurs effectuent leurs ti
 **Zone de tir**  
 Espace du stand dans lequel se déroule la pratique du tir.
 
+**Ciblerie**
+Rangée de cibles.
+
+**Manche à air**  
+Lorsqu'elle est hissée, elle signale que le tir est en cours. Elle est hissée juste avant le début des tirs et retirée dès leur fin.
+
+**Chef de stand**  
+Personne présente au guichet, qui s'occupe notamment de la vente des passes de tir et des boissons.
+
+**Moniteur de tir**  
+Personne formée qui encadre les tireurs et veille à la sécurité. Pendant le tir, il est responsable du stand.
+
+**CPS (contrôle personnel de sécurité)**  
+Contrôle qui permet de s'assurer que l'arme est déchargée. Ton moniteur de tir te montre comment le réaliser.
+
 ### Déroulement du tir
 
 **Passe**  
@@ -70,6 +100,27 @@ Mode de tir dans lequel chaque impact est affiché sur le moniteur électronique
 **Coup d'essai et exercices**  
 Coup tiré avant une passe, permettant au tireur de vérifier son réglage et ses sensations. Il n'entre pas dans le résultat de la passe.
 
+**Ticket de résultats**  
+Ticket imprimé à la fin d'une passe. Il indique la valeur et la position de chaque coup, ainsi que le total. Voir Comprendre ses résultats de tir.
+
+**Total partiel**  
+Total intermédiaire imprimé sur le ticket (« total p » ou « total part »), par exemple avant une série.
+
+**Mouche**  
+Coup à 100 points sur une cible A100.
+
+**Pendule**  
+Coup à zéro.
+
+**Tir extérieur**  
+Tir organisé par une autre société, auquel les membres peuvent participer librement.
+
+**Livret**  
+Document à ton nom remis lors d'un tir extérieur. Il regroupe les programmes choisis et les tickets de résultats.
+
+**Livret de performances militaire**  
+Document personnel de l'Armée suisse destiné à consigner les résultats des exercices et des programmes de tir accomplis par un militaire, notamment dans le cadre du tir obligatoire et du tir en campagne. Il constitue une preuve officielle des performances de tir enregistrées et peut notamment servir à justifier l'accomplissement des exigences de tir nécessaires à la remise en propriété de certaines armes de service.Types de cibles. Il est aussi utile pour un moniteur de tir afin d'obtenir et conserver une arme en prêt par l'armée.
+
 ### Types de cibles
 
 **Cible A5**  
@@ -83,3 +134,11 @@ Cible de précision avec un système de marquage allant jusqu'à 100 points.
 
 **Cible B4**  
 Cible utilisée notamment pour les tirs militaires et le Tir fédéral en campagne.
+
+### Tirs militaires
+
+**Astreint**  
+Militaire soumis à l'obligation d'effectuer chaque année le programme obligatoire de tir hors du service.
+
+**Programme obligatoire (PO)**  
+Programme de tir à 300 mètres que les militaires astreints doivent effectuer chaque année. Il est réussi avec au moins 42 points et pas plus de trois zéros.

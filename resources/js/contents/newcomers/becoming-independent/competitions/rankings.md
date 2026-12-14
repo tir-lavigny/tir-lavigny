@@ -8,7 +8,7 @@ order: 56
 
 ## Classements et distinctions
 
-Plusieurs classements permettent de récompenser les performances des membres tout au long de la saison. Ils prennent en compte les résultats obtenus lors de différentes compétitions.
+Plusieurs classements permettent de récompenser les performances des membres tout au long de la saison. Ils prennent en compte les résultats obtenus lors de différentes compétitions. Les prix sont remis lors de la soirée palmarès, fin novembre.
 
 ### En bref
 

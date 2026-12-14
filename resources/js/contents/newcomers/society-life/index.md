@@ -42,7 +42,7 @@ Selon les années, les membres ont l'occasion de participer à un week-end de ti
 
 ### Tirs organisés par d'autres sociétés
 
-La société participe également, selon les occasions, à des tirs organisés par d'autres sociétés de tir. Ces sorties sont une bonne occasion de découvrir d'autres stands et de partager des moments avec des tireurs de la région.
+La société participe également, selon les occasions, à des tirs organisés par d'autres sociétés de tir. Ces sorties sont une bonne occasion de découvrir d'autres stands et de partager des moments avec des tireurs de la région. Sur place, tu reçois un livret à ton nom, qui regroupe les programmes que tu choisis et tes résultats.
 
 ### Dernier jour de la saison
 
