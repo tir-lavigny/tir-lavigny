@@ -266,7 +266,6 @@ class IdempotencyTest extends TestCase
             'unit_price' => 5.00,
             'subtotal' => 5.00,
         ]);
-        $this->user->givePermissionTo('refund ticket');
         $key = (string) Str::uuid();
 
         $first = $this->postJson(route('api.register.tickets.refund', $ticket), [], $this->authHeaders($key));
