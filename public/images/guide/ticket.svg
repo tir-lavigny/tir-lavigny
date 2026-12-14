@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 900" width="440" height="900">
+  <defs>
+    <!-- Crisp vector directional arrows -->
+    <g id="arr-r" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -5,0 L 5,0 M 1,-4 L 5,0 L 1,4"/>
+    </g>
+    <g id="arr-ul" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 4,4 L -4,-4 M -4,1 L -4,-4 L 1,-4"/>
+    </g>
+    <g id="arr-ur" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -4,4 L 4,-4 M -1,-4 L 4,-4 L 4,1"/>
+    </g>
+    <g id="arr-dr" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -4,-4 L 4,4 M 4,-1 L 4,4 L -1,4"/>
+    </g>
+    <g id="arr-dl" fill="none" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 4,-4 L -4,4 M -4,-1 L -4,4 L 1,4"/>
+    </g>
+  </defs>
+
+  <!-- Pure white ticket background -->
+  <rect x="0" y="0" width="440" height="900" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="439" height="899" fill="none" stroke="#dcdcdc" stroke-width="1"/>
+
+  <!-- Code 128C Barcode for 702015000554 (module = 3px, x0 = 68) -->
+  <g fill="#000000">
+    <!-- Start C -->
+    <rect x="68" y="24" width="6" height="66"/>
+    <rect x="77" y="24" width="3" height="66"/>
+    <rect x="86" y="24" width="9" height="66"/>
+    <!-- 70 -->
+    <rect x="101" y="24" width="3" height="66"/>
+    <rect x="107" y="24" width="6" height="66"/>
+    <rect x="125" y="24" width="3" height="66"/>
+    <!-- 20 -->
+    <rect x="134" y="24" width="6" height="66"/>
+    <rect x="146" y="24" width="3" height="66"/>
+    <rect x="155" y="24" width="9" height="66"/>
+    <!-- 15 -->
+    <rect x="167" y="24" width="3" height="66"/>
+    <rect x="173" y="24" width="9" height="66"/>
+    <rect x="188" y="24" width="6" height="66"/>
+    <!-- 00 -->
+    <rect x="200" y="24" width="6" height="66"/>
+    <rect x="209" y="24" width="6" height="66"/>
+    <rect x="221" y="24" width="6" height="66"/>
+    <!-- 05 -->
+    <rect x="233" y="24" width="3" height="66"/>
+    <rect x="245" y="24" width="3" height="66"/>
+    <rect x="254" y="24" width="6" height="66"/>
+    <!-- 54 -->
+    <rect x="266" y="24" width="9" height="66"/>
+    <rect x="278" y="24" width="3" height="66"/>
+    <rect x="284" y="24" width="6" height="66"/>
+    <!-- Checksum (74) -->
+    <rect x="299" y="24" width="3" height="66"/>
+    <rect x="314" y="24" width="6" height="66"/>
+    <rect x="326" y="24" width="3" height="66"/>
+    <!-- Stop -->
+    <rect x="332" y="24" width="6" height="66"/>
+    <rect x="347" y="24" width="9" height="66"/>
+    <rect x="359" y="24" width="3" height="66"/>
+    <rect x="365" y="24" width="6" height="66"/>
+  </g>
+
+  <!-- Barcode number -->
+  <text x="68" y="112" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000">702015000554(15)</text>
+
+  <!-- Header -->
+  <text x="220" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#000000">TIR SPORTIF LAVIGNY</text>
+  <text x="220" y="176" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#000000">Jeudi</text>
+
+  <text x="74" y="204" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#000000">Cible A 10</text>
+  <text x="368" y="204" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#000000">Fr. 10.-</text>
+
+  <!-- Form fields -->
+  <text x="24" y="248" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Nom</text>
+  <line x1="72" y1="248" x2="364" y2="248" stroke="#000000" stroke-width="1" stroke-dasharray="1.5,3"/>
+  <text x="84" y="242" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" letter-spacing="1" fill="#000000"></text>
+  <polygon points="374,248 418,248 418,230" fill="#000000"/>
+
+  <text x="24" y="294" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Prénom</text>
+  <line x1="96" y1="294" x2="386" y2="294" stroke="#000000" stroke-width="1" stroke-dasharray="1.5,3"/>
+  <text x="108" y="288" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" letter-spacing="1" fill="#000000"></text>
+
+  <text x="24" y="340" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000000">Localité</text>
+  <line x1="100" y1="340" x2="418" y2="340" stroke="#000000" stroke-width="1" stroke-dasharray="1.5,3"/>
+  <text x="110" y="334" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="500" letter-spacing="1" fill="#000000">Lavigny</text>
+
+  <!-- Divider section -->
+  <line x1="0" y1="356" x2="440" y2="356" stroke="#000000" stroke-width="2"/>
+  <text x="24" y="378" font-family="Arial, Helvetica, sans-serif" font-size="16.5" fill="#000000">4 cps. essai  / 6 cps coup par coup</text>
+  <line x1="0" y1="390" x2="440" y2="390" stroke="#000000" stroke-width="2"/>
+
+  <!-- Printed shooting results -->
+  <g font-family="'Courier New', Courier, monospace" font-size="16" font-weight="600" fill="#000000">
+    <text x="216" y="446">Cible 5/6</text>
+    <text x="216" y="470">23.4.2026 18:13</text>
+    <text x="216" y="494">A10 Programme d'ut</text>
+    <text x="216" y="518">0-10076(02) Graf D</text>
+
+    <!-- Shot 1 -->
+    <text x="248" y="546" text-anchor="end">1</text>
+    <use href="#arr-r" x="272" y="540.5"/>
+    <text x="318" y="546" text-anchor="end">9</text>
+    <text x="362" y="546" text-anchor="end">84</text>
+
+    <!-- Shot 2 -->
+    <text x="248" y="570" text-anchor="end">2</text>
+    <use href="#arr-ul" x="272" y="564.5"/>
+    <text x="318" y="570" text-anchor="end">7</text>
+    <text x="362" y="570" text-anchor="end">68</text>
+
+    <!-- Shot 3 -->
+    <text x="248" y="594" text-anchor="end">3</text>
+    <use href="#arr-ur" x="272" y="588.5"/>
+    <text x="318" y="594" text-anchor="end">9</text>
+    <text x="362" y="594" text-anchor="end">83</text>
+
+    <!-- Shot 4 -->
+    <text x="248" y="618" text-anchor="end">4</text>
+    <use href="#arr-dr" x="272" y="612.5"/>
+    <text x="318" y="618" text-anchor="end">8</text>
+    <text x="362" y="618" text-anchor="end">73</text>
+
+    <!-- Shot 5 -->
+    <text x="248" y="642" text-anchor="end">5</text>
+    <use href="#arr-ul" x="272" y="636.5"/>
+    <text x="318" y="642" text-anchor="end">6</text>
+    <text x="362" y="642" text-anchor="end">58</text>
+
+    <!-- Shot 6 -->
+    <text x="248" y="666" text-anchor="end">6</text>
+    <use href="#arr-ur" x="272" y="660.5"/>
+    <text x="318" y="666" text-anchor="end">9</text>
+    <text x="362" y="666" text-anchor="end">88</text>
+
+    <!-- Shot 7 -->
+    <text x="248" y="690" text-anchor="end">7</text>
+    <use href="#arr-ur" x="272" y="684.5"/>
+    <text x="318" y="690" text-anchor="end">10</text>
+    <text x="362" y="690" text-anchor="end">93</text>
+
+    <!-- Shot 8 -->
+    <text x="248" y="714" text-anchor="end">8</text>
+    <use href="#arr-dl" x="272" y="708.5"/>
+    <text x="318" y="714" text-anchor="end">8</text>
+    <text x="362" y="714" text-anchor="end">77</text>
+
+    <!-- Shot 9 -->
+    <text x="248" y="738" text-anchor="end">9</text>
+    <use href="#arr-dl" x="272" y="732.5"/>
+    <text x="318" y="738" text-anchor="end">8</text>
+    <text x="362" y="738" text-anchor="end">76</text>
+
+    <!-- Shot 10 -->
+    <text x="248" y="762" text-anchor="end">10</text>
+    <use href="#arr-dl" x="272" y="756.5"/>
+    <text x="318" y="762" text-anchor="end">6</text>
+    <text x="362" y="762" text-anchor="end">55</text>
+
+    <!-- Totals -->
+    <text x="216" y="788">total P</text>
+    <text x="318" y="788" text-anchor="end">80</text>
+    <text x="362" y="788" text-anchor="end">755</text>
+
+    <text x="216" y="814">Total</text>
+    <text x="318" y="814" text-anchor="end">80</text>
+    <text x="362" y="814" text-anchor="end">755</text>
+  </g>
+</svg>

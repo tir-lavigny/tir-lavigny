@@ -14,7 +14,10 @@ order: 57
 
 Exemple tiré d'une passe du [Tir du jeudi](/guide/becoming-independent/competitions/thursday-shooting) :
 
-<!-- TODO: Add a photo of an example results ticket -->
+::figure{src="/images/guide/ticket.svg" alt="Ticket de résultats d'une passe du Tir du jeudi sur la cible 5/6, le 23.4.2026 à 18:13 : dix coups avec leur flèche et leur valeur, pour un total de 80 points, soit 755 points sur l'échelle à 100 points"}
+#caption
+Exemple de ticket de résultats imprimé à la fin d'une passe du Tir du jeudi.
+::
 
 - **Cible 5/6** : le numéro de la cible (5), suivi d'un numéro d'ordre de la passe sur cette cible.
 - **23.4.2026 18:13** : la date et l'heure de la passe.
