@@ -1,5 +1,7 @@
 import { parse as parseYaml } from 'yaml';
 
+import { sortDefinitions } from './sort-definitions';
+
 export interface GuideDocument {
     slug: string;
     title: string;
@@ -27,13 +29,15 @@ function parseDocument(path: string, source: string): GuideDocument {
         .replace(/^index\.md$/, '')
         .replace(/\.md$/, '');
 
+    const body = match ? source.slice(match[0].length) : source;
+
     return {
         slug,
         title: metadata.title ?? 'Untitled',
         description: metadata.description,
         category: metadata.category,
         order: metadata.order ?? 999,
-        content: match ? source.slice(match[0].length) : source,
+        content: metadata.sort_definitions === true ? sortDefinitions(body) : body,
     };
 }
 

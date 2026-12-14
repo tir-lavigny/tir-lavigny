@@ -4,6 +4,16 @@ import { describe, expect, it } from 'vitest';
 import MarkdownContent from './MarkdownContent.vue';
 
 describe('MarkdownContent.vue', () => {
+    it('gives level 4 headings an ascii anchor id', async () => {
+        const wrapper = mount(MarkdownContent, {
+            props: { content: '#### Détente\n\nTexte' },
+        });
+
+        await flushPromises();
+
+        expect(wrapper.find('h4').attributes('id')).toBe('detente');
+    });
+
     it('renders an alert component with title and description slots', async () => {
         const content = ['::alert{variant="warning"}', '#title', 'Attention', '#description', 'Texte important', '::'].join('\n');
 

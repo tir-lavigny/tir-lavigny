@@ -45,7 +45,9 @@ const transformNode: NodeTransform = ({ tag, props }) => {
 </script>
 
 <template>
-    <article class="prose dark:prose-invert max-w-none [&_.comark-content>:first-child]:mt-0 [&_h2]:scroll-mt-20 [&_h3]:scroll-mt-20">
+    <article
+        class="prose dark:prose-invert max-w-none [&_.comark-content>:first-child]:mt-0 [&_h2]:scroll-mt-20 [&_h3]:scroll-mt-20 [&_h4]:scroll-mt-20"
+    >
         <Suspense>
             <Markdown :components="components" :plugins="plugins" :transform-node="transformNode">
                 {{ content }}
