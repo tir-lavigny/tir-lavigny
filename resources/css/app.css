@@ -243,7 +243,8 @@
 }
 
 @keyframes guide-anchor-highlight {
-    0% {
+    0%,
+    60% {
         background-color: color-mix(in oklab, var(--primary) 16%, transparent);
         box-shadow: 0 0 0 10px color-mix(in oklab, var(--primary) 16%, transparent);
     }
@@ -254,13 +255,13 @@
     }
 }
 
-.prose :where(h2, h3, h4):target {
+.prose :where(h2, h3, h4).anchor-highlight {
     border-radius: 0.25rem;
-    animation: guide-anchor-highlight 0.9s ease-out;
+    animation: guide-anchor-highlight 2.5s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .prose :where(h2, h3, h4):target {
+    .prose :where(h2, h3, h4).anchor-highlight {
         animation: none;
     }
 }
