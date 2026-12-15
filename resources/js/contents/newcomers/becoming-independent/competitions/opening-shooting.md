@@ -25,6 +25,8 @@ Inclus dans ta cotisation
 Ta cotisation annuelle te permet de bénéficier de 1 passe pour le tir d'ouverture. Tu peux également acheter des passes supplémentaires auprès du chef de stand.
 ::
 
+<br>
+
 ::alert{variant="warning"}
 #title
 Important
@@ -34,7 +36,9 @@ Le tir d'ouverture doit être effectué avant toute autre passe ou exercices de 
 
 ### Participation
 
-Il suffit d'acheter les passes nécessaires auprès du chef de stand et d'effectuer le programme. Aucune inscription séparée n'est nécessaire.
+Il suffit d'acheter les passes nécessaires auprès du chef de stand et d'effectuer le programme.
+
+Au moins **2 passes** doivent être effectuées pour que le meilleur résultat soit pris en compte.
 
 ### Classements
 
