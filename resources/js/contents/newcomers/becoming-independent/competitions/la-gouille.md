@@ -18,6 +18,15 @@ Le Challenge La Gouille est un tir sportif organisé en 2026. Ici, pas de total 
 - **Munitions :** 10 cartouches
 - **Prix de la passe :** 10 CHF
 
+::alert{variant="info"}
+#title
+Inclus dans ta cotisation
+#description
+Ta cotisation annuelle te permet de bénéficier de 1 passe du challenge. Tu peux également acheter des passes supplémentaires auprès du chef de stand.
+::
+
+<br>
+
 ::alert{variant="warning"}
 #title
 Les coups d'essai sont obligatoires

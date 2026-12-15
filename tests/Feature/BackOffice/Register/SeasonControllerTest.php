@@ -346,7 +346,7 @@ class SeasonControllerTest extends TestCase
         Voucher::factory()->percent()->create([
             'member_id' => $member->id,
             'season_id' => $season->id,
-            'product_id' => $products['Clôture']->id,
+            'product_id' => $products['Challenge "La Gouille"']->id,
         ]);
 
         $response = $this->get(route('bo.register.seasons.preview-base-vouchers', $season));
@@ -376,7 +376,7 @@ class SeasonControllerTest extends TestCase
             'vouchers' => [
                 ['product_name' => 'Tir du jeudi', 'count' => 2],
                 ['product_name' => 'Ouverture', 'count' => 1],
-                ['product_name' => 'Clôture', 'count' => 1],
+                ['product_name' => 'Challenge "La Gouille"', 'count' => 1],
             ],
         ]);
     }
@@ -402,7 +402,7 @@ class SeasonControllerTest extends TestCase
             'member_id' => $member->id,
             'vouchers' => [
                 ['product_name' => 'Tir du jeudi', 'count' => 3],
-                ['product_name' => 'Clôture', 'count' => 1],
+                ['product_name' => 'Challenge "La Gouille"', 'count' => 1],
             ],
         ]);
     }
@@ -416,14 +416,14 @@ class SeasonControllerTest extends TestCase
         $voucher = Voucher::factory()->percent()->create([
             'member_id' => $member->id,
             'season_id' => $season->id,
-            'product_id' => $products['Clôture']->id,
+            'product_id' => $products['Challenge "La Gouille"']->id,
         ]);
         $ticket = Ticket::factory()->create([
             'operating_day_id' => OperatingDay::factory()->create(['season_id' => $season->id])->id,
             'member_id' => $member->id,
         ]);
         $ticket->ticketItems()->create([
-            'product_id' => $products['Clôture']->id,
+            'product_id' => $products['Challenge "La Gouille"']->id,
             'voucher_id' => $voucher->id,
             'quantity' => 1,
             'unit_price' => 5.00,
@@ -500,7 +500,7 @@ class SeasonControllerTest extends TestCase
             $count = match ($productName) {
                 'Tir du jeudi' => 3,
                 'Ouverture' => 1,
-                'Clôture' => 1,
+                'Challenge "La Gouille"' => 1,
             };
             Voucher::factory()->percent()->count($count)->create([
                 'member_id' => $member->id,
@@ -601,7 +601,7 @@ class SeasonControllerTest extends TestCase
             $count = match ($productName) {
                 'Tir du jeudi' => 3,
                 'Ouverture' => 1,
-                'Clôture' => 1,
+                'Challenge "La Gouille"' => 1,
             };
             $this->assertEquals($count, Voucher::where([
                 'product_id' => $product->id,
@@ -639,7 +639,7 @@ class SeasonControllerTest extends TestCase
         return [
             'Tir du jeudi' => Product::factory()->create(['name' => 'Tir du jeudi', 'category_id' => $category->id]),
             'Ouverture' => Product::factory()->create(['name' => 'Ouverture', 'category_id' => $category->id]),
-            'Clôture' => Product::factory()->create(['name' => 'Clôture', 'category_id' => $category->id]),
+            'Challenge "La Gouille"' => Product::factory()->create(['name' => 'Challenge "La Gouille"', 'category_id' => $category->id]),
         ];
     }
 }

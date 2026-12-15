@@ -140,7 +140,7 @@ class MemberRegistrationPipelineTest extends TestCase
 
         Product::factory()->create(['name' => 'Tir du jeudi']);
         Product::factory()->create(['name' => 'Ouverture']);
-        Product::factory()->create(['name' => 'Clôture']);
+        Product::factory()->create(['name' => 'Challenge "La Gouille"']);
 
         $registration = $this->createRegistrationWithData();
         $pipeline = $this->pipelineWithSuccessfulDav();
@@ -222,7 +222,7 @@ class MemberRegistrationPipelineTest extends TestCase
 
         Product::factory()->create(['name' => 'Tir du jeudi']);
         Product::factory()->create(['name' => 'Ouverture']);
-        Product::factory()->create(['name' => 'Clôture']);
+        Product::factory()->create(['name' => 'Challenge "La Gouille"']);
 
         $registration = $this->createRegistrationWithData();
         $pipeline = $this->pipelineWithSuccessfulDav();
@@ -326,7 +326,7 @@ class MemberRegistrationPipelineTest extends TestCase
 
         Product::factory()->create(['name' => 'Tir du jeudi']);
         Product::factory()->create(['name' => 'Ouverture']);
-        Product::factory()->create(['name' => 'Clôture']);
+        Product::factory()->create(['name' => 'Challenge "La Gouille"']);
 
         $registration = $this->createRegistrationWithData();
         $member = Member::factory()->passive()->create([
