@@ -22,7 +22,7 @@ class SeasonVoucherService
         return [
             'Tir du jeudi' => 3,
             'Ouverture' => 1,
-            'Clôture' => 1,
+            'Challenge "La Gouille"' => 1,
         ];
     }
 

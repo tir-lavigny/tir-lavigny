@@ -127,6 +127,6 @@ class SeasonControllerTest extends TestCase
         $category = Category::factory()->create(['is_restricted' => false]);
         Product::factory()->create(['name' => 'Tir du jeudi', 'category_id' => $category->id]);
         Product::factory()->create(['name' => 'Ouverture', 'category_id' => $category->id]);
-        Product::factory()->create(['name' => 'Clôture', 'category_id' => $category->id]);
+        Product::factory()->create(['name' => 'Challenge "La Gouille"', 'category_id' => $category->id]);
     }
 }

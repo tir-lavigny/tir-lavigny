@@ -32,10 +32,10 @@ class SeasonVoucherServiceTest extends TestCase
 
         $this->assertArrayHasKey('Tir du jeudi', $package);
         $this->assertArrayHasKey('Ouverture', $package);
-        $this->assertArrayHasKey('Clôture', $package);
+        $this->assertArrayHasKey('Challenge "La Gouille"', $package);
         $this->assertEquals(3, $package['Tir du jeudi']);
         $this->assertEquals(1, $package['Ouverture']);
-        $this->assertEquals(1, $package['Clôture']);
+        $this->assertEquals(1, $package['Challenge "La Gouille"']);
     }
 
     // ── resolveProducts ─────────────────────────────────────────────────────
@@ -45,14 +45,14 @@ class SeasonVoucherServiceTest extends TestCase
         $category = Category::factory()->create(['is_restricted' => false]);
         Product::factory()->create(['name' => 'Tir du jeudi', 'category_id' => $category->id]);
         Product::factory()->create(['name' => 'Ouverture', 'category_id' => $category->id]);
-        Product::factory()->create(['name' => 'Clôture', 'category_id' => $category->id]);
+        Product::factory()->create(['name' => 'Challenge "La Gouille"', 'category_id' => $category->id]);
 
         $products = $this->service->resolveProducts($this->service->getBasePackage());
 
         $this->assertCount(3, $products);
         $this->assertArrayHasKey('Tir du jeudi', $products);
         $this->assertArrayHasKey('Ouverture', $products);
-        $this->assertArrayHasKey('Clôture', $products);
+        $this->assertArrayHasKey('Challenge "La Gouille"', $products);
     }
 
     public function test_resolve_products_is_case_insensitive(): void
@@ -60,7 +60,7 @@ class SeasonVoucherServiceTest extends TestCase
         $category = Category::factory()->create(['is_restricted' => false]);
         Product::factory()->create(['name' => 'tir du jeudi', 'category_id' => $category->id]);
         Product::factory()->create(['name' => 'OUVERTURE', 'category_id' => $category->id]);
-        Product::factory()->create(['name' => 'clôture', 'category_id' => $category->id]);
+        Product::factory()->create(['name' => 'challenge "la gouille"', 'category_id' => $category->id]);
 
         $products = $this->service->resolveProducts($this->service->getBasePackage());
 
@@ -127,7 +127,7 @@ class SeasonVoucherServiceTest extends TestCase
         Voucher::factory()->percent()->create([
             'member_id' => $member->id,
             'season_id' => $season->id,
-            'product_id' => $products['Clôture']->id,
+            'product_id' => $products['Challenge "La Gouille"']->id,
         ]);
 
         $plan = $this->service->computePlan($season, $this->service->getBasePackage(), $products);
@@ -154,7 +154,7 @@ class SeasonVoucherServiceTest extends TestCase
         $this->assertEquals([
             ['product_name' => 'Tir du jeudi', 'count' => 2],
             ['product_name' => 'Ouverture', 'count' => 1],
-            ['product_name' => 'Clôture', 'count' => 1],
+            ['product_name' => 'Challenge "La Gouille"', 'count' => 1],
         ], $plan[0]['vouchers']);
     }
 
@@ -176,7 +176,7 @@ class SeasonVoucherServiceTest extends TestCase
         $this->assertEquals($member->id, $plan[0]['member_id']);
         $this->assertEquals([
             ['product_name' => 'Tir du jeudi', 'count' => 3],
-            ['product_name' => 'Clôture', 'count' => 1],
+            ['product_name' => 'Challenge "La Gouille"', 'count' => 1],
         ], $plan[0]['vouchers']);
     }
 
@@ -203,7 +203,7 @@ class SeasonVoucherServiceTest extends TestCase
             $count = match ($productName) {
                 'Tir du jeudi' => 3,
                 'Ouverture' => 1,
-                'Clôture' => 1,
+                'Challenge "La Gouille"' => 1,
             };
             Voucher::factory()->percent()->count($count)->create([
                 'member_id' => $member->id,
@@ -260,7 +260,7 @@ class SeasonVoucherServiceTest extends TestCase
             $count = match ($productName) {
                 'Tir du jeudi' => 3,
                 'Ouverture' => 1,
-                'Clôture' => 1,
+                'Challenge "La Gouille"' => 1,
             };
             $this->assertEquals($count, Voucher::where([
                 'product_id' => $product->id,
@@ -362,7 +362,7 @@ class SeasonVoucherServiceTest extends TestCase
         return [
             'Tir du jeudi' => Product::factory()->create(['name' => 'Tir du jeudi', 'category_id' => $category->id]),
             'Ouverture' => Product::factory()->create(['name' => 'Ouverture', 'category_id' => $category->id]),
-            'Clôture' => Product::factory()->create(['name' => 'Clôture', 'category_id' => $category->id]),
+            'Challenge "La Gouille"' => Product::factory()->create(['name' => 'Challenge "La Gouille"', 'category_id' => $category->id]),
         ];
     }
 }

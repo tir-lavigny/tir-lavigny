@@ -1284,7 +1284,7 @@ class MemberControllerTest extends TestCase
 
         Product::factory()->create(['name' => 'Tir du jeudi']);
         Product::factory()->create(['name' => 'Ouverture']);
-        Product::factory()->create(['name' => 'Clôture']);
+        Product::factory()->create(['name' => 'Challenge "La Gouille"']);
     }
 
     private function memberManagerWithoutSensitivePermission(): User
