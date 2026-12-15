@@ -49,7 +49,7 @@ La meilleure passe de l'année est prise en compte dans deux classements :
 
 ### Prix du tir d'ouverture
 
-La meilleure passe de l'année permet de choisir en premier parmi les prix disposés sur une table.
+La meilleure passe de l'année permet de choisir en premier parmi les prix disposés sur une table lors du souper palmarès.
 
 Chaque tireur reçoit un prix, dans l'ordre du classement, du meilleur au moins bon résultat.
 
