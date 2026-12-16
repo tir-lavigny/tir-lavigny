@@ -73,6 +73,10 @@ class IssueInvoice
                 throw InvoiceNotIssuable::for($locked, 'le client n’a pas d’adresse email pour l’envoi par email.');
             }
 
+            if (blank($snapshot['recipient_country'])) {
+                throw InvoiceNotIssuable::for($locked, 'le pays du client est manquant ou n’est pas reconnu.');
+            }
+
             $invoiceNumber = $this->numberGenerator->allocate((int) $issueDate->format('Y'));
             $paymentReference = $this->references->forInvoiceNumber($invoiceNumber);
 

@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\BackOffice\Invoicing;
 
+use App\Domains\Invoicing\Actions\Customers\SyncMemberBillingCustomer;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Models\Member;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -174,6 +176,30 @@ class InvoiceControllerTest extends TestCase
         $invoice->refresh();
         $this->assertSame('issued', $invoice->status->value);
         $this->assertSame('2027-0001', $invoice->invoice_number);
+    }
+
+    public function test_bills_a_foreign_member_in_their_own_country(): void
+    {
+        $actor = $this->actingAsAdmin();
+        $customer = app(SyncMemberBillingCustomer::class)->execute(Member::factory()->create(['country' => 'France']));
+        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+
+        $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasNoErrors();
+
+        $this->assertSame('FR', $invoice->fresh()->recipient_country);
+    }
+
+    public function test_rejects_issuing_an_invoice_when_the_member_country_is_unknown(): void
+    {
+        $actor = $this->actingAsAdmin();
+        $customer = app(SyncMemberBillingCustomer::class)->execute(Member::factory()->create(['country' => 'Atlantide']));
+        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+
+        $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasErrors([
+            'action' => "La facture #{$invoice->id} ne peut pas être émise : le pays du client est manquant ou n’est pas reconnu.",
+        ]);
+
+        $this->assertTrue($invoice->fresh()->isDraft());
     }
 
     public function test_rejects_editing_an_issued_invoice(): void
