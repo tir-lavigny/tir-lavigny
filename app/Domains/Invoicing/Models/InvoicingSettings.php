@@ -3,6 +3,7 @@
 namespace App\Domains\Invoicing\Models;
 
 use App\Domains\Invoicing\Enums\EnvelopeWindow;
+use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
 use App\Models\User;
 use Database\Factories\Domains\Invoicing\Models\InvoicingSettingsFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class InvoicingSettings extends Model
 {
     /** @use HasFactory<InvoicingSettingsFactory> */
-    use HasFactory;
+    use HasAuditTrail, HasFactory;
 
     protected $fillable = [
         'creditor_name',
@@ -29,6 +30,23 @@ class InvoicingSettings extends Model
         'envelope_window',
         'updated_by',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    public static function auditedAttributes(): array
+    {
+        return [
+            'creditor_name' => 'Nom du créancier',
+            'creditor_address' => 'Adresse',
+            'creditor_postal_code' => 'Code postal',
+            'creditor_city' => 'Localité',
+            'creditor_country' => 'Pays',
+            'creditor_iban' => 'IBAN',
+            'reply_to_email' => 'Adresse de réponse',
+            'envelope_window' => 'Fenêtre de l’enveloppe',
+        ];
+    }
 
     protected function casts(): array
     {

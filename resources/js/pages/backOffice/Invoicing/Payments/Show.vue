@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AuditHistory from '@/components/back-office/Invoicing/AuditHistory.vue';
 import { H1, H3 } from '@/components/typography/headings';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -9,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, formatMoney, hasAnyPermission } from '@/lib/utils';
-import type { BreadcrumbItem, InvoicePaymentAllocation, Payment, SharedData } from '@/types';
+import type { AuditLogEntry, BreadcrumbItem, InvoicePaymentAllocation, Payment, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, RotateCcw, Trash2 } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
@@ -26,6 +27,7 @@ const props = defineProps<{
         outstanding_cents: number;
     }>;
     allocationIdempotencyKey: string;
+    auditLogs: AuditLogEntry[];
 }>();
 
 const page = usePage<SharedData>();
@@ -283,6 +285,8 @@ const goToEdit = (): void => {
         <div v-if="canCreate && !payment.voided_at && allocatedCents > 0" class="text-muted-foreground mx-4 mt-4 text-sm">
             Retirez les imputations actives avant d’annuler ce paiement.
         </div>
+
+        <AuditHistory :logs="auditLogs" />
 
         <Dialog v-model:open="voidDialogOpen">
             <DialogContent>

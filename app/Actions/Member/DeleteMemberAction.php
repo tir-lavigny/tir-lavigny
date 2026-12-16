@@ -86,6 +86,7 @@ class DeleteMemberAction
             'phone' => null,
             'sync_with_member' => false,
         ]);
+        $billingCustomer->purgeAuditLogs();
     }
 
     private function anonymize(Member $member): void

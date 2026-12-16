@@ -9,6 +9,7 @@ use App\Domains\Invoicing\Enums\BillingCustomerType;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Exceptions\CannotInvoiceAnonymizedMember;
 use App\Domains\Invoicing\Models\BillingCustomer;
+use App\Domains\Invoicing\Services\AuditTrailPresenter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\StoreBillingCustomerRequest;
 use App\Http\Requests\BackOffice\Invoicing\SyncMemberBillingCustomerRequest;
@@ -88,7 +89,7 @@ class BillingCustomerController extends Controller
             ->with('success', 'Client de facturation créé.');
     }
 
-    public function edit(BillingCustomer $billingCustomer): Response
+    public function edit(BillingCustomer $billingCustomer, AuditTrailPresenter $auditTrail): Response
     {
         Gate::authorize('view', $billingCustomer);
 
@@ -96,6 +97,7 @@ class BillingCustomerController extends Controller
 
         return Inertia::render('backOffice/Invoicing/BillingCustomers/Edit', [
             'billingCustomer' => $billingCustomer,
+            'auditLogs' => $auditTrail->present($billingCustomer),
             'types' => $this->typeOptions(),
             'deliveryMethods' => $this->deliveryOptions(),
         ]);

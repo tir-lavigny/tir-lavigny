@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import AuditHistory from '@/components/back-office/Invoicing/AuditHistory.vue';
 import { H1, H3 } from '@/components/typography/headings';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { BreadcrumbItem } from '@/types';
+import type { AuditLogEntry, BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 
 interface InvoicingSettings {
@@ -22,6 +23,7 @@ interface InvoicingSettings {
 const props = defineProps<{
     settings: InvoicingSettings | null;
     configured: boolean;
+    auditLogs: AuditLogEntry[];
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -144,5 +146,7 @@ const submit = () => {
                 </div>
             </form>
         </div>
+
+        <AuditHistory :logs="auditLogs" />
     </AppLayout>
 </template>

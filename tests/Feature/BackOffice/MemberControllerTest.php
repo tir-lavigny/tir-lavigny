@@ -786,6 +786,10 @@ class MemberControllerTest extends TestCase
             'phone' => null,
             'sync_with_member' => false,
         ]);
+        $this->assertDatabaseMissing('invoicing_audit_logs', [
+            'auditable_type' => BillingCustomer::class,
+            'auditable_id' => $campaignMember->billing_customer_id,
+        ]);
     }
 
     public function test_force_delete_keeps_the_billing_profile_of_an_invoiced_member(): void

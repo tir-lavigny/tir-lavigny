@@ -496,10 +496,22 @@ return new class extends Migration
                 $table->index('action', 'mfc_activity_action_index');
             });
         }
+
+        if (! Schema::hasTable('invoicing_audit_logs')) {
+            Schema::create('invoicing_audit_logs', function (Blueprint $table) {
+                $table->id();
+                $table->morphs('auditable');
+                $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+                $table->string('action');
+                $table->json('changes')->nullable();
+                $table->timestamp('created_at')->useCurrent();
+            });
+        }
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('invoicing_audit_logs');
         Schema::dropIfExists('membership_fee_campaign_activity_logs');
         Schema::dropIfExists('financial_documents');
         Schema::dropIfExists('invoicing_settings');

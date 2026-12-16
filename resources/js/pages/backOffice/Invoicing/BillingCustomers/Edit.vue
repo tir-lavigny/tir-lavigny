@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import AuditHistory from '@/components/back-office/Invoicing/AuditHistory.vue';
 import BillingCustomerForm from '@/components/back-office/Invoicing/BillingCustomerForm.vue';
 import { H1, H3 } from '@/components/typography/headings';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate } from '@/lib/utils';
-import type { BillingCustomer, BreadcrumbItem } from '@/types';
+import type { AuditLogEntry, BillingCustomer, BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/vue3';
 import { RefreshCw } from '@lucide/vue';
 import { computed } from 'vue';
@@ -13,6 +14,7 @@ const props = defineProps<{
     billingCustomer: BillingCustomer;
     types: Array<{ value: string; label: string }>;
     deliveryMethods: Array<{ value: string; label: string }>;
+    auditLogs: AuditLogEntry[];
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -81,5 +83,7 @@ const syncMember = () => {
                 :on-submit="submit"
             />
         </div>
+
+        <AuditHistory :logs="auditLogs" />
     </AppLayout>
 </template>

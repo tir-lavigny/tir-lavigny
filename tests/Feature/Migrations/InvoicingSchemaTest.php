@@ -41,6 +41,7 @@ class InvoicingSchemaTest extends TestCase
             'credit_note_reversal_sequences',
             'credit_note_reversals',
             'credit_note_reversal_items',
+            'invoicing_audit_logs',
         ];
     }
 
