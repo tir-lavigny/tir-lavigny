@@ -8,6 +8,7 @@ use App\Http\Requests\BackOffice\UpdateEventRequest;
 use App\Models\Content;
 use App\Models\Event;
 use App\Models\Location;
+use App\Services\EventExportService;
 use App\Services\EventService;
 use App\Traits\ConvertsLocalDatetimes;
 use App\Traits\PaginatesWithinRange;
@@ -72,6 +73,12 @@ class EventController extends Controller implements HasMiddleware
             'filters' => [
                 'search' => $search,
                 'past' => $past,
+            ],
+            'exportOptions' => [
+                'columns' => EventExportService::COLUMNS,
+                'columnDescriptions' => EventExportService::COLUMN_DESCRIPTIONS,
+                'defaultColumns' => EventExportService::DEFAULT_COLUMNS,
+                'colorPresets' => EventExportService::COLOR_PRESETS,
             ],
         ]);
     }
