@@ -383,6 +383,23 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $this->assertTrue($invoice->items()->where('type', 'discount')->exists());
     }
 
+    public function test_partial_validation_is_reported_as_a_single_warning_with_the_first_reason(): void
+    {
+        $this->actingAsAdmin();
+        $this->configureFeeTypes();
+        $campaign = $this->campaign();
+        $alice = $this->member('Alice', 'Martin');
+        $this->member('Bob', 'Durand');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.preview', $campaign));
+        BillingCustomer::query()->where('member_id', $alice->id)->update(['city' => '']);
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.validate', $campaign))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('warning', fn (string $message): bool => str_starts_with($message, '1 membre(s) validé(s). 1 membre(s) en erreur : ')
+                && str_contains($message, 'La localité de facturation est manquante.'));
+    }
+
     public function test_batch_issue_reports_failures_and_keeps_the_campaign_invoiced(): void
     {
         $this->actingAsAdmin();
