@@ -59,7 +59,7 @@ class MembershipFeeCampaignMemberValidator
             }
 
             if (blank($billingCustomer->country)) {
-                $errors[] = 'Le pays de facturation est manquant.';
+                $errors[] = 'Le pays de facturation est manquant ou n’est pas reconnu.';
             }
 
             if ($campaignMember->delivery_method === InvoiceDeliveryMethod::Email) {

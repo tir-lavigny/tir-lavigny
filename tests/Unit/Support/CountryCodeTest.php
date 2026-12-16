@@ -20,7 +20,16 @@ class CountryCodeTest extends TestCase
             'iso code' => ['ch', 'CH'],
             'empty' => [null, 'CH'],
             'other iso code' => ['fr', 'FR'],
-            'unknown label falls back to switzerland' => ['France', 'CH'],
+            'french name' => ['France', 'FR'],
+            'german name' => ['Deutschland', 'DE'],
+            'english name' => ['Austria', 'AT'],
+            'italian name' => ['Italia', 'IT'],
+            'accents, case and spacing' => [' etats unis ', 'US'],
+            'liechtenstein' => ['Liechtenstein', 'LI'],
+            'common alias' => ['Angleterre', 'GB'],
+            'unknown name' => ['Atlantide', ''],
+            'unknown code' => ['ZZ', ''],
+            'no letters' => ['1234', ''],
         ];
     }
 
