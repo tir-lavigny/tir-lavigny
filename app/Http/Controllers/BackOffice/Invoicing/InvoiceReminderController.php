@@ -8,6 +8,7 @@ use App\Domains\Invoicing\Exceptions\InvoiceReminderException;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\InvoiceListQuery;
 use App\Http\Controllers\Controller;
+use App\Traits\PaginatesWithinRange;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,6 +19,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InvoiceReminderController extends Controller
 {
+    use PaginatesWithinRange;
+
     public function index(Request $request, InvoiceListQuery $invoices): Response
     {
         Gate::authorize('viewAny', Invoice::class);
@@ -25,7 +28,7 @@ class InvoiceReminderController extends Controller
         $search = $request->input('search');
         $year = $request->integer('year') ?: null;
 
-        $overdue = $invoices
+        $query = $invoices
             ->overdue([
                 'search' => is_string($search) ? $search : null,
                 'year' => $year,
@@ -33,9 +36,9 @@ class InvoiceReminderController extends Controller
             ->with(['latestReminder.processor'])
             ->withCount('reminders')
             ->orderBy('due_date')
-            ->orderBy('invoice_number')
-            ->paginate(20)
-            ->withQueryString();
+            ->orderBy('invoice_number');
+
+        $overdue = $this->paginateWithinRange($query, 20)->withQueryString();
 
         $overdue->through(fn (Invoice $invoice): Invoice => $invoices->applyBalanceAttributes($invoice));
 

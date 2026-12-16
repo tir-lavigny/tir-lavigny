@@ -28,6 +28,8 @@ use App\Http\Requests\BackOffice\Invoicing\PreviewInvoiceRequest;
 use App\Http\Requests\BackOffice\Invoicing\StoreInvoiceRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateInvoiceRequest;
 use App\Support\Money;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -40,6 +42,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InvoiceController extends Controller
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
+
     public function index(
         Request $request,
         InvoicingSettingsService $settings,
@@ -53,7 +58,7 @@ class InvoiceController extends Controller
         $year = $request->integer('year') ?: null;
         $overdue = $request->boolean('overdue');
 
-        $paginated = $invoices
+        $query = $invoices
             ->filtered([
                 'search' => is_string($search) ? $search : null,
                 'status' => is_string($status) ? $status : null,
@@ -62,9 +67,9 @@ class InvoiceController extends Controller
                 'overdue' => $overdue,
             ])
             ->orderByDesc('created_at')
-            ->orderByDesc('id')
-            ->paginate(20)
-            ->withQueryString();
+            ->orderByDesc('id');
+
+        $paginated = $this->paginateWithinRange($query, 20)->withQueryString();
 
         $paginated->through(fn (Invoice $invoice): Invoice => $invoices->applyBalanceAttributes($invoice));
 
@@ -198,8 +203,7 @@ class InvoiceController extends Controller
 
         $delete->execute($invoice, request()->user());
 
-        return redirect()
-            ->route('bo.invoicing.invoices.index')
+        return $this->redirectToPreviousList('bo.invoicing.invoices.index')
             ->with('success', 'Facture brouillon supprimée.');
     }
 

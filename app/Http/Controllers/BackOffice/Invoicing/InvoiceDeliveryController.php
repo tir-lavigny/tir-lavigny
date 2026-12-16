@@ -13,6 +13,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\PrintInvoiceDocumentsRequest;
 use App\Http\Requests\BackOffice\Invoicing\SendInvoiceEmailsRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateInvoiceDeliveryMethodRequest;
+use App\Traits\PaginatesWithinRange;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -26,6 +27,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InvoiceDeliveryController extends Controller
 {
+    use PaginatesWithinRange;
     use SearchesAccentInsensitively;
 
     public function emailQueue(Request $request, InvoiceDeliveryQueue $queue): Response
@@ -33,7 +35,7 @@ class InvoiceDeliveryController extends Controller
         Gate::authorize('viewAny', Invoice::class);
 
         return Inertia::render('backOffice/Invoicing/Deliveries/Email', [
-            'invoices' => $this->queueQuery($request, InvoiceDeliveryMethod::Email, $queue)->paginate(20)->withQueryString(),
+            'invoices' => $this->paginateWithinRange($this->queueQuery($request, InvoiceDeliveryMethod::Email, $queue), 20)->withQueryString(),
             'filters' => $this->filters($request),
             'years' => $this->yearOptions(),
         ]);
@@ -44,7 +46,7 @@ class InvoiceDeliveryController extends Controller
         Gate::authorize('viewAny', Invoice::class);
 
         return Inertia::render('backOffice/Invoicing/Deliveries/Postal', [
-            'invoices' => $this->queueQuery($request, InvoiceDeliveryMethod::Postal, $queue)->paginate(20)->withQueryString(),
+            'invoices' => $this->paginateWithinRange($this->queueQuery($request, InvoiceDeliveryMethod::Postal, $queue), 20)->withQueryString(),
             'filters' => $this->filters($request),
             'years' => $this->yearOptions(),
         ]);

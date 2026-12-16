@@ -449,6 +449,35 @@ class MembershipFeeCampaignControllerTest extends TestCase
         ]);
     }
 
+    public function test_deleting_from_the_list_keeps_the_page_and_filters(): void
+    {
+        $this->actingAsAdmin();
+        $listUrl = route('bo.invoicing.membership-fee-campaigns.index', ['page' => 2, 'status' => 'draft']);
+
+        $this->from($listUrl)
+            ->delete(route('bo.invoicing.membership-fee-campaigns.destroy', $this->campaign()))
+            ->assertRedirect($listUrl);
+    }
+
+    public function test_members_list_falls_back_to_the_last_page_of_its_own_campaign(): void
+    {
+        $this->actingAsAdmin();
+        $this->configureFeeTypes();
+        $campaign = $this->campaign();
+        $this->member('Alice', 'Martin');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.preview', $campaign));
+        $otherCampaign = MembershipFeeCampaign::factory()->create(['year' => $campaign->year + 1]);
+
+        $this->get(route('bo.invoicing.membership-fee-campaigns.show', ['membershipFeeCampaign' => $campaign, 'page' => 4]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('members.current_page', 1)
+                ->has('members.data', 1)
+            );
+
+        $this->get(route('bo.invoicing.membership-fee-campaigns.show', $otherCampaign))
+            ->assertInertia(fn (Assert $page) => $page->has('members.data', 0));
+    }
+
     public function test_deletes_a_campaign_and_its_draft_invoices(): void
     {
         $this->actingAsAdmin();

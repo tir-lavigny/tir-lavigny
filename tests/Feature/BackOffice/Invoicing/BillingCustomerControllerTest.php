@@ -364,6 +364,17 @@ class BillingCustomerControllerTest extends TestCase
         $this->assertModelMissing($billingCustomer);
     }
 
+    public function test_deleting_from_the_list_keeps_the_page_and_filters(): void
+    {
+        $this->actingAsAdmin();
+        $billingCustomer = BillingCustomer::factory()->create();
+        $listUrl = route('bo.invoicing.billing-customers.index', ['page' => 2, 'search' => 'mar']);
+
+        $this->from($listUrl)
+            ->delete(route('bo.invoicing.billing-customers.destroy', $billingCustomer))
+            ->assertRedirect($listUrl);
+    }
+
     public function test_does_not_delete_a_billing_customer_with_invoices(): void
     {
         $this->actingAsAdmin();

@@ -8,6 +8,7 @@ use App\Http\Requests\BackOffice\Invoicing\StoreMembershipFeeTypeRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateMembershipFeeTypeRequest;
 use App\MemberStatus;
 use App\Support\Money;
+use App\Traits\PaginatesWithinRange;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,6 +18,7 @@ use Inertia\Response;
 
 class MembershipFeeTypeController extends Controller
 {
+    use PaginatesWithinRange;
     use SearchesAccentInsensitively;
 
     public function index(Request $request): Response
@@ -35,7 +37,7 @@ class MembershipFeeTypeController extends Controller
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeTypes/Index', [
-            'feeTypes' => $query->orderBy('member_status')->orderBy('name')->paginate(20)->withQueryString(),
+            'feeTypes' => $this->paginateWithinRange($query->orderBy('member_status')->orderBy('name'), 20)->withQueryString(),
             'filters' => [
                 'search' => $search,
                 'member_status' => $memberStatus,

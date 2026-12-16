@@ -231,6 +231,23 @@ class InvoiceControllerTest extends TestCase
         $this->assertModelMissing($invoice);
     }
 
+    public function test_deleting_from_the_list_keeps_the_page_and_filters(): void
+    {
+        $this->actingAsAdmin();
+        Invoice::factory()->count(21)->create();
+        $listUrl = route('bo.invoicing.invoices.index', ['page' => 2, 'status' => 'draft']);
+
+        $this->from($listUrl)
+            ->delete(route('bo.invoicing.invoices.destroy', Invoice::query()->oldest('id')->firstOrFail()))
+            ->assertRedirect($listUrl);
+
+        $this->get($listUrl)->assertInertia(fn (Assert $page) => $page
+            ->where('invoices.current_page', 1)
+            ->has('invoices.data', 20)
+            ->where('filters.status', 'draft')
+        );
+    }
+
     public function test_previews_invoice_totals_with_server_calculation(): void
     {
         $this->actingAsAdmin();
