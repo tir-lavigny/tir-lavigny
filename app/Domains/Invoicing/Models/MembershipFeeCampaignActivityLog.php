@@ -69,6 +69,7 @@ class MembershipFeeCampaignActivityLog extends Model
             'campaign.base_amounts_refreshed' => 'Montants de base recalculés',
             'campaign.invoices_generated' => 'Factures brouillon générées',
             'campaign.invoices_issued' => 'Factures émises',
+            'campaign.reopened' => 'Campagne rouverte',
             'campaign.invoice_draft_deleted' => 'Facture brouillon supprimée',
             'campaign_member.base_amount_updated' => 'Montant de base mis à jour',
             'campaign_member.discount_updated' => 'Remise modifiée',
@@ -77,6 +78,7 @@ class MembershipFeeCampaignActivityLog extends Model
             'campaign_member.validated' => 'Membre validé',
             'campaign_member.excluded' => 'Membre exclu',
             'campaign_member.included' => 'Membre réintégré',
+            'campaign_member.reinvoiced' => 'Membre à refacturer après annulation',
             default => $this->action,
         };
     }

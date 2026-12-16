@@ -22,8 +22,16 @@ class UpdateFeeCampaign
         return DB::transaction(function () use ($campaign, $data, $actor): MembershipFeeCampaign {
             $locked = MembershipFeeCampaign::query()->lockForUpdate()->findOrFail($campaign->id);
 
-            if (! $locked->isEditable() || $locked->invoices()->exists()) {
+            if (! $locked->isEditable()) {
                 throw MembershipFeeException::campaignNotEditable();
+            }
+
+            if ($locked->hasDraftInvoices()) {
+                throw MembershipFeeException::campaignHasInvoices();
+            }
+
+            if ((int) $data['year'] !== $locked->year && $locked->invoices()->exists()) {
+                throw MembershipFeeException::campaignYearLocked();
             }
 
             $locked->update([

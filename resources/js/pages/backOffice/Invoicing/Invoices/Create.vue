@@ -9,6 +9,7 @@ defineProps<{
     billingCustomers: Array<{ id: number; name: string; email: string | null; preferred_invoice_delivery: string }>;
     deliveryMethods: Array<{ value: string; label: string }>;
     itemTypes: Array<{ value: string; label: string; description: string }>;
+    invoiceTypes: Array<{ value: string; label: string }>;
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -26,6 +27,7 @@ dueDate.setDate(dueDate.getDate() + 30);
 
 const formDefaults = {
     billing_customer_id: '',
+    type: 'one_off',
     delivery_method: 'email',
     issue_date: localDate(today),
     due_date: localDate(dueDate),
@@ -49,6 +51,7 @@ const submit = (form: any) => {
                 :billing-customers="billingCustomers"
                 :delivery-methods="deliveryMethods"
                 :item-types="itemTypes"
+                :invoice-types="invoiceTypes"
                 :preview-url="route('bo.invoicing.invoices.preview')"
                 submit-label="Enregistrer le brouillon"
                 :on-submit="submit"

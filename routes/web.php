@@ -433,6 +433,13 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
                 ->whereNumber('membershipFeeCampaign')
                 ->whereNumber('campaignMember')
                 ->name('membership-fee-campaigns.members.include');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/members/{campaignMember}/reinvoice', [BackOfficeMembershipFeeCampaignController::class, 'reinvoiceMember'])
+                ->whereNumber('membershipFeeCampaign')
+                ->whereNumber('campaignMember')
+                ->name('membership-fee-campaigns.members.reinvoice');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/reopen', [BackOfficeMembershipFeeCampaignController::class, 'reopen'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.reopen');
         });
 
         Route::post('membership-fee-campaigns/{membershipFeeCampaign}/invoices/issue', [BackOfficeMembershipFeeCampaignController::class, 'issueInvoices'])

@@ -31,13 +31,14 @@ class ValidateCampaign
                 throw MembershipFeeException::campaignNotEditable();
             }
 
-            $members = $locked->includedMembers()
-                ->with('member', 'billingCustomer')
-                ->get();
-
-            if ($members->isEmpty()) {
+            if (! $locked->includedMembers()->exists()) {
                 throw MembershipFeeException::campaignHasNoIncludedMembers();
             }
+
+            $members = $locked->includedMembers()
+                ->whereNull('invoice_id')
+                ->with('member', 'billingCustomer')
+                ->get();
 
             $validated = 0;
             $errors = [];

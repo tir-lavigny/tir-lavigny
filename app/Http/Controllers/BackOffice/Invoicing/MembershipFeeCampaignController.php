@@ -9,6 +9,8 @@ use App\Domains\Invoicing\Actions\MembershipFees\GenerateFeeInvoices;
 use App\Domains\Invoicing\Actions\MembershipFees\IncludeCampaignMember;
 use App\Domains\Invoicing\Actions\MembershipFees\PreviewFeeCampaign;
 use App\Domains\Invoicing\Actions\MembershipFees\RefreshFeeCampaignBaseAmounts;
+use App\Domains\Invoicing\Actions\MembershipFees\ReinvoiceCampaignMember;
+use App\Domains\Invoicing\Actions\MembershipFees\ReopenFeeCampaign;
 use App\Domains\Invoicing\Actions\MembershipFees\StartCampaignInvoiceIssuance;
 use App\Domains\Invoicing\Actions\MembershipFees\UpdateCampaignMemberDelivery;
 use App\Domains\Invoicing\Actions\MembershipFees\UpdateCampaignMemberDiscount;
@@ -138,6 +140,7 @@ class MembershipFeeCampaignController extends Controller
             'invoicingConfigured' => $settings->isConfigured(),
             'canIssueInvoices' => $request->user()?->can('issueInvoices', $membershipFeeCampaign) ?? false,
             'isIssuing' => $membershipFeeCampaign->isIssuing(),
+            'canReopenCampaign' => $request->user()?->can('reopen', $membershipFeeCampaign) ?? false,
             'canRefreshBaseAmounts' => $request->user()?->can('refreshBaseAmounts', $membershipFeeCampaign) ?? false,
             'canDeleteCampaign' => $request->user()?->can('delete', $membershipFeeCampaign) ?? false,
         ]);
@@ -272,6 +275,21 @@ class MembershipFeeCampaignController extends Controller
         return back()->with('success', "Émission de {$count} facture(s) lancée. Elle démarre dans la minute.");
     }
 
+    public function reopen(
+        MembershipFeeCampaign $membershipFeeCampaign,
+        ReopenFeeCampaign $reopen,
+    ): RedirectResponse {
+        Gate::authorize('reopen', $membershipFeeCampaign);
+
+        try {
+            $reopen->execute($membershipFeeCampaign, request()->user());
+        } catch (MembershipFeeException $exception) {
+            return back()->withErrors(['action' => $exception->getMessage()]);
+        }
+
+        return back()->with('success', 'Campagne rouverte. Les membres déjà facturés ne seront pas facturés à nouveau.');
+    }
+
     public function updateDiscount(
         UpdateCampaignMemberDiscountRequest $request,
         MembershipFeeCampaign $membershipFeeCampaign,
@@ -364,6 +382,23 @@ class MembershipFeeCampaignController extends Controller
         }
 
         return back()->with('success', 'Membre réintégré dans la campagne.');
+    }
+
+    public function reinvoiceMember(
+        MembershipFeeCampaign $membershipFeeCampaign,
+        MembershipFeeCampaignMember $campaignMember,
+        ReinvoiceCampaignMember $reinvoice,
+    ): RedirectResponse {
+        Gate::authorize('reinvoiceMember', $membershipFeeCampaign);
+        $this->assertCampaignMember($membershipFeeCampaign, $campaignMember);
+
+        try {
+            $reinvoice->execute($campaignMember, request()->user());
+        } catch (MembershipFeeException $exception) {
+            return back()->withErrors(['action' => $exception->getMessage()]);
+        }
+
+        return back()->with('success', 'Membre prêt à être refacturé. Validez-le, puis générez les factures brouillon.');
     }
 
     private function assertCampaignMember(

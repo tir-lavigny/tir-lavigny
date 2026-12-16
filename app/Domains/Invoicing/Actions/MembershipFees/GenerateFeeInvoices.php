@@ -72,7 +72,11 @@ class GenerateFeeInvoices
             }
 
             if (! $locked->hasUninvoicedMembers()) {
-                $locked->update(['status' => MembershipFeeCampaignStatus::Invoiced]);
+                $locked->update([
+                    'status' => $locked->hasDraftInvoices()
+                        ? MembershipFeeCampaignStatus::Invoiced
+                        : MembershipFeeCampaignStatus::Issued,
+                ]);
             }
 
             $this->activityLogger->record($locked, 'campaign.invoices_generated', $actor, metadata: [

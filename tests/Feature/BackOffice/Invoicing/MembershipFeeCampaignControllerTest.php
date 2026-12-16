@@ -476,6 +476,7 @@ class MembershipFeeCampaignControllerTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->where('isIssuing', true)
                 ->where('canIssueInvoices', false)
+                ->where('canReopenCampaign', false)
                 ->where('canDeleteCampaign', false)
             );
         $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign))->assertForbidden();
@@ -522,6 +523,84 @@ class MembershipFeeCampaignControllerTest extends TestCase
             ['L’émission a été interrompue. Relancez-la pour les factures restantes.'],
             $campaign->activityLogs()->where('action', 'campaign.invoices_issued')->sole()->metadata['errors'],
         );
+    }
+
+    public function test_a_reopened_campaign_bills_only_the_members_added_since(): void
+    {
+        $this->actingAsAdmin();
+        $campaign = $this->invoicedCampaign('Alice');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign));
+        $firstInvoice = Invoice::sole();
+        $this->member('Bob', 'Durand');
+        // A later problem on an invoiced member must not block the others.
+        BillingCustomer::query()->update(['city' => '']);
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.reopen', $campaign))->assertSessionHasNoErrors();
+        $this->put(route('bo.invoicing.membership-fee-campaigns.update', $campaign), [
+            'year' => 2027,
+            'name' => 'Cotisations 2027',
+            'issue_date' => '2027-07-01',
+            'due_date' => '2027-07-31',
+        ])->assertSessionHasNoErrors();
+        $this->billUninvoicedMembers($campaign);
+
+        $secondInvoice = Invoice::whereKeyNot($firstInvoice->id)->sole();
+        $this->assertSame('2027-07-31', $secondInvoice->due_date->toDateString());
+        $this->assertSame('2027-0002', $secondInvoice->invoice_number);
+        $this->assertSame(MembershipFeeCampaignStatus::Issued, $campaign->fresh()->status);
+    }
+
+    public function test_the_year_of_an_invoiced_campaign_is_locked(): void
+    {
+        $this->actingAsAdmin();
+        $campaign = $this->invoicedCampaign('Alice');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign));
+        $this->post(route('bo.invoicing.membership-fee-campaigns.reopen', $campaign));
+
+        $this->put(route('bo.invoicing.membership-fee-campaigns.update', $campaign), [
+            'year' => 2028,
+            'name' => 'Cotisations 2028',
+            'issue_date' => '2028-01-01',
+            'due_date' => '2028-02-01',
+        ])->assertSessionHasErrors('action');
+
+        $this->assertSame(2027, $campaign->fresh()->year);
+    }
+
+    public function test_a_reopened_campaign_without_new_members_closes_again(): void
+    {
+        $this->actingAsAdmin();
+        $campaign = $this->invoicedCampaign('Alice');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign));
+        $this->post(route('bo.invoicing.membership-fee-campaigns.reopen', $campaign));
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.validate', $campaign))->assertSessionHas('success');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.generate', $campaign))->assertSessionHas('success');
+
+        $this->assertDatabaseCount('invoices', 1);
+        $this->assertSame(MembershipFeeCampaignStatus::Issued, $campaign->fresh()->status);
+    }
+
+    public function test_a_member_is_invoiced_again_after_their_invoice_was_cancelled(): void
+    {
+        $this->actingAsAdmin();
+        $campaign = $this->invoicedCampaign('Alice');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign));
+        $cancelled = Invoice::sole();
+        $campaignMember = MembershipFeeCampaignMember::sole();
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.members.reinvoice', [$campaign, $campaignMember]))
+            ->assertSessionHasErrors(['action' => 'Seul un membre dont la facture a été annulée peut être refacturé.']);
+
+        $this->post(route('bo.invoicing.invoices.cancel', $cancelled), ['reason' => 'Erreur']);
+        $this->post(route('bo.invoicing.membership-fee-campaigns.members.reinvoice', [$campaign, $campaignMember]))
+            ->assertSessionHasNoErrors();
+        $this->billUninvoicedMembers($campaign);
+
+        $replacement = Invoice::whereKeyNot($cancelled->id)->sole();
+        $this->assertSame(InvoiceStatus::Issued, $replacement->status);
+        $this->assertSame($replacement->id, $campaignMember->fresh()->invoice_id);
+        $this->assertSame(InvoiceStatus::Cancelled, $cancelled->fresh()->status);
     }
 
     public function test_deleting_a_campaign_draft_resets_the_campaign_to_validated(): void
@@ -672,6 +751,15 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.generate', $campaign))->assertSessionHas('success');
 
         return $campaign->refresh();
+    }
+
+    private function billUninvoicedMembers(MembershipFeeCampaign $campaign): void
+    {
+        foreach (['preview', 'validate', 'invoices.generate', 'invoices.issue'] as $step) {
+            $this->post(route("bo.invoicing.membership-fee-campaigns.{$step}", $campaign))
+                ->assertSessionHasNoErrors()
+                ->assertSessionHas('success');
+        }
     }
 
     private function configureFeeTypes(): void

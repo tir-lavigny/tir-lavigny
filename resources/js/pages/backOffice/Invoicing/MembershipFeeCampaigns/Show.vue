@@ -25,7 +25,7 @@ import type {
     SharedData,
 } from '@/types';
 import { Head, Link, router, useForm, usePage, usePoll } from '@inertiajs/vue3';
-import { CheckCircle2, FileText, LoaderCircle, Pencil, RefreshCw, Search, Send, Trash2, UserMinus, UserPlus } from '@lucide/vue';
+import { CheckCircle2, FileText, LoaderCircle, LockOpen, Pencil, RefreshCw, Search, Send, Trash2, UserMinus, UserPlus } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 
 const props = defineProps<{
@@ -51,6 +51,7 @@ const props = defineProps<{
     invoicingConfigured: boolean;
     canIssueInvoices: boolean;
     isIssuing: boolean;
+    canReopenCampaign: boolean;
     canRefreshBaseAmounts: boolean;
     canDeleteCampaign: boolean;
 }>();
@@ -133,6 +134,7 @@ const preview = () => runAction('bo.invoicing.membership-fee-campaigns.preview')
 const validateCampaign = () => runAction('bo.invoicing.membership-fee-campaigns.validate');
 const generateInvoices = () => runAction('bo.invoicing.membership-fee-campaigns.invoices.generate');
 const issueInvoices = () => runAction('bo.invoicing.membership-fee-campaigns.invoices.issue');
+const reopenCampaign = () => runAction('bo.invoicing.membership-fee-campaigns.reopen');
 
 const { start: startPolling, stop: stopPolling } = usePoll(5000, {}, { autoStart: false });
 
@@ -201,6 +203,16 @@ const excludeMember = (member: MembershipFeeCampaignMember): void => {
 const includeMember = (member: MembershipFeeCampaignMember): void => {
     router.post(
         route('bo.invoicing.membership-fee-campaigns.members.include', [props.campaign.id, member.id]),
+        {},
+        {
+            preserveScroll: true,
+        },
+    );
+};
+
+const reinvoiceMember = (member: MembershipFeeCampaignMember): void => {
+    router.post(
+        route('bo.invoicing.membership-fee-campaigns.members.reinvoice', [props.campaign.id, member.id]),
         {},
         {
             preserveScroll: true,
@@ -323,6 +335,19 @@ const submitDelivery = (): void => {
                     </template>
                     <template #action>
                         <Button @click="issueInvoices">Émettre</Button>
+                    </template>
+                </AppAlertDialog>
+                <AppAlertDialog
+                    v-if="canReopenCampaign"
+                    title="Rouvrir la campagne ?"
+                    description="Vous pourrez ajouter les membres arrivés depuis et générer leurs factures. Les membres déjà facturés ne changent pas. Pensez à mettre à jour la date d’émission et l’échéance de la campagne avant de générer les nouvelles factures."
+                    cancel-text="Annuler"
+                >
+                    <template #trigger>
+                        <Button variant="outline"> <LockOpen class="mr-2 h-4 w-4" /> Rouvrir la campagne </Button>
+                    </template>
+                    <template #action>
+                        <Button @click="reopenCampaign">Rouvrir</Button>
                     </template>
                 </AppAlertDialog>
                 <Button v-if="canManage && editable" variant="outline" as-child>
@@ -509,6 +534,7 @@ const submitDelivery = (): void => {
                                     >
                                         {{ member.invoice.invoice_number ?? 'Facture brouillon' }}
                                     </Link>
+                                    <Badge v-if="member.invoice.status === 'cancelled'" variant="outline" class="ml-2">Annulée</Badge>
                                 </div>
                             </td>
                             <td class="px-4 py-3">{{ member.fee_type_name || member.fee_type?.name || '—' }}</td>
@@ -537,6 +563,14 @@ const submitDelivery = (): void => {
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <div class="flex flex-wrap justify-end gap-1">
+                                    <Tooltip v-if="canManage && !isIssuing && member.invoice?.status === 'cancelled'">
+                                        <TooltipTrigger as-child>
+                                            <Button size="sm" variant="outline" @click="reinvoiceMember(member)">Refacturer</Button>
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                            Remet ce membre en attente de validation et rouvre la campagne pour générer une nouvelle facture.
+                                        </TooltipContent>
+                                    </Tooltip>
                                     <template v-if="canManage && editable && member.invoice_id === null">
                                         <Tooltip v-if="member.status !== 'excluded'">
                                             <TooltipTrigger as-child>

@@ -114,6 +114,14 @@ class MembershipFeeCampaign extends Model
             && $this->issuing_started_at->greaterThan(now()->subMinutes(self::ISSUING_TIMEOUT_MINUTES));
     }
 
+    public function isReopenable(): bool
+    {
+        return in_array($this->status, [
+            MembershipFeeCampaignStatus::Invoiced,
+            MembershipFeeCampaignStatus::Issued,
+        ], true);
+    }
+
     public function isEditable(): bool
     {
         return $this->status->isEditable();
