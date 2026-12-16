@@ -15,6 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -99,7 +100,8 @@ class EventChainController extends Controller implements HasMiddleware
 
     public function update(Request $request, EventChain $eventChain, EventChainUpdaterService $updater): RedirectResponse
     {
-        $data = $request->validate(array_merge($this->chainRules(), [
+        $data = $request->validate(array_merge(Arr::except($this->chainRules(), EventChain::SCHEDULE_FIELDS), [
+            'end_date' => ['required', 'date', 'after_or_equal:'.$eventChain->start_date->toDateString()],
             'update_scope' => ['required', 'in:all,from_date'],
             'from_date' => ['required_if:update_scope,from_date', 'nullable', 'date'],
         ]));

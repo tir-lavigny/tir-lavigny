@@ -331,6 +331,38 @@ class EventChainTest extends TestCase
         $this->assertDatabaseHas('events', ['id' => $event->id, 'title' => 'Custom Title']);
     }
 
+    public function test_update_ignores_locked_schedule_fields(): void
+    {
+        $chain = EventChain::factory()->weekly(3)->create([
+            'start_date' => '2099-01-05',
+            'end_date' => '2099-01-31',
+        ]);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'recurrence_type' => 'daily',
+            'day_of_week' => 1,
+            'start_date' => '2099-01-10',
+            'end_date' => '2099-01-31',
+            'update_scope' => 'all',
+        ]))->assertSessionHasNoErrors();
+
+        $chain->refresh();
+        $this->assertSame('weekly', $chain->recurrence_type);
+        $this->assertSame(3, $chain->day_of_week);
+        $this->assertSame('2099-01-05', $chain->start_date->toDateString());
+    }
+
+    public function test_update_rejects_end_date_before_the_chain_start_date(): void
+    {
+        $chain = EventChain::factory()->withoutEvents()->create();
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'start_date' => '2098-01-01',
+            'end_date' => '2098-12-31',
+            'update_scope' => 'all',
+        ]))->assertSessionHasErrors(['end_date']);
+    }
+
     public function test_update_scope_is_required(): void
     {
         $chain = EventChain::factory()->withoutEvents()->create();

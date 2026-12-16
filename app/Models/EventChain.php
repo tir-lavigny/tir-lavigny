@@ -44,6 +44,19 @@ class EventChain extends Model
         'custom_body',
     ];
 
+    /**
+     * Fields that define the recurrence. They are locked once the chain is
+     * created, since changing them would invalidate the generated events.
+     */
+    public const SCHEDULE_FIELDS = [
+        'recurrence_type',
+        'interval',
+        'interval_unit',
+        'day_of_week',
+        'day_of_month',
+        'start_date',
+    ];
+
     protected $fillable = [
         'title',
         'recurrence_type',
