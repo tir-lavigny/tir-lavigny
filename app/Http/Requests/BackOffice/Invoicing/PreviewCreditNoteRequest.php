@@ -21,7 +21,7 @@ class PreviewCreditNoteRequest extends FormRequest
             'items' => ['required', 'array', 'min:1'],
             'items.*.description' => ['required', 'string', 'max:500'],
             'items.*.quantity' => ['required', 'numeric', 'gt:0'],
-            'items.*.unit_price' => ['required', 'numeric', 'gt:0'],
+            'items.*.unit_price' => ['required', 'numeric'],
         ];
     }
 }

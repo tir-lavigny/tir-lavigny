@@ -30,7 +30,7 @@ class StoreCreditNoteRequest extends FormRequest
             'items.*.invoice_item_id' => ['nullable', 'integer', Rule::exists('invoice_items', 'id')],
             'items.*.description' => ['required', 'string', 'max:500'],
             'items.*.quantity' => ['required', 'numeric', 'gt:0'],
-            'items.*.unit_price' => ['required', 'numeric', 'gt:0'],
+            'items.*.unit_price' => ['required', 'numeric'],
             'items.*.metadata' => ['nullable', 'array'],
         ];
     }
@@ -78,7 +78,6 @@ class StoreCreditNoteRequest extends FormRequest
             'invoice_id.required' => 'La facture est obligatoire.',
             'reason.required' => "Le motif de l'avoir est obligatoire.",
             'items.required' => "L'avoir doit contenir au moins une ligne.",
-            'items.*.unit_price.gt' => 'Le montant doit être positif.',
             'items.*.quantity.gt' => 'La quantité doit être positive.',
         ];
     }
