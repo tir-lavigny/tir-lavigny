@@ -27,7 +27,7 @@ class CancelInvoice
         $cancelled = DB::transaction(function () use ($invoice, $reason, $actor): Invoice {
             $locked = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
 
-            if ($locked->status !== InvoiceStatus::Issued) {
+            if (! $locked->isCancellable()) {
                 throw InvoiceNotCancellable::for($locked, 'seule une facture émise et impayée peut être annulée.');
             }
 

@@ -270,7 +270,8 @@ class Invoice extends Model
 
     public function isCancellable(): bool
     {
-        return $this->status === InvoiceStatus::Issued;
+        return $this->status === InvoiceStatus::Issued
+            || ($this->status === InvoiceStatus::Paid && $this->total_cents === 0);
     }
 
     public function isDistributable(): bool

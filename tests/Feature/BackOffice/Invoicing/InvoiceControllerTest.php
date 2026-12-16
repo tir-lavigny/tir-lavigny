@@ -4,6 +4,7 @@ namespace Tests\Feature\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Actions\Customers\SyncMemberBillingCustomer;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
+use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Models\Member;
@@ -308,6 +309,24 @@ class InvoiceControllerTest extends TestCase
         $this->actingAs($viewer)
             ->get(route('bo.invoicing.invoices.edit', $invoice))
             ->assertForbidden();
+    }
+
+    public function test_a_fully_discounted_invoice_is_paid_once_issued_and_can_still_be_cancelled(): void
+    {
+        $actor = $this->actingAsAdmin();
+        $invoice = app(CreateInvoice::class)->execute($this->invoiceData(BillingCustomer::factory()->create()->id, [
+            ['type' => 'fee', 'description' => 'Cotisation', 'quantity' => '1', 'unit_price' => '150.00'],
+            ['type' => 'discount', 'description' => 'Exonération', 'quantity' => '1', 'unit_price' => '-150.00'],
+        ]), $actor);
+
+        $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasNoErrors();
+
+        $this->assertSame(InvoiceStatus::Paid, $invoice->fresh()->status);
+
+        $this->post(route('bo.invoicing.invoices.cancel', $invoice), ['reason' => 'Erreur de saisie'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(InvoiceStatus::Cancelled, $invoice->fresh()->status);
     }
 
     private function actingAsAdmin(): User

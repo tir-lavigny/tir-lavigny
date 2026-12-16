@@ -40,6 +40,7 @@ const canManageReminders = computed(() => hasAnyPermission(user, ['manage invoic
 const hasStoredDocument = computed(() => props.invoice.document?.status === 'stored');
 const documentFailed = computed(() => props.invoice.document?.status === 'failed');
 const isDistributable = computed(() => ['issued', 'partially_paid', 'paid'].includes(props.invoice.status));
+const isCancellable = computed(() => props.invoice.status === 'issued' || (props.invoice.status === 'paid' && Number(props.invoice.total) === 0));
 const canRegisterPayment = computed(() => canCreatePayment.value && isDistributable.value && props.balance.outstanding_cents > 0);
 const emailPending = computed(() =>
     (props.invoice.deliveries ?? []).some((delivery) => delivery.channel === 'email' && delivery.status === 'pending'),
@@ -292,7 +293,7 @@ const submitPayment = (): void => {
                         <Button @click="issueInvoice">Émettre</Button>
                     </template>
                 </AppAlertDialog>
-                <Button v-if="invoice.status === 'issued' && canCancel" variant="destructive" @click="cancelDialogOpen = true">
+                <Button v-if="isCancellable && canCancel" variant="destructive" @click="cancelDialogOpen = true">
                     <XCircle class="mr-2 h-4 w-4" /> Annuler
                 </Button>
                 <AppAlertDialog
