@@ -46,7 +46,7 @@ class InvoicingSettingsTest extends TestCase
             ->put(route('bo.invoicing.settings.update'), $this->settingsData([
                 'creditor_iban' => 'CH00 0000 0000 0000 0000 0',
             ]))
-            ->assertSessionHasErrors('creditor_iban');
+            ->assertSessionHasErrors(['creditor_iban' => 'L’IBAN n’est pas valide.']);
     }
 
     public function test_rejects_a_qr_iban_for_scor_references(): void

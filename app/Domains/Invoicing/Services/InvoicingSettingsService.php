@@ -76,7 +76,7 @@ class InvoicingSettingsService
         $creditorInformation = CreditorInformation::create($this->normalizeIban((string) $data['creditor_iban']));
 
         if (! $creditorInformation->isValid()) {
-            $errors['creditor_iban'] = $this->violationMessage($creditorInformation->getViolations());
+            $errors['creditor_iban'] = 'L’IBAN n’est pas valide.';
         } elseif ($creditorInformation->containsQrIban()) {
             $errors['creditor_iban'] = 'Un IBAN standard est requis pour les références SCOR, pas un QR-IBAN.';
         }
