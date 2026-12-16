@@ -11,6 +11,7 @@ use App\Models\Season;
 use App\Models\Ticket;
 use App\Models\TicketItem;
 use App\Models\Voucher;
+use App\Traits\PaginatesWithinRange;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,6 +23,8 @@ use Inertia\Response;
 
 class TrashController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
+
     public static function middleware(): array
     {
         return [
@@ -39,10 +42,10 @@ class TrashController extends Controller implements HasMiddleware
 
     public function index(Request $request): Response
     {
-        $categories = Category::onlyTrashed()->orderBy('deleted_at', 'desc')->paginate(15, ['*'], 'categories_page');
-        $products = Product::with('category')->onlyTrashed()->orderBy('deleted_at', 'desc')->paginate(15, ['*'], 'products_page');
-        $seasons = Season::onlyTrashed()->orderBy('deleted_at', 'desc')->paginate(15, ['*'], 'seasons_page');
-        $tickets = Ticket::with('operatingDay', 'member')->onlyTrashed()->orderBy('deleted_at', 'desc')->paginate(15, ['*'], 'tickets_page');
+        $categories = $this->paginateWithinRange(Category::onlyTrashed()->orderBy('deleted_at', 'desc'), 15, 'categories_page');
+        $products = $this->paginateWithinRange(Product::with('category')->onlyTrashed()->orderBy('deleted_at', 'desc'), 15, 'products_page');
+        $seasons = $this->paginateWithinRange(Season::onlyTrashed()->orderBy('deleted_at', 'desc'), 15, 'seasons_page');
+        $tickets = $this->paginateWithinRange(Ticket::with('operatingDay', 'member')->onlyTrashed()->orderBy('deleted_at', 'desc'), 15, 'tickets_page');
 
         $vouchersQuery = Voucher::with(['product', 'season', 'member'])
             ->onlyTrashed()
@@ -52,7 +55,7 @@ class TrashController extends Controller implements HasMiddleware
         if ($memberId = $request->input('member_id')) {
             $vouchersQuery->where('member_id', $memberId);
         }
-        $vouchers = $vouchersQuery->paginate(15, ['*'], 'vouchers_page');
+        $vouchers = $this->paginateWithinRange($vouchersQuery, 15, 'vouchers_page');
 
         return Inertia::render('backOffice/Register/Trash/Index', [
             'categories' => $categories,
@@ -71,7 +74,7 @@ class TrashController extends Controller implements HasMiddleware
     public function restore(Request $request, string $type, int $id): JsonResponse|RedirectResponse
     {
         if ($type === 'ticket') {
-            return back()->with('error', 'Les tickets ne peuvent pas être restaurés.');
+            return $this->refuseRestore($request, 'Les tickets ne peuvent pas être restaurés.');
         }
 
         $modelClass = $this->resolveType($type);
@@ -80,11 +83,11 @@ class TrashController extends Controller implements HasMiddleware
 
         if ($model instanceof Voucher && $model->member) {
             if ($model->member->isAnonymized()) {
-                return back()->with('error', 'Impossible de restaurer un bon appartenant à un membre anonymisé.');
+                return $this->refuseRestore($request, 'Impossible de restaurer un bon appartenant à un membre anonymisé.');
             }
 
             if ($model->member->trashed()) {
-                return back()->with('error', 'Restaurez d\'abord le membre avant de restaurer ce bon.');
+                return $this->refuseRestore($request, 'Restaurez d\'abord le membre avant de restaurer ce bon.');
             }
         }
 
@@ -102,7 +105,18 @@ class TrashController extends Controller implements HasMiddleware
 
         $model->restore();
 
-        return back();
+        return back()->with('success', 'Élément restauré avec succès.');
+    }
+
+    /**
+     * The restore preview is read by a plain fetch, which needs the reason in
+     * the response rather than flashed for the next page.
+     */
+    private function refuseRestore(Request $request, string $reason): JsonResponse|RedirectResponse
+    {
+        return $request->boolean('confirm')
+            ? back()->with('error', $reason)
+            : response()->json(['message' => $reason], 422);
     }
 
     public function forceDelete(Request $request, string $type, int $id): RedirectResponse

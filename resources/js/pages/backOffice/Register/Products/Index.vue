@@ -13,7 +13,6 @@ import { formatMoney, hasPermissionTo } from '@/lib/utils';
 import type { BreadcrumbItem, PaginatedProducts, SharedData } from '@/types';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { Eye, Pencil, Plus, Search, Trash2 } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -33,10 +32,7 @@ const { filters, visit } = useListFilters('bo.register.products.index', {
 });
 
 const handleDelete = (id: number) => {
-    useForm({}).delete(route('bo.register.products.destroy', id), {
-        onSuccess: () => toast.success('Produit supprimé.'),
-        onError: () => toast.error('Erreur lors de la suppression.'),
-    });
+    useForm({}).delete(route('bo.register.products.destroy', id));
 };
 </script>
 

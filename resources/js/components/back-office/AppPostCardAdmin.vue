@@ -6,7 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatDate } from '@/lib/utils';
 import { Post } from '@/types';
-import { Link, useForm } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { ArrowRight, PenBox, Trash2 } from '@lucide/vue';
 import { toast } from 'vue-sonner';
 
@@ -26,20 +26,7 @@ const handleDelete = (public_id: string) => {
         return;
     }
 
-    const form = useForm({
-        public_id,
-    });
-
-    form.delete(route('bo.posts.destroy', public_id), {
-        onSuccess: () => {
-            toast.success('Communication supprimée avec succès');
-            form.reset();
-        },
-        onError: () => {
-            toast.error('Une erreur est survenue lors de la suppression de la communication');
-            form.reset();
-        },
-    });
+    router.delete(route('bo.posts.destroy', public_id));
 };
 </script>
 

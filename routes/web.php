@@ -4,6 +4,7 @@ use App\Http\Controllers\BackOffice\DashboardController;
 use App\Http\Controllers\BackOffice\DavController;
 use App\Http\Controllers\BackOffice\EventChainController as BackOfficeEventChainController;
 use App\Http\Controllers\BackOffice\EventController as BackOfficeEventController;
+use App\Http\Controllers\BackOffice\EventExportController;
 use App\Http\Controllers\BackOffice\MemberController;
 use App\Http\Controllers\BackOffice\MemberExportController;
 use App\Http\Controllers\BackOffice\MemberRegistrationController as BackOfficeMemberRegistrationController;
@@ -88,6 +89,8 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
 
     Route::resource('locations', LocationController::class)->except(['create', 'show', 'edit']);
     Route::resource('contents', ContentController::class)->except(['create', 'show', 'edit']);
+    Route::get('events/export', [EventExportController::class, 'export'])->name('bo.events.export');
+    Route::get('events/export/preview', [EventExportController::class, 'preview'])->name('bo.events.export-preview');
     Route::resource('events', BackOfficeEventController::class)->names([
         'index' => 'bo.events.index',
         'create' => 'bo.events.create',

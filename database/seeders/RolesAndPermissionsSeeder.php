@@ -57,8 +57,6 @@ class RolesAndPermissionsSeeder extends Seeder
         $createTicketPermission = Permission::firstOrCreate(['name' => 'create ticket']);
         $viewTicketsPermission = Permission::firstOrCreate(['name' => 'view tickets']);
         $refundTicketPermission = Permission::firstOrCreate(['name' => 'refund ticket']);
-        $addProductToTicketPermission = Permission::firstOrCreate(['name' => 'add product to ticket']);
-        $applyVoucherToTicketPermission = Permission::firstOrCreate(['name' => 'apply voucher to ticket']);
         $manageProductsPermission = Permission::firstOrCreate(['name' => 'manage products']);
         $manageCategoriesPermission = Permission::firstOrCreate(['name' => 'manage categories']);
         $manageVouchersPermission = Permission::firstOrCreate(['name' => 'manage vouchers']);
@@ -110,8 +108,6 @@ class RolesAndPermissionsSeeder extends Seeder
             $createTicketPermission,
             $viewTicketsPermission,
             $refundTicketPermission,
-            $addProductToTicketPermission,
-            $applyVoucherToTicketPermission,
             $manageProductsPermission,
             $manageCategoriesPermission,
             $manageVouchersPermission,
@@ -157,8 +153,7 @@ class RolesAndPermissionsSeeder extends Seeder
             $addCashRemarkPermission,
             $createTicketPermission,
             $viewTicketsPermission,
-            $addProductToTicketPermission,
-            $applyVoucherToTicketPermission,
+            $refundTicketPermission,
             $recordStockLossPermission,
         ]);
 
@@ -173,8 +168,6 @@ class RolesAndPermissionsSeeder extends Seeder
             $createTicketPermission,
             $viewTicketsPermission,
             $refundTicketPermission,
-            $addProductToTicketPermission,
-            $applyVoucherToTicketPermission,
             $manageProductsPermission,
             $manageCategoriesPermission,
             $manageVouchersPermission,

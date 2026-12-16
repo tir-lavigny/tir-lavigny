@@ -15,7 +15,6 @@ import type { BreadcrumbItem, Product, SharedData } from '@/types';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2 } from '@lucide/vue';
 import { ref } from 'vue';
-import { toast } from 'vue-sonner';
 import AppAlertDialog from '@/components/AppAlertDialog.vue';
 
 const page = usePage<SharedData>();
@@ -36,17 +35,12 @@ const handleAttach = () => {
         onSuccess: () => {
             attachForm.reset();
             showAttach.value = false;
-            toast.success('Sous-produit ajouté.');
         },
-        onError: () => toast.error("Erreur lors de l'ajout."),
     });
 };
 
 const handleDetach = (childId: number) => {
-    useForm({}).delete(route('bo.register.products.detach-child', { product: props.product.id, child: childId }), {
-        onSuccess: () => toast.success('Sous-produit retiré.'),
-        onError: () => toast.error('Erreur lors du retrait.'),
-    });
+    useForm({}).delete(route('bo.register.products.detach-child', { product: props.product.id, child: childId }));
 };
 </script>
 

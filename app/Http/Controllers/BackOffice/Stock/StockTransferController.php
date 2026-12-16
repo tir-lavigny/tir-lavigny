@@ -76,7 +76,7 @@ class StockTransferController extends Controller implements HasMiddleware
             return back()->withErrors(['items' => $message]);
         }
 
-        return redirect()->route('bo.stock.transfers.index')->with('success', 'Stock transfer created.');
+        return redirect()->route('bo.stock.transfers.index')->with('success', 'Transfert de stock créé.');
     }
 
     public function show(StockTransfer $stockTransfer): Response

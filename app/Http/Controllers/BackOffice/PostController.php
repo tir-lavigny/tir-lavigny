@@ -5,6 +5,8 @@ namespace App\Http\Controllers\BackOffice;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Traits\ConvertsLocalDatetimes;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +20,8 @@ use Inertia\Response;
 class PostController extends Controller implements HasMiddleware
 {
     use ConvertsLocalDatetimes;
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -42,7 +46,7 @@ class PostController extends Controller implements HasMiddleware
 
         $query->orderBy('publish_at', 'desc');
 
-        $data = $query->paginate(5)->withQueryString();
+        $data = $this->paginateWithinRange($query, 5)->withQueryString();
 
         return Inertia::render('backOffice/Posts/Index', [
             'paginatedPosts' => $data,
@@ -79,7 +83,7 @@ class PostController extends Controller implements HasMiddleware
         $post->expire_at = $this->localToUtc($request->input('expire_at'));
         $post->save();
 
-        return redirect()->route('bo.posts.show', $post->public_id)->with('success', 'Post created successfully.');
+        return redirect()->route('bo.posts.show', $post->public_id)->with('success', 'Communication créée.');
     }
 
     /**
@@ -135,10 +139,10 @@ class PostController extends Controller implements HasMiddleware
                 'exception' => $e,
             ]);
 
-            return back()->with('error', 'Unable to update post. Please try again later.');
+            return back()->with('error', 'Impossible de mettre à jour la communication. Veuillez réessayer plus tard.');
         }
 
-        return redirect()->route('bo.posts.show', $post->public_id)->with('success', 'Post updated successfully.');
+        return redirect()->route('bo.posts.show', $post->public_id)->with('success', 'Communication mise à jour.');
     }
 
     /**
@@ -158,9 +162,9 @@ class PostController extends Controller implements HasMiddleware
                 'exception' => $e,
             ]);
 
-            return back()->with('error', 'Unable to delete post. Please try again later.');
+            return back()->with('error', 'Impossible de supprimer la communication. Veuillez réessayer plus tard.');
         }
 
-        return redirect()->route('bo.posts.index')->with('success', 'Post deleted successfully.');
+        return $this->redirectToPreviousList('bo.posts.index')->with('success', 'Communication supprimée.');
     }
 }

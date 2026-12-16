@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppPagination from '@/components/AppPagination.vue';
 import AppEventCardAdmin from '@/components/back-office/AppEventCardAdmin.vue';
+import EventExportDialog from '@/components/back-office/export/EventExportDialog.vue';
 import { H3 } from '@/components/typography/headings';
 import { Muted } from '@/components/typography/texts';
 import { Button } from '@/components/ui/button';
@@ -8,10 +9,12 @@ import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useListFilters } from '@/composables/useListFilters';
 import AppLayout from '@/layouts/AppLayout.vue';
+import type { ColorRule } from '@/lib/export';
 import { hasPermissionTo } from '@/lib/utils';
 import { PaginatedEvents, type BreadcrumbItem, type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { Plus, Search } from '@lucide/vue';
+import { Download, Plus, Search } from '@lucide/vue';
+import { ref } from 'vue';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -29,7 +32,15 @@ const props = defineProps<{
         search?: string;
         past?: boolean;
     };
+    exportOptions: {
+        columns: Record<string, string>;
+        columnDescriptions: Record<string, string>;
+        defaultColumns: string[];
+        colorPresets: ColorRule[];
+    };
 }>();
+
+const showExportDialog = ref(false);
 
 const { filters, visit } = useListFilters('bo.events.index', {
     search: props.filters.search || '',
@@ -49,6 +60,9 @@ const { filters, visit } = useListFilters('bo.events.index', {
                         <Search class="text-muted-foreground size-6" />
                     </span>
                 </div>
+                <Button variant="outline" class="w-full lg:w-auto" @click="showExportDialog = true">
+                    <Download class="mr-2 size-4" /> Exporter
+                </Button>
             </div>
             <div class="flex w-full items-center gap-2">
                 <Button :variant="filters.past ? 'outline' : 'default'" size="sm" @click="filters.past = false"> À venir </Button>
@@ -98,5 +112,13 @@ const { filters, visit } = useListFilters('bo.events.index', {
                 />
             </div>
         </div>
+
+        <EventExportDialog
+            v-model:open="showExportDialog"
+            :columns="exportOptions.columns"
+            :column-descriptions="exportOptions.columnDescriptions"
+            :default-columns="exportOptions.defaultColumns"
+            :color-presets="exportOptions.colorPresets"
+        />
     </AppLayout>
 </template>

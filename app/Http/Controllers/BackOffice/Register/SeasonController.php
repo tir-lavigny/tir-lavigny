@@ -9,6 +9,8 @@ use App\Models\Member;
 use App\Models\Season;
 use App\Services\SeasonVoucherService;
 use App\Support\Money;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -23,6 +25,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class SeasonController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -39,7 +43,7 @@ class SeasonController extends Controller implements HasMiddleware
         $query = Season::query();
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
 
-        $seasons = $query->orderBy('start_date', 'desc')->paginate(15)->withQueryString();
+        $seasons = $this->paginateWithinRange($query->orderBy('start_date', 'desc'), 15)->withQueryString();
 
         return Inertia::render('backOffice/Register/Seasons/Index', [
             'seasons' => $seasons,
@@ -56,7 +60,7 @@ class SeasonController extends Controller implements HasMiddleware
     {
         Season::create($request->validated());
 
-        return redirect()->route('bo.register.seasons.index')->with('success', 'Season created successfully.');
+        return redirect()->route('bo.register.seasons.index')->with('success', 'Saison créée.');
     }
 
     public function show(Season $season): Response
@@ -98,7 +102,7 @@ class SeasonController extends Controller implements HasMiddleware
             }
         });
 
-        return redirect()->route('bo.register.seasons.index')->with('success', 'Season updated successfully.');
+        return redirect()->route('bo.register.seasons.index')->with('success', 'Saison mise à jour.');
     }
 
     public function destroy(Season $season): RedirectResponse
@@ -106,13 +110,15 @@ class SeasonController extends Controller implements HasMiddleware
         try {
             $season->delete();
 
-            return redirect()->route('bo.register.seasons.index')->with('success', 'Saison supprimée.');
+            return $this->redirectToPreviousList('bo.register.seasons.index')->with('success', 'Saison supprimée.');
         } catch (\Exception $e) {
             if ($e instanceof HttpExceptionInterface) {
                 Log::warning('Season deletion blocked', [
                     'season_id' => $season->id,
                     'reason' => $e->getMessage(),
                 ]);
+
+                return back()->with('error', $e->getMessage());
             } else {
                 report($e);
 
@@ -122,7 +128,7 @@ class SeasonController extends Controller implements HasMiddleware
                 ]);
             }
 
-            return back()->with('error', $e->getMessage());
+            return back()->with('error', 'Impossible de supprimer la saison. Veuillez réessayer plus tard.');
         }
     }
 
@@ -142,7 +148,17 @@ class SeasonController extends Controller implements HasMiddleware
     public function generateBaseVouchers(Season $season, SeasonVoucherService $service): RedirectResponse
     {
         $basePackage = $service->getBasePackage();
-        $service->generateBaseVouchers($season, $basePackage);
+
+        try {
+            $service->generateBaseVouchers($season, $basePackage);
+        } catch (HttpExceptionInterface $e) {
+            Log::warning('Base vouchers generation blocked', [
+                'season_id' => $season->id,
+                'reason' => $e->getMessage(),
+            ]);
+
+            return back()->with('error', $e->getMessage());
+        }
 
         return redirect()->back()->with('success', 'Bons de base générés avec succès.');
     }

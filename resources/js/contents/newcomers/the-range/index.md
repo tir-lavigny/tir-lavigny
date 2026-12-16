@@ -35,6 +35,15 @@ Ne franchis cette porte que lorsque tu es autorisé à accéder à la zone de ti
 
 Lors de tes premières visites, le responsable présent te montrera comment accéder à cette zone et t'expliquera les règles à respecter.
 
+#### Avant de rentrer dans la zone de tir
+
+Des pamirs (casques antibruit) sont à disposition en libre-service. Les visiteurs et les accompagnants peuvent aussi les utiliser. Mets-les avant d'entrer dans la zone de tir.
+
+#### Dans la zone de tir
+
+Chaque tireur tire depuis une stalle, son emplacement individuel. Les cibles sont alignées à 300 mètres : cette rangée de cibles s’appelle la ciblerie.
+Les cibles sont électroniques : tes coups s'affichent sur un moniteur et, à la fin de la passe, tes résultats sont imprimés sur ton ticket.
+
 ### En cas de doute
 
 Si tu ne sais pas où aller ou si tu as une question concernant une installation, adresse-toi au chef de stand ou à un responsable.

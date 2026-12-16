@@ -25,7 +25,7 @@ import {
     tableFeatures,
     useTable,
 } from '@tanstack/vue-table';
-import { h, ref } from 'vue';
+import { computed, h, ref, watch } from 'vue';
 
 const props = withDefaults(
     defineProps<{
@@ -40,7 +40,7 @@ const props = withDefaults(
 
 const emit = defineEmits(['update:rowSelection', 'delete:rowSelection']);
 
-const data = props.contents || [];
+const data = computed(() => props.contents ?? []);
 
 const features = tableFeatures({
     rowSortingFeature,
@@ -162,6 +162,8 @@ const table = useTable({
     features,
     data,
     columns,
+    // Stay on the current page when the contents are refreshed after an action
+    autoResetPageIndex: false,
     onSortingChange: (updaterOrValue) => valueUpdater(updaterOrValue, sorting),
     onColumnFiltersChange: (updaterOrValue) => valueUpdater(updaterOrValue, columnFilters),
     onColumnVisibilityChange: (updaterOrValue) => valueUpdater(updaterOrValue, columnVisibility),
@@ -190,6 +192,20 @@ table.setPagination({
     pageIndex: 0,
     pageSize: props.pageSize || 10,
 });
+
+const filterByTitle = (value: string | number) => {
+    table.getColumn('title')?.setFilterValue(value);
+    table.setPageIndex(0);
+};
+
+// Deleting the only row of the last page must not leave the table on an empty page
+watch(data, () => {
+    const lastPageIndex = Math.max(table.getPageCount() - 1, 0);
+
+    if (table.store.state.pagination.pageIndex > lastPageIndex) {
+        table.setPageIndex(lastPageIndex);
+    }
+});
 </script>
 
 <template>
@@ -199,7 +215,7 @@ table.setPagination({
                 class="max-w-sm"
                 placeholder="Filtrer par titre..."
                 :model-value="table.getColumn('title')?.getFilterValue() as string"
-                @update:model-value="table.getColumn('title')?.setFilterValue($event)"
+                @update:model-value="filterByTitle"
             />
             <DropdownMenu>
                 <DropdownMenuTrigger as-child>

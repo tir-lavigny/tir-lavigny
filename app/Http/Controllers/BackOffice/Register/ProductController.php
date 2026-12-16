@@ -7,6 +7,8 @@ use App\Http\Requests\BackOffice\Register\StoreProductRequest;
 use App\Http\Requests\BackOffice\Register\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,6 +21,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class ProductController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -36,7 +40,7 @@ class ProductController extends Controller implements HasMiddleware
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
         $this->orderByAccentInsensitive($query, ['name']);
 
-        $products = $query->paginate(15)->withQueryString();
+        $products = $this->paginateWithinRange($query, 15)->withQueryString();
 
         return Inertia::render('backOffice/Register/Products/Index', [
             'products' => $products,
@@ -55,7 +59,7 @@ class ProductController extends Controller implements HasMiddleware
     {
         Product::create($request->validated());
 
-        return redirect()->route('bo.register.products.index')->with('success', 'Product created successfully.');
+        return redirect()->route('bo.register.products.index')->with('success', 'Produit créé.');
     }
 
     public function show(Product $product): Response
@@ -93,7 +97,7 @@ class ProductController extends Controller implements HasMiddleware
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('bo.register.products.index')->with('success', 'Product updated successfully.');
+        return redirect()->route('bo.register.products.index')->with('success', 'Produit mis à jour.');
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -109,7 +113,7 @@ class ProductController extends Controller implements HasMiddleware
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('bo.register.products.index')->with('success', 'Product deleted successfully.');
+        return $this->redirectToPreviousList('bo.register.products.index')->with('success', 'Produit supprimé.');
     }
 
     public function attachChild(Request $request, Product $product): RedirectResponse
@@ -123,13 +127,13 @@ class ProductController extends Controller implements HasMiddleware
             'quantity' => $request->input('quantity'),
         ]);
 
-        return redirect()->route('bo.register.products.show', $product)->with('success', 'Child product attached.');
+        return redirect()->route('bo.register.products.show', $product)->with('success', 'Sous-produit ajouté.');
     }
 
     public function detachChild(Product $product, Product $child): RedirectResponse
     {
         $product->childProducts()->detach($child->id);
 
-        return redirect()->route('bo.register.products.show', $product)->with('success', 'Child product detached.');
+        return redirect()->route('bo.register.products.show', $product)->with('success', 'Sous-produit retiré.');
     }
 }

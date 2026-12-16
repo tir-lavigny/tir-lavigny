@@ -48,9 +48,7 @@ const handleSubmit = () => {
         toast.error("Veuillez sélectionner un lieu d'origine.");
         return;
     }
-    form.post(route('bo.stock.transfers.store', form.from_location_id), {
-        onError: () => toast.error('Erreur lors de la création.'),
-    });
+    form.post(route('bo.stock.transfers.store', form.from_location_id));
 };
 </script>
 

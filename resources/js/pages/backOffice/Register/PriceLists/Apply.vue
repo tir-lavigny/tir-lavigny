@@ -11,7 +11,6 @@ import type { BreadcrumbItem, PriceList, PriceListPreview, PriceListPreviewRow }
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ArrowLeft, Play } from '@lucide/vue';
 import { ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{ priceList: PriceList; preview: PriceListPreview }>();
 
@@ -63,8 +62,6 @@ const handleApply = () => {
             onFinish: () => {
                 processing.value = false;
             },
-            onSuccess: () => toast.success('Prix appliqués.'),
-            onError: () => toast.error("Erreur lors de l'application."),
         },
     );
 };

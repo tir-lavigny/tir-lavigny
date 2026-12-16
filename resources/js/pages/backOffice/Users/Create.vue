@@ -61,14 +61,6 @@ const handleSubmit = () => {
         preserveScroll: true,
         onSuccess: () => {
             form.reset();
-            toast.success("L'utilisateur a été créé avec succès.", {
-                description: 'Un email avec les identifiants a été envoyé.',
-            });
-        },
-        onError: () => {
-            toast.error("Une erreur est survenue lors de la création de l'utilisateur.", {
-                description: 'Veuillez vérifier les informations saisies.',
-            });
         },
         onFinish: () => {
             form.clearErrors();

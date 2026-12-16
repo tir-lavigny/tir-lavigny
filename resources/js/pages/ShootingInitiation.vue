@@ -99,7 +99,8 @@ const groupBenefits = [
                 <H2>Comment se déroule une initiation&nbsp;?</H2>
                 <P>
                     Chaque initiation est encadrée par un moniteur de tir qui t’accompagne tout au long de l’activité. Aucune expérience préalable
-                    n’est nécessaire&nbsp;: nous prenons le temps de t’expliquer les bases et de te guider à chaque étape.
+                    n’est nécessaire&nbsp;: nous prenons le temps de t’expliquer les bases et de te guider à chaque étape. Le matériel et les
+                    protections auditives sont mises à ta disposition.
                 </P>
                 <P>Ton initiation comprend&nbsp;:</P>
                 <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">

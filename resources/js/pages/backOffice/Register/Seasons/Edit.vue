@@ -62,9 +62,7 @@ const submit = () => {
     form.put(route('bo.register.seasons.update', props.season.id), {
         onSuccess: () => {
             showCascadeDialog.value = false;
-            toast.success('Saison mise à jour.');
         },
-        onError: () => toast.error('Erreur lors de la mise à jour.'),
     });
 };
 </script>

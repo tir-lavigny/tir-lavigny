@@ -57,12 +57,12 @@ defineProps<{
                         </P>
                         <div class="flex flex-col gap-2 lg:flex-row lg:gap-4">
                             <OrderedList data-testid="programme-list" class="mt-4">
-                                <li>Six coups sont tirés en 6 minutes et affiché un par un.</li>
+                                <li>Six coups sont tirés en 6 minutes et affichés un par un.</li>
                                 <li>
                                     Deux séries de trois coups chacune sont tirées en 60 secondes chacune. L'affichage a lieu après chaque série de
                                     trois coups.
                                 </li>
-                                <li>Six coups sont tirés en 60 secondes. Affichage a lieu à la fin.</li>
+                                <li>Six coups sont tirés en 60 secondes. L'affichage a lieu à la fin.</li>
                             </OrderedList>
                             <ResponsiveImage
                                 src="/images/cibleB.webp"

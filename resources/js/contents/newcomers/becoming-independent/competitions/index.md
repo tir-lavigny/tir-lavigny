@@ -6,7 +6,7 @@ updated_at: 2026-12-04
 order: 51
 ---
 
-## Les compétitions internes
+## Les compétitions de la société
 
 Tout au long de la saison, la Société de Tir de Lavigny organise différentes compétitions. Elles permettent aux membres de pratiquer plusieurs programmes de tir, de progresser et de participer aux classements annuels.
 
@@ -22,6 +22,7 @@ Voici les principales compétitions organisées au cours de la saison :
 | **Championnat suisse de groupes** | Compétition par équipes, avec deux tours.  |
 | **Tir d'ouverture**               | Première compétition de la saison.         |
 | **Tir de clôture**                | Dernière compétition de la saison.         |
+| **Challenge La Gouille**          | Tir du meilleur coup, désigné par un dé.   |
 
 ### Les compétitions
 
@@ -60,6 +61,12 @@ Organisé au début de la saison, ce tir permet aux membres de participer à plu
 Organisé en fin de saison, ce tir se déroule selon un programme spécifique et contribue au classement du Roi du Tir.
 
 [Découvrir le programme et les règles](/guide/becoming-independent/competitions/closing-shooting)
+
+#### Challenge La Gouille
+
+Un tir sportif sur cible A100 où le vainqueur est celui qui réalise le meilleur coup, désigné par un lancer de dé.
+
+[Découvrir le programme et les règles](/guide/becoming-independent/competitions/la-gouille)
 
 ### Les classements annuels
 

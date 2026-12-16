@@ -16,7 +16,6 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
 import { marked } from 'marked';
 import { ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     post: Post;
@@ -56,12 +55,6 @@ const saveChanges = () => {
     form.content = bufferContent.value;
     form.put(route('bo.posts.update', { post: props.post.public_id }), {
         preserveState: true,
-        onSuccess: () => {
-            toast.success('Communication mise à jour avec succès.');
-        },
-        onError: () => {
-            toast.error('Erreur lors de la mise à jour de la communication.');
-        },
     });
 };
 

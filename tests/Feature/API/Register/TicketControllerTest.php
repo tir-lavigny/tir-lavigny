@@ -737,8 +737,6 @@ class TicketControllerTest extends TestCase
             'product_id' => $product->id,
         ]);
 
-        $this->user->givePermissionTo('refund ticket');
-
         $response = $this->postJson(route('api.register.tickets.refund', $ticket), [], $this->authHeaders());
 
         $response->assertOk();
@@ -772,8 +770,6 @@ class TicketControllerTest extends TestCase
             'subtotal' => 5.00,
         ]);
 
-        $this->user->givePermissionTo('refund ticket');
-
         $this->postJson(route('api.register.tickets.refund', $ticket), [], $this->authHeaders())->assertOk();
 
         $this->assertEquals('0.00', $day->fresh()->total_cash);
@@ -795,8 +791,6 @@ class TicketControllerTest extends TestCase
             'total' => 5.00,
         ]);
 
-        $this->user->givePermissionTo('refund ticket');
-
         $response = $this->postJson(route('api.register.tickets.refund', $ticket), [], $this->authHeaders());
 
         $response->assertUnprocessable();
@@ -805,6 +799,8 @@ class TicketControllerTest extends TestCase
 
     public function test_refund_requires_permission(): void
     {
+        $this->user->syncRoles('accountant');
+
         $season = Season::factory()->create([
             'start_date' => Carbon::now()->startOfYear(),
             'end_date' => Carbon::now()->endOfYear(),

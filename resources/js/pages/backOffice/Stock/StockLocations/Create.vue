@@ -10,7 +10,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Emplacements', href: route('bo.stock.locations.index') },
@@ -24,9 +23,7 @@ const form = useForm({
 });
 
 const handleSubmit = () => {
-    form.post(route('bo.stock.locations.store'), {
-        onError: () => toast.error('Erreur lors de la création.'),
-    });
+    form.post(route('bo.stock.locations.store'));
 };
 </script>
 

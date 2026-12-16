@@ -3,12 +3,12 @@ title: Classements et distinctions
 description: Comprendre les classements annuels et les distinctions de la Société de Tir de Lavigny.
 published_at: 2026-12-04
 updated_at: 2026-12-04
-order: 56
+order: 57
 ---
 
 ## Classements et distinctions
 
-Plusieurs classements permettent de récompenser les performances des membres tout au long de la saison. Ils prennent en compte les résultats obtenus lors de différentes compétitions.
+Plusieurs classements permettent de récompenser les performances des membres tout au long de la saison. Ils prennent en compte les résultats obtenus lors de différentes compétitions. Les prix sont remis lors de la soirée palmarès, fin novembre.
 
 ### En bref
 

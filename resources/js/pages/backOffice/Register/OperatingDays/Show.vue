@@ -61,17 +61,11 @@ function openTicket(ticket: Ticket) {
 }
 
 function handleClose() {
-    closeForm.put(route('bo.register.operating-days.update', props.operatingDay.id), {
-        onSuccess: () => toast.success('Journée fermée.'),
-        onError: () => toast.error('Erreur lors de la fermeture.'),
-    });
+    closeForm.put(route('bo.register.operating-days.update', props.operatingDay.id));
 }
 
 const handleReopen = () => {
-    reopenForm.put(route('bo.register.operating-days.update', props.operatingDay.id), {
-        onSuccess: () => toast.success('Journée rouverte.'),
-        onError: () => toast.error('Erreur lors de la réouverture.'),
-    });
+    reopenForm.put(route('bo.register.operating-days.update', props.operatingDay.id));
 };
 
 function handleRefunded() {
@@ -95,9 +89,7 @@ function handleCorrection() {
         preserveScroll: true,
         onSuccess: () => {
             isCorrectionDialogOpen.value = false;
-            toast.success('Ticket correctif enregistré.');
         },
-        onError: () => toast.error('Erreur lors de la création du ticket correctif.'),
     });
 }
 

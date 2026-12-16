@@ -5,6 +5,8 @@ namespace App\Http\Controllers\BackOffice;
 use App\Http\Controllers\Controller;
 use App\Mail\UserCreated;
 use App\Models\User;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -24,6 +26,8 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -49,7 +53,7 @@ class UserController extends Controller implements HasMiddleware
 
         $query->orderBy('created_at', 'desc');
 
-        $data = $query->paginate(10)->withQueryString();
+        $data = $this->paginateWithinRange($query, 10)->withQueryString();
 
         return Inertia::render('backOffice/Users/Index', [
             'paginatedUsers' => $data,
@@ -112,9 +116,13 @@ class UserController extends Controller implements HasMiddleware
                 'user_id' => $user->id,
                 'exception' => $e,
             ]);
+
+            return redirect()->route('bo.users.show', $user->id)
+                ->with('warning', 'Utilisateur créé, mais l\'email contenant ses identifiants n\'a pas pu être envoyé.');
         }
 
-        return redirect()->route('bo.users.show', $user->id)->with('success', 'User created successfully.');
+        return redirect()->route('bo.users.show', $user->id)
+            ->with('success', 'Utilisateur créé. Un email avec ses identifiants lui a été envoyé.');
     }
 
     /**
@@ -189,7 +197,7 @@ class UserController extends Controller implements HasMiddleware
             'roles' => $user->getRoleNames()->all(),
         ]);
 
-        return redirect()->route('bo.users.show', $user->id)->with('success', 'User updated successfully.');
+        return redirect()->route('bo.users.show', $user->id)->with('success', 'Utilisateur mis à jour.');
     }
 
     /**
@@ -202,7 +210,7 @@ class UserController extends Controller implements HasMiddleware
         // Prevent deletion of the protected user
         $protectedEmail = config('app.user.email');
         if ($user->email === $protectedEmail) {
-            return redirect()->route('bo.users.index')->with('error', 'Cannot delete the protected user account.');
+            return $this->redirectToPreviousList('bo.users.index')->with('error', 'Impossible de supprimer l\'utilisateur protégé.');
         }
 
         $user->delete();
@@ -211,7 +219,7 @@ class UserController extends Controller implements HasMiddleware
             'user_id' => $user->id,
         ]);
 
-        return redirect()->route('bo.users.index')->with('success', 'User deleted successfully.');
+        return $this->redirectToPreviousList('bo.users.index')->with('success', 'Utilisateur supprimé.');
     }
 
     /**
@@ -238,7 +246,7 @@ class UserController extends Controller implements HasMiddleware
             'reset_by' => auth()->id(),
         ]);
 
-        return back();
+        return back()->with('success', 'La double authentification a été réinitialisée.');
     }
 
     /**

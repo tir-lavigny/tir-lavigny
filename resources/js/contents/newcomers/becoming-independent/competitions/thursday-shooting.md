@@ -8,7 +8,7 @@ order: 52
 
 ## Tir du jeudi
 
-Le tir du jeudi est une compétition régulière organisée tout au long de la saison. Les membres peuvent effectuer plusieurs passes et améliorer leur résultat au fil de l'année.
+Le tir du jeudi est une compétition régulière organisée tout au long de la saison. Les membres peuvent effectuer plusieurs passes et améliorer leur résultat au fil de l'année. Chaque passe te sert à la fois d'entraînement et de participation au classement annuel.
 
 ### Programme
 
@@ -16,6 +16,13 @@ Le tir du jeudi est une compétition régulière organisée tout au long de la s
 - **Nombre de coups :** 10 coups
 - **Munitions :** 10 cartouches
 - **Prix de la passe :** 10 CHF
+
+::alert{variant="info"}
+#title
+Inclus dans ta cotisation
+#description
+Ta cotisation annuelle te permet de bénéficier de 3 passes de tir du jeudi. Tu peux également acheter des passes supplémentaires auprès du chef de stand.
+::
 
 ### Participation
 
@@ -34,7 +41,7 @@ En cas d'égalité :
 
 ### Récompenses
 
-Les prix prévus sont d'au moins :
+Les prix sont remis lors de la soirée palmarès, fin novembre. Les prix prévus sont d'au moins :
 
 - 1er : 100 CHF
 - 2e : 50 CHF

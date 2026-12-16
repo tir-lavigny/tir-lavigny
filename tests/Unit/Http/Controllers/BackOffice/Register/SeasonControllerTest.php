@@ -114,12 +114,14 @@ class SeasonControllerTest extends TestCase
         $this->controller->previewBaseVouchers($season, app(SeasonVoucherService::class));
     }
 
-    public function test_generate_base_vouchers_throws_when_product_missing(): void
+    public function test_generate_base_vouchers_returns_the_reason_when_product_missing(): void
     {
         $season = Season::factory()->create();
 
-        $this->expectException(HttpException::class);
         $this->controller->generateBaseVouchers($season, app(SeasonVoucherService::class));
+
+        $this->assertStringStartsWith('Produit introuvable', session('error'));
+        $this->assertDatabaseCount('vouchers', 0);
     }
 
     private function createBasePackageProducts(): void
@@ -127,6 +129,6 @@ class SeasonControllerTest extends TestCase
         $category = Category::factory()->create(['is_restricted' => false]);
         Product::factory()->create(['name' => 'Tir du jeudi', 'category_id' => $category->id]);
         Product::factory()->create(['name' => 'Ouverture', 'category_id' => $category->id]);
-        Product::factory()->create(['name' => 'Clôture', 'category_id' => $category->id]);
+        Product::factory()->create(['name' => 'Challenge "La Gouille"', 'category_id' => $category->id]);
     }
 }

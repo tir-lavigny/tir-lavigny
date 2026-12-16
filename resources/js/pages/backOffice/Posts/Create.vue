@@ -62,12 +62,6 @@ const handleSubmit = () => {
         onSuccess: () => {
             form.reset();
             bufferContent.value = '';
-            toast.success('La communication a été créé avec succès.');
-        },
-        onError: () => {
-            toast.error('Une erreur est survenue lors de la création de la communication.', {
-                description: 'Veuillez vérifier les informations saisies.',
-            });
         },
         onFinish: () => {
             form.clearErrors();

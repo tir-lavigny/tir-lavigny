@@ -47,16 +47,11 @@ class LocationController extends Controller implements HasMiddleware
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|unique:locations,name',
             'address' => 'required|string|max:255',
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
-        ]);
-
-        $location = Location::where('name', $request->name)->first();
-        if ($location) {
-            return back()->with('error', 'Ce lieu existe déjà.');
-        }
+        ], ['name.unique' => 'Ce lieu existe déjà.']);
 
         Location::create($request->only(['name', 'address', 'latitude', 'longitude']));
 

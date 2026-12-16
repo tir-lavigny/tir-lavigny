@@ -249,7 +249,7 @@ class VoucherControllerTest extends TestCase
             'member_id' => $voucher->member_id,
         ]);
 
-        $response->assertStatus(422);
+        $response->assertRedirect()->assertSessionHas('error', 'Impossible de modifier ce bon car il a été utilisé.');
         $this->assertDatabaseHas('vouchers', [
             'id' => $voucher->id,
             'discount_percent' => 10.00,
@@ -266,7 +266,7 @@ class VoucherControllerTest extends TestCase
 
         $response = $this->delete(route('bo.register.vouchers.destroy', $voucher));
 
-        $response->assertStatus(422);
+        $response->assertRedirect()->assertSessionHas('error', 'Impossible de supprimer ce bon car il a été utilisé.');
         $this->assertDatabaseHas('vouchers', [
             'id' => $voucher->id,
             'deleted_at' => null,

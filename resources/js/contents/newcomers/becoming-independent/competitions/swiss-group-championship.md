@@ -10,6 +10,8 @@ order: 53
 
 Le Championnat suisse de groupes est une compétition par équipes. Il comprend deux programmes distincts, selon le type d'arme utilisé.
 
+_La société organise la compétition en interne._
+
 ### Programme A: Toutes armes
 
 Le programme A est ouvert à toutes les armes.

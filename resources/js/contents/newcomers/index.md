@@ -14,13 +14,13 @@ Ce guide a été conçu pour t'accompagner dans tes premiers pas au sein de la s
 
 Dans ce guide, le masculin est employé à titre générique afin d'en faciliter la lecture et s'applique tant aux femmes qu'aux hommes.
 
-Que tu sois débutant ou que tu aies déjà une expérience du tir sportif, tu trouveras ici des informations pour faciliter ton intégration.
+Que tu sois débutant ou que tu aies déjà une expérience du tir sportif, tu trouveras ici des informations pour faciliter ton intégration. Lors de tes premières séances, un moniteur de tir t’accompagne pour t’aider à te régler et à tirer en sécurité.
 
 ### Comment utiliser ce guide ?
 
 Le guide suit les différentes étapes de ton arrivée dans la société :
 
-1. **[Rejoindre la société](/become-member)** : découvrir la société et les premières démarches.
+1. **[Devenir membre](/become-member)** : découvrir la société et les premières démarches.
 2. **[Préparer sa première venue](/guide/first-visit)** : savoir où aller et ce qu'il faut prévoir.
 3. **[Découvrir le stand](/guide/the-range)** : se familiariser avec les installations.
 4. **[Participer à sa première séance](/guide/first-session)** : comprendre le déroulement d'une séance.

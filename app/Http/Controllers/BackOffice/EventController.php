@@ -8,8 +8,11 @@ use App\Http\Requests\BackOffice\UpdateEventRequest;
 use App\Models\Content;
 use App\Models\Event;
 use App\Models\Location;
+use App\Services\EventExportService;
 use App\Services\EventService;
 use App\Traits\ConvertsLocalDatetimes;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -23,6 +26,8 @@ use Inertia\Response;
 class EventController extends Controller implements HasMiddleware
 {
     use ConvertsLocalDatetimes;
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -61,13 +66,19 @@ class EventController extends Controller implements HasMiddleware
             $query->orderBy('start_datetime');
         }
 
-        $data = $query->paginate(5)->withQueryString();
+        $data = $this->paginateWithinRange($query, 5)->withQueryString();
 
         return Inertia::render('backOffice/Events/Index', [
             'paginatedEvents' => $data,
             'filters' => [
                 'search' => $search,
                 'past' => $past,
+            ],
+            'exportOptions' => [
+                'columns' => EventExportService::COLUMNS,
+                'columnDescriptions' => EventExportService::COLUMN_DESCRIPTIONS,
+                'defaultColumns' => EventExportService::DEFAULT_COLUMNS,
+                'colorPresets' => EventExportService::COLOR_PRESETS,
             ],
         ]);
     }
@@ -106,7 +117,7 @@ class EventController extends Controller implements HasMiddleware
             ]);
         }
 
-        return redirect()->route('bo.events.show', $event->id)->with('success', 'Event created successfully.');
+        return redirect()->route('bo.events.show', $event->id)->with('success', 'Événement créé.');
     }
 
     /**
@@ -183,7 +194,7 @@ class EventController extends Controller implements HasMiddleware
 
         $event->save();
 
-        return redirect()->route('bo.events.show', $event->id)->with('success', 'Event updated successfully.');
+        return redirect()->route('bo.events.show', $event->id)->with('success', 'Événement mis à jour.');
     }
 
     /**
@@ -203,9 +214,9 @@ class EventController extends Controller implements HasMiddleware
                 'exception' => $e,
             ]);
 
-            return back()->with('error', 'Unable to delete event. Please try again later.');
+            return back()->with('error', 'Impossible de supprimer l\'événement. Veuillez réessayer plus tard.');
         }
 
-        return redirect()->route('bo.events.index')->with('success', 'Event deleted successfully.');
+        return $this->redirectToPreviousList('bo.events.index')->with('success', 'Événement supprimé.');
     }
 }

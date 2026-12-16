@@ -18,7 +18,6 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
 import { marked } from 'marked';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     templates: Content[];
@@ -104,12 +103,6 @@ const saveChain = () => {
         onSuccess: () => {
             createForm.reset();
             bufferContent.value = '';
-            toast.success('La série a été créée et les événements générés avec succès.');
-        },
-        onError: () => {
-            toast.error('Une erreur est survenue lors de la création de la série.', {
-                description: 'Veuillez vérifier les informations saisies.',
-            });
         },
     });
 };

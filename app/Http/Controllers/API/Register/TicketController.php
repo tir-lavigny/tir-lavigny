@@ -82,6 +82,6 @@ class TicketController extends Controller implements HasMiddleware
 
         $action->execute($ticket);
 
-        return response()->json(['message' => 'Ticket refunded successfully.']);
+        return response()->json(['message' => 'Ticket remboursé.']);
     }
 }

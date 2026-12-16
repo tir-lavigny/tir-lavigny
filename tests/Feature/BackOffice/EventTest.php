@@ -802,4 +802,34 @@ class EventTest extends TestCase
             'title' => 'Manual Title',
         ]);
     }
+
+    public function test_deleting_from_the_list_returns_to_the_same_page_and_filters(): void
+    {
+        $event = Event::factory()->create();
+        $listUrl = route('bo.events.index', ['page' => 3, 'search' => 'tir', 'past' => 'true']);
+
+        $this->from($listUrl)->delete(route('bo.events.destroy', $event))->assertRedirect($listUrl);
+    }
+
+    public function test_deleting_from_the_detail_page_returns_to_the_list(): void
+    {
+        $event = Event::factory()->create();
+
+        $this->from(route('bo.events.show', $event))
+            ->delete(route('bo.events.destroy', $event))
+            ->assertRedirect(route('bo.events.index'));
+    }
+
+    public function test_index_shows_the_last_page_when_the_requested_one_no_longer_exists(): void
+    {
+        Event::factory()->count(5)->create([
+            'start_datetime' => now()->addWeek(),
+            'end_datetime' => now()->addWeek()->addHour(),
+        ]);
+
+        $this->get(route('bo.events.index', ['page' => 2]))->assertInertia(fn (Assert $page) => $page
+            ->where('paginatedEvents.current_page', 1)
+            ->has('paginatedEvents.data', 5)
+        );
+    }
 }
