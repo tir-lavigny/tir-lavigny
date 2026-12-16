@@ -11,6 +11,7 @@ use App\Domains\Invoicing\Services\CustomerAccountLedger;
 use App\Domains\Invoicing\Services\FinancialDocumentArchiver;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
+use App\Domains\Invoicing\Services\InvoiceBalanceCalculator;
 use App\Domains\Invoicing\Services\InvoiceDraftService;
 use App\Domains\Invoicing\Services\InvoiceNumberGenerator;
 use App\Domains\Invoicing\Services\InvoicingSettingsService;
@@ -31,6 +32,7 @@ class IssueInvoice
         private readonly PaymentReferenceGenerator $references,
         private readonly FinancialDocumentGenerator $documents,
         private readonly FinancialDocumentArchiver $archiver,
+        private readonly InvoiceBalanceCalculator $balances,
     ) {}
 
     public function execute(Invoice $invoice, User $actor): Invoice
@@ -115,7 +117,7 @@ class IssueInvoice
                 'payment_reference' => $paymentReference,
             ]);
 
-            return $locked;
+            return $locked->total_cents === 0 ? $this->balances->refreshStatus($locked) : $locked;
         });
 
         $issued->load('items', 'document');
