@@ -10,7 +10,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem, StockLocation } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     location: StockLocation;
@@ -29,9 +28,7 @@ const form = useForm({
 });
 
 const handleSubmit = () => {
-    form.put(route('bo.stock.locations.update', props.location.id), {
-        onError: () => toast.error('Erreur lors de la mise à jour.'),
-    });
+    form.put(route('bo.stock.locations.update', props.location.id));
 };
 </script>
 

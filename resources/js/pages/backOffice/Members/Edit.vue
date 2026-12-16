@@ -11,7 +11,6 @@ import type { BreadcrumbItem, Member, SharedData } from '@/types';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
 import { computed } from 'vue';
-import { toast } from 'vue-sonner';
 import { SWISS_CANTONS } from '@/lib/helpers';
 
 const props = defineProps<{ member: Member; statuses: Record<string, string> }>();
@@ -54,10 +53,7 @@ const swissCitizenFilter = computed({
 });
 
 const handleSubmit = () => {
-    form.put(route('bo.members.update', props.member.id), {
-        onSuccess: () => toast.success('Membre mis à jour.'),
-        onError: () => toast.error('Erreur lors de la mise à jour.'),
-    });
+    form.put(route('bo.members.update', props.member.id));
 };
 </script>
 

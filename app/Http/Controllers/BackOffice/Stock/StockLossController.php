@@ -63,7 +63,7 @@ class StockLossController extends Controller implements HasMiddleware
             reason: $request->validated('reason'),
         );
 
-        return redirect()->route('bo.stock.losses.index')->with('success', 'Stock loss recorded.');
+        return redirect()->route('bo.stock.losses.index')->with('success', 'Perte de stock enregistrée.');
     }
 
     public function show(StockMovement $stockMovement): Response

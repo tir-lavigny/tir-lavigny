@@ -154,6 +154,17 @@ class TrashControllerTest extends TestCase
         $this->assertSoftDeleted('vouchers', ['id' => $voucher->id]);
     }
 
+    public function test_restore_preview_returns_the_refusal_reason_as_json(): void
+    {
+        $member = Member::factory()->archived()->create();
+        $voucher = Voucher::factory()->create(['member_id' => $member->id]);
+        $voucher->delete();
+
+        $this->postJson(route('bo.register.trash.restore', ['type' => 'voucher', 'id' => $voucher->id]))
+            ->assertUnprocessable()
+            ->assertJson(['message' => 'Restaurez d\'abord le membre avant de restaurer ce bon.']);
+    }
+
     public function test_cannot_restore_voucher_of_archived_member(): void
     {
         $member = Member::factory()->archived()->create();

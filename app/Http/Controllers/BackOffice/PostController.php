@@ -83,7 +83,7 @@ class PostController extends Controller implements HasMiddleware
         $post->expire_at = $this->localToUtc($request->input('expire_at'));
         $post->save();
 
-        return redirect()->route('bo.posts.show', $post->public_id)->with('success', 'Post created successfully.');
+        return redirect()->route('bo.posts.show', $post->public_id)->with('success', 'Communication créée.');
     }
 
     /**
@@ -139,10 +139,10 @@ class PostController extends Controller implements HasMiddleware
                 'exception' => $e,
             ]);
 
-            return back()->with('error', 'Unable to update post. Please try again later.');
+            return back()->with('error', 'Impossible de mettre à jour la communication. Veuillez réessayer plus tard.');
         }
 
-        return redirect()->route('bo.posts.show', $post->public_id)->with('success', 'Post updated successfully.');
+        return redirect()->route('bo.posts.show', $post->public_id)->with('success', 'Communication mise à jour.');
     }
 
     /**
@@ -162,9 +162,9 @@ class PostController extends Controller implements HasMiddleware
                 'exception' => $e,
             ]);
 
-            return back()->with('error', 'Unable to delete post. Please try again later.');
+            return back()->with('error', 'Impossible de supprimer la communication. Veuillez réessayer plus tard.');
         }
 
-        return $this->redirectToPreviousList('bo.posts.index')->with('success', 'Post deleted successfully.');
+        return $this->redirectToPreviousList('bo.posts.index')->with('success', 'Communication supprimée.');
     }
 }

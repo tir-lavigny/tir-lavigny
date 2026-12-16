@@ -1247,7 +1247,7 @@
                                     "properties": {
                                         "message": {
                                             "type": "string",
-                                            "const": "Ticket refunded successfully."
+                                            "const": "Ticket rembours\u00e9."
                                         }
                                     },
                                     "required": [

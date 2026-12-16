@@ -617,7 +617,7 @@ class SeasonControllerTest extends TestCase
 
         $response = $this->post(route('bo.register.seasons.generate-base-vouchers', $season));
 
-        $response->assertStatus(422);
+        $response->assertRedirect()->assertSessionHas('error');
         $this->assertDatabaseCount('vouchers', 0);
     }
 

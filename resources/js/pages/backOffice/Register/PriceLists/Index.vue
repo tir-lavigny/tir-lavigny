@@ -10,7 +10,6 @@ import { formatDate, hasPermissionTo } from '@/lib/utils';
 import type { BreadcrumbItem, PriceList, SharedData } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { Copy, Pencil, Play, Plus, RefreshCw, RotateCw, Trash2 } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -20,43 +19,19 @@ const props = defineProps<{ priceLists: PriceList[] }>();
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Listes de prix', href: route('bo.register.price-lists.index') }];
 
 const handleDelete = (id: number) => {
-    router.delete(route('bo.register.price-lists.destroy', id), {
-        onSuccess: () => toast.success('Liste de prix supprimée.'),
-        onError: () => toast.error('Erreur lors de la suppression.'),
-    });
+    router.delete(route('bo.register.price-lists.destroy', id));
 };
 
 const handleDuplicate = (id: number) => {
-    router.post(
-        route('bo.register.price-lists.duplicate', id),
-        {},
-        {
-            onSuccess: () => toast.success('Liste de prix dupliquée.'),
-            onError: () => toast.error('Erreur lors de la duplication.'),
-        },
-    );
+    router.post(route('bo.register.price-lists.duplicate', id));
 };
 
 const handleSync = (id: number) => {
-    router.post(
-        route('bo.register.price-lists.sync-from-catalog', id),
-        {},
-        {
-            onSuccess: () => toast.success('Liste synchronisée.'),
-            onError: () => toast.error('Erreur lors de la synchronisation.'),
-        },
-    );
+    router.post(route('bo.register.price-lists.sync-from-catalog', id));
 };
 
 const handleSyncPrices = (id: number) => {
-    router.post(
-        route('bo.register.price-lists.sync-prices', id),
-        {},
-        {
-            onSuccess: () => toast.success('Prix de la liste synchronisés.'),
-            onError: () => toast.error('Erreur lors de la synchronisation des prix.'),
-        },
-    );
+    router.post(route('bo.register.price-lists.sync-prices', id));
 };
 </script>
 

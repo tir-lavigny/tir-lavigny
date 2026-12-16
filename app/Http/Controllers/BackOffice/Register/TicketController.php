@@ -34,6 +34,6 @@ class TicketController extends Controller implements HasMiddleware
 
         $action->execute($ticket);
 
-        return redirect()->back()->with('success', 'Ticket refunded successfully.');
+        return redirect()->back()->with('success', 'Ticket remboursé.');
     }
 }

@@ -30,10 +30,7 @@ const handleSubmit = () => {
         toast.error("Vous n'avez pas les droits.");
         return;
     }
-    form.put(route('bo.register.categories.update', props.category.id), {
-        onSuccess: () => toast.success('Catégorie mise à jour.'),
-        onError: () => toast.error('Erreur lors de la mise à jour.'),
-    });
+    form.put(route('bo.register.categories.update', props.category.id));
 };
 </script>
 

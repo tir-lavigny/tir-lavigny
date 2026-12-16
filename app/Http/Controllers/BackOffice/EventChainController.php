@@ -75,7 +75,7 @@ class EventChainController extends Controller implements HasMiddleware
 
         return redirect()
             ->route('bo.event-chains.index')
-            ->with('success', 'Recurring event chain created and events generated successfully.');
+            ->with('success', 'Série créée et événements générés.');
     }
 
     public function show(EventChain $eventChain): Response
@@ -125,7 +125,7 @@ class EventChainController extends Controller implements HasMiddleware
         // Determine which propagatable fields actually changed
         $changedFields = [];
         foreach (EventChain::PROPAGATABLE_FIELDS as $field) {
-            if (array_key_exists($field, $data) && $data[$field] != $eventChain->{$field}) {
+            if (array_key_exists($field, $data) && $this->comparableValue($field, $data[$field]) != $this->comparableValue($field, $eventChain->{$field})) {
                 $changedFields[$field] = $data[$field];
             }
         }
@@ -150,16 +150,16 @@ class EventChainController extends Controller implements HasMiddleware
             return [$result, $createdCount, $deletedCount];
         });
 
-        $message = "Chain updated. {$result['updated_count']} event(s) affected.";
+        $message = "Série mise à jour. {$result['updated_count']} événement(s) modifié(s).";
         if ($createdCount > 0) {
-            $message .= " {$createdCount} event(s) created.";
+            $message .= " {$createdCount} événement(s) créé(s).";
         }
         if ($deletedCount > 0) {
-            $message .= " {$deletedCount} event(s) deleted.";
+            $message .= " {$deletedCount} événement(s) supprimé(s).";
         }
         if (! empty($result['conflicted_event_ids'])) {
             $count = count($result['conflicted_event_ids']);
-            $message .= " {$count} event(s) have conflicts that need manual review.";
+            $message .= " {$count} événement(s) en conflit à vérifier.";
         }
 
         return redirect()
@@ -184,7 +184,7 @@ class EventChainController extends Controller implements HasMiddleware
 
         return redirect()
             ->route('bo.event-chains.index')
-            ->with('success', 'Chain and all its events deleted.');
+            ->with('success', 'Série et événements supprimés.');
     }
 
     // ─── Additional actions ───────────────────────────────────────────────────
@@ -209,7 +209,7 @@ class EventChainController extends Controller implements HasMiddleware
         $updater->resolveConflict($event, $data['field'], $data['resolution'], $eventChain);
 
         return $this->redirectToPreviousList('bo.event-chains.show', $eventChain)
-            ->with('success', 'Conflict resolved.');
+            ->with('success', 'Conflit résolu.');
     }
 
     /**
@@ -227,7 +227,7 @@ class EventChainController extends Controller implements HasMiddleware
         $updater->resetToChain($event, $eventChain);
 
         return $this->redirectToPreviousList('bo.event-chains.show', $eventChain)
-            ->with('success', 'Event reset to chain values.');
+            ->with('success', 'Événement réinitialisé aux valeurs de la série.');
     }
 
     /**
@@ -240,7 +240,17 @@ class EventChainController extends Controller implements HasMiddleware
 
         return redirect()
             ->back()
-            ->with('success', 'Event detached from chain.');
+            ->with('success', 'Événement détaché de la série.');
+    }
+
+    /**
+     * The form sends times as H:i while the database returns H:i:s.
+     */
+    private function comparableValue(string $field, mixed $value): mixed
+    {
+        return in_array($field, ['start_time', 'end_time'], true) && is_string($value)
+            ? substr($value, 0, 5)
+            : $value;
     }
 
     // ─── Validation rules ─────────────────────────────────────────────────────

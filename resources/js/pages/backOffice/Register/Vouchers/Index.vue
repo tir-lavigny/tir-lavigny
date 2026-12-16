@@ -11,7 +11,6 @@ import type { BreadcrumbItem, PaginatedVouchers, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2, ReceiptText } from '@lucide/vue';
 import { Badge } from '@/components/ui/badge';
-import { toast } from 'vue-sonner';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -27,10 +26,7 @@ const handlePageChange = (p: number = 1) => {
 };
 
 const handleDelete = (id: number) => {
-    useForm({}).delete(route('bo.register.vouchers.destroy', id), {
-        onSuccess: () => toast.success('Bon supprimé.'),
-        onError: () => toast.error('Erreur lors de la suppression.'),
-    });
+    useForm({}).delete(route('bo.register.vouchers.destroy', id));
 };
 
 const formatDiscount = (voucher: any) => {

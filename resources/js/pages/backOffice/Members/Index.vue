@@ -53,23 +53,11 @@ const archivedFilter = computed({
 });
 
 const handleRestore = (member: Member) => {
-    router.post(
-        route('bo.members.restore', member.id),
-        {},
-        {
-            onError: () => toast.error('Erreur lors de la restauration.'),
-        },
-    );
+    router.post(route('bo.members.restore', member.id));
 };
 
 const handleSync = (member: Member) => {
-    router.post(
-        route('bo.members.sync', member.id),
-        {},
-        {
-            onError: () => toast.error('Erreur lors de la synchronisation.'),
-        },
-    );
+    router.post(route('bo.members.sync', member.id));
 };
 
 const showExportDialog = ref(false);

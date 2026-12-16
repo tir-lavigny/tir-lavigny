@@ -31,9 +31,7 @@ const handleSubmit = () => {
     form.post(route('bo.register.categories.store'), {
         onSuccess: () => {
             form.reset();
-            toast.success('Catégorie créée.');
         },
-        onError: () => toast.error('Erreur lors de la création.'),
     });
 };
 </script>

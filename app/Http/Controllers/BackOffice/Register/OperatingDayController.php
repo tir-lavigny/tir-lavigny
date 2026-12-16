@@ -186,9 +186,10 @@ class OperatingDayController extends Controller implements HasMiddleware
 
         if ($status === 'closed') {
             if (! $operatingDay->isOpen()) {
-                return back()->with('error', 'This operating day is already closed.');
+                return back()->with('error', 'Cette journée est déjà fermée.');
             }
 
+            $message = 'Journée fermée.';
             $operatingDay->recalculateTotals();
             $operatingDay->update([
                 'closed_at' => Carbon::now('Europe/Zurich')->utc(),
@@ -206,6 +207,7 @@ class OperatingDayController extends Controller implements HasMiddleware
             ]);
 
         } elseif ($status === 'open') {
+            $message = 'Journée rouverte.';
             $operatingDay->update(['closed_at' => null, 'closing_balance' => null]);
 
             Log::warning('Operating day reopened', [
@@ -214,6 +216,7 @@ class OperatingDayController extends Controller implements HasMiddleware
                 'date' => $operatingDay->date->toDateString(),
             ]);
         } else {
+            $message = 'Journée mise à jour.';
             $operatingDay->update($request->only(['cash_remark']));
 
             Log::info('Operating day cash remark updated', [
@@ -223,6 +226,6 @@ class OperatingDayController extends Controller implements HasMiddleware
         }
 
         return redirect()->route('bo.register.operating-days.show', $operatingDay)
-            ->with('success', 'Operating day updated successfully.');
+            ->with('success', $message);
     }
 }

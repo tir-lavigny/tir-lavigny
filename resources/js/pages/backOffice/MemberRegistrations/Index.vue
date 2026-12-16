@@ -11,7 +11,6 @@ import { formatDate, hasPermissionTo } from '@/lib/utils';
 import type { BreadcrumbItem, PaginatedMemberRegistrations, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { Plus } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -44,11 +43,7 @@ const handlePageChange = (p: number = 1) => {
 };
 
 const handleGenerate = () => {
-    useForm({}).post(route('bo.member-registrations.store'), {
-        onSuccess: () => {
-            toast.success('Formulaire créé avec succès.');
-        },
-    });
+    useForm({}).post(route('bo.member-registrations.store'));
 };
 
 const statusBadgeVariant = (registration: any) => {

@@ -123,9 +123,6 @@ function confirmImport() {
         onSuccess: () => {
             showPreviewDialog.value = false;
         },
-        onError: () => {
-            toast.error('Erreur lors de la création des membres.');
-        },
         onFinish: () => {
             generating.value = false;
         },
@@ -185,9 +182,6 @@ function confirmSync() {
             syncMembers.value = [];
             syncChoices.value = {};
         },
-        onError: () => {
-            toast.error('Erreur lors de la synchronisation.');
-        },
         onFinish: () => {
             syncing.value = false;
         },
@@ -231,7 +225,6 @@ function sendLink(memberId: number, davUid: string) {
         onSuccess: () => {
             fetchLinkPreview();
         },
-        onError: () => toast.error('Erreur lors de la liaison.'),
         onFinish: () => {
             linking.value = false;
         },

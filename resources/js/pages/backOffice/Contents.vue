@@ -69,17 +69,7 @@ const handleSelectionDelete = (selectedRows: Content) => {
 
     deleteForm.defaults('id', selectedRows.id);
     deleteForm.reset();
-    deleteForm.delete(route('contents.destroy', { id: selectedRows.id }), {
-        onSuccess: () => {
-            toast.success('Contenu supprimé avec succès');
-        },
-        onError: (error) => {
-            const errorMessage = Object.entries(error)
-                .map(([, value]) => `${value}`)
-                .join(', ');
-            toast.error(errorMessage);
-        },
-    });
+    deleteForm.delete(route('contents.destroy', { id: selectedRows.id }));
 };
 
 const handleUpdate = () => {
@@ -106,13 +96,6 @@ const handleUpdate = () => {
     updateForm.put(route('contents.update', { id: updateForm.id }), {
         onSuccess: () => {
             flushUpdateForm();
-            toast.success('Contenu mis à jour avec succès');
-        },
-        onError: (error) => {
-            const errorMessage = Object.entries(error)
-                .map(([, value]) => `${value}`)
-                .join(', ');
-            toast.error(errorMessage);
         },
     });
 };
@@ -134,13 +117,6 @@ const handleSubmitCreate = (form: any) => {
         onSuccess: () => {
             form.reset();
             flushUpdateForm();
-            toast.success('Template créée avec succès');
-        },
-        onError: (error: any) => {
-            const errorMessage = Object.entries(error)
-                .map(([, value]) => `${value}`)
-                .join(', ');
-            toast.error(errorMessage);
         },
     });
 };

@@ -9,7 +9,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem, StockLocation } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 defineProps<{
     locations: StockLocation[];
@@ -26,9 +25,7 @@ const form = useForm({
 });
 
 const handleSubmit = () => {
-    form.post(route('bo.stock.counts.store'), {
-        onError: () => toast.error('Erreur lors de la création.'),
-    });
+    form.post(route('bo.stock.counts.store'));
 };
 </script>
 

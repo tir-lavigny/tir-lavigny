@@ -11,7 +11,6 @@ import { hasPermissionTo } from '@/lib/utils';
 import type { BreadcrumbItem, PaginatedCategories, SharedData } from '@/types';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, Search, Trash2 } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 import AppAlertDialog from '@/components/AppAlertDialog.vue';
 
 const page = usePage<SharedData>();
@@ -33,10 +32,7 @@ const { filters, visit } = useListFilters('bo.register.categories.index', {
 
 const handleDelete = (id: number) => {
     const form = useForm({});
-    form.delete(route('bo.register.categories.destroy', id), {
-        onSuccess: () => toast.success('Catégorie supprimée.'),
-        onError: () => toast.error('Erreur lors de la suppression.'),
-    });
+    form.delete(route('bo.register.categories.destroy', id));
 };
 </script>
 

@@ -48,7 +48,7 @@ class StockLocationController extends Controller implements HasMiddleware
     {
         $location = $action->execute($request->validated());
 
-        return redirect()->route('bo.stock.locations.show', $location)->with('success', 'Location created.');
+        return redirect()->route('bo.stock.locations.show', $location)->with('success', 'Emplacement créé.');
     }
 
     public function show(StockLocation $stockLocation, StockService $stockService): Response
@@ -84,13 +84,13 @@ class StockLocationController extends Controller implements HasMiddleware
     {
         $action->execute($stockLocation, $request->validated());
 
-        return redirect()->route('bo.stock.locations.show', $stockLocation)->with('success', 'Location updated.');
+        return redirect()->route('bo.stock.locations.show', $stockLocation)->with('success', 'Emplacement mis à jour.');
     }
 
     public function compact(StockLocation $stockLocation, CompactStockHistoryAction $action): RedirectResponse
     {
         $action->execute($stockLocation);
 
-        return redirect()->route('bo.stock.locations.show', $stockLocation)->with('success', 'Stock history compacted. Snapshot created and old movements archived.');
+        return redirect()->route('bo.stock.locations.show', $stockLocation)->with('success', 'Historique du stock compacté et anciens mouvements archivés.');
     }
 }

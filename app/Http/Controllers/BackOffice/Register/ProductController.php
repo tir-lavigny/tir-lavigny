@@ -59,7 +59,7 @@ class ProductController extends Controller implements HasMiddleware
     {
         Product::create($request->validated());
 
-        return redirect()->route('bo.register.products.index')->with('success', 'Product created successfully.');
+        return redirect()->route('bo.register.products.index')->with('success', 'Produit créé.');
     }
 
     public function show(Product $product): Response
@@ -97,7 +97,7 @@ class ProductController extends Controller implements HasMiddleware
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('bo.register.products.index')->with('success', 'Product updated successfully.');
+        return redirect()->route('bo.register.products.index')->with('success', 'Produit mis à jour.');
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -113,7 +113,7 @@ class ProductController extends Controller implements HasMiddleware
             return back()->with('error', $e->getMessage());
         }
 
-        return $this->redirectToPreviousList('bo.register.products.index')->with('success', 'Product deleted successfully.');
+        return $this->redirectToPreviousList('bo.register.products.index')->with('success', 'Produit supprimé.');
     }
 
     public function attachChild(Request $request, Product $product): RedirectResponse
@@ -127,13 +127,13 @@ class ProductController extends Controller implements HasMiddleware
             'quantity' => $request->input('quantity'),
         ]);
 
-        return redirect()->route('bo.register.products.show', $product)->with('success', 'Child product attached.');
+        return redirect()->route('bo.register.products.show', $product)->with('success', 'Sous-produit ajouté.');
     }
 
     public function detachChild(Product $product, Product $child): RedirectResponse
     {
         $product->childProducts()->detach($child->id);
 
-        return redirect()->route('bo.register.products.show', $product)->with('success', 'Child product detached.');
+        return redirect()->route('bo.register.products.show', $product)->with('success', 'Sous-produit retiré.');
     }
 }

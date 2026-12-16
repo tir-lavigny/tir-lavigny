@@ -16,7 +16,6 @@ import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { AlertTriangle, PenBox, Repeat, Trash2 } from '@lucide/vue';
 import { marked } from 'marked';
 import { ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -103,14 +102,12 @@ const resolveField = (field: string, resolution: 'accept_chain' | 'keep_override
         {
             preserveState: false,
             onSuccess: () => {
-                toast.success(`Conflit résolu pour « ${fieldLabels[field] ?? field} ».`);
                 resolvingField.value = null;
                 // Close dialog if no more conflicts
                 const remaining = (selectedEvent.value?.pending_conflict_fields ?? []).filter((f) => f !== field);
                 if (remaining.length === 0) conflictDialogOpen.value = false;
             },
             onError: () => {
-                toast.error('Erreur lors de la résolution du conflit.');
                 resolvingField.value = null;
             },
         },
@@ -119,26 +116,17 @@ const resolveField = (field: string, resolution: 'accept_chain' | 'keep_override
 
 const detachEvent = (eventId: number) => {
     const form = useForm({});
-    form.post(route('bo.events.detach', { event: eventId }), {
-        onSuccess: () => toast.success('Événement détaché de la série.'),
-        onError: () => toast.error('Erreur lors du détachement.'),
-    });
+    form.post(route('bo.events.detach', { event: eventId }));
 };
 
 const resetToChain = (eventId: number) => {
     const form = useForm({});
-    form.post(route('bo.event-chains.reset-to-chain', { eventChain: props.chain.id, event: eventId }), {
-        onSuccess: () => toast.success('Événement réinitialisé aux valeurs de la série.'),
-        onError: () => toast.error('Erreur lors de la réinitialisation.'),
-    });
+    form.post(route('bo.event-chains.reset-to-chain', { eventChain: props.chain.id, event: eventId }));
 };
 
 const deleteChain = () => {
     const form = useForm({});
-    form.delete(route('bo.event-chains.destroy', props.chain.id), {
-        onSuccess: () => toast.success('Série et événements supprimés.'),
-        onError: () => toast.error('Erreur lors de la suppression.'),
-    });
+    form.delete(route('bo.event-chains.destroy', props.chain.id));
 };
 
 const handlePageChange = (p: number = 1) => {

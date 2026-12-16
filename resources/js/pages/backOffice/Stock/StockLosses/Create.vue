@@ -35,9 +35,7 @@ const handleSubmit = () => {
         toast.error('Veuillez sélectionner un lieu.');
         return;
     }
-    form.post(route('bo.stock.losses.store', form.location_id), {
-        onError: () => toast.error("Erreur lors de l'enregistrement."),
-    });
+    form.post(route('bo.stock.losses.store', form.location_id));
 };
 </script>
 

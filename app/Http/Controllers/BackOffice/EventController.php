@@ -110,7 +110,7 @@ class EventController extends Controller implements HasMiddleware
             ]);
         }
 
-        return redirect()->route('bo.events.show', $event->id)->with('success', 'Event created successfully.');
+        return redirect()->route('bo.events.show', $event->id)->with('success', 'Événement créé.');
     }
 
     /**
@@ -187,7 +187,7 @@ class EventController extends Controller implements HasMiddleware
 
         $event->save();
 
-        return redirect()->route('bo.events.show', $event->id)->with('success', 'Event updated successfully.');
+        return redirect()->route('bo.events.show', $event->id)->with('success', 'Événement mis à jour.');
     }
 
     /**
@@ -207,9 +207,9 @@ class EventController extends Controller implements HasMiddleware
                 'exception' => $e,
             ]);
 
-            return back()->with('error', 'Unable to delete event. Please try again later.');
+            return back()->with('error', 'Impossible de supprimer l\'événement. Veuillez réessayer plus tard.');
         }
 
-        return $this->redirectToPreviousList('bo.events.index')->with('success', 'Event deleted successfully.');
+        return $this->redirectToPreviousList('bo.events.index')->with('success', 'Événement supprimé.');
     }
 }

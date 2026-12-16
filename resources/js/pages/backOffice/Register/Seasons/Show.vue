@@ -83,9 +83,7 @@ function submitMovement() {
         preserveScroll: true,
         onSuccess: () => {
             showMovementDialog.value = false;
-            toast.success('Mouvement de caisse enregistré.');
         },
-        onError: () => toast.error("Erreur lors de l'enregistrement du mouvement."),
     };
 
     if (editedMovementId.value !== null) {
@@ -99,8 +97,6 @@ function submitMovement() {
 function deleteMovement(movement: CashMovement) {
     useForm({}).delete(route('bo.register.seasons.cash-movements.destroy', [props.season.id, movement.id]), {
         preserveScroll: true,
-        onSuccess: () => toast.success('Mouvement de caisse supprimé.'),
-        onError: () => toast.error('Erreur lors de la suppression du mouvement.'),
     });
 }
 
@@ -147,12 +143,8 @@ function confirmGenerate() {
     generating.value = true;
     form.post(route('bo.register.seasons.generate-base-vouchers', props.season.id), {
         onSuccess: () => {
-            toast.success('Bons de base générés avec succès.');
             showPreviewDialog.value = false;
             previewData.value = [];
-        },
-        onError: () => {
-            toast.error('Erreur lors de la génération des bons.');
         },
         onFinish: () => {
             generating.value = false;

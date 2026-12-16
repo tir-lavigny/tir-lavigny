@@ -10,7 +10,6 @@ import type { BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
 import { computed } from 'vue';
-import { toast } from 'vue-sonner';
 import { SWISS_CANTONS } from '@/lib/helpers';
 
 defineProps<{ statuses: Record<string, string> }>();
@@ -50,10 +49,7 @@ const swissCitizenFilter = computed({
 });
 
 const handleSubmit = () => {
-    form.post(route('bo.members.store'), {
-        onSuccess: () => toast.success('Membre créé.'),
-        onError: () => toast.error('Erreur lors de la création.'),
-    });
+    form.post(route('bo.members.store'));
 };
 </script>
 
