@@ -16,6 +16,7 @@ use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Exceptions\CreditNoteNotApplicable;
 use App\Domains\Invoicing\Exceptions\CreditNoteNotIssuable;
 use App\Domains\Invoicing\Exceptions\CreditNoteReversalNotIssuable;
+use App\Domains\Invoicing\Exceptions\InvoiceNotCreditable;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\CreditNoteApplication;
 use App\Domains\Invoicing\Models\CreditNoteReversal;
@@ -101,7 +102,11 @@ class CreditNoteController extends Controller
 
     public function store(StoreCreditNoteRequest $request, CreateCreditNote $create): RedirectResponse
     {
-        $creditNote = $create->execute($request->validated(), $request->user());
+        try {
+            $creditNote = $create->execute($request->validated(), $request->user());
+        } catch (InvoiceNotCreditable $exception) {
+            return back()->withErrors(['action' => $exception->getMessage()]);
+        }
 
         return redirect()
             ->route('bo.invoicing.credit-notes.show', $creditNote)

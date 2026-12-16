@@ -30,11 +30,11 @@ class CreateCreditNoteReversal
             $locked = CreditNote::query()->lockForUpdate()->findOrFail($creditNote->id);
 
             if (! $locked->isIssued()) {
-                throw CreditNoteNotApplicable::for($locked, 'the credit note is not issued.');
+                throw CreditNoteNotApplicable::for($locked, 'l’avoir n’est pas émis.');
             }
 
             if ($this->balances->appliedCents($locked) > 0) {
-                throw CreditNoteNotApplicable::for($locked, 'credit applications must be reversed first.');
+                throw CreditNoteNotApplicable::for($locked, 'les imputations de l’avoir doivent d’abord être annulées.');
             }
 
             $items = array_values($data['items']);
@@ -45,11 +45,11 @@ class CreateCreditNoteReversal
             }
 
             if ($totalCents <= 0) {
-                throw CreditNoteNotApplicable::for($locked, 'the reversal amount must be positive.');
+                throw CreditNoteNotApplicable::for($locked, 'le montant de l’annulation doit être positif.');
             }
 
             if ($totalCents > $this->balances->availableCents($locked)) {
-                throw CreditNoteNotApplicable::for($locked, 'the reversal exceeds the available credit.');
+                throw CreditNoteNotApplicable::for($locked, 'le montant de l’annulation dépasse le crédit disponible.');
             }
 
             $reversal = CreditNoteReversal::create([

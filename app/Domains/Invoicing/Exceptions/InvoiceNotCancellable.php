@@ -9,6 +9,8 @@ class InvoiceNotCancellable extends RuntimeException
 {
     public static function for(Invoice $invoice, string $reason): self
     {
-        return new self("Invoice [{$invoice->id}] cannot be cancelled: {$reason}");
+        $reference = $invoice->invoice_number ?? "#{$invoice->id}";
+
+        return new self("La facture {$reference} ne peut pas être annulée : {$reason}");
     }
 }

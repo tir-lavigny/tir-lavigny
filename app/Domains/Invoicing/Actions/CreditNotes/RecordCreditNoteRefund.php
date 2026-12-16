@@ -31,7 +31,7 @@ class RecordCreditNoteRefund
             $amountCents = (int) $data['amount_cents'];
 
             if ($amountCents <= 0 || $amountCents > $this->balances->availableCents($locked)) {
-                throw CreditNoteNotApplicable::for($locked, 'the refund exceeds the available credit.');
+                throw CreditNoteNotApplicable::for($locked, 'le remboursement dépasse le crédit disponible.');
             }
 
             $refund = CreditNoteRefund::create([

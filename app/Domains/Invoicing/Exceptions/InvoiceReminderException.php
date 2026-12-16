@@ -31,8 +31,8 @@ final class InvoiceReminderException extends RuntimeException
         return new self('Un rappel est déjà en cours pour cette facture.');
     }
 
-    public static function printFailed(string $reason): self
+    public static function printFailed(): self
     {
-        return new self('Le rappel postal n’a pas pu être généré : '.$reason);
+        return new self('Le rappel postal n’a pas pu être généré.');
     }
 }

@@ -41,36 +41,36 @@ class IssueInvoice
             $locked = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
 
             if ($locked->status !== InvoiceStatus::Draft) {
-                throw InvoiceNotIssuable::for($locked, 'the invoice is not a draft.');
+                throw InvoiceNotIssuable::for($locked, 'elle n’est plus un brouillon.');
             }
 
             if (! $locked->items()->exists()) {
-                throw InvoiceNotIssuable::for($locked, 'the invoice has no lines.');
+                throw InvoiceNotIssuable::for($locked, 'elle ne contient aucune ligne.');
             }
 
             if ($locked->subtotal_cents <= 0) {
-                throw InvoiceNotIssuable::for($locked, 'the subtotal must be positive.');
+                throw InvoiceNotIssuable::for($locked, 'le sous-total doit être positif.');
             }
 
             if ($locked->total_cents < 0) {
-                throw InvoiceNotIssuable::for($locked, 'the total cannot be negative.');
+                throw InvoiceNotIssuable::for($locked, 'le total ne peut pas être négatif.');
             }
 
             if ($locked->due_date === null) {
-                throw InvoiceNotIssuable::for($locked, 'the due date is required.');
+                throw InvoiceNotIssuable::for($locked, 'la date d’échéance est obligatoire.');
             }
 
             $issueDate = $locked->issue_date ?? now()->startOfDay();
 
             if ($locked->due_date->lt($issueDate)) {
-                throw InvoiceNotIssuable::for($locked, 'the due date is before the issue date.');
+                throw InvoiceNotIssuable::for($locked, 'la date d’échéance est antérieure à la date d’émission.');
             }
 
             $billingCustomer = $locked->billingCustomer()->firstOrFail();
             $snapshot = $this->draftService->recipientSnapshot($billingCustomer);
 
             if ($locked->delivery_method === InvoiceDeliveryMethod::Email && blank($snapshot['recipient_email'])) {
-                throw InvoiceNotIssuable::for($locked, 'the customer has no email address for email delivery.');
+                throw InvoiceNotIssuable::for($locked, 'le client n’a pas d’adresse email pour l’envoi par email.');
             }
 
             $invoiceNumber = $this->numberGenerator->allocate((int) $issueDate->format('Y'));
@@ -100,7 +100,7 @@ class IssueInvoice
                     'exception' => $exception,
                 ]);
 
-                throw InvoiceNotIssuable::for($locked, 'the PDF document could not be generated. '.$exception->getMessage());
+                throw InvoiceNotIssuable::for($locked, 'le document PDF n’a pas pu être généré.');
             }
 
             $this->archiver->queue($locked, $pdf, 'invoices', "{$invoiceNumber}.pdf");

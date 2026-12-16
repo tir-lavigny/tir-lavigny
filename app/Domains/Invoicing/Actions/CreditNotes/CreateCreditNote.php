@@ -5,6 +5,7 @@ namespace App\Domains\Invoicing\Actions\CreditNotes;
 use App\Domains\Invoicing\Enums\CreditNoteStatus;
 use App\Domains\Invoicing\Enums\Currency;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
+use App\Domains\Invoicing\Exceptions\InvoiceNotCreditable;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\CreditNoteDraftService;
@@ -28,7 +29,7 @@ class CreateCreditNote
             $invoice = Invoice::query()->whereKey((int) $data['invoice_id'])->firstOrFail();
 
             if (in_array($invoice->status, [InvoiceStatus::Draft, InvoiceStatus::Cancelled], true)) {
-                abort(422, 'A credit note can only be created from an issued invoice.');
+                throw InvoiceNotCreditable::notIssued();
             }
 
             $prepared = $this->draftService->prepareItems($data['items']);

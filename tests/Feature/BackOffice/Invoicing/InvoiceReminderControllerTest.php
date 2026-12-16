@@ -268,7 +268,7 @@ class InvoiceReminderControllerTest extends TestCase
         $response = $this->post(route('bo.invoicing.invoices.reminders.print', $invoice), [], ['Accept' => 'application/json']);
 
         $response->assertStatus(422)->assertJson([
-            'message' => 'Le rappel postal n’a pas pu être généré : PDF indisponible',
+            'message' => 'Le rappel postal n’a pas pu être généré.',
         ]);
 
         $reminder = InvoiceReminder::sole();

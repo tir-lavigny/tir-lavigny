@@ -9,6 +9,6 @@ class CreditNoteNotDraft extends RuntimeException
 {
     public static function for(CreditNote $creditNote): self
     {
-        return new self("Credit note [{$creditNote->id}] is not a draft.");
+        return new self("L’avoir #{$creditNote->id} n’est plus un brouillon.");
     }
 }

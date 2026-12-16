@@ -60,12 +60,14 @@ class IssueCampaignInvoices
 
                 if ($exception instanceof InvoiceNotIssuable || $exception instanceof InvoicingSettingsMissing) {
                     Log::warning('Campaign invoice issuance skipped', $context);
+                    $reason = $exception->getMessage();
                 } else {
                     report($exception);
                     Log::error('Campaign invoice issuance failed', $context);
+                    $reason = "La facture #{$invoice->id} n’a pas pu être émise.";
                 }
 
-                $errors[] = "Facture #{$invoice->id} ({$invoice->recipient_name}) : {$exception->getMessage()}";
+                $errors[] = "{$invoice->recipient_name} : {$reason}";
             }
         }
 
