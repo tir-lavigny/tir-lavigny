@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Models\MembershipFeeCampaign;
 use App\Models\Member;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -327,6 +328,23 @@ class InvoiceControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         $this->assertSame(InvoiceStatus::Cancelled, $invoice->fresh()->status);
+    }
+
+    public function test_rejects_editing_a_campaign_draft(): void
+    {
+        $actor = $this->actingAsAdmin();
+        $customer = BillingCustomer::factory()->create();
+        $invoice = app(CreateInvoice::class)->execute([
+            ...$this->invoiceData($customer->id),
+            'membership_fee_campaign_id' => MembershipFeeCampaign::factory()->create()->id,
+        ], $actor);
+
+        $this->get(route('bo.invoicing.invoices.edit', $invoice))->assertForbidden();
+        $this->put(route('bo.invoicing.invoices.update', $invoice), $this->invoiceData($customer->id, [
+            ['type' => 'fee', 'description' => 'Cotisation', 'quantity' => '1', 'unit_price' => '10.00'],
+        ]))->assertForbidden();
+
+        $this->assertSame(12000, $invoice->fresh()->total_cents);
     }
 
     private function actingAsAdmin(): User

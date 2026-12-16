@@ -25,7 +25,7 @@ class InvoicePolicy
 
     public function update(User $user, Invoice $invoice): bool
     {
-        return $invoice->isDraft() && $user->canAny(['create invoices', 'manage invoicing']);
+        return $invoice->isEditable() && $user->canAny(['create invoices', 'manage invoicing']);
     }
 
     public function delete(User $user, Invoice $invoice): bool
