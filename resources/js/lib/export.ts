@@ -1,11 +1,17 @@
 export interface ColumnOption {
     key: string;
     label: string;
+    description?: string;
 }
 
 export interface ExtraColumn {
     header: string;
     width: number | null;
+}
+
+export interface ColorRule {
+    match: string;
+    color: string;
 }
 
 export const moveItem = <T>(items: T[], from: number, offset: number): T[] => {
@@ -43,3 +49,18 @@ export const downloadUrl = (url: string): void => {
     link.click();
     link.remove();
 };
+
+/** Mirrors EventExportService::normalize(), which picks the colours in the file. */
+const normalizeTitle = (value: string): string =>
+    value
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '')
+        .replace(/[’‘]/g, "'")
+        .toLowerCase()
+        .replace(/œ/g, 'oe')
+        .replace(/æ/g, 'ae')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+export const findColorRule = (title: string, rules: ColorRule[]): ColorRule | undefined =>
+    rules.find((rule) => rule.match.trim() !== '' && normalizeTitle(title).includes(normalizeTitle(rule.match)));
