@@ -41,7 +41,7 @@ class OperatingDayController extends Controller
 
         if ($status === 'closed') {
             if (! $operatingDay->isOpen()) {
-                return response()->json(['message' => 'This operating day is already closed.'], 422);
+                return response()->json(['message' => 'Cette journée est déjà fermée.'], 422);
             }
 
             DB::transaction(function () use ($operatingDay, $cash_remark) {

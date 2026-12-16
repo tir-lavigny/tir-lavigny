@@ -63,7 +63,7 @@ class StockCountController extends Controller implements HasMiddleware
             products: $products,
         );
 
-        return redirect()->route('bo.stock.counts.index')->with('success', 'Stock count created.');
+        return redirect()->route('bo.stock.counts.index')->with('success', 'Inventaire créé.');
     }
 
     public function show(StockCount $stockCount): Response
@@ -88,6 +88,6 @@ class StockCountController extends Controller implements HasMiddleware
 
         $action->execute($stockCount);
 
-        return redirect()->route('bo.stock.counts.show', $stockCount)->with('success', 'Stock count completed.');
+        return redirect()->route('bo.stock.counts.show', $stockCount)->with('success', 'Inventaire terminé.');
     }
 }

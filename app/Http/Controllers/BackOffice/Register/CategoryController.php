@@ -56,7 +56,7 @@ class CategoryController extends Controller implements HasMiddleware
     {
         Category::create($request->validated());
 
-        return redirect()->route('bo.register.categories.index')->with('success', 'Category created successfully.');
+        return redirect()->route('bo.register.categories.index')->with('success', 'Catégorie créée.');
     }
 
     public function edit(Category $category): Response
@@ -70,7 +70,7 @@ class CategoryController extends Controller implements HasMiddleware
     {
         $category->update($request->validated());
 
-        return redirect()->route('bo.register.categories.index')->with('success', 'Category updated successfully.');
+        return redirect()->route('bo.register.categories.index')->with('success', 'Catégorie mise à jour.');
     }
 
     public function destroy(Category $category): RedirectResponse
@@ -86,6 +86,6 @@ class CategoryController extends Controller implements HasMiddleware
             return back()->with('error', $e->getMessage());
         }
 
-        return $this->redirectToPreviousList('bo.register.categories.index')->with('success', 'Category deleted successfully.');
+        return $this->redirectToPreviousList('bo.register.categories.index')->with('success', 'Catégorie supprimée.');
     }
 }

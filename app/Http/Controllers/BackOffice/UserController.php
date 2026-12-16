@@ -116,9 +116,13 @@ class UserController extends Controller implements HasMiddleware
                 'user_id' => $user->id,
                 'exception' => $e,
             ]);
+
+            return redirect()->route('bo.users.show', $user->id)
+                ->with('warning', 'Utilisateur créé, mais l\'email contenant ses identifiants n\'a pas pu être envoyé.');
         }
 
-        return redirect()->route('bo.users.show', $user->id)->with('success', 'User created successfully.');
+        return redirect()->route('bo.users.show', $user->id)
+            ->with('success', 'Utilisateur créé. Un email avec ses identifiants lui a été envoyé.');
     }
 
     /**
@@ -193,7 +197,7 @@ class UserController extends Controller implements HasMiddleware
             'roles' => $user->getRoleNames()->all(),
         ]);
 
-        return redirect()->route('bo.users.show', $user->id)->with('success', 'User updated successfully.');
+        return redirect()->route('bo.users.show', $user->id)->with('success', 'Utilisateur mis à jour.');
     }
 
     /**
@@ -206,7 +210,7 @@ class UserController extends Controller implements HasMiddleware
         // Prevent deletion of the protected user
         $protectedEmail = config('app.user.email');
         if ($user->email === $protectedEmail) {
-            return $this->redirectToPreviousList('bo.users.index')->with('error', 'Cannot delete the protected user account.');
+            return $this->redirectToPreviousList('bo.users.index')->with('error', 'Impossible de supprimer l\'utilisateur protégé.');
         }
 
         $user->delete();
@@ -215,7 +219,7 @@ class UserController extends Controller implements HasMiddleware
             'user_id' => $user->id,
         ]);
 
-        return $this->redirectToPreviousList('bo.users.index')->with('success', 'User deleted successfully.');
+        return $this->redirectToPreviousList('bo.users.index')->with('success', 'Utilisateur supprimé.');
     }
 
     /**
@@ -242,7 +246,7 @@ class UserController extends Controller implements HasMiddleware
             'reset_by' => auth()->id(),
         ]);
 
-        return back();
+        return back()->with('success', 'La double authentification a été réinitialisée.');
     }
 
     /**

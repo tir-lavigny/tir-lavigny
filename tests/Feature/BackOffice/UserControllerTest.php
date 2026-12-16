@@ -70,7 +70,7 @@ class UserControllerTest extends TestCase
         $passkey = $this->createPasskey($user);
         $otherUsersPasskey = $this->createPasskey(User::factory()->create());
 
-        $this->post(route('bo.users.two-factor.reset', $user))->assertRedirect();
+        $this->post(route('bo.users.two-factor.reset', $user))->assertRedirect()->assertSessionHas('success');
 
         $user->refresh();
         $this->assertNull($user->two_factor_secret);
@@ -187,7 +187,7 @@ class UserControllerTest extends TestCase
             'name' => 'Nouvel Utilisateur',
             'email' => 'nouveau@example.com',
             'roles' => ['editor'],
-        ])->assertRedirect();
+        ])->assertRedirect()->assertSessionHas('warning')->assertSessionMissing('success');
 
         $this->assertDatabaseHas('users', ['email' => 'nouveau@example.com']);
         Exceptions::assertReported(RuntimeException::class);
