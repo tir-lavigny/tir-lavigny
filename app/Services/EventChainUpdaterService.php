@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Event;
 use App\Models\EventChain;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Log;
 
 class EventChainUpdaterService
@@ -77,6 +78,56 @@ class EventChainUpdaterService
             'updated_count' => $updatedCount,
             'conflicted_event_ids' => $conflictedEventIds,
         ];
+    }
+
+    /**
+     * Splits the chain's events between those still matching the series and
+     * those edited by hand (overridden field, or moved to another day).
+     *
+     * @return array{untouched: Collection<int, Event>, edited: Collection<int, Event>}
+     */
+    public function partitionByManualEdits(EventChain $chain): array
+    {
+        $events = $chain->events()->orderBy('start_datetime')->get();
+        $lastEvent = $events->last();
+
+        if ($lastEvent === null) {
+            return ['untouched' => $events, 'edited' => $events];
+        }
+
+        $occurrenceDates = collect($chain->getOccurrenceDates(Carbon::parse($lastEvent->localStartDate())))
+            ->map(fn (Carbon $date): string => $date->toDateString())
+            ->flip();
+
+        [$edited, $untouched] = $events->partition(
+            fn (Event $event): bool => ! empty($event->overridden_fields)
+                || ! $occurrenceDates->has($event->localStartDate())
+        );
+
+        return ['untouched' => $untouched, 'edited' => $edited];
+    }
+
+    /**
+     * Deletes the events left after the chain's end date, keeping the ones
+     * edited by hand.
+     *
+     * @return int The number of deleted events.
+     */
+    public function deleteEventsAfterEndDate(EventChain $chain): int
+    {
+        $endDate = $chain->end_date->toDateString();
+
+        $events = $this->partitionByManualEdits($chain)['untouched']
+            ->filter(fn (Event $event): bool => $event->localStartDate() > $endDate);
+
+        $events->each(fn (Event $event) => $event->delete());
+
+        Log::info('Event chain shortened', [
+            'event_chain_id' => $chain->id,
+            'deleted_event_count' => $events->count(),
+        ]);
+
+        return $events->count();
     }
 
     /**

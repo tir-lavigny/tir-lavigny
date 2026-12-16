@@ -3,6 +3,16 @@ import DropdownSelect from '@/components/back-office/DropdownSelect.vue';
 import InputError from '@/components/InputError.vue';
 import { H1, H3 } from '@/components/typography/headings';
 import { Small } from '@/components/typography/texts';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,7 +22,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { handleTabKey } from '@/lib/utils';
+import { formatDate, handleTabKey } from '@/lib/utils';
 import { Content, EventChain, Location, type BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
@@ -22,6 +32,8 @@ import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     chain: EventChain;
+    untouchedEventDates: string[];
+    editedEventDates: string[];
     templates: Content[];
     locations: Location[];
 }>();
@@ -85,6 +97,21 @@ const handleTemplateChange = (id: string | number) => {
     updateForm.content_id = template ? template.id : null;
 };
 
+const showDeletionDialog = ref(false);
+const isShortened = computed(() => updateForm.end_date !== '' && updateForm.end_date < props.chain.end_date.slice(0, 10));
+const countAfterEndDate = (dates: string[]): number => dates.filter((date) => date > updateForm.end_date).length;
+const deletedEventsCount = computed(() => (isShortened.value ? countAfterEndDate(props.untouchedEventDates) : 0));
+const keptEventsCount = computed(() => (isShortened.value ? countAfterEndDate(props.editedEventDates) : 0));
+
+const handleSave = () => {
+    if (deletedEventsCount.value > 0) {
+        showDeletionDialog.value = true;
+        return;
+    }
+
+    saveChanges();
+};
+
 const saveChanges = () => {
     updateForm.custom_body = bufferContent.value;
     updateForm.put(route('bo.event-chains.update', props.chain.id), {
@@ -115,7 +142,7 @@ const resetForm = () => {
             <div class="flex flex-row gap-2">
                 <Tooltip :disabled="!updateForm.isDirty">
                     <TooltipTrigger>
-                        <Button size="icon" :disabled="!updateForm.isDirty" @click="saveChanges">
+                        <Button size="icon" :disabled="!updateForm.isDirty" @click="handleSave">
                             <Save />
                         </Button>
                     </TooltipTrigger>
@@ -279,5 +306,25 @@ const resetForm = () => {
                 </div>
             </div>
         </div>
+        <AlertDialog v-model:open="showDeletionDialog">
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>
+                        Supprimer {{ deletedEventsCount }} {{ deletedEventsCount > 1 ? 'événements' : 'événement' }} ?
+                    </AlertDialogTitle>
+                    <AlertDialogDescription>
+                        La série se terminera le {{ formatDate(updateForm.end_date, 'DD MMMM YYYY') }}. Les événements postérieurs à cette date seront
+                        définitivement supprimés.
+                        <template v-if="keptEventsCount > 0">
+                            Les événements modifiés manuellement seront conservés ({{ keptEventsCount }}).
+                        </template>
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>Annuler</AlertDialogCancel>
+                    <AlertDialogAction @click="saveChanges">Supprimer et enregistrer</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
     </AppLayout>
 </template>

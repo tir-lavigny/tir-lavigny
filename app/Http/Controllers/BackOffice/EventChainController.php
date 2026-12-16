@@ -90,10 +90,15 @@ class EventChainController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function edit(EventChain $eventChain): Response
+    public function edit(EventChain $eventChain, EventChainUpdaterService $updater): Response
     {
+        $events = $updater->partitionByManualEdits($eventChain);
+        $localStartDate = fn (Event $event): string => $event->localStartDate();
+
         return Inertia::render('backOffice/EventChains/Edit', [
             'chain' => $eventChain,
+            'untouchedEventDates' => $events['untouched']->map($localStartDate)->values(),
+            'editedEventDates' => $events['edited']->map($localStartDate)->values(),
             'templates' => Content::all(),
             'locations' => Location::all(),
         ]);
@@ -125,22 +130,29 @@ class EventChainController extends Controller implements HasMiddleware
         $chainData = collect($data)->except(['update_scope', 'from_date'])->toArray();
         $previousEndDate = $eventChain->end_date->copy();
 
-        [$result, $createdCount] = DB::transaction(function () use ($eventChain, $chainData, $changedFields, $scope, $fromDate, $previousEndDate, $updater, $generator): array {
+        [$result, $createdCount, $deletedCount] = DB::transaction(function () use ($eventChain, $chainData, $changedFields, $scope, $fromDate, $previousEndDate, $updater, $generator): array {
             // Persist chain record (except scope fields)
             $eventChain->update($chainData);
 
-            // Propagate to existing events, then add the ones of an extended range
+            // Drop the events of a shortened range, propagate to the remaining
+            // ones, then add the events of an extended range
+            $deletedCount = $eventChain->end_date->lt($previousEndDate)
+                ? $updater->deleteEventsAfterEndDate($eventChain)
+                : 0;
             $result = $updater->update($eventChain, $changedFields, $scope, $fromDate);
             $createdCount = $eventChain->end_date->gt($previousEndDate)
                 ? $generator->generateAfter($eventChain, $previousEndDate)
                 : 0;
 
-            return [$result, $createdCount];
+            return [$result, $createdCount, $deletedCount];
         });
 
         $message = "Chain updated. {$result['updated_count']} event(s) affected.";
         if ($createdCount > 0) {
             $message .= " {$createdCount} event(s) created.";
+        }
+        if ($deletedCount > 0) {
+            $message .= " {$deletedCount} event(s) deleted.";
         }
         if (! empty($result['conflicted_event_ids'])) {
             $count = count($result['conflicted_event_ids']);

@@ -429,6 +429,49 @@ class EventChainTest extends TestCase
         $this->assertSame(['2099-01-08', '2099-01-15', '2099-01-22', '2099-01-29'], $this->eventDates($chain));
     }
 
+    public function test_shortening_end_date_deletes_later_events_except_those_edited_by_hand(): void
+    {
+        $chain = $this->createWeeklyChain('2099-02-05');
+        $events = $chain->events()->orderBy('start_datetime')->get();
+        $overridden = $events[2];
+        $overridden->update(['title' => 'Custom', 'overridden_fields' => ['title']]);
+        // Moved from Thursday 29 to Friday 30: only its day differs from the chain
+        $moved = $events[3];
+        $moved->update(['start_datetime' => '2099-01-30 17:00:00', 'end_datetime' => '2099-01-30 19:00:00']);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'end_date' => '2099-01-15',
+            'update_scope' => 'all',
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame(['2099-01-08', '2099-01-15', '2099-01-22', '2099-01-30'], $this->eventDates($chain));
+    }
+
+    public function test_updating_without_changing_end_date_neither_creates_nor_deletes_events(): void
+    {
+        $chain = $this->createWeeklyChain('2099-01-22');
+        $chain->events()->orderBy('start_datetime')->firstOrFail()->delete();
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'title' => 'Renamed',
+            'end_date' => '2099-01-22',
+            'update_scope' => 'all',
+        ]));
+
+        $this->assertSame(['2099-01-15', '2099-01-22'], $this->eventDates($chain));
+    }
+
+    public function test_edit_form_lists_untouched_and_edited_event_dates(): void
+    {
+        $chain = $this->createWeeklyChain('2099-01-22');
+        $chain->events()->orderByDesc('start_datetime')->firstOrFail()->update(['overridden_fields' => ['title']]);
+
+        $this->get(route('bo.event-chains.edit', $chain))->assertInertia(fn (Assert $page) => $page
+            ->where('untouchedEventDates', ['2099-01-08', '2099-01-15'])
+            ->where('editedEventDates', ['2099-01-22'])
+        );
+    }
+
     public function test_update_scope_is_required(): void
     {
         $chain = EventChain::factory()->withoutEvents()->create();
