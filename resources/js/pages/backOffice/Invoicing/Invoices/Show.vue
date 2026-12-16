@@ -40,6 +40,7 @@ const canManageReminders = computed(() => hasAnyPermission(user, ['manage invoic
 const hasStoredDocument = computed(() => props.invoice.document?.status === 'stored');
 const documentFailed = computed(() => props.invoice.document?.status === 'failed');
 const isDistributable = computed(() => ['issued', 'partially_paid', 'paid'].includes(props.invoice.status));
+const fromCampaign = computed(() => props.invoice.membership_fee_campaign_id !== null);
 const isCancellable = computed(() => props.invoice.status === 'issued' || (props.invoice.status === 'paid' && Number(props.invoice.total) === 0));
 const canRegisterPayment = computed(() => canCreatePayment.value && isDistributable.value && props.balance.outstanding_cents > 0);
 const emailPending = computed(() =>
@@ -228,7 +229,7 @@ const submitPayment = (): void => {
                 </div>
             </div>
             <div class="flex flex-wrap gap-2">
-                <Button v-if="invoice.status === 'draft' && canCreate" as-child variant="outline">
+                <Button v-if="invoice.status === 'draft' && !fromCampaign && canCreate" as-child variant="outline">
                     <Link :href="route('bo.invoicing.invoices.edit', invoice.id)"> <Pencil class="mr-2 h-4 w-4" /> Modifier </Link>
                 </Button>
                 <Tooltip v-if="['issued', 'partially_paid', 'paid'].includes(invoice.status) && canCreate">
@@ -310,6 +311,15 @@ const submitPayment = (): void => {
                     </template>
                 </AppAlertDialog>
             </div>
+        </div>
+
+        <div
+            v-if="invoice.status === 'draft' && invoice.membership_fee_campaign_id"
+            class="border-sidebar-border/70 dark:border-sidebar-border mx-4 rounded-xl border p-4 text-sm"
+        >
+            Ce brouillon provient d’une campagne de cotisations. Pour le corriger, supprimez-le, modifiez le membre dans
+            <Link :href="route('bo.invoicing.membership-fee-campaigns.show', invoice.membership_fee_campaign_id)" class="underline">la campagne</Link
+            >, puis générez à nouveau les factures.
         </div>
 
         <div

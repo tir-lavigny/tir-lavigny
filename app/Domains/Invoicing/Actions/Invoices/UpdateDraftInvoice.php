@@ -31,6 +31,10 @@ class UpdateDraftInvoice
                 throw InvoiceNotDraft::for($locked);
             }
 
+            if (! $locked->isEditable()) {
+                throw InvoiceNotDraft::managedByCampaign($locked);
+            }
+
             $billingCustomer = BillingCustomer::query()->whereKey((int) $data['billing_customer_id'])->firstOrFail();
             $prepared = $this->draftService->prepareItems($data['items']);
 

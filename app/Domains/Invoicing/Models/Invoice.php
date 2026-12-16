@@ -274,6 +274,14 @@ class Invoice extends Model
             || ($this->status === InvoiceStatus::Paid && $this->total_cents === 0);
     }
 
+    /**
+     * Campaign drafts are derived from the campaign member, which stays the only place to change them.
+     */
+    public function isEditable(): bool
+    {
+        return $this->isDraft() && $this->membership_fee_campaign_id === null;
+    }
+
     public function isDistributable(): bool
     {
         return in_array($this->status, [
