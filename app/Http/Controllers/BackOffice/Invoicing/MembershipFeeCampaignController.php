@@ -194,7 +194,13 @@ class MembershipFeeCampaignController extends Controller
             return back()->withErrors(['action' => $exception->getMessage()]);
         }
 
-        return back()->with('success', "{$result['updated']} montant(s) de base recalculé(s).");
+        $message = "{$result['updated']} montant(s) de base recalculé(s).";
+
+        if ($result['skipped'] > 0) {
+            $message .= " {$result['skipped']} membre(s) supprimé(s) ignoré(s).";
+        }
+
+        return back()->with('success', $message);
     }
 
     public function destroy(

@@ -291,6 +291,24 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $this->assertSame(10000, $campaignMember->discount_amount_cents);
     }
 
+    public function test_recalculation_ignores_a_deleted_member(): void
+    {
+        $this->actingAsAdmin();
+        $this->configureFeeTypes();
+        $campaign = $this->campaign();
+        $alice = $this->member('Alice', 'Martin');
+        $bob = $this->member('Bob', 'Durand');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.preview', $campaign));
+        $bob->delete();
+        MembershipFeeTypeModel::where('member_status', MemberStatus::ACTIVE)->update(['amount_cents' => 18000]);
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.refresh-base-amounts', $campaign))
+            ->assertSessionHas('success', '1 montant(s) de base recalculé(s). 1 membre(s) supprimé(s) ignoré(s).');
+
+        $this->assertSame(18000, $campaign->members()->where('member_id', $alice->id)->sole()->base_amount_cents);
+        $this->assertSame(15000, $campaign->members()->where('member_id', $bob->id)->sole()->base_amount_cents);
+    }
+
     public function test_excludes_and_reintegrates_a_member(): void
     {
         $this->actingAsAdmin();

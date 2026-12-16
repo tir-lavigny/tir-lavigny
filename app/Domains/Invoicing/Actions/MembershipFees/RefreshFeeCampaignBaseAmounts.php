@@ -20,7 +20,9 @@ class RefreshFeeCampaignBaseAmounts
     ) {}
 
     /**
-     * @return array{campaign: MembershipFeeCampaign, updated: int}
+     * Members deleted since the preview keep their amounts: they no longer have a status to price.
+     *
+     * @return array{campaign: MembershipFeeCampaign, updated: int, skipped: int}
      */
     public function execute(MembershipFeeCampaign $campaign, User $actor): array
     {
@@ -46,12 +48,15 @@ class RefreshFeeCampaignBaseAmounts
 
             $changes = [];
             $conflicts = [];
+            $skipped = 0;
 
             foreach ($members as $campaignMember) {
                 $member = $campaignMember->member;
 
                 if ($member === null) {
-                    throw MembershipFeeException::memberCannotBeInvoiced('le membre est introuvable.');
+                    $skipped++;
+
+                    continue;
                 }
 
                 $feeType = $this->resolver->resolve($member);
@@ -135,11 +140,13 @@ class RefreshFeeCampaignBaseAmounts
 
             $this->activityLogger->record($locked, 'campaign.base_amounts_refreshed', $actor, metadata: [
                 'updated' => $updated,
+                'skipped' => $skipped,
             ]);
 
             return [
                 'campaign' => $locked->refresh(),
                 'updated' => $updated,
+                'skipped' => $skipped,
             ];
         });
     }
