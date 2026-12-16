@@ -25,6 +25,10 @@ class PdfFinancialDocumentGenerator implements FinancialDocumentGenerator
             ->format('a4')
             ->generatePdfContent();
 
+        if (! $invoice->requiresPayment()) {
+            return $content;
+        }
+
         return $this->qrBillAppender->append($content, $this->qrBills->forInvoice($invoice));
     }
 
