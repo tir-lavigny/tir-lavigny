@@ -5,6 +5,7 @@ namespace App\Http\Controllers\BackOffice;
 use App\Http\Controllers\Controller;
 use App\Mail\UserCreated;
 use App\Models\User;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -24,6 +25,7 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller implements HasMiddleware
 {
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -202,7 +204,7 @@ class UserController extends Controller implements HasMiddleware
         // Prevent deletion of the protected user
         $protectedEmail = config('app.user.email');
         if ($user->email === $protectedEmail) {
-            return redirect()->route('bo.users.index')->with('error', 'Cannot delete the protected user account.');
+            return $this->redirectToPreviousList('bo.users.index')->with('error', 'Cannot delete the protected user account.');
         }
 
         $user->delete();
@@ -211,7 +213,7 @@ class UserController extends Controller implements HasMiddleware
             'user_id' => $user->id,
         ]);
 
-        return redirect()->route('bo.users.index')->with('success', 'User deleted successfully.');
+        return $this->redirectToPreviousList('bo.users.index')->with('success', 'User deleted successfully.');
     }
 
     /**

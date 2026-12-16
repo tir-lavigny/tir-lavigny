@@ -9,6 +9,7 @@ use App\Models\Member;
 use App\Models\Product;
 use App\Models\Season;
 use App\Models\Voucher;
+use App\Traits\RedirectsToPreviousList;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -17,6 +18,8 @@ use Inertia\Response;
 
 class VoucherController extends Controller implements HasMiddleware
 {
+    use RedirectsToPreviousList;
+
     public static function middleware(): array
     {
         return [
@@ -84,6 +87,6 @@ class VoucherController extends Controller implements HasMiddleware
     {
         $voucher->delete();
 
-        return redirect()->route('bo.register.vouchers.index')->with('success', 'Voucher deleted successfully.');
+        return $this->redirectToPreviousList('bo.register.vouchers.index')->with('success', 'Voucher deleted successfully.');
     }
 }

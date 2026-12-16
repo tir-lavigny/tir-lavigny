@@ -5,6 +5,7 @@ namespace App\Http\Controllers\BackOffice;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Traits\ConvertsLocalDatetimes;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +19,7 @@ use Inertia\Response;
 class PostController extends Controller implements HasMiddleware
 {
     use ConvertsLocalDatetimes;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -161,6 +163,6 @@ class PostController extends Controller implements HasMiddleware
             return back()->with('error', 'Unable to delete post. Please try again later.');
         }
 
-        return redirect()->route('bo.posts.index')->with('success', 'Post deleted successfully.');
+        return $this->redirectToPreviousList('bo.posts.index')->with('success', 'Post deleted successfully.');
     }
 }

@@ -9,6 +9,7 @@ use App\Models\Member;
 use App\Models\Season;
 use App\Services\SeasonVoucherService;
 use App\Support\Money;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -23,6 +24,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class SeasonController extends Controller implements HasMiddleware
 {
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -106,7 +108,7 @@ class SeasonController extends Controller implements HasMiddleware
         try {
             $season->delete();
 
-            return redirect()->route('bo.register.seasons.index')->with('success', 'Saison supprimée.');
+            return $this->redirectToPreviousList('bo.register.seasons.index')->with('success', 'Saison supprimée.');
         } catch (\Exception $e) {
             if ($e instanceof HttpExceptionInterface) {
                 Log::warning('Season deletion blocked', [

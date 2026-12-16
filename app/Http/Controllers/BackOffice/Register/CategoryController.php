@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreCategoryRequest;
 use App\Http\Requests\BackOffice\Register\UpdateCategoryRequest;
 use App\Models\Category;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,6 +19,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class CategoryController extends Controller implements HasMiddleware
 {
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -82,6 +84,6 @@ class CategoryController extends Controller implements HasMiddleware
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('bo.register.categories.index')->with('success', 'Category deleted successfully.');
+        return $this->redirectToPreviousList('bo.register.categories.index')->with('success', 'Category deleted successfully.');
     }
 }

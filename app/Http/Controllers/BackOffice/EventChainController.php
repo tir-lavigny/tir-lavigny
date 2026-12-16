@@ -9,6 +9,7 @@ use App\Models\EventChain;
 use App\Models\Location;
 use App\Services\EventChainGeneratorService;
 use App\Services\EventChainUpdaterService;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -23,6 +24,7 @@ use Inertia\Response;
 
 class EventChainController extends Controller implements HasMiddleware
 {
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -205,8 +207,7 @@ class EventChainController extends Controller implements HasMiddleware
 
         $updater->resolveConflict($event, $data['field'], $data['resolution'], $eventChain);
 
-        return redirect()
-            ->route('bo.event-chains.show', $eventChain)
+        return $this->redirectToPreviousList('bo.event-chains.show', $eventChain)
             ->with('success', 'Conflict resolved.');
     }
 
@@ -224,8 +225,7 @@ class EventChainController extends Controller implements HasMiddleware
 
         $updater->resetToChain($event, $eventChain);
 
-        return redirect()
-            ->route('bo.event-chains.show', $eventChain)
+        return $this->redirectToPreviousList('bo.event-chains.show', $eventChain)
             ->with('success', 'Event reset to chain values.');
     }
 

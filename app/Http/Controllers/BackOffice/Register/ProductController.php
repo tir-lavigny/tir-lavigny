@@ -7,6 +7,7 @@ use App\Http\Requests\BackOffice\Register\StoreProductRequest;
 use App\Http\Requests\BackOffice\Register\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,6 +20,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class ProductController extends Controller implements HasMiddleware
 {
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -109,7 +111,7 @@ class ProductController extends Controller implements HasMiddleware
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('bo.register.products.index')->with('success', 'Product deleted successfully.');
+        return $this->redirectToPreviousList('bo.register.products.index')->with('success', 'Product deleted successfully.');
     }
 
     public function attachChild(Request $request, Product $product): RedirectResponse

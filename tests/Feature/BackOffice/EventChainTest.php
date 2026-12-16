@@ -632,4 +632,19 @@ class EventChainTest extends TestCase
         $event = Event::factory()->create(['event_chain_id' => $chain->id]);
         $this->post(route('bo.events.detach', $event))->assertRedirect('/login');
     }
+
+    public function test_chain_event_actions_return_to_the_same_page(): void
+    {
+        $chain = EventChain::factory()->withoutEvents()->create();
+        $event = Event::factory()->create(['event_chain_id' => $chain->id]);
+        $pageUrl = route('bo.event-chains.show', ['event_chain' => $chain, 'page' => 2]);
+
+        $this->from($pageUrl)
+            ->post(route('bo.event-chains.reset-to-chain', [$chain, $event]))
+            ->assertRedirect($pageUrl);
+
+        $this->from($pageUrl)
+            ->post(route('bo.event-chains.resolve-conflict', [$chain, $event]), ['field' => 'title', 'resolution' => 'accept_chain'])
+            ->assertRedirect($pageUrl);
+    }
 }
