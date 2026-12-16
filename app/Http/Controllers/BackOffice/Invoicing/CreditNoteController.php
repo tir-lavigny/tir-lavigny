@@ -6,19 +6,23 @@ use App\Domains\Invoicing\Actions\CreditNotes\ApplyCreditNoteToInvoice;
 use App\Domains\Invoicing\Actions\CreditNotes\CreateCreditNote;
 use App\Domains\Invoicing\Actions\CreditNotes\CreateCreditNoteReversal;
 use App\Domains\Invoicing\Actions\CreditNotes\DeleteDraftCreditNote;
+use App\Domains\Invoicing\Actions\CreditNotes\DeleteDraftCreditNoteReversal;
 use App\Domains\Invoicing\Actions\CreditNotes\IssueCreditNote;
 use App\Domains\Invoicing\Actions\CreditNotes\IssueCreditNoteReversal;
 use App\Domains\Invoicing\Actions\CreditNotes\RecordCreditNoteRefund;
 use App\Domains\Invoicing\Actions\CreditNotes\ReverseCreditNoteApplication;
+use App\Domains\Invoicing\Actions\CreditNotes\ReverseCreditNoteRefund;
 use App\Domains\Invoicing\Actions\CreditNotes\UpdateDraftCreditNote;
 use App\Domains\Invoicing\Enums\CreditNoteStatus;
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Exceptions\CreditNoteNotApplicable;
 use App\Domains\Invoicing\Exceptions\CreditNoteNotIssuable;
+use App\Domains\Invoicing\Exceptions\CreditNoteReversalNotDraft;
 use App\Domains\Invoicing\Exceptions\CreditNoteReversalNotIssuable;
 use App\Domains\Invoicing\Exceptions\InvoiceNotCreditable;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\CreditNoteApplication;
+use App\Domains\Invoicing\Models\CreditNoteRefund;
 use App\Domains\Invoicing\Models\CreditNoteReversal;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\CreditNoteBalanceCalculator;
@@ -31,6 +35,7 @@ use App\Http\Requests\BackOffice\Invoicing\IssueCreditNoteReversalRequest;
 use App\Http\Requests\BackOffice\Invoicing\PreviewCreditNoteRequest;
 use App\Http\Requests\BackOffice\Invoicing\RecordCreditNoteRefundRequest;
 use App\Http\Requests\BackOffice\Invoicing\ReverseCreditNoteApplicationRequest;
+use App\Http\Requests\BackOffice\Invoicing\ReverseCreditNoteRefundRequest;
 use App\Http\Requests\BackOffice\Invoicing\StoreCreditNoteRequest;
 use App\Http\Requests\BackOffice\Invoicing\StoreCreditNoteReversalRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateCreditNoteRequest;
@@ -44,6 +49,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -126,7 +132,7 @@ class CreditNoteController extends Controller
             'items.invoiceItem',
             'applications.invoice',
             'applications.reversals',
-            'refunds',
+            'refunds.reverser',
             'reversals.items',
             'reversals.document',
             'document',
@@ -143,6 +149,7 @@ class CreditNoteController extends Controller
                 ->whereIn('status', ['issued', 'partially_paid'])
                 ->orderByDesc('issued_at')
                 ->get(['id', 'invoice_number', 'recipient_name', 'total_cents', 'status']),
+            'refundIdempotencyKey' => (string) Str::uuid(),
         ]);
     }
 
@@ -315,6 +322,20 @@ class CreditNoteController extends Controller
         return back()->with('success', 'Remboursement enregistré.');
     }
 
+    public function reverseRefund(
+        ReverseCreditNoteRefundRequest $request,
+        CreditNoteRefund $creditNoteRefund,
+        ReverseCreditNoteRefund $reverse,
+    ): RedirectResponse {
+        try {
+            $reverse->execute($creditNoteRefund, $request->validated('reason'), $request->user());
+        } catch (CreditNoteNotApplicable $exception) {
+            return back()->withErrors(['reason' => $exception->getMessage()]);
+        }
+
+        return back()->with('success', 'Remboursement annulé.');
+    }
+
     public function createReversal(CreditNote $creditNote, CreditNoteBalanceCalculator $balances): Response|RedirectResponse
     {
         Gate::authorize('reverse', $creditNote);
@@ -366,5 +387,18 @@ class CreditNoteController extends Controller
         }
 
         return back()->with('success', "Avoir d'annulation émis.");
+    }
+
+    public function destroyReversal(CreditNoteReversal $creditNoteReversal, DeleteDraftCreditNoteReversal $delete): RedirectResponse
+    {
+        Gate::authorize('reverse', $creditNoteReversal->creditNote);
+
+        try {
+            $delete->execute($creditNoteReversal, request()->user());
+        } catch (CreditNoteReversalNotDraft $exception) {
+            return back()->withErrors(['action' => $exception->getMessage()]);
+        }
+
+        return back()->with('success', "Brouillon d'avoir d'annulation supprimé.");
     }
 }

@@ -69,6 +69,12 @@ class InvoicingSchemaTest extends TestCase
         $this->assertTrue(Schema::hasColumns('invoice_reminders', ['error']));
         $this->assertTrue(Schema::hasColumns('payments', ['idempotency_key', 'voided_at', 'voided_by', 'void_reason']));
         $this->assertTrue(Schema::hasColumns('billing_customers', ['sync_with_member', 'last_synced_at']));
+        $this->assertTrue(Schema::hasColumns('credit_note_refunds', [
+            'idempotency_key',
+            'reversed_at',
+            'reversed_by',
+            'reversal_reason',
+        ]));
         $this->assertTrue(Schema::hasColumns('invoice_payments', [
             'idempotency_key',
             'reversed_at',
@@ -99,6 +105,7 @@ class InvoicingSchemaTest extends TestCase
         $this->assertUniqueIndex('financial_documents', ['documentable_type', 'documentable_id']);
         $this->assertUniqueIndex('payments', ['idempotency_key']);
         $this->assertUniqueIndex('invoice_payments', ['idempotency_key']);
+        $this->assertUniqueIndex('credit_note_refunds', ['idempotency_key']);
         $this->assertIndex('invoice_payments', ['invoice_id', 'payment_id']);
     }
 

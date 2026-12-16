@@ -375,6 +375,10 @@ return new class extends Migration
                 $table->string('payment_method');
                 $table->string('reference')->nullable();
                 $table->text('notes')->nullable();
+                $table->uuid('idempotency_key')->nullable()->unique();
+                $table->timestamp('reversed_at')->nullable();
+                $table->foreignId('reversed_by')->nullable()->constrained('users', 'id', 'credit_note_refunds_reversed_by_fk')->nullOnDelete();
+                $table->text('reversal_reason')->nullable();
                 $table->foreignId('created_by')->nullable()->constrained('users', 'id', 'credit_note_refunds_created_by_fk')->nullOnDelete();
                 $table->timestamps();
 

@@ -11,10 +11,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, formatMoney, hasAnyPermission } from '@/lib/utils';
-import type { BreadcrumbItem, CreditNote, CreditNoteApplication, SharedData } from '@/types';
+import type { BreadcrumbItem, CreditNote, CreditNoteApplication, CreditNoteRefund, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { CheckCircle2, Download, Info, Pencil, RefreshCw, Trash2 } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps<{
     creditNote: CreditNote;
@@ -23,6 +23,7 @@ const props = defineProps<{
     refundedCents: number;
     reversedCents: number;
     targetInvoices: Array<{ id: number; invoice_number: string | null; recipient_name: string; total: string; status: string }>;
+    refundIdempotencyKey: string;
 }>();
 
 const page = usePage<SharedData>();
@@ -58,7 +59,21 @@ const refundForm = useForm({
     payment_method: 'bank_transfer',
     reference: '',
     notes: '',
+    idempotency_key: props.refundIdempotencyKey,
 });
+
+watch(
+    () => props.refundIdempotencyKey,
+    (key) => {
+        refundForm.defaults('idempotency_key', key);
+        refundForm.idempotency_key = key;
+    },
+);
+
+const refundActionError = computed(() => refundForm.errors.amount ?? refundForm.errors.idempotency_key);
+const reverseRefundDialogOpen = ref(false);
+const reverseRefundTarget = ref<CreditNoteRefund | null>(null);
+const reverseRefundForm = useForm({ reason: '' });
 const reverseDialogOpen = ref(false);
 const reverseTarget = ref<CreditNoteApplication | null>(null);
 const reverseForm = useForm({ amount: '', reason: '' });
@@ -143,6 +158,30 @@ const submitReverseApplication = () => {
             reverseDialogOpen.value = false;
         },
     });
+};
+
+const openReverseRefundDialog = (refund: CreditNoteRefund) => {
+    reverseRefundTarget.value = refund;
+    reverseRefundForm.reset();
+    reverseRefundForm.clearErrors();
+    reverseRefundDialogOpen.value = true;
+};
+
+const submitReverseRefund = () => {
+    if (!reverseRefundTarget.value) {
+        return;
+    }
+
+    reverseRefundForm.post(route('bo.invoicing.credit-note-refunds.reverse', reverseRefundTarget.value.id), {
+        preserveScroll: true,
+        onSuccess: () => {
+            reverseRefundDialogOpen.value = false;
+        },
+    });
+};
+
+const deleteReversal = (reversalId: number) => {
+    router.delete(route('bo.invoicing.credit-note-reversals.destroy', reversalId), { preserveScroll: true });
 };
 
 const issueReversal = (reversalId: number) => {
@@ -423,13 +462,27 @@ const statusLabel = computed(() => {
                         <TableHead>Date</TableHead>
                         <TableHead>Méthode</TableHead>
                         <TableHead class="text-right">Montant</TableHead>
+                        <TableHead class="text-right">Actions</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
                     <TableRow v-for="refund in creditNote.refunds" :key="refund.id">
                         <TableCell>{{ formatDate(refund.refund_date, 'DD.MM.YYYY') }}</TableCell>
                         <TableCell>{{ refund.payment_method_label ?? refund.payment_method }}</TableCell>
-                        <TableCell class="text-right font-mono">{{ formatMoney(refund.amount) }}</TableCell>
+                        <TableCell class="text-right font-mono">
+                            <span :class="{ 'text-muted-foreground line-through': refund.reversed_at }">{{ formatMoney(refund.amount) }}</span>
+                        </TableCell>
+                        <TableCell class="text-right">
+                            <div v-if="refund.reversed_at" class="text-muted-foreground text-xs">
+                                <Badge variant="outline">Annulé</Badge>
+                                le {{ formatDate(refund.reversed_at, 'DD.MM.YYYY') }}
+                                <span v-if="refund.reverser">par {{ refund.reverser.name }}</span>
+                                · {{ refund.reversal_reason }}
+                            </div>
+                            <Button v-else-if="canManage" size="sm" variant="outline" @click="openReverseRefundDialog(refund)">
+                                Annuler le remboursement
+                            </Button>
+                        </TableCell>
                     </TableRow>
                 </TableBody>
             </Table>
@@ -452,7 +505,21 @@ const statusLabel = computed(() => {
                         <TableCell>{{ reversal.status === 'issued' ? 'Émis' : 'Brouillon' }}</TableCell>
                         <TableCell class="text-right font-mono">{{ formatMoney(reversal.total) }}</TableCell>
                         <TableCell class="text-right">
-                            <Button v-if="reversal.status === 'draft' && canManage" size="sm" @click="issueReversal(reversal.id)">Émettre</Button>
+                            <div v-if="reversal.status === 'draft' && canManage" class="flex justify-end gap-2">
+                                <Button size="sm" @click="issueReversal(reversal.id)">Émettre</Button>
+                                <AppAlertDialog
+                                    title="Supprimer ce brouillon ?"
+                                    description="Le brouillon d'avoir d'annulation sera supprimé définitivement."
+                                    cancel-text="Annuler"
+                                >
+                                    <template #trigger>
+                                        <Button size="sm" variant="outline"><Trash2 class="mr-2 h-4 w-4" /> Supprimer</Button>
+                                    </template>
+                                    <template #action>
+                                        <Button variant="destructive" @click="deleteReversal(reversal.id)">Supprimer</Button>
+                                    </template>
+                                </AppAlertDialog>
+                            </div>
                             <Button
                                 v-if="reversal.status === 'issued' && reversal.document?.status === 'stored'"
                                 as-child
@@ -517,7 +584,7 @@ const statusLabel = computed(() => {
                     <Label for="refund_amount">Montant</Label>
                     <Input id="refund_amount" v-model="refundForm.amount" type="number" step="0.01" min="0.01" :max="availableCents / 100" />
                     <p class="text-muted-foreground text-xs">Disponible : {{ formatMoney(availableCents / 100) }}</p>
-                    <p v-if="refundForm.errors.amount" class="text-destructive text-sm">{{ refundForm.errors.amount }}</p>
+                    <p v-if="refundActionError" class="text-destructive text-sm">{{ refundActionError }}</p>
                     <Label for="refund_date">Date</Label>
                     <Input id="refund_date" v-model="refundForm.refund_date" type="date" />
                     <Label for="refund_method">Méthode</Label>
@@ -536,6 +603,28 @@ const statusLabel = computed(() => {
                 <DialogFooter>
                     <Button variant="outline" @click="refundDialogOpen = false">Annuler</Button>
                     <Button :disabled="refundForm.processing" @click="submitRefund">Enregistrer</Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+
+        <Dialog v-model:open="reverseRefundDialogOpen">
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Annuler le remboursement</DialogTitle>
+                    <DialogDescription>
+                        Le montant redevient disponible sur l’avoir. À utiliser pour un remboursement saisi par erreur : aucun argent n’est déplacé.
+                    </DialogDescription>
+                </DialogHeader>
+                <div class="grid gap-2">
+                    <Label for="reverse_refund_reason">Motif</Label>
+                    <Input id="reverse_refund_reason" v-model="reverseRefundForm.reason" type="text" maxlength="1000" />
+                    <p v-if="reverseRefundForm.errors.reason" class="text-destructive text-sm">{{ reverseRefundForm.errors.reason }}</p>
+                </div>
+                <DialogFooter>
+                    <Button variant="outline" @click="reverseRefundDialogOpen = false">Fermer</Button>
+                    <Button variant="destructive" :disabled="reverseRefundForm.processing" @click="submitReverseRefund">
+                        Annuler le remboursement
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

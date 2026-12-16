@@ -424,6 +424,9 @@ export interface CreditNoteRefund {
     payment_method_label?: string;
     reference: string | null;
     notes: string | null;
+    reversed_at: string | null;
+    reversal_reason: string | null;
+    reverser?: User | null;
 }
 
 export interface CreditNoteReversal {

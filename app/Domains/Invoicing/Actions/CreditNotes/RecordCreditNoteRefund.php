@@ -22,6 +22,8 @@ class RecordCreditNoteRefund
     ) {}
 
     /**
+     * Submitting the same idempotency key twice returns the refund recorded the first time.
+     *
      * @param  array<string, mixed>  $data
      */
     public function execute(CreditNote $creditNote, array $data, User $actor): CreditNoteRefund
@@ -29,6 +31,15 @@ class RecordCreditNoteRefund
         return DB::transaction(function () use ($creditNote, $data, $actor): CreditNoteRefund {
             $locked = CreditNote::query()->lockForUpdate()->findOrFail($creditNote->id);
             $amountCents = (int) $data['amount_cents'];
+            $existing = $this->existingRefund($data['idempotency_key'] ?? null);
+
+            if ($existing !== null) {
+                if (! $this->isSameRefund($existing, $locked, $data)) {
+                    throw CreditNoteNotApplicable::for($locked, 'ce formulaire a déjà servi à enregistrer un autre remboursement. Rechargez la page.');
+                }
+
+                return $existing;
+            }
 
             if ($amountCents <= 0 || $amountCents > $this->balances->availableCents($locked)) {
                 throw CreditNoteNotApplicable::for($locked, 'le remboursement dépasse le crédit disponible.');
@@ -41,6 +52,7 @@ class RecordCreditNoteRefund
                 'payment_method' => $data['payment_method'],
                 'reference' => $data['reference'] ?? null,
                 'notes' => $data['notes'] ?? null,
+                'idempotency_key' => $data['idempotency_key'] ?? null,
                 'created_by' => $actor->id,
             ]);
 
@@ -54,5 +66,23 @@ class RecordCreditNoteRefund
 
             return $refund;
         });
+    }
+
+    private function existingRefund(?string $idempotencyKey): ?CreditNoteRefund
+    {
+        return $idempotencyKey === null
+            ? null
+            : CreditNoteRefund::query()->where('idempotency_key', $idempotencyKey)->first();
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function isSameRefund(CreditNoteRefund $refund, CreditNote $creditNote, array $data): bool
+    {
+        return $refund->credit_note_id === $creditNote->id
+            && $refund->amount_cents === (int) $data['amount_cents']
+            && $refund->refund_date->isSameDay($data['refund_date'])
+            && $refund->payment_method->value === $data['payment_method'];
     }
 }

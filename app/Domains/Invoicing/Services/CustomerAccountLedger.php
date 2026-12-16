@@ -189,6 +189,19 @@ class CustomerAccountLedger
         );
     }
 
+    public function recordCreditNoteRefundReversed(CreditNoteRefund $refund, User $actor): void
+    {
+        $this->recordEntry(
+            $refund->creditNote->billingCustomer,
+            CustomerAccountEntryType::CreditNoteRefundReversed,
+            0,
+            $refund->amount_cents,
+            $actor,
+            creditNote: $refund->creditNote,
+            metadata: ['refund_id' => $refund->id],
+        );
+    }
+
     public function recordCreditNoteReversed(CreditNoteReversal $reversal, User $actor): void
     {
         $this->recordEntry(

@@ -10,12 +10,15 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use LogicException;
 
 /**
  * @property PaymentMethod $payment_method
  * @property string $amount
  * @property int $amount_cents
+ * @property Carbon $refund_date
+ * @property Carbon|null $reversed_at
  */
 class CreditNoteRefund extends Model
 {
@@ -30,10 +33,14 @@ class CreditNoteRefund extends Model
         'payment_method',
         'reference',
         'notes',
+        'idempotency_key',
+        'reversed_at',
+        'reversed_by',
+        'reversal_reason',
         'created_by',
     ];
 
-    protected $hidden = ['amount_cents'];
+    protected $hidden = ['amount_cents', 'idempotency_key'];
 
     protected $appends = ['amount', 'payment_method_label'];
 
@@ -43,6 +50,7 @@ class CreditNoteRefund extends Model
             'amount_cents' => 'integer',
             'refund_date' => 'date',
             'payment_method' => PaymentMethod::class,
+            'reversed_at' => 'datetime',
         ];
     }
 
@@ -68,6 +76,19 @@ class CreditNoteRefund extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function reverser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reversed_by');
+    }
+
+    public function isReversed(): bool
+    {
+        return $this->reversed_at !== null;
+    }
+
     public function getPaymentMethodLabelAttribute(): string
     {
         return $this->payment_method->label();
@@ -75,8 +96,12 @@ class CreditNoteRefund extends Model
 
     protected static function booted(): void
     {
-        static::updating(function (): void {
-            throw new LogicException('Credit note refunds cannot be updated.');
+        static::updating(function (CreditNoteRefund $refund): void {
+            $allowed = ['reversed_at', 'reversed_by', 'reversal_reason', 'updated_at'];
+
+            if ($refund->getOriginal('reversed_at') !== null || array_diff(array_keys($refund->getDirty()), $allowed) !== []) {
+                throw new LogicException('Credit note refunds can only be reversed once.');
+            }
         });
 
         static::deleting(function (): void {

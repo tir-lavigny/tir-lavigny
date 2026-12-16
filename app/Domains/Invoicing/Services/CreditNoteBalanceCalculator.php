@@ -28,6 +28,7 @@ class CreditNoteBalanceCalculator
     {
         return (int) CreditNoteRefund::query()
             ->where('credit_note_id', $creditNote->id)
+            ->whereNull('reversed_at')
             ->sum('amount_cents');
     }
 
