@@ -19,7 +19,6 @@ import { formatDate, formatMoney, hasPermissionTo } from '@/lib/utils';
 import type { Ticket, TicketItem, SharedData } from '@/types';
 import { useForm, usePage } from '@inertiajs/vue3';
 import { RotateCcw } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -90,10 +89,8 @@ const itemGroups = computed(() => {
 function handleRefund() {
     refundForm.post(route('bo.register.tickets.refund', props.ticket.id), {
         onSuccess: () => {
-            toast.success('Ticket remboursé.');
             emit('refunded');
         },
-        onError: () => toast.error('Erreur lors du remboursement.'),
     });
 }
 </script>

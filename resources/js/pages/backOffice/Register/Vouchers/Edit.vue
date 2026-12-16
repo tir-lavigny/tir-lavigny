@@ -55,10 +55,7 @@ const handleSubmit = () => {
         toast.error("Vous n'avez pas les droits.");
         return;
     }
-    form.put(route('bo.register.vouchers.update', props.voucher.id), {
-        onSuccess: () => toast.success('Bon mis à jour.'),
-        onError: () => toast.error('Erreur lors de la mise à jour.'),
-    });
+    form.put(route('bo.register.vouchers.update', props.voucher.id));
 };
 </script>
 

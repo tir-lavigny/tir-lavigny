@@ -61,12 +61,8 @@ const handleSubmitUpdate = (form: any) => {
     }
     form.put(route('locations.update', currentLocation.value?.id), {
         onSuccess: () => {
-            toast.success('Lieu mis à jour avec succès');
             form.reset();
             isSheetOpen.value = false;
-        },
-        onError: () => {
-            toast.error('Échec de la mise à jour du lieu');
         },
     });
 };
@@ -78,11 +74,7 @@ const handleSubmitCreate = (form: any) => {
     }
     form.post(route('locations.store'), {
         onSuccess: () => {
-            toast.success('Lieu créé avec succès');
             form.reset();
-        },
-        onError: () => {
-            toast.error('Échec de la création du lieu');
         },
     });
 };
@@ -97,15 +89,8 @@ const handleSubmitDelete = () => {
     });
     form.delete(route('locations.destroy', currentLocation.value?.id), {
         onSuccess: () => {
-            toast.success('Lieu supprimé avec succès');
             form.reset();
             isSheetOpen.value = false;
-        },
-        onError: (error) => {
-            const errorMessage = Object.entries(error)
-                .map(([, value]) => `${value}`)
-                .join(', ');
-            toast.error(errorMessage);
         },
     });
 };

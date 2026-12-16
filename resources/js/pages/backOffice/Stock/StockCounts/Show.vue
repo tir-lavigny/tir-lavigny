@@ -13,7 +13,6 @@ import type { BreadcrumbItem, StockCount, SharedData } from '@/types';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { CheckCircle } from '@lucide/vue';
 import { computed } from 'vue';
-import { toast } from 'vue-sonner';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -43,9 +42,7 @@ const linesForm = useForm({
 });
 
 const handleComplete = () => {
-    linesForm.post(route('bo.stock.counts.complete', props.count.id), {
-        onError: () => toast.error('Erreur lors de la complétion.'),
-    });
+    linesForm.post(route('bo.stock.counts.complete', props.count.id));
 };
 
 function getDifference(lineIndex: number): number | null {

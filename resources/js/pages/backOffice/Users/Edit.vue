@@ -62,18 +62,6 @@ const handleSubmit = () => {
 
     form.put(route('bo.users.update', props.user.id), {
         preserveScroll: true,
-        onSuccess: () => {
-            toast.success("L'utilisateur a été modifié avec succès.");
-        },
-        onError: (errors) => {
-            if (errors.roles) {
-                toast.error(Array.isArray(errors.roles) ? errors.roles[0] : errors.roles);
-            } else {
-                toast.error("Une erreur est survenue lors de la modification de l'utilisateur.", {
-                    description: 'Veuillez vérifier les informations saisies.',
-                });
-            }
-        },
         onFinish: () => {
             form.clearErrors();
         },

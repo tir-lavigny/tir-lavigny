@@ -48,9 +48,7 @@ const handleSubmit = () => {
     form.transform((data) => ({ ...data, items })).post(route('bo.register.price-lists.store'), {
         onSuccess: () => {
             form.reset();
-            toast.success('Liste de prix créée.');
         },
-        onError: () => toast.error('Erreur lors de la création.'),
     });
 };
 </script>

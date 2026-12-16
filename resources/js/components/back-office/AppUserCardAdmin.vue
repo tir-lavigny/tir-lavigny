@@ -7,7 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatDate } from '@/lib/utils';
 import { User } from '@/types';
-import { Link, useForm } from '@inertiajs/vue3';
+import { Link, router } from '@inertiajs/vue3';
 import { ArrowRight, PenBox, Trash2 } from '@lucide/vue';
 import { toast } from 'vue-sonner';
 
@@ -36,20 +36,7 @@ const handleDelete = (id: number) => {
         return;
     }
 
-    const form = useForm({
-        id,
-    });
-
-    form.delete(route('bo.users.destroy', id), {
-        onSuccess: () => {
-            toast.success('Utilisateur supprimé avec succès');
-            form.reset();
-        },
-        onError: () => {
-            toast.error("Une erreur est survenue lors de la suppression de l'utilisateur");
-            form.reset();
-        },
-    });
+    router.delete(route('bo.users.destroy', id));
 };
 </script>
 

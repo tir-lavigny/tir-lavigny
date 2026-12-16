@@ -155,7 +155,6 @@ const handleValidate = () => {
         {},
         {
             preserveScroll: true,
-            onError: () => toast.error("Impossible de valider l'inscription."),
         },
     );
 };
@@ -168,7 +167,6 @@ const handleRetry = () => {
         {},
         {
             preserveScroll: true,
-            onError: () => toast.error('Impossible de relancer le traitement.'),
             onFinish: () => {
                 retrying.value = false;
             },
@@ -184,16 +182,8 @@ const handleUpdateAvs = () => {
 };
 
 const handleDelete = () => {
-    router.delete(route('bo.member-registrations.destroy', props.registration.id), {
-        onSuccess: () => {
-            router.get(route('bo.member-registrations.index'));
-        },
-        onError: () => toast.error("Impossible de supprimer l'inscription."),
-    });
+    router.delete(route('bo.member-registrations.destroy', props.registration.id));
 };
-
-const flash = page.props.flash as Record<string, string | undefined>;
-const displayUrl = flash?.form_url ?? props.formUrl;
 </script>
 
 <template>
@@ -264,18 +254,18 @@ const displayUrl = flash?.form_url ?? props.formUrl;
                     <p v-if="avsForm.errors.avs" class="text-sm text-red-600">{{ avsForm.errors.avs }}</p>
                 </CardContent>
             </Card>
-            <Card v-if="displayUrl">
+            <Card v-if="formUrl">
                 <CardHeader class="pb-2">
                     <CardTitle class="text-sm">Lien du formulaire</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <div class="flex items-center gap-2">
-                        <P class="bg-muted flex-1 overflow-x-auto rounded px-3 py-2 text-sm">{{ displayUrl }}</P>
+                        <P class="bg-muted flex-1 overflow-x-auto rounded px-3 py-2 text-sm">{{ formUrl }}</P>
                         <Button size="icon" variant="outline" @click="copyToClipboard">
                             <Copy class="size-4" />
                         </Button>
                         <Button size="icon" variant="outline" as-child>
-                            <a :href="displayUrl" target="_blank" rel="noopener noreferrer">
+                            <a :href="formUrl" target="_blank" rel="noopener noreferrer">
                                 <ExternalLink class="size-4" />
                             </a>
                         </Button>

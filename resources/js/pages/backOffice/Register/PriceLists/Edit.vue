@@ -49,10 +49,7 @@ const handleSubmit = () => {
         .filter(([, price]) => price !== null)
         .map(([product_id, unit_price]) => ({ product_id: Number(product_id), unit_price: Number(unit_price) }));
 
-    form.transform((data) => ({ ...data, items })).put(route('bo.register.price-lists.update', props.priceList.id), {
-        onSuccess: () => toast.success('Liste de prix mise à jour.'),
-        onError: () => toast.error('Erreur lors de la mise à jour.'),
-    });
+    form.transform((data) => ({ ...data, items })).put(route('bo.register.price-lists.update', props.priceList.id));
 };
 </script>
 

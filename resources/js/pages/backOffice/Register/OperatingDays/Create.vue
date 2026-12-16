@@ -10,7 +10,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 defineProps<{
     seasons: { id: number; name: string }[];
@@ -30,12 +29,7 @@ const form = useForm({
 });
 
 const handleSubmit = () => {
-    form.post(route('bo.register.operating-days.store'), {
-        onSuccess: () => {
-            toast.success('Journée ouverte avec succès.');
-        },
-        onError: () => toast.error("Erreur lors de l'ouverture de la journée."),
-    });
+    form.post(route('bo.register.operating-days.store'));
 };
 </script>
 

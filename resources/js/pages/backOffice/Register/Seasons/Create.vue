@@ -30,9 +30,7 @@ const handleSubmit = () => {
     form.post(route('bo.register.seasons.store'), {
         onSuccess: () => {
             form.reset();
-            toast.success('Saison créée.');
         },
-        onError: () => toast.error('Erreur lors de la création.'),
     });
 };
 </script>

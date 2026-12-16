@@ -12,7 +12,6 @@ import { formatDate, hasPermissionTo } from '@/lib/utils';
 import type { BreadcrumbItem, PaginatedSeasons, SharedData } from '@/types';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, Search, Trash2 } from '@lucide/vue';
-import { toast } from 'vue-sonner';
 
 const page = usePage<SharedData>();
 const user = page.props.auth.user;
@@ -32,10 +31,7 @@ const { filters, visit } = useListFilters('bo.register.seasons.index', {
 });
 
 const handleDelete = (id: number) => {
-    useForm({}).delete(route('bo.register.seasons.destroy', id), {
-        onSuccess: () => toast.success('Saison supprimée.'),
-        onError: () => toast.error('Erreur lors de la suppression.'),
-    });
+    useForm({}).delete(route('bo.register.seasons.destroy', id));
 };
 </script>
 

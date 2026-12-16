@@ -45,10 +45,7 @@ const handleSubmit = () => {
         toast.error('Ce produit est protégé.');
         return;
     }
-    form.put(route('bo.register.products.update', props.product.id), {
-        onSuccess: () => toast.success('Produit mis à jour.'),
-        onError: () => toast.error('Erreur lors de la mise à jour.'),
-    });
+    form.put(route('bo.register.products.update', props.product.id));
 };
 </script>
 

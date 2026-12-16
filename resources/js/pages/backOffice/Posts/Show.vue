@@ -8,7 +8,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, hasPermissionTo } from '@/lib/utils';
 import { Post, type BreadcrumbItem, type SharedData } from '@/types';
-import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, usePage, router } from '@inertiajs/vue3';
 import { PenBox, Trash2 } from '@lucide/vue';
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
@@ -45,20 +45,7 @@ const handleDelete = (public_id: string) => {
         toast.error("Vous n'avez pas le droit de supprimer une communication");
         return;
     }
-    const form = useForm({
-        public_id,
-    });
-
-    form.delete(route('bo.posts.destroy', public_id), {
-        onSuccess: () => {
-            toast.success('Communication supprimée avec succès');
-            form.reset();
-        },
-        onError: () => {
-            toast.error('Une erreur est survenue lors de la suppression de la communication');
-            form.reset();
-        },
-    });
+    router.delete(route('bo.posts.destroy', public_id));
 };
 </script>
 

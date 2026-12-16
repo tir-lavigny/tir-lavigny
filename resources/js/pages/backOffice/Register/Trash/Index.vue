@@ -66,12 +66,8 @@ const confirmRestore = () => {
     restoreDialog.value.processing = true;
     useForm({ confirm: true }).post(route('bo.register.trash.restore', { type: restoreDialog.value.type, id: restoreDialog.value.id }), {
         onSuccess: () => {
-            toast.success('Élément restauré avec succès.');
             restoreDialog.value.open = false;
             router.reload({ only: ['categories', 'products', 'seasons', 'tickets', 'vouchers'] });
-        },
-        onError: (errors) => {
-            toast.error(errors.error || 'Erreur lors de la restauration.');
         },
         onFinish: () => {
             restoreDialog.value.processing = false;
@@ -83,12 +79,10 @@ const confirmForceDelete = () => {
     forceDeleteDialog.value.processing = true;
     useForm({}).delete(route('bo.register.trash.force-delete', { type: forceDeleteDialog.value.type, id: forceDeleteDialog.value.id }), {
         onSuccess: () => {
-            toast.success('Élément supprimé définitivement.');
             forceDeleteDialog.value.open = false;
             router.reload({ only: ['categories', 'products', 'seasons', 'tickets', 'vouchers'] });
         },
-        onError: (errors) => {
-            toast.error(errors.message || 'Erreur lors de la suppression.');
+        onError: () => {
             forceDeleteDialog.value.open = false;
         },
         onFinish: () => {

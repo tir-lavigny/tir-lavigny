@@ -28,7 +28,6 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
 import { marked } from 'marked';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     chain: EventChain;
@@ -116,14 +115,6 @@ const saveChanges = () => {
     updateForm.custom_body = bufferContent.value;
     updateForm.put(route('bo.event-chains.update', props.chain.id), {
         preserveState: true,
-        onSuccess: () => {
-            toast.success('Série mise à jour avec succès.');
-        },
-        onError: () => {
-            toast.error('Une erreur est survenue lors de la mise à jour.', {
-                description: 'Veuillez vérifier les informations saisies.',
-            });
-        },
     });
 };
 

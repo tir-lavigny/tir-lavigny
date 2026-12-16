@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, hasPermissionTo } from '@/lib/utils';
 import { User, type BreadcrumbItem, type SharedData } from '@/types';
-import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { PenBox, ShieldOff, Trash2 } from '@lucide/vue';
 import { computed } from 'vue';
 import { toast } from 'vue-sonner';
@@ -46,20 +46,7 @@ const handleDelete = (id: number) => {
         return;
     }
 
-    const form = useForm({
-        id,
-    });
-
-    form.delete(route('bo.users.destroy', id), {
-        onSuccess: () => {
-            toast.success('Utilisateur supprimé avec succès');
-            form.reset();
-        },
-        onError: () => {
-            toast.error("Une erreur est survenue lors de la suppression de l'utilisateur");
-            form.reset();
-        },
-    });
+    router.delete(route('bo.users.destroy', id));
 };
 
 const handleResetTwoFactor = () => {
@@ -68,8 +55,6 @@ const handleResetTwoFactor = () => {
         {},
         {
             preserveScroll: true,
-            onSuccess: () => toast.success('La double authentification a été réinitialisée.'),
-            onError: () => toast.error('Une erreur est survenue lors de la réinitialisation de la double authentification.'),
         },
     );
 };

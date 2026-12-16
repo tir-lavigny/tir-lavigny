@@ -61,9 +61,7 @@ const handleSubmit = () => {
     form.post(route('bo.register.vouchers.store'), {
         onSuccess: () => {
             form.reset();
-            toast.success('Bon créé.');
         },
-        onError: () => toast.error('Erreur lors de la création.'),
     });
 };
 </script>

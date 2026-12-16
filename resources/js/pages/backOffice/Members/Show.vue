@@ -24,7 +24,6 @@ import type { BreadcrumbItem, Member, MemberRegistration, SharedData, Voucher } 
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { Archive, Pencil, RefreshCw, Trash2, Undo2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 interface MemberWithDetails extends Member {
     vouchers?: Voucher[];
@@ -64,40 +63,20 @@ const deleteForm = useForm({ confirmation: '' });
 const archiveForm = useForm({ delete_vouchers: false });
 
 const handleSync = () => {
-    router.post(
-        route('bo.members.sync', member.value.id),
-        {},
-        {
-            onError: () => toast.error('Erreur lors de la synchronisation.'),
-        },
-    );
+    router.post(route('bo.members.sync', member.value.id));
 };
 
 const handleRestore = () => {
-    router.post(
-        route('bo.members.restore', member.value.id),
-        {},
-        {
-            onError: () => toast.error('Erreur lors de la restauration.'),
-        },
-    );
+    router.post(route('bo.members.restore', member.value.id));
 };
 
 const handleRetryDavDelete = () => {
-    router.post(
-        route('bo.members.retry-dav-delete', member.value.id),
-        {},
-        {
-            onError: () => toast.error('Erreur lors de la suppression du contact DAV.'),
-        },
-    );
+    router.post(route('bo.members.retry-dav-delete', member.value.id));
 };
 
 const handleArchive = () => {
     archiveForm.delete_vouchers = deleteVouchers.value;
-    archiveForm.delete(route('bo.members.destroy', member.value.id), {
-        onError: () => toast.error("Erreur lors de l'archivage."),
-    });
+    archiveForm.delete(route('bo.members.destroy', member.value.id));
 };
 
 const handleForceDelete = () => {
@@ -105,7 +84,6 @@ const handleForceDelete = () => {
         onSuccess: () => {
             showDeleteDialog.value = false;
         },
-        onError: () => toast.error('La confirmation est incorrecte.'),
     });
 };
 

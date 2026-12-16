@@ -6,9 +6,9 @@ import { createInertiaApp, router, usePage } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
-import { toast } from 'vue-sonner';
 import { route as ziggyRoute, ZiggyVue } from 'ziggy-js';
 import { initializeTheme } from './composables/useAppearance';
+import { showActionMessages, showValidationErrors } from './lib/actionMessages';
 import { keepScrollOnSamePage } from './lib/visitOptions';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
@@ -59,12 +59,11 @@ initializeTheme();
 
 router.on('success', (event) => {
     syncZiggyConfig((event.detail.page.props as unknown as SharedData).ziggy);
-
-    const flash = (event.detail.page.props as Record<string, any>).flash;
-    if (flash?.success) toast.success(flash.success);
-    if (flash?.error) toast.error(flash.error);
-    if (flash?.warning) toast.warning(flash.warning);
 });
+
+router.on('flash', (event) => showActionMessages(event.detail.flash));
+
+router.on('error', (event) => showValidationErrors(event.detail.errors, usePage().component));
 
 router.on('beforeUpdate', (event) => {
     syncZiggyConfig((event.detail.page.props as unknown as SharedData).ziggy);

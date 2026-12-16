@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, hasPermissionTo } from '@/lib/utils';
 import { Event, type BreadcrumbItem, type SharedData } from '@/types';
-import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, usePage, router } from '@inertiajs/vue3';
 import { PenBox, Trash2 } from '@lucide/vue';
 import { marked } from 'marked';
 import { toast } from 'vue-sonner';
@@ -38,20 +38,7 @@ const handleDelete = (id: number) => {
         toast.error("Vous n'avez pas le droit de supprimer un événement");
         return;
     }
-    const form = useForm({
-        id,
-    });
-
-    form.delete(route('bo.events.destroy', id), {
-        onSuccess: () => {
-            toast.success('Événement supprimé avec succès');
-            form.reset();
-        },
-        onError: () => {
-            toast.error("Une erreur est survenue lors de la suppression de l'événement");
-            form.reset();
-        },
-    });
+    router.delete(route('bo.events.destroy', id));
 };
 </script>
 

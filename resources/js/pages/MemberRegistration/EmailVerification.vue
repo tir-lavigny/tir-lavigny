@@ -73,7 +73,6 @@ const resend = () => {
             onSuccess: () => {
                 cooldown.value = 60;
                 startCooldown();
-                toast.success('Un nouveau code vous a été envoyé.');
             },
             onError: (errors) => {
                 if (errors.code) {

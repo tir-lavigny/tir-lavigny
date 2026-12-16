@@ -4,11 +4,14 @@ namespace App\Http\Middleware;
 
 use App\Support\Feature;
 use App\Support\Seo;
+use Closure;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
 use Inertia\Middleware;
+use Symfony\Component\HttpFoundation\Response;
 use Tighten\Ziggy\Ziggy;
 
 class HandleInertiaRequests extends Middleware
@@ -23,6 +26,36 @@ class HandleInertiaRequests extends Middleware
     protected $rootView = 'app';
 
     public function __construct(private Feature $features) {}
+
+    /**
+     * Session keys holding the result of an action, shown as toasts.
+     */
+    private const MESSAGE_KEYS = ['success', 'warning', 'error'];
+
+    /**
+     * @param  Closure(Request): Response  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        $this->flashMessages($request);
+
+        return parent::handle($request, $next);
+    }
+
+    /**
+     * Hand the messages set with `->with('success', ...)` over to Inertia.
+     *
+     * Inertia's flash data is delivered once: unlike a shared prop, it is not
+     * shown again after a partial reload or when going back in the history.
+     */
+    private function flashMessages(Request $request): void
+    {
+        $messages = array_filter($request->session()->only(self::MESSAGE_KEYS), is_string(...));
+
+        if ($messages !== []) {
+            Inertia::flash($messages);
+        }
+    }
 
     /**
      * Determines the current asset version.

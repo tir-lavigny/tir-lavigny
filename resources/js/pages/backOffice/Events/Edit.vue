@@ -18,7 +18,6 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
 import { marked } from 'marked';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     event: Event;
@@ -86,12 +85,6 @@ const saveChanges = () => {
     }
     updateForm.put(route('bo.events.update', { event: props.event.id }), {
         preserveState: true,
-        onSuccess: () => {
-            toast.success('Événement mis à jour avec succès');
-        },
-        onError: () => {
-            toast.error("Erreur lors de la mise à jour de l'événement");
-        },
     });
 };
 

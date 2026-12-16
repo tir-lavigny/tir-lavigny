@@ -18,7 +18,6 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
 import { marked } from 'marked';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     templates: Content[];
@@ -84,12 +83,6 @@ const saveEvent = () => {
         onSuccess: () => {
             createForm.reset();
             bufferContent.value = '';
-            toast.success("L'événement a été créé avec succès.");
-        },
-        onError: () => {
-            toast.error("Une erreur est survenue lors de la création de l'événement.", {
-                description: 'Veuillez vérifier les informations saisies.',
-            });
         },
         onFinish: () => {
             createForm.clearErrors();
