@@ -23,6 +23,11 @@ class AllocatePayment
         private readonly InvoiceActivityLogger $activityLogger,
     ) {}
 
+    /**
+     * Both rows are locked before any plain read: under REPEATABLE READ, the first plain read fixes
+     * the snapshot used for the balances, so reading earlier would miss allocations committed while
+     * waiting for a lock.
+     */
     public function execute(
         Payment $payment,
         Invoice $invoice,
@@ -32,6 +37,7 @@ class AllocatePayment
     ): InvoicePayment {
         return DB::transaction(function () use ($payment, $invoice, $amountCents, $actor, $idempotencyKey): InvoicePayment {
             $lockedPayment = Payment::query()->lockForUpdate()->findOrFail($payment->id);
+            $lockedInvoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
 
             if ($idempotencyKey !== null) {
                 $existing = InvoicePayment::query()
@@ -41,7 +47,7 @@ class AllocatePayment
                 if ($existing !== null) {
                     if (
                         $existing->payment_id !== $lockedPayment->id
-                        || $existing->invoice_id !== $invoice->id
+                        || $existing->invoice_id !== $lockedInvoice->id
                         || $existing->amount_cents !== $amountCents
                     ) {
                         throw PaymentException::idempotencyConflict();
@@ -50,8 +56,6 @@ class AllocatePayment
                     return $existing->loadMissing('invoice', 'payment');
                 }
             }
-
-            $lockedInvoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
 
             if (! $lockedInvoice->isDistributable()) {
                 throw PaymentException::invoiceNotPayable();
