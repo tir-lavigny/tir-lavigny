@@ -9,6 +9,7 @@ use App\Models\EventChain;
 use App\Models\Location;
 use App\Services\EventChainGeneratorService;
 use App\Services\EventChainUpdaterService;
+use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Carbon\Carbon;
@@ -24,6 +25,7 @@ use Inertia\Response;
 
 class EventChainController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
     use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
@@ -80,11 +82,10 @@ class EventChainController extends Controller implements HasMiddleware
     {
         $eventChain->load('location', 'content');
 
-        $events = $eventChain->events()
+        $query = $eventChain->events()
             ->with(['location', 'customContent'])
-            ->orderBy('start_datetime')
-            ->paginate(20)
-            ->withQueryString();
+            ->orderBy('start_datetime');
+        $events = $this->paginateWithinRange($query->getQuery(), 20)->withQueryString();
 
         return Inertia::render('backOffice/EventChains/Show', [
             'chain' => $eventChain,

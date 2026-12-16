@@ -9,6 +9,7 @@ use App\Models\Member;
 use App\Models\Product;
 use App\Models\Season;
 use App\Models\Voucher;
+use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
@@ -18,6 +19,7 @@ use Inertia\Response;
 
 class VoucherController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
     use RedirectsToPreviousList;
 
     public static function middleware(): array
@@ -29,9 +31,8 @@ class VoucherController extends Controller implements HasMiddleware
 
     public function index(): Response
     {
-        $vouchers = Voucher::with(['product', 'season', 'member', 'ticketItems'])
-            ->latest('id')
-            ->paginate(15);
+        $query = Voucher::with(['product', 'season', 'member', 'ticketItems'])->latest('id');
+        $vouchers = $this->paginateWithinRange($query, 15);
 
         return Inertia::render('backOffice/Register/Vouchers/Index', [
             'vouchers' => $vouchers,

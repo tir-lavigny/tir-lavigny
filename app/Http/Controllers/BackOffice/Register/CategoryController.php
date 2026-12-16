@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreCategoryRequest;
 use App\Http\Requests\BackOffice\Register\UpdateCategoryRequest;
 use App\Models\Category;
+use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\RedirectResponse;
@@ -19,6 +20,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class CategoryController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
     use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
@@ -37,7 +39,7 @@ class CategoryController extends Controller implements HasMiddleware
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
         $this->orderByAccentInsensitive($query, ['name']);
 
-        $categories = $query->paginate(15)->withQueryString();
+        $categories = $this->paginateWithinRange($query, 15)->withQueryString();
 
         return Inertia::render('backOffice/Register/Categories/Index', [
             'categories' => $categories,

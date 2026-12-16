@@ -647,4 +647,15 @@ class EventChainTest extends TestCase
             ->post(route('bo.event-chains.resolve-conflict', [$chain, $event]), ['field' => 'title', 'resolution' => 'accept_chain'])
             ->assertRedirect($pageUrl);
     }
+
+    public function test_show_displays_the_last_page_when_the_requested_one_no_longer_exists(): void
+    {
+        $chain = EventChain::factory()->withoutEvents()->create();
+        Event::factory()->count(20)->create(['event_chain_id' => $chain->id]);
+
+        $this->get(route('bo.event-chains.show', ['event_chain' => $chain, 'page' => 2]))->assertInertia(fn (Assert $page) => $page
+            ->where('paginatedEvents.current_page', 1)
+            ->has('paginatedEvents.data', 20)
+        );
+    }
 }

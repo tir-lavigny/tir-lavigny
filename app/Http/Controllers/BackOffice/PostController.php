@@ -5,6 +5,7 @@ namespace App\Http\Controllers\BackOffice;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Traits\ConvertsLocalDatetimes;
+use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Exception;
@@ -19,6 +20,7 @@ use Inertia\Response;
 class PostController extends Controller implements HasMiddleware
 {
     use ConvertsLocalDatetimes;
+    use PaginatesWithinRange;
     use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
@@ -44,7 +46,7 @@ class PostController extends Controller implements HasMiddleware
 
         $query->orderBy('publish_at', 'desc');
 
-        $data = $query->paginate(5)->withQueryString();
+        $data = $this->paginateWithinRange($query, 5)->withQueryString();
 
         return Inertia::render('backOffice/Posts/Index', [
             'paginatedPosts' => $data,

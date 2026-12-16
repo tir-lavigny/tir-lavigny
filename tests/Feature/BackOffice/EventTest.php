@@ -819,4 +819,17 @@ class EventTest extends TestCase
             ->delete(route('bo.events.destroy', $event))
             ->assertRedirect(route('bo.events.index'));
     }
+
+    public function test_index_shows_the_last_page_when_the_requested_one_no_longer_exists(): void
+    {
+        Event::factory()->count(5)->create([
+            'start_datetime' => now()->addWeek(),
+            'end_datetime' => now()->addWeek()->addHour(),
+        ]);
+
+        $this->get(route('bo.events.index', ['page' => 2]))->assertInertia(fn (Assert $page) => $page
+            ->where('paginatedEvents.current_page', 1)
+            ->has('paginatedEvents.data', 5)
+        );
+    }
 }

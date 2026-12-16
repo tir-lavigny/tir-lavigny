@@ -9,6 +9,7 @@ use App\Models\Member;
 use App\Models\Season;
 use App\Services\SeasonVoucherService;
 use App\Support\Money;
+use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\JsonResponse;
@@ -24,6 +25,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class SeasonController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
     use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
@@ -41,7 +43,7 @@ class SeasonController extends Controller implements HasMiddleware
         $query = Season::query();
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
 
-        $seasons = $query->orderBy('start_date', 'desc')->paginate(15)->withQueryString();
+        $seasons = $this->paginateWithinRange($query->orderBy('start_date', 'desc'), 15)->withQueryString();
 
         return Inertia::render('backOffice/Register/Seasons/Index', [
             'seasons' => $seasons,
