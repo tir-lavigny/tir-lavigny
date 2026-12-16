@@ -29,7 +29,7 @@ class UpdateCreditNoteRequest extends FormRequest
             'items.*.invoice_item_id' => ['nullable', 'integer', Rule::exists('invoice_items', 'id')],
             'items.*.description' => ['required', 'string', 'max:500'],
             'items.*.quantity' => ['required', 'numeric', 'gt:0'],
-            'items.*.unit_price' => ['required', 'numeric', 'gt:0'],
+            'items.*.unit_price' => ['required', 'numeric'],
             'items.*.metadata' => ['nullable', 'array'],
         ];
     }

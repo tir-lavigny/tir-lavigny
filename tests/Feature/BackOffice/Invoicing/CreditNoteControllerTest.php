@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Models\InvoiceItem;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -115,6 +116,59 @@ class CreditNoteControllerTest extends TestCase
         $this->assertSame(4000, (int) $creditNote->applications()->sum('amount_cents'));
     }
 
+    public function test_fully_credits_a_discounted_invoice(): void
+    {
+        $this->actingAsAdmin();
+        $invoice = $this->issuedInvoice(15000, discountCents: 3000);
+        $items = $invoice->items->map(fn (InvoiceItem $item): array => [
+            'invoice_item_id' => $item->id,
+            'description' => $item->description,
+            'quantity' => $item->quantity,
+            'unit_price' => number_format($item->unit_price_cents / 100, 2, '.', ''),
+        ])->all();
+
+        $this->postJson(route('bo.invoicing.credit-notes.preview'), ['items' => $items])
+            ->assertOk()
+            ->assertJsonPath('total_cents', 12000);
+
+        $this->post(route('bo.invoicing.credit-notes.store'), [
+            'invoice_id' => $invoice->id,
+            'reason' => 'Annulation complète',
+            'issue_date' => '2027-01-20',
+            'items' => $items,
+        ])->assertSessionHasNoErrors();
+        $creditNote = CreditNote::firstOrFail();
+
+        $this->put(route('bo.invoicing.credit-notes.update', $creditNote), [
+            'reason' => 'Annulation complète',
+            'issue_date' => '2027-01-20',
+            'items' => $items,
+        ])->assertSessionHasNoErrors();
+
+        $this->post(route('bo.invoicing.credit-notes.issue', $creditNote))->assertSessionHasNoErrors();
+
+        $this->assertSame(12000, $creditNote->fresh()->total_cents);
+        $this->assertSame(12000, (int) $invoice->creditNoteApplications()->sum('amount_cents'));
+        $this->assertSame('paid', $invoice->fresh()->status->value);
+    }
+
+    public function test_rejects_a_credit_note_with_a_negative_total(): void
+    {
+        $this->actingAsAdmin();
+        $invoice = $this->issuedInvoice(10000);
+
+        $this->post(route('bo.invoicing.credit-notes.store'), [
+            'invoice_id' => $invoice->id,
+            'reason' => 'Correction',
+            'items' => [
+                ['description' => 'Avoir', 'quantity' => '1', 'unit_price' => '10.00'],
+                ['description' => 'Remise', 'quantity' => '1', 'unit_price' => '-20.00'],
+            ],
+        ])->assertSessionHasErrors(['items' => "Le montant de l'avoir doit être positif."]);
+
+        $this->assertDatabaseCount('credit_notes', 0);
+    }
+
     public function test_updates_and_deletes_a_credit_note_draft(): void
     {
         $this->actingAsAdmin();
@@ -166,7 +220,7 @@ class CreditNoteControllerTest extends TestCase
         return $admin;
     }
 
-    private function issuedInvoice(int $amountCents): Invoice
+    private function issuedInvoice(int $amountCents, int $discountCents = 0): Invoice
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
@@ -177,6 +231,7 @@ class CreditNoteControllerTest extends TestCase
             'due_date' => '2027-02-14',
             'items' => [
                 ['type' => 'fee', 'description' => 'Prestation', 'quantity' => '1', 'unit_price' => number_format($amountCents / 100, 2, '.', '')],
+                ...($discountCents > 0 ? [['type' => 'discount', 'description' => 'Remise', 'quantity' => '1', 'unit_price' => number_format(-$discountCents / 100, 2, '.', '')]] : []),
             ],
         ], $actor);
 

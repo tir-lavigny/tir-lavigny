@@ -162,7 +162,7 @@ const lineTotal = (index: number | string): string => totals.value?.lines[Number
                                 <InputError :message="form.errors[`items.${index}.quantity`]" />
                             </td>
                             <td class="px-3 py-2">
-                                <Input v-model="item.unit_price" type="number" step="0.01" min="0.01" required />
+                                <Input v-model="item.unit_price" type="number" step="0.01" required />
                                 <InputError :message="form.errors[`items.${index}.unit_price`]" />
                             </td>
                             <td class="px-3 py-2 text-right font-mono">{{ lineTotal(index) }}</td>
