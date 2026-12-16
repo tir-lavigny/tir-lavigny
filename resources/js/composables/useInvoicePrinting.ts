@@ -1,3 +1,4 @@
+import { xsrfToken } from '@/lib/xsrf';
 import { router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import { toast } from 'vue-sonner';
@@ -12,9 +13,9 @@ export function useInvoicePrinting() {
             return false;
         }
 
-        const csrfToken = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content;
+        const token = xsrfToken();
 
-        if (!csrfToken) {
+        if (!token) {
             toast.error('Jeton de sécurité introuvable. Rechargez la page.');
 
             return false;
@@ -28,7 +29,7 @@ export function useInvoicePrinting() {
                 headers: {
                     Accept: 'application/json',
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken,
+                    'X-XSRF-TOKEN': token,
                 },
                 body: JSON.stringify({ invoice_ids: invoiceIds }),
             });
