@@ -10,6 +10,7 @@ const props = defineProps<{
     billingCustomers: Array<{ id: number; name: string; email: string | null; preferred_invoice_delivery: string }>;
     deliveryMethods: Array<{ value: string; label: string }>;
     itemTypes: Array<{ value: string; label: string; description: string }>;
+    invoiceTypes: Array<{ value: string; label: string }>;
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -20,6 +21,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 const formDefaults = {
     billing_customer_id: props.invoice.billing_customer_id,
+    type: props.invoice.type,
     delivery_method: props.invoice.delivery_method,
     issue_date: props.invoice.issue_date?.slice(0, 10) ?? '',
     due_date: props.invoice.due_date?.slice(0, 10) ?? '',
@@ -50,6 +52,7 @@ const submit = (form: any) => {
                 :billing-customers="billingCustomers"
                 :delivery-methods="deliveryMethods"
                 :item-types="itemTypes"
+                :invoice-types="invoiceTypes"
                 :preview-url="route('bo.invoicing.invoices.preview')"
                 submit-label="Enregistrer"
                 :on-submit="submit"

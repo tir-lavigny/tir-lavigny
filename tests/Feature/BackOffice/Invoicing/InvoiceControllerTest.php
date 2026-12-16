@@ -68,6 +68,21 @@ class InvoiceControllerTest extends TestCase
         $this->assertCount(2, $invoice->items);
     }
 
+    public function test_a_one_off_invoice_can_be_counted_as_a_membership_fee(): void
+    {
+        $this->actingAsAdmin();
+        $data = [...$this->invoiceData(BillingCustomer::factory()->create()->id), 'type' => 'membership_fee'];
+
+        $this->post(route('bo.invoicing.invoices.store'), $data)->assertSessionHasNoErrors();
+
+        $this->get(route('bo.invoicing.invoices.index', ['type' => 'membership_fee']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('invoices.data', 1)
+                ->where('invoices.data.0.type', 'membership_fee')
+            );
+        $this->post(route('bo.invoicing.invoices.store'), [...$data, 'type' => 'unknown'])->assertSessionHasErrors('type');
+    }
+
     public function test_rejects_email_delivery_when_customer_has_no_email(): void
     {
         $this->actingAsAdmin();

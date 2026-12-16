@@ -53,6 +53,16 @@ class MembershipFeeCampaignPolicy
         ], true) && ! $campaign->isIssuing() && $user->canAny(['issue invoices', 'manage invoicing']);
     }
 
+    public function reopen(User $user, MembershipFeeCampaign $campaign): bool
+    {
+        return $campaign->isReopenable() && ! $campaign->isIssuing() && $this->canManage($user);
+    }
+
+    public function reinvoiceMember(User $user, MembershipFeeCampaign $campaign): bool
+    {
+        return ! $campaign->isIssuing() && $this->canManage($user);
+    }
+
     public function manageMembers(User $user, MembershipFeeCampaign $campaign): bool
     {
         return $campaign->isEditable() && $this->canManage($user);

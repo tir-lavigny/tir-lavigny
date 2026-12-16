@@ -3,6 +3,7 @@
 namespace App\Http\Requests\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
+use App\Domains\Invoicing\Enums\InvoiceType;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Http\Requests\BackOffice\Invoicing\Concerns\ValidatesInvoiceDelivery;
 use App\Http\Requests\BackOffice\Invoicing\Concerns\ValidatesInvoiceLines;
@@ -27,6 +28,7 @@ class StoreInvoiceRequest extends FormRequest
     {
         return [
             'billing_customer_id' => ['required', 'integer', Rule::exists('billing_customers', 'id')],
+            'type' => ['sometimes', 'required', Rule::enum(InvoiceType::class)],
             'delivery_method' => ['required', Rule::enum(InvoiceDeliveryMethod::class)],
             'issue_date' => ['nullable', 'date'],
             'due_date' => ['required', 'date', Rule::when($this->filled('issue_date'), ['after_or_equal:issue_date'])],

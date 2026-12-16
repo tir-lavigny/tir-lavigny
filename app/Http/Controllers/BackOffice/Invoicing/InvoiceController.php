@@ -102,6 +102,7 @@ class InvoiceController extends Controller
             'billingCustomers' => $this->billingCustomerOptions(),
             'deliveryMethods' => $this->deliveryOptions(),
             'itemTypes' => $this->itemTypeOptions(),
+            'invoiceTypes' => $this->typeOptions(),
         ]);
     }
 
@@ -182,6 +183,7 @@ class InvoiceController extends Controller
             'billingCustomers' => $this->billingCustomerOptions(),
             'deliveryMethods' => $this->deliveryOptions(),
             'itemTypes' => $this->itemTypeOptions(),
+            'invoiceTypes' => $this->typeOptions(),
         ]);
     }
 

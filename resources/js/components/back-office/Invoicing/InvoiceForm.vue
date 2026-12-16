@@ -21,6 +21,7 @@ export interface InvoiceLineForm {
 
 interface InvoiceFormDefaults {
     billing_customer_id: number | string;
+    type: string;
     delivery_method: string;
     issue_date: string;
     due_date: string;
@@ -42,6 +43,7 @@ const props = defineProps<{
     billingCustomers: Array<{ id: number; name: string; email: string | null; preferred_invoice_delivery: string }>;
     deliveryMethods: Array<{ value: string; label: string }>;
     itemTypes: Array<{ value: string; label: string; description: string }>;
+    invoiceTypes: Array<{ value: string; label: string }>;
     previewUrl: string;
     submitLabel: string;
     onSubmit: (form: any) => void;
@@ -169,6 +171,27 @@ const lineTotal = (index: number | string): string => totals.value?.lines[Number
                     </SelectContent>
                 </Select>
                 <InputError :message="form.errors.billing_customer_id" />
+            </div>
+
+            <div class="grid gap-2">
+                <div class="flex items-center gap-1">
+                    <Label for="type">Type de facture</Label>
+                    <Tooltip>
+                        <TooltipTrigger as-child>
+                            <Info class="text-muted-foreground h-4 w-4" />
+                        </TooltipTrigger>
+                        <TooltipContent> « Cotisation » compte la facture parmi les cotisations dans les filtres et les exports. </TooltipContent>
+                    </Tooltip>
+                </div>
+                <Select v-model="form.type">
+                    <SelectTrigger id="type" class="w-full">
+                        <SelectValue placeholder="Sélectionner un type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem v-for="type in invoiceTypes" :key="type.value" :value="type.value">{{ type.label }}</SelectItem>
+                    </SelectContent>
+                </Select>
+                <InputError :message="form.errors.type" />
             </div>
 
             <div class="grid gap-2">

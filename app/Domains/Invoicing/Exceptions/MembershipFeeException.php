@@ -72,6 +72,21 @@ final class MembershipFeeException extends RuntimeException
         return new self('Les factures de cette campagne sont en cours d’émission.');
     }
 
+    public static function campaignNotReopenable(): self
+    {
+        return new self('Seule une campagne facturée ou émise peut être rouverte.');
+    }
+
+    public static function campaignYearLocked(): self
+    {
+        return new self('L’année ne peut plus être modifiée : des factures ont déjà été émises pour cette campagne.');
+    }
+
+    public static function memberInvoiceNotCancelled(): self
+    {
+        return new self('Seul un membre dont la facture a été annulée peut être refacturé.');
+    }
+
     public static function campaignHasInvoices(): self
     {
         return new self('Cette campagne contient des factures. Supprimez d’abord les factures brouillon.');
