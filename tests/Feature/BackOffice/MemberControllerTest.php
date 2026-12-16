@@ -2,6 +2,9 @@
 
 namespace Tests\Feature\BackOffice;
 
+use App\Domains\Invoicing\Models\BillingCustomer;
+use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Models\MembershipFeeCampaignMember;
 use App\Mail\MemberDavSyncFailed;
 use App\Models\Member;
 use App\Models\MemberRegistration;
@@ -761,6 +764,60 @@ class MemberControllerTest extends TestCase
             'id' => $member->id,
             'first_name' => '[Deleted]',
         ]);
+    }
+
+    public function test_force_delete_anonymizes_a_campaign_member_and_their_billing_profile(): void
+    {
+        $campaignMember = MembershipFeeCampaignMember::factory()->create();
+        $member = $campaignMember->member;
+
+        $this->delete(route('bo.members.force-delete', $member), [
+            'confirmation' => trim($member->first_name.' '.$member->last_name),
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $this->assertNotNull(Member::withTrashed()->findOrFail($member->id)->anonymized_at);
+        $this->assertModelExists($campaignMember);
+        $this->assertDatabaseHas('billing_customers', [
+            'id' => $campaignMember->billing_customer_id,
+            'first_name' => '[Deleted]',
+            'last_name' => '',
+            'address' => '',
+            'email' => null,
+            'phone' => null,
+            'sync_with_member' => false,
+        ]);
+    }
+
+    public function test_force_delete_keeps_the_billing_profile_of_an_invoiced_member(): void
+    {
+        $member = Member::factory()->create(['first_name' => 'Jean', 'last_name' => 'Dupont']);
+        $customer = BillingCustomer::factory()->forMember($member)->create(['last_name' => 'Dupont', 'address' => 'Rue du Lac 4']);
+        Invoice::factory()->create(['billing_customer_id' => $customer->id]);
+
+        $this->delete(route('bo.members.force-delete', $member), [
+            'confirmation' => 'Jean Dupont',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $this->assertNotNull($member->fresh()->anonymized_at);
+        $this->assertDatabaseHas('billing_customers', [
+            'id' => $customer->id,
+            'last_name' => 'Dupont',
+            'address' => 'Rue du Lac 4',
+            'sync_with_member' => false,
+        ]);
+    }
+
+    public function test_force_delete_removes_an_unused_billing_profile(): void
+    {
+        $member = Member::factory()->create(['first_name' => 'Jean', 'last_name' => 'Dupont']);
+        $customer = BillingCustomer::factory()->forMember($member)->create();
+
+        $this->delete(route('bo.members.force-delete', $member), [
+            'confirmation' => 'Jean Dupont',
+        ])->assertRedirect();
+
+        $this->assertDatabaseMissing('members', ['id' => $member->id]);
+        $this->assertModelMissing($customer);
     }
 
     public function test_force_delete_purges_activity_logs(): void
