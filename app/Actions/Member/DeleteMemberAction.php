@@ -2,6 +2,7 @@
 
 namespace App\Actions\Member;
 
+use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Models\ActivityLog;
 use App\Models\Member;
 use App\Models\MemberRegistration;
@@ -21,13 +22,17 @@ class DeleteMemberAction
     {
         $hasVouchers = $member->vouchers()->withTrashed()->exists();
         $hasTickets = $member->tickets()->withTrashed()->exists();
-        $anonymized = $hasVouchers || $hasTickets;
+        $hasCampaigns = $member->membershipFeeCampaignMembers()->exists();
+        $hasInvoices = $member->billingCustomer?->invoices()->exists() ?? false;
+        $anonymized = $hasVouchers || $hasTickets || $hasCampaigns || $hasInvoices;
         $registrationId = $member->registration?->id;
 
-        DB::transaction(function () use ($member, $anonymized, $registrationId): void {
+        DB::transaction(function () use ($member, $anonymized, $registrationId, $hasInvoices, $hasCampaigns): void {
             if ($registrationId !== null) {
                 MemberRegistration::whereKey($registrationId)->delete();
             }
+
+            $this->cleanBillingCustomer($member->billingCustomer, $hasInvoices, $hasCampaigns);
 
             if ($anonymized) {
                 $this->anonymize($member);
@@ -45,6 +50,42 @@ class DeleteMemberAction
             'dav_success' => $syncResult['success'],
             'dav_error' => $syncResult['error'],
         ];
+    }
+
+    /**
+     * Invoices are accounting records: the billing profile they refer to is kept as is. Without any
+     * invoice, its personal data is erased, or the whole profile when no campaign refers to it.
+     */
+    private function cleanBillingCustomer(?BillingCustomer $billingCustomer, bool $hasInvoices, bool $hasCampaigns): void
+    {
+        if ($billingCustomer === null) {
+            return;
+        }
+
+        if ($hasInvoices) {
+            $billingCustomer->update(['sync_with_member' => false]);
+
+            return;
+        }
+
+        if (! $hasCampaigns) {
+            $billingCustomer->delete();
+
+            return;
+        }
+
+        $billingCustomer->update([
+            'first_name' => '[Deleted]',
+            'last_name' => '',
+            'organization_name' => null,
+            'address' => '',
+            'postal_code' => '',
+            'city' => '',
+            'country' => '',
+            'email' => null,
+            'phone' => null,
+            'sync_with_member' => false,
+        ]);
     }
 
     private function anonymize(Member $member): void

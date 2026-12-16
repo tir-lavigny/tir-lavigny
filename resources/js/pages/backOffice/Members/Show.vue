@@ -270,8 +270,9 @@ const handleRemoveUnused = () => {
                 <div v-if="!member.anonymized_at" class="mt-6">
                     <H3>Suppression définitive</H3>
                     <Muted class="mt-2">
-                        Cette action est irréversible. Si le membre possède des bons ou des tickets, ses données personnelles seront supprimées et le
-                        membre sera anonymisé.
+                        Cette action est irréversible. Si le membre possède des bons, des tickets, des factures ou figure dans une campagne de
+                        cotisations, ses données personnelles seront supprimées et le membre sera anonymisé. Les factures et les coordonnées de
+                        facturation qui y figurent sont conservées pour la comptabilité.
                     </Muted>
                     <AlertDialog v-model:open="showDeleteDialog">
                         <AlertDialogTrigger as-child>
@@ -281,8 +282,9 @@ const handleRemoveUnused = () => {
                             <AlertDialogHeader>
                                 <AlertDialogTitle>Supprimer définitivement ce membre ?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                    Cette action est irréversible. Si le membre possède des bons ou des tickets, ses données personnelles seront
-                                    supprimées et le membre sera anonymisé.
+                                    Cette action est irréversible. Si le membre possède des bons, des tickets, des factures ou figure dans une
+                                    campagne de cotisations, ses données personnelles seront supprimées et le membre sera anonymisé. Les factures et
+                                    les coordonnées de facturation qui y figurent sont conservées pour la comptabilité.
                                 </AlertDialogDescription>
                             </AlertDialogHeader>
                             <div class="grid gap-2">
