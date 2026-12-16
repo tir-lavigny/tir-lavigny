@@ -137,8 +137,11 @@ class CreditNoteControllerTest extends TestCase
 
         $this->assertSame(3000, $creditNote->fresh()->total_cents);
 
-        $this->delete(route('bo.invoicing.credit-notes.destroy', $creditNote))
-            ->assertRedirect(route('bo.invoicing.credit-notes.index'));
+        $listUrl = route('bo.invoicing.credit-notes.index', ['page' => 2, 'status' => 'draft']);
+
+        $this->from($listUrl)
+            ->delete(route('bo.invoicing.credit-notes.destroy', $creditNote))
+            ->assertRedirect($listUrl);
 
         $this->assertModelMissing($creditNote);
     }

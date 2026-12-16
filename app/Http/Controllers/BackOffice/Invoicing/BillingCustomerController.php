@@ -14,6 +14,8 @@ use App\Http\Requests\BackOffice\Invoicing\StoreBillingCustomerRequest;
 use App\Http\Requests\BackOffice\Invoicing\SyncMemberBillingCustomerRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateBillingCustomerRequest;
 use App\Models\Member;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,6 +25,8 @@ use Inertia\Response;
 
 class BillingCustomerController extends Controller
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public function index(Request $request): Response
@@ -46,11 +50,10 @@ class BillingCustomerController extends Controller
         $this->whereAccentInsensitiveLike($query, ['first_name', 'last_name', 'organization_name', 'email'], $search);
 
         return Inertia::render('backOffice/Invoicing/BillingCustomers/Index', [
-            'billingCustomers' => $query
-                ->orderByRaw('COALESCE(last_name, organization_name) asc')
-                ->orderBy('first_name')
-                ->paginate(20)
-                ->withQueryString(),
+            'billingCustomers' => $this->paginateWithinRange(
+                $query->orderByRaw('COALESCE(last_name, organization_name) asc')->orderBy('first_name'),
+                20,
+            )->withQueryString(),
             'filters' => [
                 'search' => $search,
                 'type' => $type,
@@ -120,8 +123,7 @@ class BillingCustomerController extends Controller
 
         $billingCustomer->delete();
 
-        return redirect()
-            ->route('bo.invoicing.billing-customers.index')
+        return $this->redirectToPreviousList('bo.invoicing.billing-customers.index')
             ->with('success', 'Client de facturation supprimé.');
     }
 

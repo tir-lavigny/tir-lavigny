@@ -22,6 +22,7 @@ use App\Http\Requests\BackOffice\Invoicing\StorePaymentRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdatePaymentRequest;
 use App\Http\Requests\BackOffice\Invoicing\VoidPaymentRequest;
 use App\Support\Money;
+use App\Traits\PaginatesWithinRange;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,6 +32,8 @@ use Inertia\Response;
 
 class PaymentController extends Controller
 {
+    use PaginatesWithinRange;
+
     public function index(Request $request, PaymentListQuery $payments): Response
     {
         abort_unless($request->user()?->canAny(['view payments', 'manage invoicing']), 403);
@@ -41,7 +44,7 @@ class PaymentController extends Controller
         $allocationStatus = $request->input('allocation_status');
         $year = $request->integer('year') ?: null;
 
-        $paginated = $payments
+        $query = $payments
             ->filtered([
                 'search' => is_string($search) ? $search : null,
                 'method' => is_string($method) ? $method : null,
@@ -50,9 +53,9 @@ class PaymentController extends Controller
                 'year' => $year,
             ])
             ->orderByDesc('payment_date')
-            ->orderByDesc('id')
-            ->paginate(20)
-            ->withQueryString();
+            ->orderByDesc('id');
+
+        $paginated = $this->paginateWithinRange($query, 20)->withQueryString();
 
         $paginated->through(fn (Payment $payment): Payment => $payments->applyAmounts($payment));
 

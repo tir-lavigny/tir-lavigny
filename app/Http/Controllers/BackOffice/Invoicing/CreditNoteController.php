@@ -35,6 +35,8 @@ use App\Http\Requests\BackOffice\Invoicing\StoreCreditNoteRequest;
 use App\Http\Requests\BackOffice\Invoicing\StoreCreditNoteReversalRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateCreditNoteRequest;
 use App\Support\Money;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -49,6 +51,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CreditNoteController extends Controller
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public function index(Request $request): Response
@@ -72,7 +76,7 @@ class CreditNoteController extends Controller
         }
 
         return Inertia::render('backOffice/Invoicing/CreditNotes/Index', [
-            'creditNotes' => $query->orderByDesc('created_at')->orderByDesc('id')->paginate(20)->withQueryString(),
+            'creditNotes' => $this->paginateWithinRange($query->orderByDesc('created_at')->orderByDesc('id'), 20)->withQueryString(),
             'filters' => [
                 'search' => $search,
                 'status' => $status,
@@ -212,8 +216,7 @@ class CreditNoteController extends Controller
 
         $delete->execute($creditNote, request()->user());
 
-        return redirect()
-            ->route('bo.invoicing.credit-notes.index')
+        return $this->redirectToPreviousList('bo.invoicing.credit-notes.index')
             ->with('success', 'Avoir brouillon supprimé.');
     }
 

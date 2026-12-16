@@ -31,6 +31,8 @@ use App\Http\Requests\BackOffice\Invoicing\UpdateCampaignMemberDiscountRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateMembershipFeeCampaignRequest;
 use App\Models\Member;
 use App\Support\Money;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -41,6 +43,8 @@ use Inertia\Response;
 
 class MembershipFeeCampaignController extends Controller
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public function index(Request $request): Response
@@ -70,7 +74,7 @@ class MembershipFeeCampaignController extends Controller
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeCampaigns/Index', [
-            'campaigns' => $query->orderByDesc('year')->paginate(20)->withQueryString(),
+            'campaigns' => $this->paginateWithinRange($query->orderByDesc('year'), 20)->withQueryString(),
             'filters' => [
                 'search' => $search,
                 'status' => $status,
@@ -107,7 +111,7 @@ class MembershipFeeCampaignController extends Controller
         $search = $request->input('search');
         $memberStatus = $request->input('member_status');
 
-        $members = $membershipFeeCampaign->members()
+        $members = $membershipFeeCampaign->members()->getQuery()
             ->with(['member', 'billingCustomer', 'feeType', 'invoice', 'validator'])
             ->when(in_array($memberStatus, array_column(CampaignMemberStatus::cases(), 'value'), true), fn (Builder $query) => $query->where('status', $memberStatus))
             ->when(filled($search), function (Builder $query) use ($search): void {
@@ -115,13 +119,11 @@ class MembershipFeeCampaignController extends Controller
                 $this->whereAccentInsensitiveLike($memberQuery, ['first_name', 'last_name', 'email'], $search);
                 $query->whereIn('member_id', $memberQuery->select('id'));
             })
-            ->orderBy('member_id')
-            ->paginate(50)
-            ->withQueryString();
+            ->orderBy('member_id');
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeCampaigns/Show', [
             'campaign' => $membershipFeeCampaign->load('creator'),
-            'members' => $members,
+            'members' => $this->paginateWithinRange($members, 50)->withQueryString(),
             'filters' => [
                 'search' => $search,
                 'member_status' => $memberStatus,
@@ -207,7 +209,7 @@ class MembershipFeeCampaignController extends Controller
             return back()->withErrors(['action' => $exception->getMessage()]);
         }
 
-        return to_route('bo.invoicing.membership-fee-campaigns.index')
+        return $this->redirectToPreviousList('bo.invoicing.membership-fee-campaigns.index')
             ->with('success', 'Campagne supprimée.');
     }
 
