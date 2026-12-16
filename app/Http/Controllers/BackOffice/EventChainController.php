@@ -125,7 +125,7 @@ class EventChainController extends Controller implements HasMiddleware
         // Determine which propagatable fields actually changed
         $changedFields = [];
         foreach (EventChain::PROPAGATABLE_FIELDS as $field) {
-            if (array_key_exists($field, $data) && $data[$field] != $eventChain->{$field}) {
+            if (array_key_exists($field, $data) && $this->comparableValue($field, $data[$field]) != $this->comparableValue($field, $eventChain->{$field})) {
                 $changedFields[$field] = $data[$field];
             }
         }
@@ -241,6 +241,16 @@ class EventChainController extends Controller implements HasMiddleware
         return redirect()
             ->back()
             ->with('success', 'Événement détaché de la série.');
+    }
+
+    /**
+     * The form sends times as H:i while the database returns H:i:s.
+     */
+    private function comparableValue(string $field, mixed $value): mixed
+    {
+        return in_array($field, ['start_time', 'end_time'], true) && is_string($value)
+            ? substr($value, 0, 5)
+            : $value;
     }
 
     // ─── Validation rules ─────────────────────────────────────────────────────

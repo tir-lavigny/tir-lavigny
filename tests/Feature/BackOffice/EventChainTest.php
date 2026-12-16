@@ -472,6 +472,22 @@ class EventChainTest extends TestCase
         );
     }
 
+    public function test_saving_unchanged_times_does_not_flag_events_with_a_custom_time(): void
+    {
+        $chain = EventChain::factory()->withoutEvents()->create(['start_time' => '18:00:00', 'end_time' => '20:00:00']);
+        $event = Event::factory()->create(['event_chain_id' => $chain->id, 'overridden_fields' => ['start_time']]);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'title' => $chain->title,
+            'start_time' => '18:00',
+            'end_time' => '20:00',
+            'end_date' => '2099-01-01',
+            'update_scope' => 'all',
+        ]))->assertSessionHas('success', 'Série mise à jour. 0 événement(s) modifié(s).');
+
+        $this->assertFalse($event->refresh()->has_chain_conflict);
+    }
+
     public function test_update_scope_is_required(): void
     {
         $chain = EventChain::factory()->withoutEvents()->create();
