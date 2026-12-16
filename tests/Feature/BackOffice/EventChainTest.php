@@ -363,6 +363,72 @@ class EventChainTest extends TestCase
         ]))->assertSessionHasErrors(['end_date']);
     }
 
+    /** @return array<int, string> */
+    private function eventDates(EventChain $chain): array
+    {
+        return $chain->events()->orderBy('start_datetime')->get()
+            ->map(fn (Event $event): string => $event->localStartDate())
+            ->all();
+    }
+
+    private function createWeeklyChain(string $endDate): EventChain
+    {
+        // Thursdays: 8, 15, 22, 29 January, 5 February 2099
+        return EventChain::factory()->weekly(3)->create([
+            'title' => 'Weekly Training',
+            'start_date' => '2099-01-05',
+            'end_date' => $endDate,
+        ]);
+    }
+
+    public function test_extending_end_date_creates_only_the_added_occurrences(): void
+    {
+        $chain = $this->createWeeklyChain('2099-01-22');
+        $chain->events()->orderBy('start_datetime')->firstOrFail()->delete();
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'title' => 'Renamed',
+            'end_date' => '2099-02-05',
+            'update_scope' => 'all',
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame(['2099-01-15', '2099-01-22', '2099-01-29', '2099-02-05'], $this->eventDates($chain));
+        $this->assertSame(4, $chain->events()->where('title', 'Renamed')->count());
+    }
+
+    public function test_extending_end_date_keeps_the_biweekly_rhythm(): void
+    {
+        $chain = EventChain::factory()->weekly(3)->create([
+            'recurrence_type' => 'biweekly',
+            'start_date' => '2099-01-05',
+            'end_date' => '2099-01-15',
+        ]);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'end_date' => '2099-02-05',
+            'update_scope' => 'all',
+        ]));
+
+        $this->assertSame(['2099-01-08', '2099-01-22', '2099-02-05'], $this->eventDates($chain));
+    }
+
+    public function test_extending_end_date_skips_dates_that_already_have_an_event(): void
+    {
+        $chain = $this->createWeeklyChain('2099-01-22');
+        Event::factory()->create([
+            'event_chain_id' => $chain->id,
+            'start_datetime' => '2099-01-29 10:00:00',
+            'end_datetime' => '2099-01-29 12:00:00',
+        ]);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'end_date' => '2099-01-31',
+            'update_scope' => 'all',
+        ]));
+
+        $this->assertSame(['2099-01-08', '2099-01-15', '2099-01-22', '2099-01-29'], $this->eventDates($chain));
+    }
+
     public function test_update_scope_is_required(): void
     {
         $chain = EventChain::factory()->withoutEvents()->create();

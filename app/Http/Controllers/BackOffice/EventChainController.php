@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -98,8 +99,12 @@ class EventChainController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function update(Request $request, EventChain $eventChain, EventChainUpdaterService $updater): RedirectResponse
-    {
+    public function update(
+        Request $request,
+        EventChain $eventChain,
+        EventChainUpdaterService $updater,
+        EventChainGeneratorService $generator
+    ): RedirectResponse {
         $data = $request->validate(array_merge(Arr::except($this->chainRules(), EventChain::SCHEDULE_FIELDS), [
             'end_date' => ['required', 'date', 'after_or_equal:'.$eventChain->start_date->toDateString()],
             'update_scope' => ['required', 'in:all,from_date'],
@@ -117,14 +122,26 @@ class EventChainController extends Controller implements HasMiddleware
             }
         }
 
-        // Persist chain record (except scope fields)
         $chainData = collect($data)->except(['update_scope', 'from_date'])->toArray();
-        $eventChain->update($chainData);
+        $previousEndDate = $eventChain->end_date->copy();
 
-        // Propagate to events
-        $result = $updater->update($eventChain, $changedFields, $scope, $fromDate);
+        [$result, $createdCount] = DB::transaction(function () use ($eventChain, $chainData, $changedFields, $scope, $fromDate, $previousEndDate, $updater, $generator): array {
+            // Persist chain record (except scope fields)
+            $eventChain->update($chainData);
+
+            // Propagate to existing events, then add the ones of an extended range
+            $result = $updater->update($eventChain, $changedFields, $scope, $fromDate);
+            $createdCount = $eventChain->end_date->gt($previousEndDate)
+                ? $generator->generateAfter($eventChain, $previousEndDate)
+                : 0;
+
+            return [$result, $createdCount];
+        });
 
         $message = "Chain updated. {$result['updated_count']} event(s) affected.";
+        if ($createdCount > 0) {
+            $message .= " {$createdCount} event(s) created.";
+        }
         if (! empty($result['conflicted_event_ids'])) {
             $count = count($result['conflicted_event_ids']);
             $message .= " {$count} event(s) have conflicts that need manual review.";
