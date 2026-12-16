@@ -17,6 +17,9 @@ class RegisterPayment
     ) {}
 
     /**
+     * The invoice is locked before any plain read, so that {@see AllocatePayment} checks its balance
+     * against a snapshot taken after concurrent payments have been committed.
+     *
      * @param  array{
      *     amount_cents: int,
      *     method: string,
@@ -31,6 +34,10 @@ class RegisterPayment
         return DB::transaction(function () use ($data, $actor, $allocateTo): Payment {
             if ($data['amount_cents'] <= 0) {
                 throw PaymentException::invalidAmount();
+            }
+
+            if ($allocateTo !== null) {
+                Invoice::query()->lockForUpdate()->findOrFail($allocateTo->id);
             }
 
             $payment = Payment::query()->firstOrCreate(
