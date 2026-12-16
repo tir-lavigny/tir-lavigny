@@ -38,7 +38,7 @@ class MemberExportController extends Controller implements HasMiddleware
             array_values(array_filter((array) ($validated['columns'] ?? []), is_string(...))),
             Auth::user()?->can(MemberExportService::SENSITIVE_PERMISSION) ?? false,
         );
-        $extraColumns = $this->normalizeExtraColumns((array) ($validated['extra_columns'] ?? []));
+        $extraColumns = $this->memberExportService->normalizeExtraColumns((array) ($validated['extra_columns'] ?? []));
 
         $search = $validated['search'] ?? null;
         $status = $validated['status'] ?? null;
@@ -84,35 +84,5 @@ class MemberExportController extends Controller implements HasMiddleware
         }
 
         $writer->toBrowser();
-    }
-
-    /**
-     * @param  array<int|string, mixed>  $extraColumns
-     * @return array<int, array{header: string, width: float|null}>
-     */
-    private function normalizeExtraColumns(array $extraColumns): array
-    {
-        $normalized = [];
-
-        foreach ($extraColumns as $extraColumn) {
-            if (! is_array($extraColumn)) {
-                continue;
-            }
-
-            $header = $extraColumn['header'] ?? '';
-
-            if (! is_string($header) || trim($header) === '') {
-                continue;
-            }
-
-            $width = $extraColumn['width'] ?? null;
-
-            $normalized[] = [
-                'header' => trim($header),
-                'width' => is_numeric($width) ? (float) $width : null,
-            ];
-        }
-
-        return $normalized;
     }
 }

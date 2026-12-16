@@ -4,11 +4,13 @@ namespace App\Services;
 
 use App\MemberStatus;
 use App\Models\Member;
+use App\Traits\BuildsExportColumns;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Database\Eloquent\Builder;
 
 class MemberExportService
 {
+    use BuildsExportColumns;
     use SearchesAccentInsensitively;
 
     public const SENSITIVE_PERMISSION = 'view member sensitive data';
@@ -46,15 +48,6 @@ class MemberExportService
      * @var array<int, string>
      */
     public const DEFAULT_COLUMNS = ['last_name', 'first_name', 'email', 'tel', 'status'];
-
-    /**
-     * Bounds for a best-fit column width, in Excel character units.
-     */
-    public const MIN_WIDTH = 8.0;
-
-    public const MAX_WIDTH = 60.0;
-
-    public const WIDTH_PADDING = 2.0;
 
     /**
      * @param  array{search?: string|null, status?: string|null, archived?: bool, sort?: string|null}  $filters
@@ -178,23 +171,7 @@ class MemberExportService
             }
         }
 
-        $widths = [];
-
-        foreach ($lengths as $index => $length) {
-            $widths[$index + 1] = min(self::MAX_WIDTH, max(self::MIN_WIDTH, $length + self::WIDTH_PADDING));
-        }
-
-        foreach (array_values($extraColumns) as $index => $extraColumn) {
-            $width = $extraColumn['width'] ?? null;
-
-            if ($width === null || $width === '') {
-                continue;
-            }
-
-            $widths[count($columns) + $index + 1] = (float) $width;
-        }
-
-        return $widths;
+        return $this->fitColumnWidths($lengths, $extraColumns);
     }
 
     public function value(Member $member, string $column): ?string
