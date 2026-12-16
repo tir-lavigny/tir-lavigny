@@ -249,6 +249,48 @@ class BillingCustomerControllerTest extends TestCase
         $response->assertSessionHasErrors('country');
     }
 
+    public function test_rejects_an_address_that_does_not_fit_the_qr_bill(): void
+    {
+        $this->actingAsAdmin();
+
+        $response = $this->post(route('bo.invoicing.billing-customers.store'), [
+            'type' => 'individual',
+            'first_name' => str_repeat('a', 35),
+            'last_name' => str_repeat('b', 35),
+            'address' => str_repeat('c', 71),
+            'postal_code' => str_repeat('1', 17),
+            'city' => str_repeat('d', 36),
+            'country' => 'ZZ',
+            'preferred_invoice_delivery' => 'postal',
+        ]);
+
+        $response->assertSessionHasErrors([
+            'last_name' => 'Le prénom et le nom ne peuvent pas dépasser 70 caractères au total.',
+            'address' => "L'adresse ne peut pas dépasser 70 caractères.",
+            'postal_code' => 'Le code postal ne peut pas dépasser 16 caractères.',
+            'city' => 'La ville ne peut pas dépasser 35 caractères.',
+            'country' => "Ce code pays n'existe pas.",
+        ]);
+        $this->assertDatabaseCount('billing_customers', 0);
+    }
+
+    public function test_stores_the_country_code_in_upper_case(): void
+    {
+        $this->actingAsAdmin();
+
+        $this->post(route('bo.invoicing.billing-customers.store'), [
+            'type' => 'organization',
+            'organization_name' => 'Société de tir',
+            'address' => 'Rue du Lac 4',
+            'postal_code' => '74000',
+            'city' => 'Annecy',
+            'country' => 'fr',
+            'preferred_invoice_delivery' => 'postal',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('FR', BillingCustomer::sole()->country);
+    }
+
     public function test_updates_a_billing_customer(): void
     {
         $this->actingAsAdmin();

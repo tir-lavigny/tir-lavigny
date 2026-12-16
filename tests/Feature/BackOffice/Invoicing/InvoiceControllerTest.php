@@ -198,7 +198,7 @@ class InvoiceControllerTest extends TestCase
         $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
 
         $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasErrors([
-            'action' => "La facture #{$invoice->id} ne peut pas être émise : le pays du client est manquant ou n’est pas reconnu.",
+            'action' => "La facture #{$invoice->id} ne peut pas être émise : le pays de facturation est manquant ou n’est pas reconnu.",
         ]);
 
         $this->assertTrue($invoice->fresh()->isDraft());
@@ -328,6 +328,19 @@ class InvoiceControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         $this->assertSame(InvoiceStatus::Cancelled, $invoice->fresh()->status);
+    }
+
+    public function test_rejects_issuing_an_invoice_whose_address_does_not_fit_the_qr_bill(): void
+    {
+        $actor = $this->actingAsAdmin();
+        $customer = BillingCustomer::factory()->create(['address' => '', 'city' => str_repeat('a', 36)]);
+        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+
+        $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasErrors([
+            'action' => "La facture #{$invoice->id} ne peut pas être émise : l’adresse de facturation est manquante. La localité de facturation dépasse 35 caractères.",
+        ]);
+
+        $this->assertTrue($invoice->fresh()->isDraft());
     }
 
     public function test_rejects_editing_a_campaign_draft(): void

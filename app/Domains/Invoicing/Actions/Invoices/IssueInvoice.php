@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Events\InvoiceIssued;
 use App\Domains\Invoicing\Exceptions\InvoiceNotIssuable;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Services\BillingAddressValidator;
 use App\Domains\Invoicing\Services\CustomerAccountLedger;
 use App\Domains\Invoicing\Services\FinancialDocumentArchiver;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
@@ -19,6 +20,7 @@ use App\Domains\Invoicing\Services\PaymentReferenceGenerator;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Throwable;
 
 class IssueInvoice
@@ -33,6 +35,7 @@ class IssueInvoice
         private readonly FinancialDocumentGenerator $documents,
         private readonly FinancialDocumentArchiver $archiver,
         private readonly InvoiceBalanceCalculator $balances,
+        private readonly BillingAddressValidator $addressValidator,
     ) {}
 
     public function execute(Invoice $invoice, User $actor): Invoice
@@ -75,8 +78,10 @@ class IssueInvoice
                 throw InvoiceNotIssuable::for($locked, 'le client n’a pas d’adresse email pour l’envoi par email.');
             }
 
-            if (blank($snapshot['recipient_country'])) {
-                throw InvoiceNotIssuable::for($locked, 'le pays du client est manquant ou n’est pas reconnu.');
+            $addressErrors = $this->addressValidator->errors($billingCustomer);
+
+            if ($addressErrors !== []) {
+                throw InvoiceNotIssuable::for($locked, Str::lcfirst(implode(' ', $addressErrors)));
             }
 
             $invoiceNumber = $this->numberGenerator->allocate((int) $issueDate->format('Y'));
