@@ -28,27 +28,27 @@ class ApplyCreditNoteToInvoice
             $lockedInvoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
 
             if (! $lockedNote->isIssued()) {
-                throw CreditNoteNotApplicable::for($lockedNote, 'the credit note is not issued.');
+                throw CreditNoteNotApplicable::for($lockedNote, 'l’avoir n’est pas émis.');
             }
 
             if ($lockedNote->billing_customer_id !== $lockedInvoice->billing_customer_id) {
-                throw CreditNoteNotApplicable::for($lockedNote, 'the invoices belong to different customers.');
+                throw CreditNoteNotApplicable::for($lockedNote, 'les factures appartiennent à des clients différents.');
             }
 
             if (in_array($lockedInvoice->status, [InvoiceStatus::Draft, InvoiceStatus::Cancelled], true)) {
-                throw CreditNoteNotApplicable::for($lockedNote, 'the target invoice cannot receive credit.');
+                throw CreditNoteNotApplicable::for($lockedNote, 'la facture choisie ne peut pas recevoir d’avoir.');
             }
 
             if ($amountCents <= 0) {
-                throw CreditNoteNotApplicable::for($lockedNote, 'the amount must be positive.');
+                throw CreditNoteNotApplicable::for($lockedNote, 'le montant doit être positif.');
             }
 
             if ($amountCents > $this->creditNoteBalances->availableCents($lockedNote)) {
-                throw CreditNoteNotApplicable::for($lockedNote, 'the amount exceeds the available credit.');
+                throw CreditNoteNotApplicable::for($lockedNote, 'le montant dépasse le crédit disponible.');
             }
 
             if ($amountCents > $this->invoiceBalances->outstandingCents($lockedInvoice)) {
-                throw CreditNoteNotApplicable::for($lockedNote, 'the amount exceeds the invoice outstanding balance.');
+                throw CreditNoteNotApplicable::for($lockedNote, 'le montant dépasse le solde restant à payer de la facture.');
             }
 
             return $this->applications->apply($lockedNote, $lockedInvoice, $amountCents, $actor);

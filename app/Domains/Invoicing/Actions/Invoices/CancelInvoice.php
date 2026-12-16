@@ -26,15 +26,15 @@ class CancelInvoice
             $locked = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
 
             if ($locked->status !== InvoiceStatus::Issued) {
-                throw InvoiceNotCancellable::for($locked, 'only unpaid issued invoices can be cancelled.');
+                throw InvoiceNotCancellable::for($locked, 'seule une facture émise et impayée peut être annulée.');
             }
 
             if ($reason === '') {
-                throw InvoiceNotCancellable::for($locked, 'a cancellation reason is required.');
+                throw InvoiceNotCancellable::for($locked, 'un motif d’annulation est obligatoire.');
             }
 
             if ($locked->activePaymentAllocations()->exists()) {
-                throw InvoiceNotCancellable::for($locked, 'payments have been allocated.');
+                throw InvoiceNotCancellable::for($locked, 'des paiements lui sont imputés.');
             }
 
             $locked->update([

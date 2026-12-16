@@ -55,7 +55,7 @@ class PrintInvoiceReminder
                 'error' => $error,
             ]);
 
-            throw InvoiceReminderException::printFailed($error);
+            throw InvoiceReminderException::printFailed();
         }
 
         $reminder->update([

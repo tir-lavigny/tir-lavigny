@@ -32,11 +32,11 @@ class ReverseCreditNoteApplication
             $reversible = max(0, $locked->amount_cents - $reversed);
 
             if ($amountCents <= 0 || $amountCents > $reversible) {
-                throw CreditNoteNotApplicable::for($creditNote, 'the reversal amount exceeds the application amount.');
+                throw CreditNoteNotApplicable::for($creditNote, 'le montant à annuler dépasse le montant imputé.');
             }
 
             if ($reason === '') {
-                throw CreditNoteNotApplicable::for($creditNote, 'a reversal reason is required.');
+                throw CreditNoteNotApplicable::for($creditNote, 'un motif d’annulation est obligatoire.');
             }
 
             return $this->applications->reverse($locked, $amountCents, $reason, $actor);

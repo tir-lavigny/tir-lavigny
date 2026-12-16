@@ -84,7 +84,9 @@ class InvoiceControllerTest extends TestCase
 
         $response = $this->post(route('bo.invoicing.invoices.issue', $invoice));
 
-        $response->assertSessionHasErrors('action');
+        $response->assertSessionHasErrors([
+            'action' => "La facture #{$invoice->id} ne peut pas être émise : le client n’a pas d’adresse email pour l’envoi par email.",
+        ]);
         $this->assertSame('draft', $invoice->fresh()->status->value);
     }
 

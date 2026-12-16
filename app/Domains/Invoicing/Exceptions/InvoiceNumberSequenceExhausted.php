@@ -8,6 +8,6 @@ class InvoiceNumberSequenceExhausted extends RuntimeException
 {
     public static function forYear(int $year): self
     {
-        return new self("Invoice number sequence for {$year} is exhausted.");
+        return new self("Tous les numéros disponibles pour {$year} ont été utilisés.");
     }
 }

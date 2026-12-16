@@ -9,6 +9,8 @@ class CreditNoteNotApplicable extends RuntimeException
 {
     public static function for(CreditNote $creditNote, string $reason): self
     {
-        return new self("Credit note [{$creditNote->id}] cannot be applied: {$reason}");
+        $reference = $creditNote->credit_note_number ?? "#{$creditNote->id}";
+
+        return new self("Opération impossible sur l’avoir {$reference} : {$reason}");
     }
 }

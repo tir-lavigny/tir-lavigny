@@ -44,21 +44,21 @@ class IssueCreditNote
             $invoice = Invoice::query()->lockForUpdate()->findOrFail($locked->invoice_id);
 
             if (! $locked->isDraft()) {
-                throw CreditNoteNotIssuable::for($locked, 'the credit note is not a draft.');
+                throw CreditNoteNotIssuable::for($locked, 'il n’est plus un brouillon.');
             }
 
             if (! $locked->items()->exists()) {
-                throw CreditNoteNotIssuable::for($locked, 'the credit note has no lines.');
+                throw CreditNoteNotIssuable::for($locked, 'il ne contient aucune ligne.');
             }
 
             if ($locked->total_cents <= 0) {
-                throw CreditNoteNotIssuable::for($locked, 'the total must be positive.');
+                throw CreditNoteNotIssuable::for($locked, 'le total doit être positif.');
             }
 
             $remaining = $this->creditLimit->remainingFor($invoice);
 
             if ($locked->total_cents > $remaining) {
-                throw CreditNoteNotIssuable::for($locked, 'the amount exceeds the remaining creditable amount.');
+                throw CreditNoteNotIssuable::for($locked, 'le montant dépasse le solde de la facture pouvant encore être crédité.');
             }
 
             $issueDate = $locked->issue_date ?? now()->startOfDay();
@@ -87,7 +87,7 @@ class IssueCreditNote
                     'exception' => $exception,
                 ]);
 
-                throw CreditNoteNotIssuable::for($locked, 'the PDF document could not be generated. '.$exception->getMessage());
+                throw CreditNoteNotIssuable::for($locked, 'le document PDF n’a pas pu être généré.');
             }
 
             $this->archiver->queue($locked, $pdf, 'credit-notes', "{$number}.pdf");

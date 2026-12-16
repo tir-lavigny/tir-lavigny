@@ -58,6 +58,23 @@ class CreditNoteControllerTest extends TestCase
         $this->assertCount(1, $creditNote->items);
     }
 
+    public function test_refuses_a_credit_note_for_a_draft_invoice(): void
+    {
+        $this->actingAsAdmin();
+        $invoice = Invoice::factory()->create(['total_cents' => 10000]);
+
+        $this->post(route('bo.invoicing.credit-notes.store'), [
+            'invoice_id' => $invoice->id,
+            'reason' => 'Correction',
+            'items' => [
+                ['description' => 'Avoir', 'quantity' => '1', 'unit_price' => '40.00'],
+            ],
+        ])->assertRedirect()
+            ->assertSessionHasErrors(['action' => 'Un avoir ne peut être créé que pour une facture émise.']);
+
+        $this->assertDatabaseCount('credit_notes', 0);
+    }
+
     public function test_rejects_a_credit_note_above_the_remaining_creditable_amount(): void
     {
         $this->actingAsAdmin();

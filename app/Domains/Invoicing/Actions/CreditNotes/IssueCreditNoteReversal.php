@@ -37,19 +37,19 @@ class IssueCreditNoteReversal
             $creditNote = CreditNote::query()->lockForUpdate()->findOrFail($locked->credit_note_id);
 
             if (! $locked->isDraft()) {
-                throw CreditNoteReversalNotIssuable::for($locked, 'the reversal is not a draft.');
+                throw CreditNoteReversalNotIssuable::for($locked, 'il n’est plus un brouillon.');
             }
 
             if (! $locked->items()->exists()) {
-                throw CreditNoteReversalNotIssuable::for($locked, 'the reversal has no lines.');
+                throw CreditNoteReversalNotIssuable::for($locked, 'il ne contient aucune ligne.');
             }
 
             if ($this->balances->appliedCents($creditNote) > 0) {
-                throw CreditNoteReversalNotIssuable::for($locked, 'credit applications must be reversed first.');
+                throw CreditNoteReversalNotIssuable::for($locked, 'les imputations de l’avoir doivent d’abord être annulées.');
             }
 
             if ($locked->total_cents > $this->balances->availableCents($creditNote)) {
-                throw CreditNoteReversalNotIssuable::for($locked, 'the reversal exceeds the available credit.');
+                throw CreditNoteReversalNotIssuable::for($locked, 'le montant de l’annulation dépasse le crédit disponible.');
             }
 
             $issueDate = $locked->issue_date ?? now()->startOfDay();
@@ -77,7 +77,7 @@ class IssueCreditNoteReversal
                     'exception' => $exception,
                 ]);
 
-                throw CreditNoteReversalNotIssuable::for($locked, 'the PDF document could not be generated. '.$exception->getMessage());
+                throw CreditNoteReversalNotIssuable::for($locked, 'le document PDF n’a pas pu être généré.');
             }
 
             $this->archiver->queue($locked, $pdf, 'credit-note-reversals', "{$number}.pdf");

@@ -9,6 +9,6 @@ class InvoiceNotDraft extends RuntimeException
 {
     public static function for(Invoice $invoice): self
     {
-        return new self("Invoice [{$invoice->id}] is not a draft.");
+        return new self("La facture #{$invoice->id} n’est plus un brouillon.");
     }
 }

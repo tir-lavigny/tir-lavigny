@@ -9,6 +9,6 @@ class CreditNoteNotIssuable extends RuntimeException
 {
     public static function for(CreditNote $creditNote, string $reason): self
     {
-        return new self("Credit note [{$creditNote->id}] cannot be issued: {$reason}");
+        return new self("L’avoir #{$creditNote->id} ne peut pas être émis : {$reason}");
     }
 }

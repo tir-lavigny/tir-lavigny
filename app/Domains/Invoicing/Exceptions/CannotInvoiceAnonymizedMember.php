@@ -8,6 +8,6 @@ class CannotInvoiceAnonymizedMember extends RuntimeException
 {
     public static function forMember(int $memberId): self
     {
-        return new self("Member [{$memberId}] is anonymized and cannot be invoiced.");
+        return new self("Le membre #{$memberId} est anonymisé et ne peut pas être facturé.");
     }
 }

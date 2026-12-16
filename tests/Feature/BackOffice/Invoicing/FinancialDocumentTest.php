@@ -111,6 +111,30 @@ class FinancialDocumentTest extends TestCase
         $this->assertSame(FinancialDocumentStatus::Stored, $document->fresh()->status);
     }
 
+    public function test_failed_retry_does_not_show_the_technical_error(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        Exceptions::fake();
+        $invoice = Invoice::factory()->create();
+        $document = FinancialDocument::create([
+            'documentable_type' => $invoice->getMorphClass(),
+            'documentable_id' => $invoice->id,
+            'status' => FinancialDocumentStatus::Failed,
+            'disk' => 'missing-disk',
+            'path' => 'invoices/2027/2027-0001.pdf',
+            'sha256' => hash('sha256', 'old'),
+            'generated_at' => now(),
+        ]);
+        $user = User::factory()->create();
+        $user->givePermissionTo(['access backoffice', 'manage invoicing']);
+
+        $this->actingAs($user)
+            ->post(route('bo.invoicing.financial-documents.retry', $document))
+            ->assertSessionHasErrors(['document' => 'Le PDF n’a pas pu être archivé.']);
+
+        Exceptions::assertReportedCount(1);
+    }
+
     public function test_regenerate_command_replaces_archived_pdf(): void
     {
         $invoice = Invoice::factory()->create();
@@ -148,7 +172,10 @@ class FinancialDocumentTest extends TestCase
             app(IssueInvoice::class)->execute($invoice, $actor);
             $this->fail('Issuance should have failed.');
         } catch (InvoiceNotIssuable $exception) {
-            $this->assertStringContainsString('PDF', $exception->getMessage());
+            $this->assertSame(
+                "La facture #{$invoice->id} ne peut pas être émise : le document PDF n’a pas pu être généré.",
+                $exception->getMessage(),
+            );
         }
 
         Exceptions::assertReported(fn (RuntimeException $exception): bool => $exception->getMessage() === 'Generator failed');

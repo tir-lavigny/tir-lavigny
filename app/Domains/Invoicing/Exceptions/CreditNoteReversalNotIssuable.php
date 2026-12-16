@@ -9,6 +9,6 @@ class CreditNoteReversalNotIssuable extends RuntimeException
 {
     public static function for(CreditNoteReversal $reversal, string $reason): self
     {
-        return new self("Credit note reversal [{$reversal->id}] cannot be issued: {$reason}");
+        return new self("L’avoir d’annulation #{$reversal->id} ne peut pas être émis : {$reason}");
     }
 }

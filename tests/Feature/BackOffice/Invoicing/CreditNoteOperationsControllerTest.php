@@ -59,7 +59,9 @@ class CreditNoteOperationsControllerTest extends TestCase
         $this->post(route('bo.invoicing.credit-notes.apply', $creditNote), [
             'invoice_id' => $invoiceB->id,
             'amount' => '50.00',
-        ])->assertSessionHasErrors('amount');
+        ])->assertSessionHasErrors([
+            'amount' => "Opération impossible sur l’avoir {$creditNote->fresh()->credit_note_number} : les factures appartiennent à des clients différents.",
+        ]);
 
         $this->assertSame(0, (int) $invoiceB->fresh()->creditNoteApplications()->sum('amount_cents'));
     }

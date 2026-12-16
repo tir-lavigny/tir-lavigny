@@ -9,6 +9,6 @@ class InvoiceNotIssuable extends RuntimeException
 {
     public static function for(Invoice $invoice, string $reason): self
     {
-        return new self("Invoice [{$invoice->id}] cannot be issued: {$reason}");
+        return new self("La facture #{$invoice->id} ne peut pas être émise : {$reason}");
     }
 }
