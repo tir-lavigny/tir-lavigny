@@ -224,9 +224,10 @@ class MembershipFeeCampaignController extends Controller
         }
 
         if ($result['errors'] !== []) {
-            return back()
-                ->withErrors(['action' => $result['errors'][0]])
-                ->with('warning', "{$result['validated']} membre(s) validé(s). ".count($result['errors']).' membre(s) en erreur.');
+            return back()->with(
+                'warning',
+                "{$result['validated']} membre(s) validé(s). ".count($result['errors']).' membre(s) en erreur : '.$result['errors'][0],
+            );
         }
 
         return back()->with('success', 'Campagne validée.');
