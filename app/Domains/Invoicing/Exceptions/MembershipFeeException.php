@@ -67,6 +67,11 @@ final class MembershipFeeException extends RuntimeException
         return new self('Aucune facture brouillon n’est en attente d’émission.');
     }
 
+    public static function campaignIsIssuing(): self
+    {
+        return new self('Les factures de cette campagne sont en cours d’émission.');
+    }
+
     public static function campaignHasInvoices(): self
     {
         return new self('Cette campagne contient des factures. Supprimez d’abord les factures brouillon.');

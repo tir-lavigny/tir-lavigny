@@ -19,6 +19,11 @@ class DeleteFeeCampaign
     {
         DB::transaction(function () use ($campaign, $actor): void {
             $locked = MembershipFeeCampaign::query()->lockForUpdate()->findOrFail($campaign->id);
+
+            if ($locked->isIssuing()) {
+                throw MembershipFeeException::campaignIsIssuing();
+            }
+
             $invoices = $locked->invoices()->lockForUpdate()->get();
 
             if ($invoices->contains(fn ($invoice): bool => $invoice->status !== InvoiceStatus::Draft)) {
