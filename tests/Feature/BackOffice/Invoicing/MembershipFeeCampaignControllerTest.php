@@ -5,6 +5,8 @@ namespace Tests\Feature\BackOffice\Invoicing;
 use App\Domains\Invoicing\Enums\CampaignMemberStatus;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\MembershipFeeCampaignStatus;
+use App\Domains\Invoicing\Events\InvoiceIssued;
+use App\Domains\Invoicing\Jobs\IssueCampaignInvoicesJob;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\MembershipFeeCampaign;
@@ -15,8 +17,11 @@ use App\Models\Member;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Queue;
 use Inertia\Testing\AssertableInertia as Assert;
+use RuntimeException;
 use Tests\TestCase;
 
 class MembershipFeeCampaignControllerTest extends TestCase
@@ -432,10 +437,20 @@ class MembershipFeeCampaignControllerTest extends TestCase
         BillingCustomer::query()->where('member_id', $alice->id)->update(['email' => null]);
         Log::spy();
 
-        $response = $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign));
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign))
+            ->assertRedirect()
+            ->assertSessionHas('success');
 
-        $response->assertRedirect()->assertSessionHas('warning');
         $failed = Invoice::where('status', InvoiceStatus::Draft)->firstOrFail();
+        $this->get(route('bo.invoicing.membership-fee-campaigns.show', $campaign))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('isIssuing', false)
+                ->where('activityLogs.0.action', 'campaign.invoices_issued')
+                ->where('activityLogs.0.metadata.issued', 1)
+                ->where('activityLogs.0.metadata.errors', [
+                    "Alice Martin : La facture #{$failed->id} ne peut pas être émise : le client n’a pas d’adresse email pour l’envoi par email.",
+                ])
+            );
         Log::shouldHaveReceived('warning')->withArgs(
             fn (string $message, array $context): bool => $message === 'Campaign invoice issuance skipped'
                 && $context['campaign_id'] === $campaign->id
@@ -444,6 +459,69 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $this->assertSame(1, Invoice::where('status', InvoiceStatus::Issued)->count());
         $this->assertSame(1, Invoice::where('status', InvoiceStatus::Draft)->count());
         $this->assertSame(MembershipFeeCampaignStatus::Invoiced, $campaign->fresh()->status);
+    }
+
+    public function test_issuing_is_queued_and_locks_the_campaign_until_it_is_done(): void
+    {
+        Queue::fake();
+        $this->actingAsAdmin();
+        $campaign = $this->invoicedCampaign('Alice', 'Bob');
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign))
+            ->assertSessionHas('success', 'Émission de 2 facture(s) lancée. Elle démarre dans la minute.');
+
+        Queue::assertPushed(IssueCampaignInvoicesJob::class, 1);
+        $this->assertSame(2, Invoice::where('status', InvoiceStatus::Draft)->count());
+        $this->get(route('bo.invoicing.membership-fee-campaigns.show', $campaign))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('isIssuing', true)
+                ->where('canIssueInvoices', false)
+                ->where('canDeleteCampaign', false)
+            );
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign))->assertForbidden();
+
+        $this->travel(MembershipFeeCampaign::ISSUING_TIMEOUT_MINUTES)->minutes();
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign))->assertSessionHas('success');
+    }
+
+    public function test_issuing_continues_in_a_new_job_when_the_time_slice_is_used_up(): void
+    {
+        Queue::fake();
+        $this->actingAsAdmin();
+        $campaign = $this->invoicedCampaign('Alice', 'Bob');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign));
+        Event::listen(InvoiceIssued::class, fn () => $this->travel(IssueCampaignInvoicesJob::SLICE_SECONDS)->seconds());
+
+        $this->app->call([Queue::pushed(IssueCampaignInvoicesJob::class)->last(), 'handle']);
+
+        $this->assertSame(1, Invoice::where('status', InvoiceStatus::Issued)->count());
+        $this->assertTrue($campaign->fresh()->isIssuing());
+        Queue::assertPushed(IssueCampaignInvoicesJob::class, 2);
+
+        $this->app->call([Queue::pushed(IssueCampaignInvoicesJob::class)->last(), 'handle']);
+
+        $this->assertSame(2, Invoice::where('status', InvoiceStatus::Issued)->count());
+        $this->assertFalse($campaign->fresh()->isIssuing());
+        $this->assertSame(MembershipFeeCampaignStatus::Issued, $campaign->fresh()->status);
+        $this->assertSame(2, $campaign->activityLogs()->where('action', 'campaign.invoices_issued')->sole()->metadata['issued']);
+    }
+
+    public function test_an_interrupted_issuance_releases_the_campaign(): void
+    {
+        Queue::fake();
+        $this->actingAsAdmin();
+        $campaign = $this->invoicedCampaign('Alice');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.issue', $campaign));
+
+        Queue::pushed(IssueCampaignInvoicesJob::class)->sole()->failed(new RuntimeException('Timeout'));
+
+        $this->assertFalse($campaign->fresh()->isIssuing());
+        $this->assertSame(MembershipFeeCampaignStatus::Invoiced, $campaign->fresh()->status);
+        $this->assertSame(
+            ['L’émission a été interrompue. Relancez-la pour les factures restantes.'],
+            $campaign->activityLogs()->where('action', 'campaign.invoices_issued')->sole()->metadata['errors'],
+        );
     }
 
     public function test_deleting_a_campaign_draft_resets_the_campaign_to_validated(): void
@@ -575,6 +653,25 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $this->actingAs($user);
 
         return $user;
+    }
+
+    /**
+     * Campaign with one draft invoice per given first name.
+     */
+    private function invoicedCampaign(string ...$firstNames): MembershipFeeCampaign
+    {
+        $this->configureFeeTypes();
+        $campaign = $this->campaign();
+
+        foreach ($firstNames as $firstName) {
+            $this->member($firstName, 'Martin');
+        }
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.preview', $campaign))->assertSessionHasNoErrors();
+        $this->post(route('bo.invoicing.membership-fee-campaigns.validate', $campaign))->assertSessionHas('success');
+        $this->post(route('bo.invoicing.membership-fee-campaigns.invoices.generate', $campaign))->assertSessionHas('success');
+
+        return $campaign->refresh();
     }
 
     private function configureFeeTypes(): void

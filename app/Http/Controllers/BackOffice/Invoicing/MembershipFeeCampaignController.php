@@ -7,9 +7,9 @@ use App\Domains\Invoicing\Actions\MembershipFees\DeleteFeeCampaign;
 use App\Domains\Invoicing\Actions\MembershipFees\ExcludeCampaignMember;
 use App\Domains\Invoicing\Actions\MembershipFees\GenerateFeeInvoices;
 use App\Domains\Invoicing\Actions\MembershipFees\IncludeCampaignMember;
-use App\Domains\Invoicing\Actions\MembershipFees\IssueCampaignInvoices;
 use App\Domains\Invoicing\Actions\MembershipFees\PreviewFeeCampaign;
 use App\Domains\Invoicing\Actions\MembershipFees\RefreshFeeCampaignBaseAmounts;
+use App\Domains\Invoicing\Actions\MembershipFees\StartCampaignInvoiceIssuance;
 use App\Domains\Invoicing\Actions\MembershipFees\UpdateCampaignMemberDelivery;
 use App\Domains\Invoicing\Actions\MembershipFees\UpdateCampaignMemberDiscount;
 use App\Domains\Invoicing\Actions\MembershipFees\UpdateFeeCampaign;
@@ -137,6 +137,7 @@ class MembershipFeeCampaignController extends Controller
             'deliveryMethods' => $this->deliveryOptions(),
             'invoicingConfigured' => $settings->isConfigured(),
             'canIssueInvoices' => $request->user()?->can('issueInvoices', $membershipFeeCampaign) ?? false,
+            'isIssuing' => $membershipFeeCampaign->isIssuing(),
             'canRefreshBaseAmounts' => $request->user()?->can('refreshBaseAmounts', $membershipFeeCampaign) ?? false,
             'canDeleteCampaign' => $request->user()?->can('delete', $membershipFeeCampaign) ?? false,
         ]);
@@ -258,30 +259,17 @@ class MembershipFeeCampaignController extends Controller
 
     public function issueInvoices(
         MembershipFeeCampaign $membershipFeeCampaign,
-        IssueCampaignInvoices $issue,
+        StartCampaignInvoiceIssuance $start,
     ): RedirectResponse {
         Gate::authorize('issueInvoices', $membershipFeeCampaign);
 
         try {
-            $result = $issue->execute($membershipFeeCampaign, request()->user());
-        } catch (MembershipFeeException $exception) {
+            $count = $start->execute($membershipFeeCampaign, request()->user());
+        } catch (MembershipFeeException|InvoicingSettingsMissing $exception) {
             return back()->withErrors(['action' => $exception->getMessage()]);
         }
 
-        if ($result['issued'] === 0) {
-            return back()->withErrors([
-                'action' => $result['errors'][0] ?? 'Aucune facture n’a pu être émise.',
-            ]);
-        }
-
-        if ($result['errors'] !== []) {
-            return back()->with(
-                'warning',
-                "{$result['issued']} facture(s) émise(s). ".count($result['errors']).' échec(s) : '.$result['errors'][0],
-            );
-        }
-
-        return back()->with('success', "{$result['issued']} facture(s) émise(s).");
+        return back()->with('success', "Émission de {$count} facture(s) lancée. Elle démarre dans la minute.");
     }
 
     public function updateDiscount(

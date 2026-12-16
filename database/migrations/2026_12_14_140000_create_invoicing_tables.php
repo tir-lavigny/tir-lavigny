@@ -31,6 +31,7 @@ return new class extends Migration
                 $table->date('issue_date');
                 $table->date('due_date');
                 $table->string('status');
+                $table->timestamp('issuing_started_at')->nullable();
                 $table->foreignId('created_by')->nullable()->constrained('users', 'id', 'mfc_created_by_fk')->nullOnDelete();
                 $table->timestamps();
 

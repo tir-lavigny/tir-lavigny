@@ -3,6 +3,7 @@
 namespace App\Domains\Invoicing\Models;
 
 use App\Domains\Invoicing\Enums\CampaignMemberStatus;
+use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\MembershipFeeCampaignStatus;
 use App\Domains\Invoicing\Policies\MembershipFeeCampaignPolicy;
 use App\Models\User;
@@ -18,6 +19,7 @@ use Illuminate\Support\Carbon;
  * @property MembershipFeeCampaignStatus $status
  * @property Carbon $issue_date
  * @property Carbon $due_date
+ * @property Carbon|null $issuing_started_at
  * @property int $year
  * @property string $name
  */
@@ -27,12 +29,16 @@ class MembershipFeeCampaign extends Model
     /** @use HasFactory<MembershipFeeCampaignFactory> */
     use HasFactory;
 
+    /** After this delay an issuance is considered lost and can be started again. */
+    public const ISSUING_TIMEOUT_MINUTES = 60;
+
     protected $fillable = [
         'year',
         'name',
         'issue_date',
         'due_date',
         'status',
+        'issuing_started_at',
         'created_by',
     ];
 
@@ -43,6 +49,7 @@ class MembershipFeeCampaign extends Model
             'issue_date' => 'date',
             'due_date' => 'date',
             'status' => MembershipFeeCampaignStatus::class,
+            'issuing_started_at' => 'datetime',
         ];
     }
 
@@ -94,6 +101,17 @@ class MembershipFeeCampaign extends Model
     public function hasUninvoicedMembers(): bool
     {
         return $this->includedMembers()->whereNull('invoice_id')->exists();
+    }
+
+    public function hasDraftInvoices(): bool
+    {
+        return $this->invoices()->where('status', InvoiceStatus::Draft->value)->exists();
+    }
+
+    public function isIssuing(): bool
+    {
+        return $this->issuing_started_at !== null
+            && $this->issuing_started_at->greaterThan(now()->subMinutes(self::ISSUING_TIMEOUT_MINUTES));
     }
 
     public function isEditable(): bool

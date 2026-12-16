@@ -50,7 +50,7 @@ class MembershipFeeCampaignPolicy
         return in_array($campaign->status, [
             MembershipFeeCampaignStatus::Invoiced,
             MembershipFeeCampaignStatus::Issued,
-        ], true) && $user->canAny(['issue invoices', 'manage invoicing']);
+        ], true) && ! $campaign->isIssuing() && $user->canAny(['issue invoices', 'manage invoicing']);
     }
 
     public function manageMembers(User $user, MembershipFeeCampaign $campaign): bool
@@ -67,9 +67,10 @@ class MembershipFeeCampaignPolicy
 
     public function delete(User $user, MembershipFeeCampaign $campaign): bool
     {
-        return ! $campaign->invoices()
-            ->where('status', '!=', InvoiceStatus::Draft->value)
-            ->exists()
+        return ! $campaign->isIssuing()
+            && ! $campaign->invoices()
+                ->where('status', '!=', InvoiceStatus::Draft->value)
+                ->exists()
             && $this->canManage($user);
     }
 

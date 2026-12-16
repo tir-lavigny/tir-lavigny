@@ -24,9 +24,9 @@ import type {
     PaginatedMembershipFeeCampaignMembers,
     SharedData,
 } from '@/types';
-import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
-import { CheckCircle2, FileText, Pencil, RefreshCw, Search, Send, Trash2, UserMinus, UserPlus } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { Head, Link, router, useForm, usePage, usePoll } from '@inertiajs/vue3';
+import { CheckCircle2, FileText, LoaderCircle, Pencil, RefreshCw, Search, Send, Trash2, UserMinus, UserPlus } from '@lucide/vue';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps<{
     campaign: MembershipFeeCampaign;
@@ -50,6 +50,7 @@ const props = defineProps<{
     deliveryMethods: Array<{ value: string; label: string }>;
     invoicingConfigured: boolean;
     canIssueInvoices: boolean;
+    isIssuing: boolean;
     canRefreshBaseAmounts: boolean;
     canDeleteCampaign: boolean;
 }>();
@@ -132,6 +133,24 @@ const preview = () => runAction('bo.invoicing.membership-fee-campaigns.preview')
 const validateCampaign = () => runAction('bo.invoicing.membership-fee-campaigns.validate');
 const generateInvoices = () => runAction('bo.invoicing.membership-fee-campaigns.invoices.generate');
 const issueInvoices = () => runAction('bo.invoicing.membership-fee-campaigns.invoices.issue');
+
+const { start: startPolling, stop: stopPolling } = usePoll(5000, {}, { autoStart: false });
+
+watch(
+    () => props.isIssuing,
+    (issuing) => (issuing ? startPolling() : stopPolling()),
+    { immediate: true },
+);
+
+const issueErrors = computed<string[]>(() => {
+    if (props.isIssuing || props.summary.draft_invoices === 0) {
+        return [];
+    }
+
+    const lastIssue = props.activityLogs.find((log) => log.action === 'campaign.invoices_issued');
+
+    return (lastIssue?.metadata?.errors as string[] | undefined) ?? [];
+});
 
 const refreshBaseAmounts = (): void => {
     router.post(
@@ -293,16 +312,19 @@ const submitDelivery = (): void => {
                     </TooltipTrigger>
                     <TooltipContent>Crée une facture brouillon par membre validé. Aucun numéro n’est attribué et rien n’est envoyé.</TooltipContent>
                 </Tooltip>
-                <Tooltip v-if="canIssueInvoices && campaign.status === 'invoiced'">
-                    <TooltipTrigger as-child>
-                        <span>
-                            <Button :disabled="!invoicingConfigured" @click="issueInvoices">
-                                <Send class="mr-2 h-4 w-4" /> Émettre les factures
-                            </Button>
-                        </span>
-                    </TooltipTrigger>
-                    <TooltipContent>Attribue un numéro, archive le PDF et rend la facture non modifiable. Aucun email n’est envoyé.</TooltipContent>
-                </Tooltip>
+                <AppAlertDialog
+                    v-if="canIssueInvoices && campaign.status === 'invoiced'"
+                    :title="`Émettre ${summary.draft_invoices} facture(s) ?`"
+                    description="Chaque facture reçoit un numéro définitif, son PDF est archivé et elle ne peut plus être modifiée. Aucun email n’est envoyé."
+                    cancel-text="Annuler"
+                >
+                    <template #trigger>
+                        <Button :disabled="!invoicingConfigured"> <Send class="mr-2 h-4 w-4" /> Émettre les factures </Button>
+                    </template>
+                    <template #action>
+                        <Button @click="issueInvoices">Émettre</Button>
+                    </template>
+                </AppAlertDialog>
                 <Button v-if="canManage && editable" variant="outline" as-child>
                     <Link :href="route('bo.invoicing.membership-fee-campaigns.edit', campaign.id)"> <Pencil class="mr-2 h-4 w-4" /> Modifier </Link>
                 </Button>
@@ -339,7 +361,10 @@ const submitDelivery = (): void => {
                             <Button variant="destructive" disabled> <Trash2 class="mr-2 h-4 w-4" /> Supprimer la campagne </Button>
                         </span>
                     </TooltipTrigger>
-                    <TooltipContent>Suppression impossible : la campagne contient une facture émise.</TooltipContent>
+                    <TooltipContent>
+                        Suppression impossible :
+                        {{ isIssuing ? 'des factures sont en cours d’émission.' : 'la campagne contient une facture émise.' }}
+                    </TooltipContent>
                 </Tooltip>
             </div>
         </div>
@@ -349,6 +374,22 @@ const submitDelivery = (): void => {
             class="border-destructive/40 bg-destructive/5 mx-4 rounded-xl border p-4 text-sm"
         >
             Les paramètres de facturation sont incomplets. La génération et l’émission des factures sont bloquées.
+        </div>
+
+        <div
+            v-if="isIssuing"
+            role="status"
+            class="border-sidebar-border/70 dark:border-sidebar-border mx-4 mb-4 flex items-center gap-3 rounded-xl border p-4 text-sm"
+        >
+            <LoaderCircle class="h-4 w-4 shrink-0 animate-spin" />
+            Émission en cours : {{ summary.draft_invoices }} facture(s) restante(s). Vous pouvez quitter cette page.
+        </div>
+
+        <div v-if="issueErrors.length" class="border-destructive/40 bg-destructive/5 mx-4 mb-4 rounded-xl border p-4 text-sm">
+            <p class="font-medium">Certaines factures n’ont pas pu être émises lors de la dernière émission :</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+                <li v-for="error in issueErrors" :key="error">{{ error }}</li>
+            </ul>
         </div>
 
         <div class="mx-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
