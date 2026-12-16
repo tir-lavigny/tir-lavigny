@@ -193,7 +193,7 @@ const download = () => {
                 <div class="grid gap-2">
                     <Label>Période</Label>
                     <Tabs v-model="periodMode">
-                        <TabsList class="w-full">
+                        <TabsList>
                             <TabsTrigger value="year">Année</TabsTrigger>
                             <TabsTrigger value="dates">Dates personnalisées</TabsTrigger>
                         </TabsList>
