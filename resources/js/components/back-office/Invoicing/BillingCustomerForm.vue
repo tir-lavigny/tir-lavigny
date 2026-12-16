@@ -102,7 +102,7 @@ defineExpose({ form });
                         type="text"
                         :disabled="identityLocked"
                         placeholder="Nom de l'organisation"
-                        maxlength="255"
+                        maxlength="70"
                         required
                     />
                     <InputError :message="form.errors.organization_name" />
@@ -144,7 +144,7 @@ defineExpose({ form });
                     v-model="form.address"
                     type="text"
                     placeholder="Rue et numéro"
-                    maxlength="255"
+                    maxlength="70"
                     required
                     :disabled="identityLocked"
                 />
@@ -157,7 +157,7 @@ defineExpose({ form });
                     v-model="form.postal_code"
                     type="text"
                     placeholder="1000"
-                    maxlength="20"
+                    maxlength="16"
                     required
                     :disabled="identityLocked"
                 />
@@ -165,7 +165,7 @@ defineExpose({ form });
             </div>
             <div class="grid gap-2">
                 <Label for="city">Ville</Label>
-                <Input id="city" v-model="form.city" type="text" placeholder="Ville" maxlength="255" required :disabled="identityLocked" />
+                <Input id="city" v-model="form.city" type="text" placeholder="Ville" maxlength="35" required :disabled="identityLocked" />
                 <InputError :message="form.errors.city" />
             </div>
             <div class="grid gap-2">

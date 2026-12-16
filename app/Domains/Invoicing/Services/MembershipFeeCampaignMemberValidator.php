@@ -7,6 +7,10 @@ use App\Domains\Invoicing\Models\MembershipFeeCampaignMember;
 
 class MembershipFeeCampaignMemberValidator
 {
+    public function __construct(
+        private readonly BillingAddressValidator $addressValidator,
+    ) {}
+
     /**
      * @return array<int, string>
      */
@@ -46,21 +50,7 @@ class MembershipFeeCampaignMemberValidator
         if ($billingCustomer === null) {
             $errors[] = 'Le client de facturation est introuvable.';
         } else {
-            if (blank($billingCustomer->address)) {
-                $errors[] = 'L’adresse de facturation est manquante.';
-            }
-
-            if (blank($billingCustomer->postal_code)) {
-                $errors[] = 'Le code postal de facturation est manquant.';
-            }
-
-            if (blank($billingCustomer->city)) {
-                $errors[] = 'La localité de facturation est manquante.';
-            }
-
-            if (blank($billingCustomer->country)) {
-                $errors[] = 'Le pays de facturation est manquant ou n’est pas reconnu.';
-            }
+            array_push($errors, ...$this->addressValidator->errors($billingCustomer));
 
             if ($campaignMember->delivery_method === InvoiceDeliveryMethod::Email) {
                 if (blank($billingCustomer->email) || filter_var($billingCustomer->email, FILTER_VALIDATE_EMAIL) === false) {
