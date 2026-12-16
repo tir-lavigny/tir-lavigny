@@ -31,7 +31,7 @@ const canCreate = computed(() => hasAnyPermission(user, ['create invoices', 'man
 const canIssue = computed(() => hasAnyPermission(user, ['issue invoices', 'manage invoicing']));
 const canManage = computed(() => hasAnyPermission(user, ['manage invoicing']));
 const hasStoredDocument = computed(() => props.creditNote.document?.status === 'stored');
-const documentFailed = computed(() => props.creditNote.document?.status === 'failed');
+const canRetryDocument = computed(() => props.creditNote.document?.can_retry === true);
 const reversible = computed(() => props.availableCents > 0 && props.appliedCents === 0);
 const reversalBlockedReason = computed(() => {
     if (props.appliedCents > 0) {
@@ -193,7 +193,7 @@ const statusLabel = computed(() => {
                 <Button v-if="hasStoredDocument" as-child variant="outline">
                     <a :href="route('bo.invoicing.credit-notes.pdf', creditNote.id)"> <Download class="mr-2 h-4 w-4" /> Télécharger le PDF </a>
                 </Button>
-                <Button v-if="documentFailed && canManage" variant="outline" @click="retryDocument">
+                <Button v-if="canRetryDocument && canManage" variant="outline" @click="retryDocument">
                     <RefreshCw class="mr-2 h-4 w-4" /> Réessayer l’archivage
                 </Button>
                 <AppAlertDialog
@@ -247,7 +247,7 @@ const statusLabel = computed(() => {
             class="border-destructive/40 bg-destructive/5 mx-4 rounded-xl border p-4 text-sm"
         >
             <p class="font-medium">
-                {{ creditNote.document.status === 'pending' ? 'Le PDF est en cours d’archivage.' : 'Le PDF n’a pas pu être archivé.' }}
+                {{ creditNote.document.can_retry ? 'Le PDF n’a pas pu être archivé.' : 'Le PDF est en cours d’archivage.' }}
             </p>
             <p v-if="creditNote.document.error" class="text-muted-foreground mt-1">{{ creditNote.document.error }}</p>
         </div>
@@ -462,7 +462,7 @@ const statusLabel = computed(() => {
                                 <a :href="route('bo.invoicing.credit-note-reversals.pdf', reversal.id)"> <Download class="mr-2 h-4 w-4" /> PDF </a>
                             </Button>
                             <Button
-                                v-if="reversal.status === 'issued' && reversal.document?.status === 'failed' && canManage"
+                                v-if="reversal.status === 'issued' && reversal.document?.can_retry && canManage"
                                 size="sm"
                                 variant="outline"
                                 @click="retryReversalDocument(reversal)"

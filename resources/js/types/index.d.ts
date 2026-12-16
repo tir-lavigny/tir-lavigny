@@ -151,6 +151,7 @@ export interface FinancialDocument {
     error: string | null;
     generated_at: string;
     archived_at: string | null;
+    can_retry: boolean;
 }
 
 export interface InvoiceItem {

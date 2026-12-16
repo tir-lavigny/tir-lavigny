@@ -25,6 +25,8 @@ use App\Domains\Invoicing\Services\FinancialDocumentArchiver;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
+use Illuminate\Console\Scheduling\Event;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Log;
@@ -109,6 +111,39 @@ class FinancialDocumentTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertSame(FinancialDocumentStatus::Stored, $document->fresh()->status);
+    }
+
+    public function test_an_interrupted_document_can_be_retried_once_it_is_clearly_stuck(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $document = $this->pendingDocument();
+        $user = User::factory()->create();
+        $user->givePermissionTo(['access backoffice', 'manage invoicing']);
+
+        $this->actingAs($user)
+            ->post(route('bo.invoicing.financial-documents.retry', $document))
+            ->assertSessionHasErrors(['document' => 'Ce PDF est déjà archivé ou en cours d’archivage.']);
+        $this->assertSame(FinancialDocumentStatus::Pending, $document->fresh()->status);
+
+        $this->travel(FinancialDocument::PENDING_GRACE_MINUTES)->minutes();
+
+        $this->post(route('bo.invoicing.financial-documents.retry', $document))->assertSessionHas('success');
+        $this->assertSame(FinancialDocumentStatus::Stored, $document->fresh()->status);
+    }
+
+    public function test_scheduled_retry_archives_interrupted_documents_only(): void
+    {
+        $interrupted = $this->pendingDocument();
+        $this->travel(FinancialDocument::PENDING_GRACE_MINUTES)->minutes();
+        $inProgress = $this->pendingDocument();
+
+        $scheduled = collect(app(Schedule::class)->events())
+            ->contains(fn (Event $event): bool => str_contains((string) $event->command, 'invoicing:retry-documents'));
+        $this->artisan('invoicing:retry-documents')->assertSuccessful();
+
+        $this->assertTrue($scheduled);
+        $this->assertSame(FinancialDocumentStatus::Stored, $interrupted->fresh()->status);
+        $this->assertSame(FinancialDocumentStatus::Pending, $inProgress->fresh()->status);
     }
 
     public function test_failed_retry_does_not_show_the_technical_error(): void
@@ -340,5 +375,20 @@ class FinancialDocumentTest extends TestCase
                 throw new RuntimeException('Generator failed');
             }
         };
+    }
+
+    private function pendingDocument(): FinancialDocument
+    {
+        $invoice = Invoice::factory()->create();
+
+        return FinancialDocument::create([
+            'documentable_type' => $invoice->getMorphClass(),
+            'documentable_id' => $invoice->id,
+            'status' => FinancialDocumentStatus::Pending,
+            'disk' => 'local',
+            'path' => "invoices/2027/{$invoice->id}.pdf",
+            'sha256' => hash('sha256', 'old'),
+            'generated_at' => now(),
+        ]);
     }
 }
