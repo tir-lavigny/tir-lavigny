@@ -74,6 +74,31 @@ class PdfDocumentsTest extends TestCase
         $this->assertSame(2, $pageCount);
     }
 
+    public function test_an_invoice_without_anything_to_pay_has_no_qr_bill(): void
+    {
+        $actor = User::factory()->create();
+        $customer = BillingCustomer::factory()->create();
+        $data = $this->invoiceData($customer->id);
+        $data['items'][] = ['type' => 'discount', 'description' => 'Exonération', 'quantity' => '1', 'unit_price' => '-150.00'];
+        $draft = app(CreateInvoice::class)->execute($data, $actor);
+        $invoice = app(IssueInvoice::class)->execute($draft, $actor);
+        $archivedPdf = Storage::disk($invoice->document->disk)->path($invoice->document->path);
+
+        $this->assertSame(0, $invoice->total_cents);
+        $this->assertSame(1, (new Fpdi)->setSourceFile($archivedPdf));
+
+        $documents = [
+            view('pdfs.invoice', ['invoice' => $invoice, 'envelopeWindow' => 'left'])->render(),
+            view('emails.invoice-issued-text', ['invoice' => $invoice])->render(),
+        ];
+
+        foreach ($documents as $document) {
+            $this->assertStringContainsString('Aucun paiement n’est requis', $document);
+            $this->assertStringNotContainsString('QR-bill', $document);
+            $this->assertStringNotContainsString((string) $invoice->payment_reference, $document);
+        }
+    }
+
     public function test_qr_bill_uses_scor_reference_and_human_readable_information(): void
     {
         $invoice = $this->issuedInvoice();

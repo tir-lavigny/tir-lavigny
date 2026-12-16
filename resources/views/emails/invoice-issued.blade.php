@@ -141,8 +141,12 @@
                                 Bonjour {{ $invoice->recipient_name }},
                             </p>
                             <p style="margin: 0 0 24px; font-size: 15px; color: #334155;">
-                                Veuillez trouver ci-joint votre facture. Le PDF contient le détail des prestations, les
-                                modalités de paiement et le QR-bill officiel.
+                                Veuillez trouver ci-joint votre facture. 
+                                @if ($invoice->requiresPayment())
+                                    Le PDF contient le détail des prestations, les modalités de paiement et le QR-bill officiel.
+                                @else
+                                    Aucun paiement n’est requis.
+                                @endif
                             </p>
                         </td>
                     </tr>
@@ -160,6 +164,7 @@
                                         </div>
                                     </td>
                                 </tr>
+                                @if ($invoice->requiresPayment())
                                 <tr>
                                     <td style="padding: 0 24px 20px 24px;">
                                         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -176,10 +181,12 @@
                                         </table>
                                     </td>
                                 </tr>
+                                @endif
                             </table>
                         </td>
                     </tr>
 
+                    @if ($invoice->requiresPayment())
                     <tr>
                         <td class="content-cell" style="padding-top: 12px; padding-bottom: 8px;">
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-left: 3px solid #2563eb; background-color: #f8fafc;">
@@ -192,6 +199,7 @@
                             </table>
                         </td>
                     </tr>
+                    @endif
 
                     <tr>
                         <td class="content-cell" style="padding-top: 16px; padding-bottom: 30px;">

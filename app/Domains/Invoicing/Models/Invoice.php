@@ -282,6 +282,14 @@ class Invoice extends Model
         return $this->isDraft() && $this->membership_fee_campaign_id === null;
     }
 
+    /**
+     * A fully discounted invoice must not ask for a payment nor carry a QR-bill.
+     */
+    public function requiresPayment(): bool
+    {
+        return $this->total_cents > 0;
+    }
+
     public function isDistributable(): bool
     {
         return in_array($this->status, [

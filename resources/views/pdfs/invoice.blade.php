@@ -52,7 +52,7 @@
     <div class="doc-summary">
         <div><span class="type">Facture</span><span class="ref">{{ $invoice->invoice_number }}</span></div>
         <div class="meta">
-            Émise le {{ $invoice->issue_date?->format('d.m.Y') }} · Échéance le {{ $invoice->due_date?->format('d.m.Y') }} · {{ $invoice->currency->value }}
+            Émise le {{ $invoice->issue_date?->format('d.m.Y') }}@if ($invoice->requiresPayment()) · Échéance le {{ $invoice->due_date?->format('d.m.Y') }}@endif · {{ $invoice->currency->value }}
         </div>
     </div>
 
@@ -89,6 +89,7 @@
         </tr>
     </table>
 
+    @if ($invoice->requiresPayment())
     <div class="reference">
         <div class="eyebrow">Référence de paiement</div>
         <div class="reference-value">{{ $invoice->payment_reference }}</div>
@@ -98,5 +99,8 @@
     <div class="note">
         Prière de payer le montant total jusqu’au {{ $invoice->due_date?->format('d.m.Y') }} en utilisant la référence de paiement ci-dessus.
     </div>
+    @else
+    <div class="note">Aucun paiement n’est requis pour cette facture.</div>
+    @endif
 </body>
 </html>
