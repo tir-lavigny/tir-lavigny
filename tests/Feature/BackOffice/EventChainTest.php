@@ -331,6 +331,147 @@ class EventChainTest extends TestCase
         $this->assertDatabaseHas('events', ['id' => $event->id, 'title' => 'Custom Title']);
     }
 
+    public function test_update_ignores_locked_schedule_fields(): void
+    {
+        $chain = EventChain::factory()->weekly(3)->create([
+            'start_date' => '2099-01-05',
+            'end_date' => '2099-01-31',
+        ]);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'recurrence_type' => 'daily',
+            'day_of_week' => 1,
+            'start_date' => '2099-01-10',
+            'end_date' => '2099-01-31',
+            'update_scope' => 'all',
+        ]))->assertSessionHasNoErrors();
+
+        $chain->refresh();
+        $this->assertSame('weekly', $chain->recurrence_type);
+        $this->assertSame(3, $chain->day_of_week);
+        $this->assertSame('2099-01-05', $chain->start_date->toDateString());
+    }
+
+    public function test_update_rejects_end_date_before_the_chain_start_date(): void
+    {
+        $chain = EventChain::factory()->withoutEvents()->create();
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'start_date' => '2098-01-01',
+            'end_date' => '2098-12-31',
+            'update_scope' => 'all',
+        ]))->assertSessionHasErrors(['end_date']);
+    }
+
+    /** @return array<int, string> */
+    private function eventDates(EventChain $chain): array
+    {
+        return $chain->events()->orderBy('start_datetime')->get()
+            ->map(fn (Event $event): string => $event->localStartDate())
+            ->all();
+    }
+
+    private function createWeeklyChain(string $endDate): EventChain
+    {
+        // Thursdays: 8, 15, 22, 29 January, 5 February 2099
+        return EventChain::factory()->weekly(3)->create([
+            'title' => 'Weekly Training',
+            'start_date' => '2099-01-05',
+            'end_date' => $endDate,
+        ]);
+    }
+
+    public function test_extending_end_date_creates_only_the_added_occurrences(): void
+    {
+        $chain = $this->createWeeklyChain('2099-01-22');
+        $chain->events()->orderBy('start_datetime')->firstOrFail()->delete();
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'title' => 'Renamed',
+            'end_date' => '2099-02-05',
+            'update_scope' => 'all',
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame(['2099-01-15', '2099-01-22', '2099-01-29', '2099-02-05'], $this->eventDates($chain));
+        $this->assertSame(4, $chain->events()->where('title', 'Renamed')->count());
+    }
+
+    public function test_extending_end_date_keeps_the_biweekly_rhythm(): void
+    {
+        $chain = EventChain::factory()->weekly(3)->create([
+            'recurrence_type' => 'biweekly',
+            'start_date' => '2099-01-05',
+            'end_date' => '2099-01-15',
+        ]);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'end_date' => '2099-02-05',
+            'update_scope' => 'all',
+        ]));
+
+        $this->assertSame(['2099-01-08', '2099-01-22', '2099-02-05'], $this->eventDates($chain));
+    }
+
+    public function test_extending_end_date_skips_dates_that_already_have_an_event(): void
+    {
+        $chain = $this->createWeeklyChain('2099-01-22');
+        Event::factory()->create([
+            'event_chain_id' => $chain->id,
+            'start_datetime' => '2099-01-29 10:00:00',
+            'end_datetime' => '2099-01-29 12:00:00',
+        ]);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'end_date' => '2099-01-31',
+            'update_scope' => 'all',
+        ]));
+
+        $this->assertSame(['2099-01-08', '2099-01-15', '2099-01-22', '2099-01-29'], $this->eventDates($chain));
+    }
+
+    public function test_shortening_end_date_deletes_later_events_except_those_edited_by_hand(): void
+    {
+        $chain = $this->createWeeklyChain('2099-02-05');
+        $events = $chain->events()->orderBy('start_datetime')->get();
+        $overridden = $events[2];
+        $overridden->update(['title' => 'Custom', 'overridden_fields' => ['title']]);
+        // Moved from Thursday 29 to Friday 30: only its day differs from the chain
+        $moved = $events[3];
+        $moved->update(['start_datetime' => '2099-01-30 17:00:00', 'end_datetime' => '2099-01-30 19:00:00']);
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'end_date' => '2099-01-15',
+            'update_scope' => 'all',
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame(['2099-01-08', '2099-01-15', '2099-01-22', '2099-01-30'], $this->eventDates($chain));
+    }
+
+    public function test_updating_without_changing_end_date_neither_creates_nor_deletes_events(): void
+    {
+        $chain = $this->createWeeklyChain('2099-01-22');
+        $chain->events()->orderBy('start_datetime')->firstOrFail()->delete();
+
+        $this->put(route('bo.event-chains.update', $chain), $this->validChainData([
+            'title' => 'Renamed',
+            'end_date' => '2099-01-22',
+            'update_scope' => 'all',
+        ]));
+
+        $this->assertSame(['2099-01-15', '2099-01-22'], $this->eventDates($chain));
+    }
+
+    public function test_edit_form_lists_untouched_and_edited_event_dates(): void
+    {
+        $chain = $this->createWeeklyChain('2099-01-22');
+        $chain->events()->orderByDesc('start_datetime')->firstOrFail()->update(['overridden_fields' => ['title']]);
+
+        $this->get(route('bo.event-chains.edit', $chain))->assertInertia(fn (Assert $page) => $page
+            ->where('untouchedEventDates', ['2099-01-08', '2099-01-15'])
+            ->where('editedEventDates', ['2099-01-22'])
+        );
+    }
+
     public function test_update_scope_is_required(): void
     {
         $chain = EventChain::factory()->withoutEvents()->create();
@@ -490,5 +631,31 @@ class EventChainTest extends TestCase
         $chain = EventChain::factory()->withoutEvents()->create();
         $event = Event::factory()->create(['event_chain_id' => $chain->id]);
         $this->post(route('bo.events.detach', $event))->assertRedirect('/login');
+    }
+
+    public function test_chain_event_actions_return_to_the_same_page(): void
+    {
+        $chain = EventChain::factory()->withoutEvents()->create();
+        $event = Event::factory()->create(['event_chain_id' => $chain->id]);
+        $pageUrl = route('bo.event-chains.show', ['event_chain' => $chain, 'page' => 2]);
+
+        $this->from($pageUrl)
+            ->post(route('bo.event-chains.reset-to-chain', [$chain, $event]))
+            ->assertRedirect($pageUrl);
+
+        $this->from($pageUrl)
+            ->post(route('bo.event-chains.resolve-conflict', [$chain, $event]), ['field' => 'title', 'resolution' => 'accept_chain'])
+            ->assertRedirect($pageUrl);
+    }
+
+    public function test_show_displays_the_last_page_when_the_requested_one_no_longer_exists(): void
+    {
+        $chain = EventChain::factory()->withoutEvents()->create();
+        Event::factory()->count(20)->create(['event_chain_id' => $chain->id]);
+
+        $this->get(route('bo.event-chains.show', ['event_chain' => $chain, 'page' => 2]))->assertInertia(fn (Assert $page) => $page
+            ->where('paginatedEvents.current_page', 1)
+            ->has('paginatedEvents.data', 20)
+        );
     }
 }

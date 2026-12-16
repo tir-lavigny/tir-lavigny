@@ -72,7 +72,6 @@ const handleSelectionDelete = (selectedRows: Content) => {
     deleteForm.delete(route('contents.destroy', { id: selectedRows.id }), {
         onSuccess: () => {
             toast.success('Contenu supprimé avec succès');
-            window.location.reload();
         },
         onError: (error) => {
             const errorMessage = Object.entries(error)
@@ -108,7 +107,6 @@ const handleUpdate = () => {
         onSuccess: () => {
             flushUpdateForm();
             toast.success('Contenu mis à jour avec succès');
-            window.location.reload();
         },
         onError: (error) => {
             const errorMessage = Object.entries(error)
@@ -134,9 +132,9 @@ const handleSubmitCreate = (form: any) => {
 
     form.post(route('contents.store'), {
         onSuccess: () => {
+            form.reset();
             flushUpdateForm();
             toast.success('Template créée avec succès');
-            window.location.reload();
         },
         onError: (error: any) => {
             const errorMessage = Object.entries(error)

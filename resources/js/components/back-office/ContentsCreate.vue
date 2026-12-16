@@ -21,7 +21,7 @@ import { handleTabKey } from '@/lib/utils';
 import { useForm } from '@inertiajs/vue3';
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core';
 import { marked } from 'marked';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 const props = defineProps<{
     title: string;
@@ -47,6 +47,16 @@ const form = useForm({
 const handleSubmit = () => {
     props.onSubmit(form);
 };
+
+watch(
+    () => form.wasSuccessful,
+    (wasSuccessful) => {
+        if (wasSuccessful) {
+            isOpen.value = false;
+            showPreview.value = false;
+        }
+    },
+);
 </script>
 
 <template>

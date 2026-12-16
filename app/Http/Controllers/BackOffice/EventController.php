@@ -10,6 +10,8 @@ use App\Models\Event;
 use App\Models\Location;
 use App\Services\EventService;
 use App\Traits\ConvertsLocalDatetimes;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -23,6 +25,8 @@ use Inertia\Response;
 class EventController extends Controller implements HasMiddleware
 {
     use ConvertsLocalDatetimes;
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -61,7 +65,7 @@ class EventController extends Controller implements HasMiddleware
             $query->orderBy('start_datetime');
         }
 
-        $data = $query->paginate(5)->withQueryString();
+        $data = $this->paginateWithinRange($query, 5)->withQueryString();
 
         return Inertia::render('backOffice/Events/Index', [
             'paginatedEvents' => $data,
@@ -206,6 +210,6 @@ class EventController extends Controller implements HasMiddleware
             return back()->with('error', 'Unable to delete event. Please try again later.');
         }
 
-        return redirect()->route('bo.events.index')->with('success', 'Event deleted successfully.');
+        return $this->redirectToPreviousList('bo.events.index')->with('success', 'Event deleted successfully.');
     }
 }

@@ -106,6 +106,14 @@ class Event extends Model
     // ─── Chain helpers ────────────────────────────────────────────────────────
 
     /**
+     * Returns the calendar day (Y-m-d) on which the event starts, in local time.
+     */
+    public function localStartDate(): string
+    {
+        return $this->start_datetime->copy()->setTimezone('Europe/Zurich')->toDateString();
+    }
+
+    /**
      * Returns true when the given field has been individually customised
      * on this event (i.e. chain propagation will be skipped for it).
      */

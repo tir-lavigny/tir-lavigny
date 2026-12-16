@@ -9,18 +9,24 @@ use App\Models\EventChain;
 use App\Models\Location;
 use App\Services\EventChainGeneratorService;
 use App\Services\EventChainUpdaterService;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class EventChainController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -76,11 +82,10 @@ class EventChainController extends Controller implements HasMiddleware
     {
         $eventChain->load('location', 'content');
 
-        $events = $eventChain->events()
+        $query = $eventChain->events()
             ->with(['location', 'customContent'])
-            ->orderBy('start_datetime')
-            ->paginate(20)
-            ->withQueryString();
+            ->orderBy('start_datetime');
+        $events = $this->paginateWithinRange($query->getQuery(), 20)->withQueryString();
 
         return Inertia::render('backOffice/EventChains/Show', [
             'chain' => $eventChain,
@@ -88,18 +93,28 @@ class EventChainController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function edit(EventChain $eventChain): Response
+    public function edit(EventChain $eventChain, EventChainUpdaterService $updater): Response
     {
+        $events = $updater->partitionByManualEdits($eventChain);
+        $localStartDate = fn (Event $event): string => $event->localStartDate();
+
         return Inertia::render('backOffice/EventChains/Edit', [
             'chain' => $eventChain,
+            'untouchedEventDates' => $events['untouched']->map($localStartDate)->values(),
+            'editedEventDates' => $events['edited']->map($localStartDate)->values(),
             'templates' => Content::all(),
             'locations' => Location::all(),
         ]);
     }
 
-    public function update(Request $request, EventChain $eventChain, EventChainUpdaterService $updater): RedirectResponse
-    {
-        $data = $request->validate(array_merge($this->chainRules(), [
+    public function update(
+        Request $request,
+        EventChain $eventChain,
+        EventChainUpdaterService $updater,
+        EventChainGeneratorService $generator
+    ): RedirectResponse {
+        $data = $request->validate(array_merge(Arr::except($this->chainRules(), EventChain::SCHEDULE_FIELDS), [
+            'end_date' => ['required', 'date', 'after_or_equal:'.$eventChain->start_date->toDateString()],
             'update_scope' => ['required', 'in:all,from_date'],
             'from_date' => ['required_if:update_scope,from_date', 'nullable', 'date'],
         ]));
@@ -115,14 +130,33 @@ class EventChainController extends Controller implements HasMiddleware
             }
         }
 
-        // Persist chain record (except scope fields)
         $chainData = collect($data)->except(['update_scope', 'from_date'])->toArray();
-        $eventChain->update($chainData);
+        $previousEndDate = $eventChain->end_date->copy();
 
-        // Propagate to events
-        $result = $updater->update($eventChain, $changedFields, $scope, $fromDate);
+        [$result, $createdCount, $deletedCount] = DB::transaction(function () use ($eventChain, $chainData, $changedFields, $scope, $fromDate, $previousEndDate, $updater, $generator): array {
+            // Persist chain record (except scope fields)
+            $eventChain->update($chainData);
+
+            // Drop the events of a shortened range, propagate to the remaining
+            // ones, then add the events of an extended range
+            $deletedCount = $eventChain->end_date->lt($previousEndDate)
+                ? $updater->deleteEventsAfterEndDate($eventChain)
+                : 0;
+            $result = $updater->update($eventChain, $changedFields, $scope, $fromDate);
+            $createdCount = $eventChain->end_date->gt($previousEndDate)
+                ? $generator->generateAfter($eventChain, $previousEndDate)
+                : 0;
+
+            return [$result, $createdCount, $deletedCount];
+        });
 
         $message = "Chain updated. {$result['updated_count']} event(s) affected.";
+        if ($createdCount > 0) {
+            $message .= " {$createdCount} event(s) created.";
+        }
+        if ($deletedCount > 0) {
+            $message .= " {$deletedCount} event(s) deleted.";
+        }
         if (! empty($result['conflicted_event_ids'])) {
             $count = count($result['conflicted_event_ids']);
             $message .= " {$count} event(s) have conflicts that need manual review.";
@@ -174,8 +208,7 @@ class EventChainController extends Controller implements HasMiddleware
 
         $updater->resolveConflict($event, $data['field'], $data['resolution'], $eventChain);
 
-        return redirect()
-            ->route('bo.event-chains.show', $eventChain)
+        return $this->redirectToPreviousList('bo.event-chains.show', $eventChain)
             ->with('success', 'Conflict resolved.');
     }
 
@@ -193,8 +226,7 @@ class EventChainController extends Controller implements HasMiddleware
 
         $updater->resetToChain($event, $eventChain);
 
-        return redirect()
-            ->route('bo.event-chains.show', $eventChain)
+        return $this->redirectToPreviousList('bo.event-chains.show', $eventChain)
             ->with('success', 'Event reset to chain values.');
     }
 

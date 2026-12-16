@@ -44,6 +44,19 @@ class EventChain extends Model
         'custom_body',
     ];
 
+    /**
+     * Fields that define the recurrence. They are locked once the chain is
+     * created, since changing them would invalidate the generated events.
+     */
+    public const SCHEDULE_FIELDS = [
+        'recurrence_type',
+        'interval',
+        'interval_unit',
+        'day_of_week',
+        'day_of_month',
+        'start_date',
+    ];
+
     protected $fillable = [
         'title',
         'recurrence_type',
@@ -99,13 +112,14 @@ class EventChain extends Model
     /**
      * Returns all Carbon date instances (no time) for every occurrence
      * between start_date and end_date (inclusive) based on recurrence_type.
+     * Pass $until to look past (or stop before) the chain's own end date.
      *
      * @return Carbon[]
      */
-    public function getOccurrenceDates(): array
+    public function getOccurrenceDates(?Carbon $until = null): array
     {
         $dates = [];
-        $end = $this->end_date->copy()->startOfDay();
+        $end = ($until ?? $this->end_date)->copy()->startOfDay();
 
         switch ($this->recurrence_type) {
             case 'daily':

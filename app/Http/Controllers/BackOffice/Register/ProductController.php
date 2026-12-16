@@ -7,6 +7,8 @@ use App\Http\Requests\BackOffice\Register\StoreProductRequest;
 use App\Http\Requests\BackOffice\Register\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Traits\PaginatesWithinRange;
+use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,6 +21,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class ProductController extends Controller implements HasMiddleware
 {
+    use PaginatesWithinRange;
+    use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
 
     public static function middleware(): array
@@ -36,7 +40,7 @@ class ProductController extends Controller implements HasMiddleware
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
         $this->orderByAccentInsensitive($query, ['name']);
 
-        $products = $query->paginate(15)->withQueryString();
+        $products = $this->paginateWithinRange($query, 15)->withQueryString();
 
         return Inertia::render('backOffice/Register/Products/Index', [
             'products' => $products,
@@ -109,7 +113,7 @@ class ProductController extends Controller implements HasMiddleware
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('bo.register.products.index')->with('success', 'Product deleted successfully.');
+        return $this->redirectToPreviousList('bo.register.products.index')->with('success', 'Product deleted successfully.');
     }
 
     public function attachChild(Request $request, Product $product): RedirectResponse

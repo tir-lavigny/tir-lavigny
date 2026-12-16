@@ -3,6 +3,16 @@ import DropdownSelect from '@/components/back-office/DropdownSelect.vue';
 import InputError from '@/components/InputError.vue';
 import { H1, H3 } from '@/components/typography/headings';
 import { Small } from '@/components/typography/texts';
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,7 +22,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { handleTabKey } from '@/lib/utils';
+import { formatDate, handleTabKey } from '@/lib/utils';
 import { Content, EventChain, Location, type BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Save, Undo2 } from '@lucide/vue';
@@ -22,6 +32,8 @@ import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     chain: EventChain;
+    untouchedEventDates: string[];
+    editedEventDates: string[];
     templates: Content[];
     locations: Location[];
 }>();
@@ -41,32 +53,18 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-const recurrenceTypes = [
-    { value: 'daily', label: 'Quotidien' },
-    { value: 'weekly', label: 'Hebdomadaire' },
-    { value: 'biweekly', label: 'Bihebdomadaire' },
-    { value: 'monthly', label: 'Mensuel' },
-    { value: 'custom', label: 'Personnalisé' },
-];
+const recurrenceLabels: Record<EventChain['recurrence_type'], string> = {
+    daily: 'Quotidien',
+    weekly: 'Hebdomadaire',
+    biweekly: 'Bihebdomadaire',
+    monthly: 'Mensuel',
+    custom: 'Personnalisé',
+};
 
-const daysOfWeek = [
-    { value: '0', label: 'Lundi' },
-    { value: '1', label: 'Mardi' },
-    { value: '2', label: 'Mercredi' },
-    { value: '3', label: 'Jeudi' },
-    { value: '4', label: 'Vendredi' },
-    { value: '5', label: 'Samedi' },
-    { value: '6', label: 'Dimanche' },
-];
+const daysOfWeek = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
 const updateForm = useForm<{
     title: string;
-    recurrence_type: string;
-    interval: number | null;
-    interval_unit: string | null;
-    day_of_week: number | null;
-    day_of_month: number | null;
-    start_date: string;
     end_date: string;
     start_time: string;
     end_time: string;
@@ -77,12 +75,6 @@ const updateForm = useForm<{
     from_date: string;
 }>({
     title: props.chain.title,
-    recurrence_type: props.chain.recurrence_type,
-    interval: props.chain.interval,
-    interval_unit: props.chain.interval_unit,
-    day_of_week: props.chain.day_of_week,
-    day_of_month: props.chain.day_of_month,
-    start_date: props.chain.start_date?.slice(0, 10),
     end_date: props.chain.end_date?.slice(0, 10),
     start_time: props.chain.start_time.slice(0, 5),
     end_time: props.chain.end_time?.slice(0, 5) ?? '',
@@ -96,13 +88,28 @@ const updateForm = useForm<{
 const showPreview = ref(false);
 const bufferContent = ref(props.chain.custom_body ?? '');
 
-const needsDayOfWeek = computed(() => ['weekly', 'biweekly'].includes(updateForm.recurrence_type));
-const needsDayOfMonth = computed(() => updateForm.recurrence_type === 'monthly');
-const needsInterval = computed(() => updateForm.recurrence_type === 'custom');
+const needsDayOfWeek = computed(() => ['weekly', 'biweekly'].includes(props.chain.recurrence_type));
+const needsDayOfMonth = computed(() => props.chain.recurrence_type === 'monthly');
+const needsInterval = computed(() => props.chain.recurrence_type === 'custom');
 
 const handleTemplateChange = (id: string | number) => {
     const template = props.templates.find((t) => t.id === +id);
     updateForm.content_id = template ? template.id : null;
+};
+
+const showDeletionDialog = ref(false);
+const isShortened = computed(() => updateForm.end_date !== '' && updateForm.end_date < props.chain.end_date.slice(0, 10));
+const countAfterEndDate = (dates: string[]): number => dates.filter((date) => date > updateForm.end_date).length;
+const deletedEventsCount = computed(() => (isShortened.value ? countAfterEndDate(props.untouchedEventDates) : 0));
+const keptEventsCount = computed(() => (isShortened.value ? countAfterEndDate(props.editedEventDates) : 0));
+
+const handleSave = () => {
+    if (deletedEventsCount.value > 0) {
+        showDeletionDialog.value = true;
+        return;
+    }
+
+    saveChanges();
 };
 
 const saveChanges = () => {
@@ -135,7 +142,7 @@ const resetForm = () => {
             <div class="flex flex-row gap-2">
                 <Tooltip :disabled="!updateForm.isDirty">
                     <TooltipTrigger>
-                        <Button size="icon" :disabled="!updateForm.isDirty" @click="saveChanges">
+                        <Button size="icon" :disabled="!updateForm.isDirty" @click="handleSave">
                             <Save />
                         </Button>
                     </TooltipTrigger>
@@ -165,8 +172,7 @@ const resetForm = () => {
                         <div class="grid grid-cols-2 gap-2">
                             <div class="grid gap-2">
                                 <Label for="start_date">Date de début</Label>
-                                <Input id="start_date" type="date" v-model="updateForm.start_date" />
-                                <InputError :message="updateForm.errors.start_date" />
+                                <Input id="start_date" type="date" :model-value="chain.start_date.slice(0, 10)" disabled />
                             </div>
                             <div class="grid gap-2">
                                 <Label for="end_date">Date de fin</Label>
@@ -194,81 +200,30 @@ const resetForm = () => {
 
                 <div class="border-sidebar-border/70 dark:border-sidebar-border relative overflow-hidden rounded-xl border p-4">
                     <H3>Récurrence</H3>
+                    <p class="text-muted-foreground text-sm">La date de début et la récurrence ne sont plus modifiables après la création.</p>
                     <div class="mt-4 flex flex-col gap-4">
                         <div class="grid gap-2">
-                            <Label>Type de récurrence</Label>
-                            <Select v-model="updateForm.recurrence_type">
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Choisir un type" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem v-for="type in recurrenceTypes" :key="type.value" :value="type.value">
-                                        {{ type.label }}
-                                    </SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <InputError :message="updateForm.errors.recurrence_type" />
+                            <Label for="recurrence_type">Type de récurrence</Label>
+                            <Input id="recurrence_type" :model-value="recurrenceLabels[chain.recurrence_type]" disabled />
                         </div>
                         <div v-if="needsDayOfWeek" class="grid gap-2">
-                            <Label>Jour de la semaine</Label>
-                            <Select
-                                :model-value="String(updateForm.day_of_week ?? '')"
-                                @update:model-value="updateForm.day_of_week = $event !== '' ? Number($event) : null"
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Choisir un jour" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem v-for="day in daysOfWeek" :key="day.value" :value="day.value">
-                                        {{ day.label }}
-                                    </SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <InputError :message="updateForm.errors.day_of_week" />
+                            <Label for="day_of_week">Jour de la semaine</Label>
+                            <Input id="day_of_week" :model-value="daysOfWeek[chain.day_of_week ?? -1] ?? '-'" disabled />
                         </div>
                         <div v-if="needsDayOfMonth" class="grid gap-2">
                             <Label for="day_of_month">Jour du mois</Label>
-                            <Input
-                                id="day_of_month"
-                                type="number"
-                                min="1"
-                                max="31"
-                                :model-value="updateForm.day_of_month ?? undefined"
-                                @update:model-value="updateForm.day_of_month = $event !== '' ? Number($event) : null"
-                            />
-                            <InputError :message="updateForm.errors.day_of_month" />
+                            <Input id="day_of_month" :model-value="chain.day_of_month ?? '-'" disabled />
                         </div>
-                        <template v-if="needsInterval">
-                            <div class="grid grid-cols-2 gap-2">
-                                <div class="grid gap-2">
-                                    <Label for="interval">Intervalle</Label>
-                                    <Input
-                                        id="interval"
-                                        type="number"
-                                        min="1"
-                                        :model-value="updateForm.interval ?? undefined"
-                                        @update:model-value="updateForm.interval = $event !== '' ? Number($event) : null"
-                                    />
-                                    <InputError :message="updateForm.errors.interval" />
-                                </div>
-                                <div class="grid gap-2">
-                                    <Label>Unité</Label>
-                                    <Select
-                                        :model-value="updateForm.interval_unit ?? ''"
-                                        @update:model-value="updateForm.interval_unit = $event ? String($event) : null"
-                                    >
-                                        <SelectTrigger>
-                                            <SelectValue placeholder="Unité" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="days">Jours</SelectItem>
-                                            <SelectItem value="weeks">Semaines</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                    <InputError :message="updateForm.errors.interval_unit" />
-                                </div>
+                        <div v-if="needsInterval" class="grid grid-cols-2 gap-2">
+                            <div class="grid gap-2">
+                                <Label for="interval">Intervalle</Label>
+                                <Input id="interval" :model-value="chain.interval ?? 1" disabled />
                             </div>
-                        </template>
+                            <div class="grid gap-2">
+                                <Label for="interval_unit">Unité</Label>
+                                <Input id="interval_unit" :model-value="chain.interval_unit === 'weeks' ? 'Semaines' : 'Jours'" disabled />
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -351,5 +306,25 @@ const resetForm = () => {
                 </div>
             </div>
         </div>
+        <AlertDialog v-model:open="showDeletionDialog">
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>
+                        Supprimer {{ deletedEventsCount }} {{ deletedEventsCount > 1 ? 'événements' : 'événement' }} ?
+                    </AlertDialogTitle>
+                    <AlertDialogDescription>
+                        La série se terminera le {{ formatDate(updateForm.end_date, 'DD MMMM YYYY') }}. Les événements postérieurs à cette date seront
+                        définitivement supprimés.
+                        <template v-if="keptEventsCount > 0">
+                            Les événements modifiés manuellement seront conservés ({{ keptEventsCount }}).
+                        </template>
+                    </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>Annuler</AlertDialogCancel>
+                    <AlertDialogAction @click="saveChanges">Supprimer et enregistrer</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
     </AppLayout>
 </template>
