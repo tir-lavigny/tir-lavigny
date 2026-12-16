@@ -145,6 +145,14 @@ export interface PaginatedBillingCustomers extends PaginatedData<BillingCustomer
     data?: BillingCustomer[];
 }
 
+export interface AuditLogEntry {
+    id: number;
+    action_label: string;
+    user_name: string | null;
+    created_at: string; // ISO 8601 format
+    changes: Array<{ label: string; old: string; new: string }>;
+}
+
 export interface FinancialDocument {
     id: number;
     status: 'pending' | 'stored' | 'failed';

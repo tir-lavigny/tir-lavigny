@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
 use App\Domains\Invoicing\Policies\MembershipFeeTypePolicy;
 use App\MemberStatus;
 use App\Models\Concerns\HasMoneyColumns;
@@ -20,7 +21,7 @@ use Illuminate\Database\Eloquent\Model;
 class MembershipFeeType extends Model
 {
     /** @use HasFactory<MembershipFeeTypeFactory> */
-    use HasFactory, HasMoneyColumns;
+    use HasAuditTrail, HasFactory, HasMoneyColumns;
 
     protected $fillable = [
         'name',
@@ -33,6 +34,19 @@ class MembershipFeeType extends Model
     protected $hidden = ['amount_cents'];
 
     protected $appends = ['amount'];
+
+    /**
+     * @return array<string, string>
+     */
+    public static function auditedAttributes(): array
+    {
+        return [
+            'name' => 'Nom',
+            'member_status' => 'Statut du membre',
+            'amount_cents' => 'Montant',
+            'description' => 'Description',
+        ];
+    }
 
     protected function casts(): array
     {

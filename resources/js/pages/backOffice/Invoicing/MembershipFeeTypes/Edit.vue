@@ -1,13 +1,15 @@
 <script setup lang="ts">
+import AuditHistory from '@/components/back-office/Invoicing/AuditHistory.vue';
 import MembershipFeeTypeForm from '@/components/back-office/Invoicing/MembershipFeeTypeForm.vue';
 import { H1 } from '@/components/typography/headings';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { BreadcrumbItem, MembershipFeeType } from '@/types';
+import type { AuditLogEntry, BreadcrumbItem, MembershipFeeType } from '@/types';
 import { Head } from '@inertiajs/vue3';
 
 const props = defineProps<{
     feeType: MembershipFeeType;
     memberStatuses: Array<{ value: string; label: string }>;
+    auditLogs: AuditLogEntry[];
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -36,5 +38,7 @@ const submit = (form: any) => {
         <div class="border-sidebar-border/70 dark:border-sidebar-border mx-4 rounded-xl border p-4">
             <MembershipFeeTypeForm :form-defaults="formDefaults" :member-statuses="memberStatuses" submit-label="Enregistrer" :on-submit="submit" />
         </div>
+
+        <AuditHistory :logs="auditLogs" />
     </AppLayout>
 </template>

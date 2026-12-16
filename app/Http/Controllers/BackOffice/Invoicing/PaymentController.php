@@ -13,6 +13,7 @@ use App\Domains\Invoicing\Exceptions\PaymentException;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoicePayment;
 use App\Domains\Invoicing\Models\Payment;
+use App\Domains\Invoicing\Services\AuditTrailPresenter;
 use App\Domains\Invoicing\Services\PaymentBalanceCalculator;
 use App\Domains\Invoicing\Services\PaymentListQuery;
 use App\Http\Controllers\Controller;
@@ -130,7 +131,7 @@ class PaymentController extends Controller
             ->with('success', 'Paiement enregistré et imputé à la facture.');
     }
 
-    public function show(Payment $payment, PaymentBalanceCalculator $balances): Response
+    public function show(Payment $payment, PaymentBalanceCalculator $balances, AuditTrailPresenter $auditTrail): Response
     {
         $payment->load([
             'creator',
@@ -182,6 +183,7 @@ class PaymentController extends Controller
             'availableCents' => $available,
             'allocatableInvoices' => $allocatableInvoices,
             'allocationIdempotencyKey' => (string) Str::uuid(),
+            'auditLogs' => $auditTrail->present($payment),
         ]);
     }
 

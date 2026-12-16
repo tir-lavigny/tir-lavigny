@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Models\MembershipFeeType;
+use App\Domains\Invoicing\Services\AuditTrailPresenter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\StoreMembershipFeeTypeRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateMembershipFeeTypeRequest;
@@ -70,12 +71,13 @@ class MembershipFeeTypeController extends Controller
             ->with('success', 'Type de cotisation créé.');
     }
 
-    public function edit(MembershipFeeType $membershipFeeType): Response
+    public function edit(MembershipFeeType $membershipFeeType, AuditTrailPresenter $auditTrail): Response
     {
         Gate::authorize('update', $membershipFeeType);
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeTypes/Edit', [
             'feeType' => $membershipFeeType,
+            'auditLogs' => $auditTrail->present($membershipFeeType),
             'memberStatuses' => $this->memberStatusOptions(),
         ]);
     }

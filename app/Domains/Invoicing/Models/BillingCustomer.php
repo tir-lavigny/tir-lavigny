@@ -4,6 +4,7 @@ namespace App\Domains\Invoicing\Models;
 
 use App\Domains\Invoicing\Enums\BillingCustomerType;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
+use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
 use App\Domains\Invoicing\Policies\BillingCustomerPolicy;
 use App\Models\Member;
 use Database\Factories\Domains\Invoicing\Models\BillingCustomerFactory;
@@ -24,7 +25,7 @@ use Illuminate\Support\Carbon;
 class BillingCustomer extends Model
 {
     /** @use HasFactory<BillingCustomerFactory> */
-    use HasFactory;
+    use HasAuditTrail, HasFactory;
 
     protected $fillable = [
         'member_id',
@@ -42,6 +43,36 @@ class BillingCustomer extends Model
         'sync_with_member',
         'last_synced_at',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    public static function auditedAttributes(): array
+    {
+        return [
+            'type' => 'Type',
+            'first_name' => 'Prénom',
+            'last_name' => 'Nom',
+            'organization_name' => 'Organisation',
+            'address' => 'Adresse',
+            'postal_code' => 'Code postal',
+            'city' => 'Ville',
+            'country' => 'Pays',
+            'email' => 'Email',
+            'phone' => 'Téléphone',
+            'preferred_invoice_delivery' => 'Mode d’envoi préféré',
+            'sync_with_member' => 'Synchronisation avec le membre',
+        ];
+    }
+
+    /**
+     * A customer can only be deleted when nothing was billed: their personal data must not survive in
+     * the history.
+     */
+    protected static function booted(): void
+    {
+        static::deleted(fn (BillingCustomer $billingCustomer) => $billingCustomer->purgeAuditLogs());
+    }
 
     protected function casts(): array
     {

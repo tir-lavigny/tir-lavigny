@@ -4,6 +4,7 @@ namespace App\Domains\Invoicing\Models;
 
 use App\Domains\Invoicing\Enums\Currency;
 use App\Domains\Invoicing\Enums\PaymentMethod;
+use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Models\User;
@@ -30,7 +31,7 @@ use Illuminate\Support\Carbon;
 class Payment extends Model
 {
     /** @use HasFactory<PaymentFactory> */
-    use HasFactory, HasMoneyColumns, LogsActivity;
+    use HasAuditTrail, HasFactory, HasMoneyColumns, LogsActivity;
 
     protected $fillable = [
         'amount',
@@ -50,6 +51,21 @@ class Payment extends Model
     protected $hidden = ['amount_cents', 'idempotency_key'];
 
     protected $appends = ['amount', 'method_label'];
+
+    /**
+     * @return array<string, string>
+     */
+    public static function auditedAttributes(): array
+    {
+        return [
+            'amount_cents' => 'Montant',
+            'method' => 'Moyen de paiement',
+            'payment_date' => 'Date du paiement',
+            'reference' => 'Référence',
+            'notes' => 'Notes',
+            'void_reason' => 'Motif d’annulation',
+        ];
+    }
 
     protected function casts(): array
     {
