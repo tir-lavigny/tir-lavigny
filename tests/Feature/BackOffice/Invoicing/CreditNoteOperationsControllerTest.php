@@ -168,6 +168,57 @@ class CreditNoteOperationsControllerTest extends TestCase
         $this->assertSame('CNR-2027-0001', $reversal->fresh()->credit_note_reversal_number);
     }
 
+    public function test_refuses_to_issue_a_draft_credit_note_once_the_invoice_is_cancelled(): void
+    {
+        $actor = $this->actingAsAdmin();
+        $invoice = $this->issuedInvoice(BillingCustomer::factory()->create(), $actor, '100.00');
+        $creditNote = $this->draftCreditNote($invoice, $actor, '100.00');
+        $this->post(route('bo.invoicing.invoices.cancel', $invoice), ['reason' => 'Erreur'])
+            ->assertSessionHasNoErrors();
+
+        $this->post(route('bo.invoicing.credit-notes.issue', $creditNote))
+            ->assertSessionHasErrors([
+                'action' => "L’avoir #{$creditNote->id} ne peut pas être émis : la facture d’origine n’est pas émise ou a été annulée.",
+            ]);
+
+        $this->assertTrue($creditNote->fresh()->isDraft());
+        $this->assertDatabaseCount('credit_note_applications', 0);
+    }
+
+    public function test_refuses_to_cancel_an_invoice_with_remaining_credit(): void
+    {
+        $actor = $this->actingAsAdmin();
+        $invoice = $this->issuedInvoice(BillingCustomer::factory()->create(), $actor, '100.00');
+        $creditNote = $this->issuedCreditNote($invoice, $actor, '100.00');
+        $this->reverseAutoApplication($creditNote, $actor);
+
+        $this->post(route('bo.invoicing.invoices.cancel', $invoice), ['reason' => 'Erreur'])
+            ->assertSessionHasErrors([
+                'action' => "La facture {$invoice->invoice_number} ne peut pas être annulée : un avoir émis sur cette facture doit d’abord être entièrement annulé.",
+            ]);
+
+        $this->assertTrue($invoice->fresh()->isIssued());
+    }
+
+    public function test_cancels_an_invoice_whose_credit_note_is_fully_reversed(): void
+    {
+        $actor = $this->actingAsAdmin();
+        $invoice = $this->issuedInvoice(BillingCustomer::factory()->create(), $actor, '100.00');
+        $creditNote = $this->issuedCreditNote($invoice, $actor, '50.00');
+        $this->reverseAutoApplication($creditNote, $actor);
+        $this->post(route('bo.invoicing.credit-notes.reversals.store', $creditNote), [
+            'reason' => 'Correction',
+            'issue_date' => '2027-03-01',
+            'items' => [['description' => 'Annulation', 'amount' => '50.00']],
+        ]);
+        $this->post(route('bo.invoicing.credit-note-reversals.issue', CreditNoteReversal::firstOrFail()));
+
+        $this->post(route('bo.invoicing.invoices.cancel', $invoice), ['reason' => 'Erreur'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertTrue($invoice->fresh()->isCancelled());
+    }
+
     private function actingAsAdmin(): User
     {
         $admin = User::factory()->create();
@@ -194,14 +245,17 @@ class CreditNoteOperationsControllerTest extends TestCase
 
     private function issuedCreditNote(Invoice $invoice, User $actor, string $amount): CreditNote
     {
-        $creditNote = app(CreateCreditNote::class)->execute([
+        return app(IssueCreditNote::class)->execute($this->draftCreditNote($invoice, $actor, $amount), $actor);
+    }
+
+    private function draftCreditNote(Invoice $invoice, User $actor, string $amount): CreditNote
+    {
+        return app(CreateCreditNote::class)->execute([
             'invoice_id' => $invoice->id,
             'reason' => 'Correction',
             'issue_date' => '2027-01-20',
             'items' => [['description' => 'Avoir', 'quantity' => '1', 'unit_price' => $amount]],
         ], $actor);
-
-        return app(IssueCreditNote::class)->execute($creditNote, $actor);
     }
 
     private function reverseAutoApplication(CreditNote $creditNote, User $actor): void

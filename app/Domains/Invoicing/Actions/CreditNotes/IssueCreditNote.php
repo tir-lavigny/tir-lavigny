@@ -47,6 +47,10 @@ class IssueCreditNote
                 throw CreditNoteNotIssuable::for($locked, 'il n’est plus un brouillon.');
             }
 
+            if (! $invoice->isDistributable()) {
+                throw CreditNoteNotIssuable::for($locked, 'la facture d’origine n’est pas émise ou a été annulée.');
+            }
+
             if (! $locked->items()->exists()) {
                 throw CreditNoteNotIssuable::for($locked, 'il ne contient aucune ligne.');
             }
