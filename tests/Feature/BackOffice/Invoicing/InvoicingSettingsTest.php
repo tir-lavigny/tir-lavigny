@@ -72,6 +72,17 @@ class InvoicingSettingsTest extends TestCase
         ]);
     }
 
+    public function test_updates_the_existing_settings_whatever_their_id(): void
+    {
+        InvoicingSettings::query()->update(['id' => 7]);
+
+        $this->actingAs($this->admin())
+            ->put(route('bo.invoicing.settings.update'), $this->settingsData(['creditor_city' => 'Morges']))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('Morges', InvoicingSettings::sole()->creditor_city);
+    }
+
     public function test_saves_envelope_window_side(): void
     {
         $this->actingAs($this->admin())

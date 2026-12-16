@@ -28,13 +28,10 @@ class InvoicingSettingsController extends Controller
         UpdateInvoicingSettingsRequest $request,
         InvoicingSettingsService $settings,
     ): RedirectResponse {
-        InvoicingSettings::query()->updateOrCreate(
-            ['id' => 1],
-            [
-                ...$request->validated(),
-                'updated_by' => $request->user()->id,
-            ],
-        );
+        ($settings->current() ?? new InvoicingSettings)->fill([
+            ...$request->validated(),
+            'updated_by' => $request->user()->id,
+        ])->save();
 
         return to_route('bo.invoicing.settings.edit')
             ->with('success', $settings->isConfigured()
