@@ -109,6 +109,13 @@ const openRestoreDialog = async (type: string, id: number, label: string) => {
             body: JSON.stringify({}),
         });
         const data = await response.json();
+        if (response.status === 422) {
+            toast.error(data.message);
+            return;
+        }
+        if (!response.ok) {
+            throw new Error(`Restore preview failed with status ${response.status}`);
+        }
         restoreDialog.value = {
             open: true,
             type,

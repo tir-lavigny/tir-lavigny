@@ -14,8 +14,10 @@ use App\Traits\RedirectsToPreviousList;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class VoucherController extends Controller implements HasMiddleware
 {
@@ -52,7 +54,7 @@ class VoucherController extends Controller implements HasMiddleware
     {
         Voucher::create($request->validated());
 
-        return redirect()->route('bo.register.vouchers.index')->with('success', 'Voucher created successfully.');
+        return redirect()->route('bo.register.vouchers.index')->with('success', 'Bon créé.');
     }
 
     public function edit(Voucher $voucher): Response
@@ -79,15 +81,33 @@ class VoucherController extends Controller implements HasMiddleware
 
     public function update(UpdateVoucherRequest $request, Voucher $voucher): RedirectResponse
     {
-        $voucher->update($request->validated());
+        try {
+            $voucher->update($request->validated());
+        } catch (HttpExceptionInterface $e) {
+            Log::warning('Voucher update blocked', [
+                'voucher_id' => $voucher->id,
+                'reason' => $e->getMessage(),
+            ]);
 
-        return redirect()->route('bo.register.vouchers.index')->with('success', 'Voucher updated successfully.');
+            return back()->with('error', $e->getMessage());
+        }
+
+        return redirect()->route('bo.register.vouchers.index')->with('success', 'Bon mis à jour.');
     }
 
     public function destroy(Voucher $voucher): RedirectResponse
     {
-        $voucher->delete();
+        try {
+            $voucher->delete();
+        } catch (HttpExceptionInterface $e) {
+            Log::warning('Voucher deletion blocked', [
+                'voucher_id' => $voucher->id,
+                'reason' => $e->getMessage(),
+            ]);
 
-        return $this->redirectToPreviousList('bo.register.vouchers.index')->with('success', 'Voucher deleted successfully.');
+            return back()->with('error', $e->getMessage());
+        }
+
+        return $this->redirectToPreviousList('bo.register.vouchers.index')->with('success', 'Bon supprimé.');
     }
 }

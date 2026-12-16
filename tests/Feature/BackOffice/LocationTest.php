@@ -66,7 +66,7 @@ class LocationTest extends TestCase
         $response = $this->post(route('locations.store'), $data);
 
         $response->assertStatus(302);
-        $response->assertSessionHas('error');
+        $response->assertSessionHasErrors(['name' => 'Ce lieu existe déjà.']);
     }
 
     public function test_unauthorized_user_cannot_access_locations(): void

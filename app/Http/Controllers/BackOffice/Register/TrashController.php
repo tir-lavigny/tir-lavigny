@@ -74,7 +74,7 @@ class TrashController extends Controller implements HasMiddleware
     public function restore(Request $request, string $type, int $id): JsonResponse|RedirectResponse
     {
         if ($type === 'ticket') {
-            return back()->with('error', 'Les tickets ne peuvent pas être restaurés.');
+            return $this->refuseRestore($request, 'Les tickets ne peuvent pas être restaurés.');
         }
 
         $modelClass = $this->resolveType($type);
@@ -83,11 +83,11 @@ class TrashController extends Controller implements HasMiddleware
 
         if ($model instanceof Voucher && $model->member) {
             if ($model->member->isAnonymized()) {
-                return back()->with('error', 'Impossible de restaurer un bon appartenant à un membre anonymisé.');
+                return $this->refuseRestore($request, 'Impossible de restaurer un bon appartenant à un membre anonymisé.');
             }
 
             if ($model->member->trashed()) {
-                return back()->with('error', 'Restaurez d\'abord le membre avant de restaurer ce bon.');
+                return $this->refuseRestore($request, 'Restaurez d\'abord le membre avant de restaurer ce bon.');
             }
         }
 
@@ -105,7 +105,18 @@ class TrashController extends Controller implements HasMiddleware
 
         $model->restore();
 
-        return back();
+        return back()->with('success', 'Élément restauré avec succès.');
+    }
+
+    /**
+     * The restore preview is read by a plain fetch, which needs the reason in
+     * the response rather than flashed for the next page.
+     */
+    private function refuseRestore(Request $request, string $reason): JsonResponse|RedirectResponse
+    {
+        return $request->boolean('confirm')
+            ? back()->with('error', $reason)
+            : response()->json(['message' => $reason], 422);
     }
 
     public function forceDelete(Request $request, string $type, int $id): RedirectResponse
