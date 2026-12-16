@@ -571,12 +571,18 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
                 ->name('credit-note-applications.reverse');
             Route::post('credit-notes/{creditNote}/refund', [BackOfficeCreditNoteController::class, 'refund'])
                 ->name('credit-notes.refund');
+            Route::post('credit-note-refunds/{creditNoteRefund}/reverse', [BackOfficeCreditNoteController::class, 'reverseRefund'])
+                ->whereNumber('creditNoteRefund')
+                ->name('credit-note-refunds.reverse');
             Route::get('credit-notes/{creditNote}/reversals/create', [BackOfficeCreditNoteController::class, 'createReversal'])
                 ->name('credit-notes.reversals.create');
             Route::post('credit-notes/{creditNote}/reversals', [BackOfficeCreditNoteController::class, 'storeReversal'])
                 ->name('credit-notes.reversals.store');
             Route::post('credit-note-reversals/{creditNoteReversal}/issue', [BackOfficeCreditNoteController::class, 'issueReversal'])
                 ->name('credit-note-reversals.issue');
+            Route::delete('credit-note-reversals/{creditNoteReversal}', [BackOfficeCreditNoteController::class, 'destroyReversal'])
+                ->whereNumber('creditNoteReversal')
+                ->name('credit-note-reversals.destroy');
             Route::post('financial-documents/{financialDocument}/retry', [BackOfficeFinancialDocumentController::class, 'retry'])
                 ->name('financial-documents.retry');
         });

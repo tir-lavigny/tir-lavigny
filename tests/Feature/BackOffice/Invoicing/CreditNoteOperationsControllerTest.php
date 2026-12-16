@@ -7,13 +7,17 @@ use App\Domains\Invoicing\Actions\CreditNotes\IssueCreditNote;
 use App\Domains\Invoicing\Actions\CreditNotes\ReverseCreditNoteApplication;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
+use App\Domains\Invoicing\Enums\CreditNoteStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\CreditNoteReversal;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Services\CreditNoteBalanceCalculator;
+use App\Domains\Invoicing\Services\CustomerAccountLedger;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class CreditNoteOperationsControllerTest extends TestCase
@@ -78,9 +82,80 @@ class CreditNoteOperationsControllerTest extends TestCase
             'amount' => '30.00',
             'refund_date' => '2027-02-01',
             'payment_method' => 'bank_transfer',
+            'idempotency_key' => (string) Str::uuid(),
         ])->assertSessionHas('success');
 
         $this->assertSame(3000, (int) $creditNote->fresh()->refunds()->sum('amount_cents'));
+    }
+
+    public function test_submitting_the_same_refund_twice_records_it_once(): void
+    {
+        $creditNote = $this->refundableCreditNote($this->actingAsAdmin());
+        $refund = [
+            'amount' => '20.00',
+            'refund_date' => '2027-02-01',
+            'payment_method' => 'bank_transfer',
+            'idempotency_key' => (string) Str::uuid(),
+        ];
+
+        $this->post(route('bo.invoicing.credit-notes.refund', $creditNote), $refund)->assertSessionHas('success');
+        $this->post(route('bo.invoicing.credit-notes.refund', $creditNote), $refund)->assertSessionHas('success');
+        $this->post(route('bo.invoicing.credit-notes.refund', $creditNote), [...$refund, 'amount' => '10.00'])
+            ->assertSessionHasErrors('amount');
+
+        $this->assertSame(2000, $creditNote->refunds()->sole()->amount_cents);
+    }
+
+    public function test_reversing_a_refund_restores_the_available_credit(): void
+    {
+        $admin = $this->actingAsAdmin();
+        $creditNote = $this->refundableCreditNote($admin);
+        $this->post(route('bo.invoicing.credit-notes.refund', $creditNote), [
+            'amount' => '50.00',
+            'refund_date' => '2027-02-01',
+            'payment_method' => 'bank_transfer',
+            'idempotency_key' => (string) Str::uuid(),
+        ]);
+        $refund = $creditNote->refunds()->sole();
+        $this->assertSame(CreditNoteStatus::FullyUsed, $creditNote->fresh()->status);
+
+        $this->post(route('bo.invoicing.credit-note-refunds.reverse', $refund), ['reason' => ''])
+            ->assertSessionHasErrors('reason');
+        $this->post(route('bo.invoicing.credit-note-refunds.reverse', $refund), ['reason' => 'Mauvais client'])
+            ->assertSessionHas('success');
+        $this->post(route('bo.invoicing.credit-note-refunds.reverse', $refund), ['reason' => 'Encore'])
+            ->assertSessionHasNoErrors();
+
+        $refund->refresh();
+        $this->assertSame('Mauvais client', $refund->reversal_reason);
+        $this->assertSame($admin->id, $refund->reversed_by);
+        $this->assertSame(CreditNoteStatus::Issued, $creditNote->fresh()->status);
+        $this->assertSame(5000, app(CreditNoteBalanceCalculator::class)->availableCents($creditNote));
+        $this->assertSame(5000, app(CustomerAccountLedger::class)->availableCreditCents($creditNote));
+    }
+
+    public function test_deletes_a_draft_reversal_document_but_not_an_issued_one(): void
+    {
+        $creditNote = $this->refundableCreditNote($this->actingAsAdmin());
+        $data = [
+            'reason' => 'Correction',
+            'issue_date' => '2027-03-01',
+            'items' => [['description' => 'Annulation', 'amount' => '20.00']],
+        ];
+        $this->post(route('bo.invoicing.credit-notes.reversals.store', $creditNote), $data);
+        $draft = CreditNoteReversal::sole();
+
+        $this->delete(route('bo.invoicing.credit-note-reversals.destroy', $draft))->assertSessionHas('success');
+
+        $this->assertModelMissing($draft);
+
+        $this->post(route('bo.invoicing.credit-notes.reversals.store', $creditNote), $data);
+        $issued = CreditNoteReversal::sole();
+        $this->post(route('bo.invoicing.credit-note-reversals.issue', $issued));
+
+        $this->delete(route('bo.invoicing.credit-note-reversals.destroy', $issued))->assertSessionHasErrors('action');
+
+        $this->assertModelExists($issued);
     }
 
     public function test_creates_and_issues_a_reversal_document(): void
@@ -120,6 +195,7 @@ class CreditNoteOperationsControllerTest extends TestCase
             'amount' => '60.00',
             'refund_date' => '2027-02-01',
             'payment_method' => 'bank_transfer',
+            'idempotency_key' => (string) Str::uuid(),
         ])->assertSessionHasErrors('amount');
 
         $this->assertSame(0, $creditNote->fresh()->refunds()->count());
@@ -152,6 +228,7 @@ class CreditNoteOperationsControllerTest extends TestCase
             'amount' => '46.00',
             'refund_date' => '2027-02-01',
             'payment_method' => 'cash',
+            'idempotency_key' => (string) Str::uuid(),
         ])->assertSessionHas('success');
 
         $this->post(route('bo.invoicing.credit-notes.reversals.store', $creditNote), [
@@ -226,6 +303,15 @@ class CreditNoteOperationsControllerTest extends TestCase
         $this->actingAs($admin);
 
         return $admin;
+    }
+
+    private function refundableCreditNote(User $actor): CreditNote
+    {
+        $invoice = $this->issuedInvoice(BillingCustomer::factory()->create(), $actor, '100.00');
+        $creditNote = $this->issuedCreditNote($invoice, $actor, '50.00');
+        $this->reverseAutoApplication($creditNote, $actor);
+
+        return $creditNote;
     }
 
     private function issuedInvoice(BillingCustomer $customer, User $actor, string $amount): Invoice

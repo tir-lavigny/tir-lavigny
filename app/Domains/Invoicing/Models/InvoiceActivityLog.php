@@ -73,8 +73,10 @@ class InvoiceActivityLog extends Model
             'credit_note.deleted' => 'Avoir supprimé',
             'credit_note.issued' => 'Avoir émis',
             'credit_note.refunded' => 'Remboursement enregistré',
+            'credit_note.refund_reversed' => 'Remboursement annulé',
             'credit_note.reversal_created' => "Avoir d'annulation créé",
             'credit_note.reversal_issued' => "Avoir d'annulation émis",
+            'credit_note.reversal_deleted' => "Brouillon d'avoir d'annulation supprimé",
             default => $this->action,
         };
     }

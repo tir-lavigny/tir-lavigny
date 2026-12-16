@@ -24,6 +24,7 @@ class RecordCreditNoteRefundRequest extends FormRequest
             'payment_method' => ['required', Rule::enum(PaymentMethod::class)],
             'reference' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:2000'],
+            'idempotency_key' => ['required', 'uuid'],
         ];
     }
 }
