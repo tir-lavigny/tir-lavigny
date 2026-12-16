@@ -13,12 +13,12 @@ class InvoicingRetryDocuments extends Command
 {
     protected $signature = 'invoicing:retry-documents {--dry-run : Liste les documents sans les régénérer}';
 
-    protected $description = 'Regénère et archive les PDF de facturation en attente ou en échec';
+    protected $description = 'Regénère et archive les PDF de facturation interrompus ou en échec';
 
     public function handle(FinancialDocumentArchiver $archiver, FinancialDocumentGenerator $generator): int
     {
         $documents = FinancialDocument::query()
-            ->whereIn('status', [FinancialDocumentStatus::Pending->value, FinancialDocumentStatus::Failed->value])
+            ->retryable()
             ->orderBy('id')
             ->get();
 

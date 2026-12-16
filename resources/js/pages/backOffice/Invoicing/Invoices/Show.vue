@@ -38,7 +38,7 @@ const canSend = computed(() => hasAnyPermission(user, ['send invoices', 'manage 
 const canCreatePayment = computed(() => hasAnyPermission(user, ['create payments', 'manage invoicing']));
 const canManageReminders = computed(() => hasAnyPermission(user, ['manage invoice reminders', 'manage invoicing']));
 const hasStoredDocument = computed(() => props.invoice.document?.status === 'stored');
-const documentFailed = computed(() => props.invoice.document?.status === 'failed');
+const canRetryDocument = computed(() => props.invoice.document?.can_retry === true);
 const isDistributable = computed(() => ['issued', 'partially_paid', 'paid'].includes(props.invoice.status));
 const fromCampaign = computed(() => props.invoice.membership_fee_campaign_id !== null);
 const isCancellable = computed(() => props.invoice.status === 'issued' || (props.invoice.status === 'paid' && Number(props.invoice.total) === 0));
@@ -278,7 +278,7 @@ const submitPayment = (): void => {
                 <Button v-if="canRemind" variant="outline" :disabled="reminderPrinting" @click="printReminder">
                     <Printer class="mr-2 h-4 w-4" /> Rappel postal
                 </Button>
-                <Button v-if="documentFailed && canManageInvoicing" variant="outline" @click="retryDocument">
+                <Button v-if="canRetryDocument && canManageInvoicing" variant="outline" @click="retryDocument">
                     <RefreshCw class="mr-2 h-4 w-4" /> Réessayer l’archivage
                 </Button>
                 <AppAlertDialog
@@ -327,7 +327,7 @@ const submitPayment = (): void => {
             class="border-destructive/40 bg-destructive/5 mx-4 rounded-xl border p-4 text-sm"
         >
             <p class="font-medium">
-                {{ invoice.document.status === 'pending' ? 'Le PDF est en cours d’archivage.' : 'Le PDF n’a pas pu être archivé.' }}
+                {{ invoice.document.can_retry ? 'Le PDF n’a pas pu être archivé.' : 'Le PDF est en cours d’archivage.' }}
             </p>
             <p v-if="invoice.document.error" class="text-muted-foreground mt-1">{{ invoice.document.error }}</p>
         </div>

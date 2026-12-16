@@ -20,6 +20,10 @@ class FinancialDocumentController extends Controller
     ): RedirectResponse {
         abort_unless(request()->user()?->can('manage invoicing'), 403);
 
+        if (! $financialDocument->isRetryable()) {
+            return back()->withErrors(['document' => 'Ce PDF est déjà archivé ou en cours d’archivage.']);
+        }
+
         try {
             $financialDocument = $archiver->retry($financialDocument, $generator);
         } catch (Throwable $exception) {
