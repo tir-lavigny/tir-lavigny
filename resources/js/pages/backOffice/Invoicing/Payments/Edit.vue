@@ -6,7 +6,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem, Payment } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     payment: Payment;
@@ -31,9 +30,7 @@ const form = useForm({
 const actionError = computed(() => (form.errors as Record<string, string>).action);
 
 const submit = (): void => {
-    form.put(route('bo.invoicing.payments.update', props.payment.id), {
-        onError: () => toast.error('Le paiement n’a pas pu être mis à jour.'),
-    });
+    form.put(route('bo.invoicing.payments.update', props.payment.id));
 };
 </script>
 

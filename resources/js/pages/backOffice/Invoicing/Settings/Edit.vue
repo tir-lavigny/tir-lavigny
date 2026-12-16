@@ -7,7 +7,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
 
 interface InvoicingSettings {
     creditor_name: string;
@@ -44,8 +43,6 @@ const form = useForm({
 const submit = () => {
     form.put(route('bo.invoicing.settings.update'), {
         preserveScroll: true,
-        onSuccess: () => toast.success('Paramètres de facturation enregistrés.'),
-        onError: () => toast.error('Vérifiez les paramètres de facturation.'),
     });
 };
 </script>

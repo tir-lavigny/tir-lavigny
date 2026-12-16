@@ -15,7 +15,6 @@ import type { BillingCustomer, BreadcrumbItem, PaginatedBillingCustomers, Shared
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, RefreshCw, Search, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     billingCustomers: PaginatedBillingCustomers;
@@ -58,17 +57,13 @@ const submitSync = () => {
         onSuccess: () => {
             syncDialogOpen.value = false;
             syncForm.reset();
-            toast.success('Client de facturation créé depuis le membre.');
         },
-        onError: (errors) => toast.error(errors.action ?? 'Erreur lors de la synchronisation.'),
     });
 };
 
 const deleteCustomer = (customer: BillingCustomer) => {
     router.delete(route('bo.invoicing.billing-customers.destroy', customer.id), {
         preserveScroll: true,
-        onSuccess: () => toast.success('Client de facturation supprimé.'),
-        onError: (errors) => toast.error(Object.values(errors).join(', ') || 'Erreur lors de la suppression.'),
     });
 };
 

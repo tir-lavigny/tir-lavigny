@@ -4,7 +4,6 @@ import { H1, H3 } from '@/components/typography/headings';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem, Invoice } from '@/types';
 import { Head } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     invoice: Invoice;
@@ -34,10 +33,7 @@ const formDefaults = {
 };
 
 const submit = (form: any) => {
-    form.post(route('bo.invoicing.credit-notes.store'), {
-        onSuccess: () => toast.success('Avoir brouillon créé.'),
-        onError: () => toast.error("Erreur lors de la création de l'avoir."),
-    });
+    form.post(route('bo.invoicing.credit-notes.store'));
 };
 </script>
 

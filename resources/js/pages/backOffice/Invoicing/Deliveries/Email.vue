@@ -14,7 +14,6 @@ import type { BreadcrumbItem, Invoice, PaginatedInvoices, SharedData } from '@/t
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { Mail, RefreshCw, Search } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     invoices: PaginatedInvoices;
@@ -87,7 +86,6 @@ const sendOne = (invoice: Invoice): void => {
             onSuccess: () => {
                 selectedIds.value = selectedIds.value.filter((id) => id !== invoice.id);
             },
-            onError: (errors) => toast.error(errors.action ?? "L'envoi a échoué."),
         },
     );
 };
@@ -101,7 +99,6 @@ const sendSelected = (): void => {
             onSuccess: () => {
                 selectedIds.value = [];
             },
-            onError: (errors) => toast.error(errors.action ?? "L'envoi a échoué."),
         },
     );
 };

@@ -4,7 +4,6 @@ import { H1, H3 } from '@/components/typography/headings';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem, CreditNote } from '@/types';
 import { Head } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     creditNote: CreditNote;
@@ -33,10 +32,7 @@ const formDefaults = {
 };
 
 const submit = (form: any) => {
-    form.put(route('bo.invoicing.credit-notes.update', props.creditNote.id), {
-        onSuccess: () => toast.success('Avoir brouillon mis à jour.'),
-        onError: () => toast.error("Erreur lors de la mise à jour de l'avoir."),
-    });
+    form.put(route('bo.invoicing.credit-notes.update', props.creditNote.id));
 };
 </script>
 

@@ -19,7 +19,6 @@ import type { BreadcrumbItem, Invoice, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { ArrowLeftRight, BellRing, CheckCircle2, Download, Mail, Pencil, Printer, RefreshCw, Trash2, Wallet, XCircle } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     invoice: Invoice;
@@ -99,15 +98,6 @@ const issueInvoice = () => {
         {},
         {
             preserveScroll: true,
-            onSuccess: (page) => {
-                const issued = page.props.invoice as Invoice | undefined;
-                if (issued?.document?.status === 'failed') {
-                    toast.warning('Facture émise, mais le PDF n’a pas pu être archivé.');
-                } else {
-                    toast.success('Facture émise.');
-                }
-            },
-            onError: (errors) => toast.error(errors.action ?? "Erreur lors de l'émission."),
         },
     );
 };
@@ -117,17 +107,12 @@ const submitCancel = () => {
         preserveScroll: true,
         onSuccess: () => {
             cancelDialogOpen.value = false;
-            toast.success('Facture annulée.');
         },
-        onError: (errors) => toast.error(errors.action ?? errors.reason ?? "Erreur lors de l'annulation."),
     });
 };
 
 const deleteInvoice = () => {
-    router.delete(route('bo.invoicing.invoices.destroy', props.invoice.id), {
-        onSuccess: () => toast.success('Facture brouillon supprimée.'),
-        onError: (errors) => toast.error(errors.action ?? 'Erreur lors de la suppression.'),
-    });
+    router.delete(route('bo.invoicing.invoices.destroy', props.invoice.id));
 };
 
 const retryDocument = () => {
@@ -140,8 +125,6 @@ const retryDocument = () => {
         {},
         {
             preserveScroll: true,
-            onSuccess: () => toast.success('PDF archivé.'),
-            onError: (errors) => toast.error(errors.document ?? "Erreur lors de l'archivage du PDF."),
         },
     );
 };
@@ -175,7 +158,6 @@ const sendEmail = (): void => {
         {},
         {
             preserveScroll: true,
-            onError: (errors) => toast.error(errors.action ?? "L'envoi a échoué."),
         },
     );
 };
@@ -190,8 +172,6 @@ const sendReminderEmail = (): void => {
         {},
         {
             preserveScroll: true,
-            onSuccess: () => toast.success('Rappel email mis en file d’attente.'),
-            onError: (errors) => toast.error(errors.action ?? "Le rappel email n'a pas pu être envoyé."),
         },
     );
 };
@@ -212,10 +192,6 @@ const submitDeliveryMethod = (): void => {
         onSuccess: () => {
             deliveryDialogOpen.value = false;
         },
-        onError: (errors) => {
-            const formErrors = errors as Record<string, string>;
-            toast.error(formErrors.action ?? formErrors.delivery_method ?? 'Le mode de distribution n’a pas pu être modifié.');
-        },
     });
 };
 
@@ -235,7 +211,6 @@ const submitPayment = (): void => {
         onSuccess: () => {
             paymentDialogOpen.value = false;
         },
-        onError: (errors) => toast.error(errors.action ?? errors.amount ?? "Le paiement n'a pas pu être enregistré."),
     });
 };
 </script>

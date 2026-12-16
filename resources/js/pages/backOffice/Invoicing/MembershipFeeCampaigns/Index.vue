@@ -17,7 +17,6 @@ import type { BreadcrumbItem, PaginatedMembershipFeeCampaigns, SharedData } from
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { Eye, Pencil, Plus, Search, Trash2 } from '@lucide/vue';
 import { computed } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     campaigns: PaginatedMembershipFeeCampaigns;
@@ -69,7 +68,6 @@ const statusDescription = (value: string): string => {
 const deleteCampaign = (campaign: { id: number }): void => {
     router.delete(route('bo.invoicing.membership-fee-campaigns.destroy', campaign.id), {
         preserveScroll: true,
-        onError: (errors) => toast.error((errors as Record<string, string>).action ?? 'Erreur lors de la suppression.'),
     });
 };
 

@@ -8,7 +8,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { formatMoney } from '@/lib/utils';
 import type { BreadcrumbItem, CreditNote } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{ creditNote: CreditNote; availableCents: number }>();
 
@@ -38,10 +37,7 @@ const form = useForm({
 });
 
 const submit = () => {
-    form.post(route('bo.invoicing.credit-notes.reversals.store', props.creditNote.id), {
-        onSuccess: () => toast.success("Avoir d'annulation brouillon créé."),
-        onError: (errors) => toast.error(errors.items ?? errors.action ?? "Erreur lors de la création de l'avoir d'annulation."),
-    });
+    form.post(route('bo.invoicing.credit-notes.reversals.store', props.creditNote.id));
 };
 </script>
 

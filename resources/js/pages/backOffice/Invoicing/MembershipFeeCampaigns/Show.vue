@@ -27,7 +27,6 @@ import type {
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { CheckCircle2, FileText, Pencil, RefreshCw, Search, Send, Trash2, UserMinus, UserPlus } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     campaign: MembershipFeeCampaign;
@@ -119,21 +118,20 @@ const memberName = (member: MembershipFeeCampaignMember): string => {
     return value ? `${value.first_name} ${value.last_name}`.trim() : `Membre #${member.member_id}`;
 };
 
-const runAction = (routeName: string, fallback: string): void => {
+const runAction = (routeName: string): void => {
     router.post(
         route(routeName, props.campaign.id),
         {},
         {
             preserveScroll: true,
-            onError: (errors) => toast.error((errors as Record<string, string>).action ?? fallback),
         },
     );
 };
 
-const preview = () => runAction('bo.invoicing.membership-fee-campaigns.preview', 'Erreur lors de la génération de l’aperçu.');
-const validateCampaign = () => runAction('bo.invoicing.membership-fee-campaigns.validate', 'Erreur lors de la validation.');
-const generateInvoices = () => runAction('bo.invoicing.membership-fee-campaigns.invoices.generate', 'Erreur lors de la génération des factures.');
-const issueInvoices = () => runAction('bo.invoicing.membership-fee-campaigns.invoices.issue', 'Erreur lors de l’émission des factures.');
+const preview = () => runAction('bo.invoicing.membership-fee-campaigns.preview');
+const validateCampaign = () => runAction('bo.invoicing.membership-fee-campaigns.validate');
+const generateInvoices = () => runAction('bo.invoicing.membership-fee-campaigns.invoices.generate');
+const issueInvoices = () => runAction('bo.invoicing.membership-fee-campaigns.invoices.issue');
 
 const refreshBaseAmounts = (): void => {
     router.post(
@@ -141,7 +139,6 @@ const refreshBaseAmounts = (): void => {
         {},
         {
             preserveScroll: true,
-            onError: (errors) => toast.error((errors as Record<string, string>).action ?? 'Erreur lors du recalcul.'),
         },
     );
 };
@@ -149,7 +146,6 @@ const refreshBaseAmounts = (): void => {
 const deleteCampaign = (): void => {
     router.delete(route('bo.invoicing.membership-fee-campaigns.destroy', props.campaign.id), {
         preserveScroll: true,
-        onError: (errors) => toast.error((errors as Record<string, string>).action ?? 'Erreur lors de la suppression.'),
     });
 };
 
@@ -169,7 +165,6 @@ const validateMember = (member: MembershipFeeCampaignMember): void => {
         {},
         {
             preserveScroll: true,
-            onError: (errors) => toast.error((errors as Record<string, string>).action ?? 'Erreur lors de la validation.'),
         },
     );
 };
@@ -180,7 +175,6 @@ const excludeMember = (member: MembershipFeeCampaignMember): void => {
         {},
         {
             preserveScroll: true,
-            onError: (errors) => toast.error((errors as Record<string, string>).action ?? 'Erreur lors de l’exclusion.'),
         },
     );
 };
@@ -191,7 +185,6 @@ const includeMember = (member: MembershipFeeCampaignMember): void => {
         {},
         {
             preserveScroll: true,
-            onError: (errors) => toast.error((errors as Record<string, string>).action ?? 'Erreur lors de la réintégration.'),
         },
     );
 };
@@ -218,9 +211,7 @@ const submitDiscount = (): void => {
         preserveScroll: true,
         onSuccess: () => {
             discountOpen.value = false;
-            toast.success('Remise mise à jour.');
         },
-        onError: (errors) => toast.error((errors as Record<string, string>).action ?? 'Vérifiez la remise.'),
     });
 };
 
@@ -245,9 +236,7 @@ const submitDelivery = (): void => {
         preserveScroll: true,
         onSuccess: () => {
             deliveryOpen.value = false;
-            toast.success('Mode d’envoi mis à jour.');
         },
-        onError: (errors) => toast.error((errors as Record<string, string>).action ?? 'Vérifiez le mode d’envoi.'),
     });
 };
 </script>

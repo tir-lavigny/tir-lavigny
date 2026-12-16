@@ -4,7 +4,6 @@ import { H1 } from '@/components/typography/headings';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
 
 defineProps<{
     types: Array<{ value: string; label: string }>;
@@ -32,10 +31,7 @@ const formDefaults = {
 };
 
 const submit = (form: any) => {
-    form.post(route('bo.invoicing.billing-customers.store'), {
-        onSuccess: () => toast.success('Client de facturation créé.'),
-        onError: () => toast.error('Erreur lors de la création.'),
-    });
+    form.post(route('bo.invoicing.billing-customers.store'));
 };
 </script>
 

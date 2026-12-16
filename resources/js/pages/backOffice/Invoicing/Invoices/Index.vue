@@ -17,7 +17,6 @@ import type { BreadcrumbItem, Invoice, PaginatedInvoices, SharedData } from '@/t
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { CheckCircle2, Eye, Pencil, Plus, Search, Trash2, XCircle } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     invoices: PaginatedInvoices;
@@ -85,15 +84,6 @@ const issueInvoice = (invoice: Invoice) => {
         {},
         {
             preserveScroll: true,
-            onSuccess: (page) => {
-                const issued = page.props.invoice as Invoice | undefined;
-                if (issued?.document?.status === 'failed') {
-                    toast.warning('Facture émise, mais le PDF n’a pas pu être archivé.');
-                } else {
-                    toast.success('Facture émise.');
-                }
-            },
-            onError: (errors) => toast.error(errors.action ?? "Erreur lors de l'émission."),
         },
     );
 };
@@ -113,17 +103,13 @@ const submitCancel = () => {
         preserveScroll: true,
         onSuccess: () => {
             cancelDialogOpen.value = false;
-            toast.success('Facture annulée.');
         },
-        onError: (errors) => toast.error(errors.action ?? errors.reason ?? "Erreur lors de l'annulation."),
     });
 };
 
 const deleteInvoice = (invoice: Invoice) => {
     router.delete(route('bo.invoicing.invoices.destroy', invoice.id), {
         preserveScroll: true,
-        onSuccess: () => toast.success('Facture brouillon supprimée.'),
-        onError: (errors) => toast.error(errors.action ?? 'Erreur lors de la suppression.'),
     });
 };
 

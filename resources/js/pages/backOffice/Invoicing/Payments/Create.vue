@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     methods: Array<{ value: string; label: string }>;
@@ -31,9 +30,7 @@ const form = useForm({
 });
 
 const submit = (): void => {
-    form.post(route('bo.invoicing.payments.store'), {
-        onError: () => toast.error('Vérifiez les informations du paiement.'),
-    });
+    form.post(route('bo.invoicing.payments.store'));
 };
 </script>
 
