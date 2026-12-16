@@ -2,13 +2,14 @@ import '../css/app.css';
 import '../css/print.css';
 
 import type { SharedData } from '@/types';
-import { createInertiaApp, router } from '@inertiajs/vue3';
+import { createInertiaApp, router, usePage } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
 import { toast } from 'vue-sonner';
 import { route as ziggyRoute, ZiggyVue } from 'ziggy-js';
 import { initializeTheme } from './composables/useAppearance';
+import { keepScrollOnSamePage } from './lib/visitOptions';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 const brandNames = [appName, 'Société de tir de Lavigny'];
@@ -47,6 +48,9 @@ createInertiaApp({
     },
     progress: {
         color: '#4B5563',
+    },
+    defaults: {
+        visitOptions: (_href, options) => keepScrollOnSamePage(options, usePage().component),
     },
 });
 
