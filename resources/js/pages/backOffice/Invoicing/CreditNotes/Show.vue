@@ -15,7 +15,6 @@ import type { BreadcrumbItem, CreditNote, CreditNoteApplication, SharedData } fr
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { CheckCircle2, Download, Info, Pencil, RefreshCw, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     creditNote: CreditNote;
@@ -70,15 +69,6 @@ const issueCreditNote = () => {
         {},
         {
             preserveScroll: true,
-            onSuccess: (page) => {
-                const issued = page.props.creditNote as CreditNote | undefined;
-                if (issued?.document?.status === 'failed') {
-                    toast.warning('Avoir émis, mais le PDF n’a pas pu être archivé.');
-                } else {
-                    toast.success('Avoir émis.');
-                }
-            },
-            onError: (errors) => toast.error(errors.action ?? "Erreur lors de l'émission de l'avoir."),
         },
     );
 };
@@ -93,8 +83,6 @@ const retryDocument = () => {
         {},
         {
             preserveScroll: true,
-            onSuccess: () => toast.success('PDF archivé.'),
-            onError: (errors) => toast.error(errors.document ?? "Erreur lors de l'archivage du PDF."),
         },
     );
 };
@@ -109,17 +97,12 @@ const retryReversalDocument = (reversal: NonNullable<CreditNote['reversals']>[nu
         {},
         {
             preserveScroll: true,
-            onSuccess: () => toast.success('PDF archivé.'),
-            onError: (errors) => toast.error(errors.document ?? "Erreur lors de l'archivage du PDF."),
         },
     );
 };
 
 const deleteCreditNote = () => {
-    router.delete(route('bo.invoicing.credit-notes.destroy', props.creditNote.id), {
-        onSuccess: () => toast.success('Avoir brouillon supprimé.'),
-        onError: (errors) => toast.error(errors.action ?? "Erreur lors de la suppression de l'avoir."),
-    });
+    router.delete(route('bo.invoicing.credit-notes.destroy', props.creditNote.id));
 };
 
 const submitApply = () => {
@@ -128,9 +111,7 @@ const submitApply = () => {
         onSuccess: () => {
             applyDialogOpen.value = false;
             applyForm.reset();
-            toast.success('Avoir imputé.');
         },
-        onError: (errors) => toast.error(errors.amount ?? errors.action ?? "Erreur lors de l'imputation."),
     });
 };
 
@@ -140,9 +121,7 @@ const submitRefund = () => {
         onSuccess: () => {
             refundDialogOpen.value = false;
             refundForm.reset();
-            toast.success('Remboursement enregistré.');
         },
-        onError: (errors) => toast.error(errors.amount ?? errors.action ?? "Erreur lors de l'enregistrement du remboursement."),
     });
 };
 
@@ -162,9 +141,7 @@ const submitReverseApplication = () => {
         preserveScroll: true,
         onSuccess: () => {
             reverseDialogOpen.value = false;
-            toast.success('Imputation annulée.');
         },
-        onError: (errors) => toast.error(errors.amount ?? errors.action ?? "Erreur lors de l'annulation de l'imputation."),
     });
 };
 
@@ -174,16 +151,6 @@ const issueReversal = (reversalId: number) => {
         {},
         {
             preserveScroll: true,
-            onSuccess: (page) => {
-                const creditNote = page.props.creditNote as CreditNote | undefined;
-                const issuedReversal = creditNote?.reversals?.find((reversal) => reversal.id === reversalId);
-                if (issuedReversal?.document?.status === 'failed') {
-                    toast.warning('Avoir d’annulation émis, mais le PDF n’a pas pu être archivé.');
-                } else {
-                    toast.success("Avoir d'annulation émis.");
-                }
-            },
-            onError: (errors) => toast.error(errors.action ?? "Erreur lors de l'émission de l'avoir d'annulation."),
         },
     );
 };

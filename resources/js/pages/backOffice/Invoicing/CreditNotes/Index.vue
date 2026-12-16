@@ -15,7 +15,6 @@ import type { BreadcrumbItem, CreditNote, PaginatedCreditNotes, SharedData } fro
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { Eye, Trash2 } from '@lucide/vue';
 import { computed } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     creditNotes: PaginatedCreditNotes;
@@ -44,8 +43,6 @@ const statusFilter = computed({
 const deleteCreditNote = (creditNote: CreditNote) => {
     router.delete(route('bo.invoicing.credit-notes.destroy', creditNote.id), {
         preserveScroll: true,
-        onSuccess: () => toast.success('Avoir brouillon supprimé.'),
-        onError: (errors) => toast.error(errors.action ?? "Erreur lors de la suppression de l'avoir."),
     });
 };
 

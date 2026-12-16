@@ -4,7 +4,6 @@ import { H1 } from '@/components/typography/headings';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem, Invoice } from '@/types';
 import { Head } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     invoice: Invoice;
@@ -35,10 +34,7 @@ const formDefaults = {
 };
 
 const submit = (form: any) => {
-    form.put(route('bo.invoicing.invoices.update', props.invoice.id), {
-        onSuccess: () => toast.success('Facture brouillon mise à jour.'),
-        onError: () => toast.error('Erreur lors de la mise à jour.'),
-    });
+    form.put(route('bo.invoicing.invoices.update', props.invoice.id));
 };
 </script>
 

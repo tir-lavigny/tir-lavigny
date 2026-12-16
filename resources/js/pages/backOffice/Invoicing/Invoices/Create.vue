@@ -4,7 +4,6 @@ import { H1 } from '@/components/typography/headings';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/vue3';
-import { toast } from 'vue-sonner';
 
 defineProps<{
     billingCustomers: Array<{ id: number; name: string; email: string | null; preferred_invoice_delivery: string }>;
@@ -34,10 +33,7 @@ const formDefaults = {
 };
 
 const submit = (form: any) => {
-    form.post(route('bo.invoicing.invoices.store'), {
-        onSuccess: () => toast.success('Facture brouillon créée.'),
-        onError: () => toast.error('Erreur lors de la création.'),
-    });
+    form.post(route('bo.invoicing.invoices.store'));
 };
 </script>
 

@@ -8,7 +8,6 @@ import type { BillingCustomer, BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/vue3';
 import { RefreshCw } from '@lucide/vue';
 import { computed } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     billingCustomer: BillingCustomer;
@@ -37,10 +36,7 @@ const formDefaults = computed(() => ({
 }));
 
 const submit = (form: any) => {
-    form.put(route('bo.invoicing.billing-customers.update', props.billingCustomer.id), {
-        onSuccess: () => toast.success('Client de facturation mis à jour.'),
-        onError: (errors: Record<string, string>) => toast.error(errors.action ?? 'Erreur lors de la mise à jour.'),
-    });
+    form.put(route('bo.invoicing.billing-customers.update', props.billingCustomer.id));
 };
 
 const syncMember = () => {
@@ -49,8 +45,6 @@ const syncMember = () => {
         {},
         {
             preserveScroll: true,
-            onSuccess: () => toast.success('Client de facturation synchronisé.'),
-            onError: (errors: Record<string, string>) => toast.error(errors.action ?? 'Erreur lors de la synchronisation.'),
         },
     );
 };

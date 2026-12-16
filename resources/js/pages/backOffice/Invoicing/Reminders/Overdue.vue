@@ -16,7 +16,6 @@ import type { BreadcrumbItem, Invoice, PaginatedInvoices } from '@/types';
 import { Head, router } from '@inertiajs/vue3';
 import { BellRing, Eye, Mail, Printer, Search } from '@lucide/vue';
 import { computed } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     invoices: PaginatedInvoices;
@@ -50,8 +49,6 @@ const sendEmail = (invoice: Invoice): void => {
         {},
         {
             preserveScroll: true,
-            onSuccess: () => toast.success('Rappel email mis en file d’attente.'),
-            onError: (errors) => toast.error(errors.action ?? "Le rappel email n'a pas pu être envoyé."),
         },
     );
 };

@@ -13,7 +13,6 @@ import type { BreadcrumbItem, InvoicePaymentAllocation, Payment, SharedData } fr
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, RotateCcw, Trash2 } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
-import { toast } from 'vue-sonner';
 
 const props = defineProps<{
     payment: Payment;
@@ -71,7 +70,6 @@ const allocate = (): void => {
             allocationForm.invoice_id = '';
             allocationForm.amount = '';
         },
-        onError: (errors) => toast.error(errors.action ?? errors.amount ?? "L'imputation a échoué."),
     });
 };
 
@@ -89,7 +87,6 @@ const submitVoid = (): void => {
         onSuccess: () => {
             voidDialogOpen.value = false;
         },
-        onError: (errors) => toast.error(errors.action ?? errors.reason ?? "L'annulation a échoué."),
     });
 };
 
@@ -114,7 +111,6 @@ const submitReverse = (): void => {
             reverseDialogOpen.value = false;
             reverseTarget.value = null;
         },
-        onError: (errors) => toast.error(errors.action ?? errors.reason ?? "L'annulation de l'imputation a échoué."),
     });
 };
 
