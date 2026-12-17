@@ -1,5 +1,8 @@
 name: Build and publish Docker images
 
+# Images, targets and build args of this app; the build, scan and ops state
+# steps live in tir-lavigny/ci build-images.yml.
+
 on:
   push:
     tags:
@@ -25,157 +28,22 @@ on:
 permissions:
   contents: read
 
-env:
-  REGISTRY: ghcr.io
-  IMAGE_APP: ghcr.io/tir-lavigny/laravel-app
-  IMAGE_WEB: ghcr.io/tir-lavigny/laravel-web
-
 jobs:
-  docker:
-    runs-on: ubuntu-latest
+  images:
     permissions:
       contents: read
       packages: write
-    outputs:
-      version: ${{ steps.env.outputs.version }}
-      is_dev: ${{ steps.env.outputs.is_dev }}
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: ${{ inputs.version || github.ref }}
-          persist-credentials: false
-
-      - name: Determine environment
-        id: env
-        env:
-          VERSION: ${{ inputs.version || github.ref_name }}
-        run: |
-          SHORT_SHA=$(git rev-parse --short=7 HEAD)
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "sha_tag=$SHORT_SHA" >> "$GITHUB_OUTPUT"
-          if [[ "$VERSION" == *"-dev"* ]]; then
-            echo "is_dev=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "is_dev=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Log in to GHCR
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build and push Laravel app
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: Dockerfile
-          target: production
-          push: true
-          build-args: |
-            VITE_APP_NAME=${{ steps.env.outputs.is_dev == 'true' && 'Staging - Tir Lavigny' || 'Tir Lavigny' }}
-            VITE_BUILD_TAG=${{ steps.env.outputs.version }}
-
-          tags: |
-            ${{ env.IMAGE_APP }}:${{ steps.env.outputs.version }}
-            ${{ env.IMAGE_APP }}:${{ steps.env.outputs.sha_tag }}
-          cache-from: type=gha,scope=laravel-app
-          cache-to: type=gha,mode=max,scope=laravel-app
-
-      - name: Build and push Laravel web
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: Dockerfile
-          target: web
-          push: true
-          build-args: |
-            VITE_APP_NAME=${{ steps.env.outputs.is_dev == 'true' && 'Staging - Tir Lavigny' || 'Tir Lavigny' }}
-            VITE_BUILD_TAG=${{ steps.env.outputs.version }}
-
-          tags: |
-            ${{ env.IMAGE_WEB }}:${{ steps.env.outputs.version }}
-            ${{ env.IMAGE_WEB }}:${{ steps.env.outputs.sha_tag }}
-          cache-from: type=gha,scope=laravel-web
-          cache-to: type=gha,mode=max,scope=laravel-web
-
-      - name: Scan images
-        uses: tir-lavigny/ci/.github/actions/trivy-scan@099277c19df122ae88e66327cec9c1d326a943a3 # v1.1.1
-        with:
-          version: ${{ steps.env.outputs.version }}
-          images: |
-            [
-              {"name":"app","ref":"ghcr.io/tir-lavigny/laravel-app:${{ steps.env.outputs.version }}"},
-              {"name":"web","ref":"ghcr.io/tir-lavigny/laravel-web:${{ steps.env.outputs.version }}"}
-            ]
-          app-client-id: ${{ secrets.APP_CLIENT_ID }}
-          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
-
-  update-staging-state:
-    needs: docker
-    if: needs.docker.outputs.is_dev == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    concurrency:
-      group: laravel-staging-state
-      cancel-in-progress: false
-    steps:
-      - name: Commit staging state to ops
-        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@099277c19df122ae88e66327cec9c1d326a943a3 # v1.1.1
-        with:
-          app: app
-          mode: commit
-          version: ${{ needs.docker.outputs.version }}
-          app-client-id: ${{ secrets.APP_CLIENT_ID }}
-          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
-
-  dev-release:
-    needs: docker
-    if: needs.docker.outputs.is_dev == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - name: Generate app token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        with:
-          client-id: ${{ secrets.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          permission-contents: write
-
-      - name: Create dev release
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          GH_REPO: ${{ github.repository }}
-          VERSION: ${{ needs.docker.outputs.version }}
-        run: |
-          gh release view "$VERSION" >/dev/null 2>&1 || \
-          gh release create "$VERSION" \
-            --title "$VERSION" \
-            --prerelease \
-            --generate-notes
-
-  open-deploy-pr:
-    needs: docker
-    if: needs.docker.outputs.is_dev == 'false'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Open deploy PR in ops
-        uses: tir-lavigny/ci/.github/actions/open-deploy-pr@099277c19df122ae88e66327cec9c1d326a943a3 # v1.1.1
-        with:
-          app: app
-          mode: pr
-          version: ${{ needs.docker.outputs.version }}
-          app-client-id: ${{ secrets.APP_CLIENT_ID }}
-          app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          release-url: ${{ contains(needs.docker.outputs.version, '-rev') && format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) || format('{0}/{1}/releases/tag/{2}', github.server_url, github.repository, needs.docker.outputs.version) }}
+    uses: tir-lavigny/ci/.github/workflows/build-images.yml@7c86611357aaec84003d0b0ea4b2fe4eb00e8d77 # v3.0.1
+    with:
+      version: ${{ inputs.version || github.ref_name }}
+      app: app
+      images: >-
+        [
+          {"name": "app", "image": "ghcr.io/tir-lavigny/laravel-app", "target": "production"},
+          {"name": "web", "image": "ghcr.io/tir-lavigny/laravel-web", "target": "web"}
+        ]
+      build-args-staging: VITE_APP_NAME=Staging - Tir Lavigny
+      build-args-production: VITE_APP_NAME=Tir Lavigny
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
