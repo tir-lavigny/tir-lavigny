@@ -69,5 +69,7 @@ jobs:
       - name: Check frontend formatting (Prettier)
         run: pnpm exec prettier --check resources/ e2e/
 
+      # Check only: "lint" runs eslint --fix, which repairs the runner's copy and
+      # passes, so fixable errors never failed CI.
       - name: Lint Frontend
-        run: pnpm run lint
+        run: pnpm run lint:check
