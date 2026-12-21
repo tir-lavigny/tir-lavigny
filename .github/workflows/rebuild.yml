@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: tir-lavigny/ci/.github/workflows/rebuild-tags.yml@7c86611357aaec84003d0b0ea4b2fe4eb00e8d77 # v3.0.1
+    uses: tir-lavigny/ci/.github/workflows/rebuild-tags.yml@02698e7a767fd009b8ccc5e6a893836d99e0bdd9 # v3.1.1
     with:
       images: ghcr.io/tir-lavigny/laravel-app ghcr.io/tir-lavigny/laravel-web
       force: ${{ github.event_name == 'workflow_dispatch' }}
@@ -60,7 +60,7 @@ jobs:
       needs.build-staging.result != 'cancelled'
     permissions:
       contents: read
-    uses: tir-lavigny/ci/.github/workflows/review-issue.yml@7c86611357aaec84003d0b0ea4b2fe4eb00e8d77 # v3.0.1
+    uses: tir-lavigny/ci/.github/workflows/review-issue.yml@02698e7a767fd009b8ccc5e6a893836d99e0bdd9 # v3.1.1
     with:
       title: '[rev] tir-lavigny — production image ready for review'
       production_url: https://tir-lavigny.ch
