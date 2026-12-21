@@ -8,34 +8,32 @@ permissions:
   contents: read
 
 jobs:
-  workflows:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Lint GitHub Actions workflows
-        uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2.2.0
-        with:
-          version: 1.7.12
-          pyflakes: false
-          # actionlint 1.7.12 predates $/; names listed so new refs fail lint
-          flags: >-
-            -ignore reusable\sworkflow\scall\s.\$/\.github/workflows/(tests|lint|build-image|docker)\.yml.*not\sfollowing
+  # Shared workflow lint (actionlint with shellcheck, zizmor) from tir-lavigny/ci.
+  workflow-lint:
+    permissions:
+      contents: read
+    uses: tir-lavigny/ci/.github/workflows/lint-workflows.yml@8a7cf01e6d9087b7360ab1a55491563721ca54fa # v3.1.0
+    with:
+      # actionlint 1.7.12 predates $/; names listed so new refs fail lint
+      actionlint-ignore: |
+        reusable\sworkflow\scall\s.\$/\.github/workflows/(tests|lint|build-image|docker)\.yml.*not\sfollowing
 
-  security:
+  # Keeps the required check "lint / workflows" of the rulesets. Always runs:
+  # a job skipped because a needed job failed reports "skipped", which a
+  # required check accepts as a pass.
+  workflows:
+    needs: workflow-lint
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Run zizmor
-        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-        with:
-          version: 1.33.1
-          persona: regular
-          advanced-security: false
-          annotations: true
+      - name: Require a passing workflow lint
+        env:
+          LINT_RESULT: ${{ needs.workflow-lint.result }}
+        run: |
+          if [[ "$LINT_RESULT" != "success" ]]; then
+            echo "::error::workflow lint finished with '$LINT_RESULT'"
+            exit 1
+          fi
 
   quality:
     runs-on: ubuntu-latest
@@ -44,7 +42,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
 
@@ -71,5 +69,7 @@ jobs:
       - name: Check frontend formatting (Prettier)
         run: pnpm exec prettier --check resources/ e2e/
 
+      # Check only: "lint" runs eslint --fix, which repairs the runner's copy and
+      # passes, so fixable errors never failed CI.
       - name: Lint Frontend
-        run: pnpm run lint
+        run: pnpm run lint:check
