@@ -44,7 +44,9 @@ const submit = (form: any) => {
         </div>
         <div class="border-sidebar-border/70 dark:border-sidebar-border mx-4 mb-4 rounded-xl border p-4">
             <H3>Facture d'origine</H3>
-            <p class="mt-2 text-sm">{{ creditNote.invoice?.invoice_number }} · {{ creditNote.recipient_name }} · Total {{ creditNote.total }}</p>
+            <p class="mt-2 text-sm">
+                {{ creditNote.invoice?.invoice_number }} · {{ creditNote.recipient_name }} · Total {{ creditNote.invoice?.total }}
+            </p>
         </div>
         <div class="border-sidebar-border/70 dark:border-sidebar-border mx-4 rounded-xl border p-4">
             <CreditNoteForm
