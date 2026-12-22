@@ -266,6 +266,8 @@ class InvoiceControllerTest extends TestCase
         $this->assertSame('cancelled', $invoice->status->value);
         $this->assertSame($number, $invoice->invoice_number);
         $this->assertSame('Client parti', $invoice->cancellation_reason);
+        $this->get(route('bo.invoicing.invoices.show', $invoice))
+            ->assertInertia(fn (Assert $page) => $page->where('balance.outstanding_cents', 0));
     }
 
     public function test_rejects_cancellation_without_reason(): void

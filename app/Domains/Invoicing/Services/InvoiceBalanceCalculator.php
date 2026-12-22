@@ -32,7 +32,7 @@ class InvoiceBalanceCalculator
                 - (int) ($invoice->getAttribute('credited_reversed_cents') ?? 0),
         );
         $paid = (int) ($invoice->getAttribute('paid_cents') ?? 0);
-        $remaining = max(0, $invoice->total_cents - $paid - $credited);
+        $remaining = $this->remainingCents($invoice, $paid, $credited);
 
         $invoice->setAttribute('paid_cents', $paid);
         $invoice->setAttribute('credited_cents', $credited);
@@ -65,7 +65,19 @@ class InvoiceBalanceCalculator
 
     public function outstandingCents(Invoice $invoice): int
     {
-        return max(0, $invoice->total_cents - $this->paidCents($invoice) - $this->creditedCents($invoice));
+        return $this->remainingCents($invoice, $this->paidCents($invoice), $this->creditedCents($invoice));
+    }
+
+    /**
+     * Nothing is owed any more on a cancelled invoice.
+     */
+    private function remainingCents(Invoice $invoice, int $paidCents, int $creditedCents): int
+    {
+        if ($invoice->status === InvoiceStatus::Cancelled) {
+            return 0;
+        }
+
+        return max(0, $invoice->total_cents - $paidCents - $creditedCents);
     }
 
     public function daysOverdue(Invoice $invoice, ?CarbonInterface $asOf = null, ?int $outstandingCents = null): int

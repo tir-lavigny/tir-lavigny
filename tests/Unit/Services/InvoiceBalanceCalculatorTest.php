@@ -60,6 +60,22 @@ class InvoiceBalanceCalculatorTest extends TestCase
         $this->assertSame(0, $invoice->getAttribute('days_overdue'));
     }
 
+    public function test_nothing_is_owed_on_a_cancelled_invoice(): void
+    {
+        $invoice = Invoice::factory()->create([
+            'status' => InvoiceStatus::Cancelled,
+            'total_cents' => 16000,
+        ]);
+
+        $calculator = app(InvoiceBalanceCalculator::class);
+        $listed = $calculator->applyBalanceAttributes(
+            $calculator->withBalanceSums(Invoice::query())->findOrFail($invoice->id),
+        );
+
+        $this->assertSame(0, $calculator->outstandingCents($invoice));
+        $this->assertSame(0, $listed->getAttribute('remaining_cents'));
+    }
+
     public function test_days_overdue_uses_the_due_date_and_remaining_balance(): void
     {
         $calculator = app(InvoiceBalanceCalculator::class);
