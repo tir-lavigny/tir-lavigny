@@ -18,4 +18,13 @@ enum FinancialDocumentType: string
 
         return sprintf('%s%d-%04d', $prefix, $year, $number);
     }
+
+    public function archiveDirectory(): string
+    {
+        return match ($this) {
+            self::Invoice => 'invoices',
+            self::CreditNote => 'credit-notes',
+            self::CreditNoteReversal => 'credit-note-reversals',
+        };
+    }
 }

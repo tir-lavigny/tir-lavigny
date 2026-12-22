@@ -3,11 +3,15 @@
 namespace App\Domains\Invoicing\Models;
 
 use App\Domains\Invoicing\Contracts\InvoiceSource;
+use App\Domains\Invoicing\Contracts\IssuableDocument;
 use App\Domains\Invoicing\Enums\Currency;
+use App\Domains\Invoicing\Enums\FinancialDocumentType;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\InvoiceType;
+use App\Domains\Invoicing\Exceptions\InvoiceNotIssuable;
 use App\Domains\Invoicing\Policies\InvoicePolicy;
+use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Models\User;
 use Database\Factories\Domains\Invoicing\Models\InvoiceFactory;
@@ -40,7 +44,7 @@ use LogicException;
  * @property int $total_cents
  */
 #[UsePolicy(InvoicePolicy::class)]
-class Invoice extends Model
+class Invoice extends Model implements IssuableDocument
 {
     /** @use HasFactory<InvoiceFactory> */
     use HasFactory, HasMoneyColumns;
@@ -309,6 +313,32 @@ class Invoice extends Model
             InvoiceStatus::PartiallyPaid,
             InvoiceStatus::Paid,
         ], true);
+    }
+
+    public function documentType(): FinancialDocumentType
+    {
+        return FinancialDocumentType::Invoice;
+    }
+
+    public function generatePdf(FinancialDocumentGenerator $generator): string
+    {
+        return $generator->invoice($this->loadMissing('items'));
+    }
+
+    public function notIssuable(string $reason): InvoiceNotIssuable
+    {
+        return InvoiceNotIssuable::for($this, $reason);
+    }
+
+    /**
+     * @return array<string, int|string|null>
+     */
+    public function logContext(): array
+    {
+        return [
+            'invoice_id' => $this->id,
+            'invoice_number' => $this->invoice_number,
+        ];
     }
 
     protected static function booted(): void

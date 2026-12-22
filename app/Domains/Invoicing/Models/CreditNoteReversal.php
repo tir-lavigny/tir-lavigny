@@ -2,8 +2,12 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Contracts\IssuableDocument;
 use App\Domains\Invoicing\Enums\CreditNoteReversalStatus;
 use App\Domains\Invoicing\Enums\Currency;
+use App\Domains\Invoicing\Enums\FinancialDocumentType;
+use App\Domains\Invoicing\Exceptions\CreditNoteReversalNotIssuable;
+use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Models\User;
 use Database\Factories\Domains\Invoicing\Models\CreditNoteReversalFactory;
@@ -22,7 +26,7 @@ use LogicException;
  * @property int $total_cents
  * @property Carbon|null $issue_date
  */
-class CreditNoteReversal extends Model
+class CreditNoteReversal extends Model implements IssuableDocument
 {
     /** @use HasFactory<CreditNoteReversalFactory> */
     use HasFactory, HasMoneyColumns;
@@ -108,6 +112,33 @@ class CreditNoteReversal extends Model
     public function isDraft(): bool
     {
         return $this->status === CreditNoteReversalStatus::Draft;
+    }
+
+    public function documentType(): FinancialDocumentType
+    {
+        return FinancialDocumentType::CreditNoteReversal;
+    }
+
+    public function generatePdf(FinancialDocumentGenerator $generator): string
+    {
+        return $generator->creditNoteReversal($this->loadMissing('items', 'creditNote'));
+    }
+
+    public function notIssuable(string $reason): CreditNoteReversalNotIssuable
+    {
+        return CreditNoteReversalNotIssuable::for($this, $reason);
+    }
+
+    /**
+     * @return array<string, int|string|null>
+     */
+    public function logContext(): array
+    {
+        return [
+            'credit_note_reversal_id' => $this->id,
+            'credit_note_reversal_number' => $this->credit_note_reversal_number,
+            'credit_note_id' => $this->credit_note_id,
+        ];
     }
 
     protected static function booted(): void

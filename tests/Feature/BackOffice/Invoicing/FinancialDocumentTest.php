@@ -332,6 +332,8 @@ class FinancialDocumentTest extends TestCase
             ],
         ], $actor);
 
+        Exceptions::fake();
+        Log::spy();
         $this->app->instance(FinancialDocumentGenerator::class, $this->failingGenerator());
 
         try {
@@ -341,6 +343,13 @@ class FinancialDocumentTest extends TestCase
             $this->assertStringContainsString('PDF', $exception->getMessage());
         }
 
+        Exceptions::assertReported(fn (RuntimeException $exception): bool => $exception->getMessage() === 'Generator failed');
+        Log::shouldHaveReceived('error')->withArgs(
+            fn (string $message, array $context): bool => $message === 'Credit note reversal PDF generation failed'
+                && $context['credit_note_reversal_id'] === $reversal->id
+                && $context['credit_note_id'] === $creditNote->id,
+        );
+
         $reversal->refresh();
         $this->assertSame('draft', $reversal->status->value);
         $this->assertNull($reversal->credit_note_reversal_number);
@@ -349,6 +358,38 @@ class FinancialDocumentTest extends TestCase
             'documentable_type' => $reversal->getMorphClass(),
             'documentable_id' => $reversal->id,
         ]);
+    }
+
+    public function test_credit_notes_and_reversals_are_archived_under_their_own_directory_and_year(): void
+    {
+        $actor = User::factory()->create();
+        $creditNote = app(CreateCreditNote::class)->execute([
+            'invoice_id' => $this->issuedInvoice()->id,
+            'reason' => 'Correction',
+            'issue_date' => '2027-01-20',
+            'items' => [
+                ['description' => 'Correction', 'quantity' => '1', 'unit_price' => '50.00'],
+            ],
+        ], $actor);
+
+        $issuedCreditNote = app(IssueCreditNote::class)->execute($creditNote, $actor);
+        app(ReverseCreditNoteApplication::class)->execute(
+            $issuedCreditNote->applications()->firstOrFail(),
+            5000,
+            'Annulation',
+            $actor,
+        );
+        $reversal = app(CreateCreditNoteReversal::class)->execute($issuedCreditNote->fresh(), [
+            'reason' => 'Annulation',
+            'issue_date' => '2028-01-10',
+            'items' => [
+                ['description' => 'Annulation', 'amount' => '50.00'],
+            ],
+        ], $actor);
+        $issuedReversal = app(IssueCreditNoteReversal::class)->execute($reversal, $actor);
+
+        $this->assertSame('credit-notes/2027/CN-2027-0001.pdf', $issuedCreditNote->document->path);
+        $this->assertSame('credit-note-reversals/2028/CNR-2028-0001.pdf', $issuedReversal->document->path);
     }
 
     private function issuedInvoice(): Invoice

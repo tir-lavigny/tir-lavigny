@@ -2,15 +2,12 @@
 
 namespace App\Domains\Invoicing\Services;
 
+use App\Domains\Invoicing\Contracts\IssuableDocument;
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Exceptions\FinancialDocumentAlreadyArchived;
 use App\Domains\Invoicing\Exceptions\FinancialDocumentAltered;
 use App\Domains\Invoicing\Exceptions\FinancialDocumentUnavailable;
-use App\Domains\Invoicing\Models\CreditNote;
-use App\Domains\Invoicing\Models\CreditNoteReversal;
 use App\Domains\Invoicing\Models\FinancialDocument;
-use App\Domains\Invoicing\Models\Invoice;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -20,11 +17,10 @@ use Throwable;
 
 class FinancialDocumentArchiver
 {
-    public function queue(Model $documentable, string $pdf, string $directory, string $filename): FinancialDocument
+    public function queue(IssuableDocument $documentable, string $pdf, string $number): FinancialDocument
     {
-        $issueDate = $documentable->getAttribute('issue_date');
-        $year = $issueDate instanceof \DateTimeInterface ? $issueDate->format('Y') : now()->format('Y');
-        $path = trim($directory, '/').'/'.$year.'/'.$filename;
+        $year = $documentable->getAttribute('issue_date')->format('Y');
+        $path = "{$documentable->documentType()->archiveDirectory()}/{$year}/{$number}.pdf";
 
         $document = FinancialDocument::create([
             'documentable_type' => $documentable->getMorphClass(),
@@ -121,12 +117,11 @@ class FinancialDocumentArchiver
 
         $documentable = $document->documentable()->firstOrFail();
 
-        $pdf = match (true) {
-            $documentable instanceof Invoice => $generator->invoice($documentable->loadMissing('items')),
-            $documentable instanceof CreditNote => $generator->creditNote($documentable->loadMissing('items', 'invoice')),
-            $documentable instanceof CreditNoteReversal => $generator->creditNoteReversal($documentable->loadMissing('items', 'creditNote')),
-            default => throw new RuntimeException('Type de document non pris en charge.'),
-        };
+        if (! $documentable instanceof IssuableDocument) {
+            throw new RuntimeException('Type de document non pris en charge.');
+        }
+
+        $pdf = $documentable->generatePdf($generator);
 
         $document->update([
             'status' => FinancialDocumentStatus::Pending,

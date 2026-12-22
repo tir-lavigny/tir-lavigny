@@ -2,9 +2,13 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Contracts\IssuableDocument;
 use App\Domains\Invoicing\Enums\CreditNoteStatus;
 use App\Domains\Invoicing\Enums\Currency;
+use App\Domains\Invoicing\Enums\FinancialDocumentType;
+use App\Domains\Invoicing\Exceptions\CreditNoteNotIssuable;
 use App\Domains\Invoicing\Policies\CreditNotePolicy;
+use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Models\User;
 use Database\Factories\Domains\Invoicing\Models\CreditNoteFactory;
@@ -27,7 +31,7 @@ use LogicException;
  * @property Carbon|null $issue_date
  */
 #[UsePolicy(CreditNotePolicy::class)]
-class CreditNote extends Model
+class CreditNote extends Model implements IssuableDocument
 {
     /** @use HasFactory<CreditNoteFactory> */
     use HasFactory, HasMoneyColumns;
@@ -160,6 +164,33 @@ class CreditNote extends Model
     public function isIssued(): bool
     {
         return $this->status !== CreditNoteStatus::Draft;
+    }
+
+    public function documentType(): FinancialDocumentType
+    {
+        return FinancialDocumentType::CreditNote;
+    }
+
+    public function generatePdf(FinancialDocumentGenerator $generator): string
+    {
+        return $generator->creditNote($this->loadMissing('items', 'invoice'));
+    }
+
+    public function notIssuable(string $reason): CreditNoteNotIssuable
+    {
+        return CreditNoteNotIssuable::for($this, $reason);
+    }
+
+    /**
+     * @return array<string, int|string|null>
+     */
+    public function logContext(): array
+    {
+        return [
+            'credit_note_id' => $this->id,
+            'credit_note_number' => $this->credit_note_number,
+            'invoice_id' => $this->invoice_id,
+        ];
     }
 
     protected static function booted(): void

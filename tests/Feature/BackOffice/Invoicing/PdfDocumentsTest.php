@@ -84,7 +84,7 @@ class PdfDocumentsTest extends TestCase
         $archiver = app(FinancialDocumentArchiver::class);
 
         $pdf = $generator->invoice($invoice);
-        $document = $archiver->queue($invoice, $pdf, 'invoices', "{$invoice->invoice_number}.pdf");
+        $document = $archiver->queue($invoice, $pdf, $invoice->invoice_number);
         $archiver->store($document->id, $pdf);
         $document->refresh();
 
