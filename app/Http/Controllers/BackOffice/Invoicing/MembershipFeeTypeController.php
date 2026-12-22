@@ -38,7 +38,7 @@ class MembershipFeeTypeController extends Controller
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeTypes/Index', [
-            'feeTypes' => $this->paginateWithinRange($query->orderBy('member_status')->orderBy('name'), 20)->withQueryString(),
+            'feeTypes' => $this->paginateWithinRange($query->orderByDesc('is_active')->orderBy('member_status')->orderBy('name'), 20)->withQueryString(),
             'filters' => [
                 'search' => $search,
                 'member_status' => $memberStatus,
@@ -63,6 +63,7 @@ class MembershipFeeTypeController extends Controller
         MembershipFeeType::create([
             'name' => (string) $validated['name'],
             'member_status' => (string) $validated['member_status'],
+            'is_active' => (bool) $validated['is_active'],
             'description' => $validated['description'] ?? null,
             'amount_cents' => Money::toCents((string) $validated['amount']) ?? 0,
         ]);
@@ -89,6 +90,7 @@ class MembershipFeeTypeController extends Controller
         $membershipFeeType->update([
             'name' => (string) $validated['name'],
             'member_status' => (string) $validated['member_status'],
+            'is_active' => (bool) $validated['is_active'],
             'description' => $validated['description'] ?? null,
             'amount_cents' => Money::toCents((string) $validated['amount']) ?? 0,
         ]);

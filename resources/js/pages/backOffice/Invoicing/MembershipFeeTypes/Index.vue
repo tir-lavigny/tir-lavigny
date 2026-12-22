@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppPagination from '@/components/AppPagination.vue';
 import { H1 } from '@/components/typography/headings';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -54,7 +55,7 @@ const goToPage = (pageNumber: number) => {
             <div>
                 <H1>Types de cotisation</H1>
                 <p class="text-muted-foreground mt-2 text-sm">
-                    Un type de cotisation est requis pour chaque statut de membre lors de l’aperçu annuel.
+                    Un type de cotisation actif est requis pour chaque statut de membre lors de l’aperçu annuel.
                 </p>
             </div>
             <Button v-if="canManage" as-child>
@@ -92,6 +93,7 @@ const goToPage = (pageNumber: number) => {
                             <th class="px-4 py-3 text-left font-medium">Nom</th>
                             <th class="px-4 py-3 text-left font-medium">Statut de membre</th>
                             <th class="px-4 py-3 text-right font-medium">Cotisation annuelle</th>
+                            <th class="px-4 py-3 text-left font-medium">État</th>
                             <th class="px-4 py-3 text-right font-medium">Actions</th>
                         </tr>
                     </thead>
@@ -103,6 +105,9 @@ const goToPage = (pageNumber: number) => {
                             </td>
                             <td class="px-4 py-3">{{ memberStatusLabel(feeType.member_status) }}</td>
                             <td class="px-4 py-3 text-right font-mono">{{ formatMoney(feeType.amount) }}</td>
+                            <td class="px-4 py-3">
+                                <Badge :variant="feeType.is_active ? 'secondary' : 'outline'">{{ feeType.is_active ? 'Actif' : 'Inactif' }}</Badge>
+                            </td>
                             <td class="px-4 py-3 text-right">
                                 <Button v-if="canManage" size="sm" variant="outline" as-child>
                                     <Link :href="route('bo.invoicing.membership-fee-types.edit', feeType.id)">
@@ -112,7 +117,7 @@ const goToPage = (pageNumber: number) => {
                             </td>
                         </tr>
                         <tr v-if="!feeTypes.data?.length">
-                            <td colspan="4" class="text-muted-foreground px-4 py-8 text-center">Aucun type de cotisation configuré.</td>
+                            <td colspan="5" class="text-muted-foreground px-4 py-8 text-center">Aucun type de cotisation configuré.</td>
                         </tr>
                     </tbody>
                 </table>

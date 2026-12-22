@@ -224,6 +224,7 @@ export interface MembershipFeeType {
     id: number;
     name: string;
     member_status: 'active' | 'passive' | null;
+    is_active: boolean;
     description: string | null;
     amount: string;
     created_at: string;

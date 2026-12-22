@@ -16,7 +16,12 @@ return new class extends Migration
             Schema::create('membership_fee_types', function (Blueprint $table) {
                 $table->id();
                 $table->string('name')->unique();
-                $table->string('member_status')->nullable()->unique();
+                $table->string('member_status')->nullable();
+                $table->boolean('is_active')->default(true);
+                $table->string('active_member_status')
+                    ->nullable()
+                    ->storedAs('case when is_active = 1 then member_status end')
+                    ->unique();
                 $table->text('description')->nullable();
                 $table->bigInteger('amount_cents');
                 $table->timestamps();

@@ -62,6 +62,7 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $response = $this->post(route('bo.invoicing.membership-fee-types.store'), [
             'name' => 'Cotisation active',
             'member_status' => MemberStatus::ACTIVE->value,
+            'is_active' => true,
             'description' => 'Cotisation annuelle',
             'amount' => '150.00',
         ]);
@@ -71,9 +72,10 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $response->assertRedirect(route('bo.invoicing.membership-fee-types.index'));
         $this->assertSame(15000, $feeType->amount_cents);
         $this->assertSame(MemberStatus::ACTIVE, $feeType->member_status);
+        $this->assertTrue($feeType->is_active);
     }
 
-    public function test_rejects_a_second_fee_type_for_the_same_member_status(): void
+    public function test_rejects_a_second_active_fee_type_for_the_same_member_status(): void
     {
         $this->actingAsAdmin();
         MembershipFeeTypeModel::factory()->create(['member_status' => MemberStatus::ACTIVE]);
@@ -81,11 +83,50 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $response = $this->post(route('bo.invoicing.membership-fee-types.store'), [
             'name' => 'Autre cotisation active',
             'member_status' => MemberStatus::ACTIVE->value,
+            'is_active' => true,
             'amount' => '120.00',
         ]);
 
         $response->assertSessionHasErrors('member_status');
         $this->assertDatabaseCount('membership_fee_types', 1);
+    }
+
+    public function test_a_fee_type_can_replace_a_deactivated_one(): void
+    {
+        $this->actingAsAdmin();
+        $retired = MembershipFeeTypeModel::factory()->create(['name' => 'Tarif 2026', 'amount_cents' => 12000]);
+
+        $this->put(route('bo.invoicing.membership-fee-types.update', $retired), [
+            'name' => 'Tarif 2026',
+            'member_status' => MemberStatus::ACTIVE->value,
+            'is_active' => false,
+            'amount' => '120.00',
+        ])->assertSessionHasNoErrors();
+        $this->post(route('bo.invoicing.membership-fee-types.store'), [
+            'name' => 'Tarif 2027',
+            'member_status' => MemberStatus::ACTIVE->value,
+            'is_active' => true,
+            'amount' => '150.00',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertFalse($retired->fresh()->is_active);
+        $this->assertSame('Tarif 2027', MembershipFeeTypeModel::query()->active()->sole()->name);
+    }
+
+    public function test_a_deactivated_fee_type_cannot_be_reactivated_beside_its_replacement(): void
+    {
+        $this->actingAsAdmin();
+        $retired = MembershipFeeTypeModel::factory()->inactive()->create(['name' => 'Tarif 2026']);
+        MembershipFeeTypeModel::factory()->create();
+
+        $this->put(route('bo.invoicing.membership-fee-types.update', $retired), [
+            'name' => 'Tarif 2026',
+            'member_status' => MemberStatus::ACTIVE->value,
+            'is_active' => true,
+            'amount' => '120.00',
+        ])->assertSessionHasErrors('member_status');
+
+        $this->assertFalse($retired->fresh()->is_active);
     }
 
     public function test_rejects_a_duplicate_campaign_year(): void

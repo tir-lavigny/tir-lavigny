@@ -21,7 +21,14 @@ class StoreMembershipFeeTypeRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255', Rule::unique('membership_fee_types', 'name')],
-            'member_status' => ['required', Rule::enum(MemberStatus::class), Rule::unique('membership_fee_types', 'member_status')],
+            'member_status' => [
+                'required',
+                Rule::enum(MemberStatus::class),
+                Rule::when($this->boolean('is_active'), [
+                    Rule::unique('membership_fee_types', 'member_status')->where('is_active', true),
+                ]),
+            ],
+            'is_active' => ['required', 'boolean'],
             'description' => ['nullable', 'string', 'max:2000'],
             'amount' => ['required', 'numeric', 'gt:0'],
         ];
@@ -37,7 +44,7 @@ class StoreMembershipFeeTypeRequest extends FormRequest
             'name.unique' => 'Ce nom de type de cotisation existe déjà.',
             'member_status.required' => 'Le statut de membre est obligatoire.',
             'member_status.enum' => 'Le statut de membre est invalide.',
-            'member_status.unique' => 'Un type de cotisation existe déjà pour ce statut.',
+            'member_status.unique' => 'Un type de cotisation actif existe déjà pour ce statut.',
             'amount.required' => 'Le montant est obligatoire.',
             'amount.numeric' => 'Le montant doit être un nombre.',
             'amount.gt' => 'Le montant doit être supérieur à zéro.',

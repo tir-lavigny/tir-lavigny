@@ -12,6 +12,7 @@ class MembershipFeeResolver
     public function resolve(Member $member): MembershipFeeType
     {
         $feeType = MembershipFeeType::query()
+            ->active()
             ->where('member_status', $member->status)
             ->first();
 
@@ -31,6 +32,7 @@ class MembershipFeeResolver
             $memberStatus = MemberStatus::from($status);
 
             $exists = MembershipFeeType::query()
+                ->active()
                 ->where('member_status', $memberStatus)
                 ->exists();
 

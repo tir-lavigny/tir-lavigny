@@ -8,6 +8,7 @@ use App\MemberStatus;
 use App\Models\Concerns\HasMoneyColumns;
 use Database\Factories\Domains\Invoicing\Models\MembershipFeeTypeFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $amount
  * @property int $amount_cents
  * @property MemberStatus|null $member_status
+ * @property bool $is_active
  */
 #[UsePolicy(MembershipFeeTypePolicy::class)]
 class MembershipFeeType extends Model
@@ -26,12 +28,13 @@ class MembershipFeeType extends Model
     protected $fillable = [
         'name',
         'member_status',
+        'is_active',
         'description',
         'amount',
         'amount_cents',
     ];
 
-    protected $hidden = ['amount_cents'];
+    protected $hidden = ['amount_cents', 'active_member_status'];
 
     protected $appends = ['amount'];
 
@@ -43,6 +46,7 @@ class MembershipFeeType extends Model
         return [
             'name' => 'Nom',
             'member_status' => 'Statut du membre',
+            'is_active' => 'Actif',
             'amount_cents' => 'Montant',
             'description' => 'Description',
         ];
@@ -52,8 +56,17 @@ class MembershipFeeType extends Model
     {
         return [
             'member_status' => MemberStatus::class,
+            'is_active' => 'boolean',
             'amount_cents' => 'integer',
         ];
+    }
+
+    /**
+     * @param  Builder<MembershipFeeType>  $query
+     */
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('is_active', true);
     }
 
     /** @return Attribute<string|null, array<string, int|null>> */

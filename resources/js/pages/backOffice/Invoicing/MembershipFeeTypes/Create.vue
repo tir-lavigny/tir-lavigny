@@ -17,6 +17,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 const formDefaults = {
     name: '',
     member_status: 'active',
+    is_active: true,
     description: '',
     amount: '',
 };

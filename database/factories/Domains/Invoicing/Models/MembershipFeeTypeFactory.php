@@ -18,9 +18,15 @@ class MembershipFeeTypeFactory extends Factory
         return [
             'name' => fake()->unique()->words(2, true),
             'member_status' => MemberStatus::ACTIVE,
+            'is_active' => true,
             'description' => null,
             'amount_cents' => fake()->numberBetween(1000, 30000),
         ];
+    }
+
+    public function inactive(): static
+    {
+        return $this->state(fn () => ['is_active' => false]);
     }
 
     public function passive(): static

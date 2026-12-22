@@ -20,6 +20,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 const formDefaults = {
     name: props.feeType.name,
     member_status: props.feeType.member_status ?? 'active',
+    is_active: props.feeType.is_active,
     description: props.feeType.description ?? '',
     amount: props.feeType.amount,
 };
