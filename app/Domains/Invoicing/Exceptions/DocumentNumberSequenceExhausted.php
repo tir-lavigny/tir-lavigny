@@ -4,7 +4,7 @@ namespace App\Domains\Invoicing\Exceptions;
 
 use RuntimeException;
 
-class InvoiceNumberSequenceExhausted extends RuntimeException
+class DocumentNumberSequenceExhausted extends RuntimeException
 {
     public static function forYear(int $year): self
     {

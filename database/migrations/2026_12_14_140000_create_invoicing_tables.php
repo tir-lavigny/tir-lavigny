@@ -126,12 +126,15 @@ return new class extends Migration
             });
         }
 
-        if (! Schema::hasTable('invoice_sequences')) {
-            Schema::create('invoice_sequences', function (Blueprint $table) {
+        if (! Schema::hasTable('document_sequences')) {
+            Schema::create('document_sequences', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedSmallInteger('year')->unique();
+                $table->string('type', 32);
+                $table->unsignedSmallInteger('year');
                 $table->unsignedInteger('last_number')->default(0);
                 $table->timestamps();
+
+                $table->unique(['type', 'year']);
             });
         }
 
@@ -252,15 +255,6 @@ return new class extends Migration
 
                 $table->index(['invoice_id', 'created_at']);
                 $table->index('action');
-            });
-        }
-
-        if (! Schema::hasTable('credit_note_sequences')) {
-            Schema::create('credit_note_sequences', function (Blueprint $table) {
-                $table->id();
-                $table->unsignedSmallInteger('year')->unique();
-                $table->unsignedInteger('last_number')->default(0);
-                $table->timestamps();
             });
         }
 
@@ -387,15 +381,6 @@ return new class extends Migration
             });
         }
 
-        if (! Schema::hasTable('credit_note_reversal_sequences')) {
-            Schema::create('credit_note_reversal_sequences', function (Blueprint $table) {
-                $table->id();
-                $table->unsignedSmallInteger('year')->unique();
-                $table->unsignedInteger('last_number')->default(0);
-                $table->timestamps();
-            });
-        }
-
         if (! Schema::hasTable('credit_note_reversals')) {
             Schema::create('credit_note_reversals', function (Blueprint $table) {
                 $table->id();
@@ -518,21 +503,19 @@ return new class extends Migration
         Schema::dropIfExists('invoicing_settings');
         Schema::dropIfExists('credit_note_reversal_items');
         Schema::dropIfExists('credit_note_reversals');
-        Schema::dropIfExists('credit_note_reversal_sequences');
         Schema::dropIfExists('credit_note_refunds');
         Schema::dropIfExists('credit_note_application_reversals');
         Schema::dropIfExists('customer_account_entries');
         Schema::dropIfExists('credit_note_applications');
         Schema::dropIfExists('credit_note_items');
         Schema::dropIfExists('credit_notes');
-        Schema::dropIfExists('credit_note_sequences');
         Schema::dropIfExists('invoice_activity_logs');
         Schema::dropIfExists('invoice_reminders');
         Schema::dropIfExists('invoice_deliveries');
         Schema::dropIfExists('membership_fee_campaign_members');
         Schema::dropIfExists('invoice_payments');
         Schema::dropIfExists('payments');
-        Schema::dropIfExists('invoice_sequences');
+        Schema::dropIfExists('document_sequences');
         Schema::dropIfExists('invoice_items');
         Schema::dropIfExists('invoices');
         Schema::dropIfExists('billing_customers');

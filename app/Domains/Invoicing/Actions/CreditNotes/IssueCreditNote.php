@@ -3,6 +3,7 @@
 namespace App\Domains\Invoicing\Actions\CreditNotes;
 
 use App\Domains\Invoicing\Enums\CreditNoteStatus;
+use App\Domains\Invoicing\Enums\FinancialDocumentType;
 use App\Domains\Invoicing\Events\CreditNoteIssued;
 use App\Domains\Invoicing\Exceptions\CreditNoteNotIssuable;
 use App\Domains\Invoicing\Models\CreditNote;
@@ -11,9 +12,9 @@ use App\Domains\Invoicing\Services\CreditNoteApplicationService;
 use App\Domains\Invoicing\Services\CreditNoteBalanceCalculator;
 use App\Domains\Invoicing\Services\CreditNoteCreditLimit;
 use App\Domains\Invoicing\Services\CreditNoteDraftService;
-use App\Domains\Invoicing\Services\CreditNoteNumberGenerator;
 use App\Domains\Invoicing\Services\CreditNoteStatusCalculator;
 use App\Domains\Invoicing\Services\CustomerAccountLedger;
+use App\Domains\Invoicing\Services\DocumentNumberGenerator;
 use App\Domains\Invoicing\Services\FinancialDocumentArchiver;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
@@ -26,7 +27,7 @@ use Throwable;
 class IssueCreditNote
 {
     public function __construct(
-        private readonly CreditNoteNumberGenerator $numberGenerator,
+        private readonly DocumentNumberGenerator $numberGenerator,
         private readonly CreditNoteDraftService $draftService,
         private readonly CreditNoteCreditLimit $creditLimit,
         private readonly CreditNoteBalanceCalculator $balances,
@@ -72,7 +73,7 @@ class IssueCreditNote
                 throw CreditNoteNotIssuable::for($locked, IssueDateWindow::requirement());
             }
 
-            $number = $this->numberGenerator->allocate((int) $issueDate->format('Y'));
+            $number = $this->numberGenerator->allocate(FinancialDocumentType::CreditNote, (int) $issueDate->format('Y'));
 
             $locked->update([
                 'credit_note_number' => $number,

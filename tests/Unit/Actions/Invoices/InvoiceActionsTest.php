@@ -158,7 +158,7 @@ class InvoiceActionsTest extends TestCase
         }
 
         $this->assertSame(InvoiceStatus::Draft, $invoice->fresh()->status);
-        $this->assertDatabaseCount('invoice_sequences', 0);
+        $this->assertDatabaseCount('document_sequences', 0);
     }
 
     #[TestWith(['2026-01-01', '2026-0001'])]

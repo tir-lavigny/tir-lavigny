@@ -4,8 +4,8 @@ namespace Tests\Feature\Concurrency;
 
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Models\BillingCustomer;
+use App\Domains\Invoicing\Models\DocumentSequence;
 use App\Domains\Invoicing\Models\Invoice;
-use App\Domains\Invoicing\Models\InvoiceSequence;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use PHPUnit\Framework\Attributes\Group;
@@ -33,7 +33,7 @@ class InvoiceNumberConcurrencyTest extends TestCase
 require getcwd().'/vendor/autoload.php';
 $app = require getcwd().'/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-echo app(App\Domains\Invoicing\Services\InvoiceNumberGenerator::class)->allocate(2027);
+echo app(App\Domains\Invoicing\Services\DocumentNumberGenerator::class)->allocate(App\Domains\Invoicing\Enums\FinancialDocumentType::Invoice, 2027);
 PHP);
 
         $processes = [
@@ -49,7 +49,7 @@ PHP);
 
             $this->assertSame(['2027-0001', '2027-0002'], $numbers);
         } finally {
-            InvoiceSequence::query()->where('year', 2027)->delete();
+            DocumentSequence::query()->where('year', 2027)->delete();
             @unlink($script);
         }
     }
@@ -111,7 +111,7 @@ PHP);
                 Invoice::query()->whereKey($invoices->pluck('id')->all())->orderBy('invoice_number')->pluck('invoice_number')->all(),
             );
         } finally {
-            InvoiceSequence::query()->where('year', now()->year)->delete();
+            DocumentSequence::query()->where('year', now()->year)->delete();
             @unlink($script);
         }
     }

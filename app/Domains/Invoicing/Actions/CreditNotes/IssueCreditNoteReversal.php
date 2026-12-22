@@ -3,13 +3,14 @@
 namespace App\Domains\Invoicing\Actions\CreditNotes;
 
 use App\Domains\Invoicing\Enums\CreditNoteReversalStatus;
+use App\Domains\Invoicing\Enums\FinancialDocumentType;
 use App\Domains\Invoicing\Exceptions\CreditNoteReversalNotIssuable;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\CreditNoteReversal;
 use App\Domains\Invoicing\Services\CreditNoteBalanceCalculator;
-use App\Domains\Invoicing\Services\CreditNoteReversalNumberGenerator;
 use App\Domains\Invoicing\Services\CreditNoteStatusCalculator;
 use App\Domains\Invoicing\Services\CustomerAccountLedger;
+use App\Domains\Invoicing\Services\DocumentNumberGenerator;
 use App\Domains\Invoicing\Services\FinancialDocumentArchiver;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
@@ -22,7 +23,7 @@ use Throwable;
 class IssueCreditNoteReversal
 {
     public function __construct(
-        private readonly CreditNoteReversalNumberGenerator $numberGenerator,
+        private readonly DocumentNumberGenerator $numberGenerator,
         private readonly CreditNoteBalanceCalculator $balances,
         private readonly CreditNoteStatusCalculator $statuses,
         private readonly CustomerAccountLedger $ledger,
@@ -59,7 +60,7 @@ class IssueCreditNoteReversal
                 throw CreditNoteReversalNotIssuable::for($locked, IssueDateWindow::requirement());
             }
 
-            $number = $this->numberGenerator->allocate((int) $issueDate->format('Y'));
+            $number = $this->numberGenerator->allocate(FinancialDocumentType::CreditNoteReversal, (int) $issueDate->format('Y'));
 
             $locked->update([
                 'credit_note_reversal_number' => $number,

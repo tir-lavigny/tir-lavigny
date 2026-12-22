@@ -2,16 +2,18 @@
 
 namespace App\Domains\Invoicing\Models;
 
-use Database\Factories\Domains\Invoicing\Models\InvoiceSequenceFactory;
+use App\Domains\Invoicing\Enums\FinancialDocumentType;
+use Database\Factories\Domains\Invoicing\Models\DocumentSequenceFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class InvoiceSequence extends Model
+class DocumentSequence extends Model
 {
-    /** @use HasFactory<InvoiceSequenceFactory> */
+    /** @use HasFactory<DocumentSequenceFactory> */
     use HasFactory;
 
     protected $fillable = [
+        'type',
         'year',
         'last_number',
     ];
@@ -19,6 +21,7 @@ class InvoiceSequence extends Model
     protected function casts(): array
     {
         return [
+            'type' => FinancialDocumentType::class,
             'year' => 'integer',
             'last_number' => 'integer',
         ];

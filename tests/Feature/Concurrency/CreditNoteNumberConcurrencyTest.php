@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Concurrency;
 
-use App\Domains\Invoicing\Models\CreditNoteSequence;
+use App\Domains\Invoicing\Models\DocumentSequence;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use PHPUnit\Framework\Attributes\Group;
 use Symfony\Component\Process\Process;
@@ -40,7 +40,7 @@ class CreditNoteNumberConcurrencyTest extends TestCase
 require getcwd().'/vendor/autoload.php';
 $app = require getcwd().'/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-echo app(App\Domains\Invoicing\Services\CreditNoteNumberGenerator::class)->allocate(2027);
+echo app(App\Domains\Invoicing\Services\DocumentNumberGenerator::class)->allocate(App\Domains\Invoicing\Enums\FinancialDocumentType::CreditNote, 2027);
 PHP);
 
         $processes = [
@@ -64,7 +64,7 @@ PHP);
 
             $this->assertSame(['CN-2027-0001', 'CN-2027-0002'], $numbers);
         } finally {
-            CreditNoteSequence::query()->where('year', 2027)->delete();
+            DocumentSequence::query()->where('year', 2027)->delete();
             @unlink($script);
         }
     }

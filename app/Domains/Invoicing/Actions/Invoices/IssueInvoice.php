@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Actions\Invoices;
 
+use App\Domains\Invoicing\Enums\FinancialDocumentType;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Events\InvoiceIssued;
@@ -9,12 +10,12 @@ use App\Domains\Invoicing\Exceptions\InvoiceNotIssuable;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\BillingAddressValidator;
 use App\Domains\Invoicing\Services\CustomerAccountLedger;
+use App\Domains\Invoicing\Services\DocumentNumberGenerator;
 use App\Domains\Invoicing\Services\FinancialDocumentArchiver;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
 use App\Domains\Invoicing\Services\InvoiceBalanceCalculator;
 use App\Domains\Invoicing\Services\InvoiceDraftService;
-use App\Domains\Invoicing\Services\InvoiceNumberGenerator;
 use App\Domains\Invoicing\Services\InvoicingSettingsService;
 use App\Domains\Invoicing\Services\PaymentReferenceGenerator;
 use App\Domains\Invoicing\Support\IssueDateWindow;
@@ -27,7 +28,7 @@ use Throwable;
 class IssueInvoice
 {
     public function __construct(
-        private readonly InvoiceNumberGenerator $numberGenerator,
+        private readonly DocumentNumberGenerator $numberGenerator,
         private readonly InvoiceDraftService $draftService,
         private readonly InvoiceActivityLogger $activityLogger,
         private readonly CustomerAccountLedger $ledger,
@@ -89,7 +90,7 @@ class IssueInvoice
                 throw InvoiceNotIssuable::for($locked, Str::lcfirst(implode(' ', $addressErrors)));
             }
 
-            $invoiceNumber = $this->numberGenerator->allocate((int) $issueDate->format('Y'));
+            $invoiceNumber = $this->numberGenerator->allocate(FinancialDocumentType::Invoice, (int) $issueDate->format('Y'));
             $paymentReference = $this->references->forInvoiceNumber($invoiceNumber);
 
             $locked->update([

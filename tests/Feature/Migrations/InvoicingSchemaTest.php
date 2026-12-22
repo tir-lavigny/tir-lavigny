@@ -19,7 +19,7 @@ class InvoicingSchemaTest extends TestCase
             'billing_customers',
             'invoices',
             'invoice_items',
-            'invoice_sequences',
+            'document_sequences',
             'payments',
             'invoice_payments',
             'membership_fee_types',
@@ -32,13 +32,11 @@ class InvoicingSchemaTest extends TestCase
             'invoice_reminders',
             'invoice_activity_logs',
             'customer_account_entries',
-            'credit_note_sequences',
             'credit_notes',
             'credit_note_items',
             'credit_note_applications',
             'credit_note_application_reversals',
             'credit_note_refunds',
-            'credit_note_reversal_sequences',
             'credit_note_reversals',
             'credit_note_reversal_items',
             'invoicing_audit_logs',
@@ -87,11 +85,9 @@ class InvoicingSchemaTest extends TestCase
     public function test_invoice_number_and_sequence_year_are_unique(): void
     {
         $this->assertUniqueIndex('invoices', ['invoice_number']);
-        $this->assertUniqueIndex('invoice_sequences', ['year']);
+        $this->assertUniqueIndex('document_sequences', ['type', 'year']);
         $this->assertUniqueIndex('credit_notes', ['credit_note_number']);
-        $this->assertUniqueIndex('credit_note_sequences', ['year']);
         $this->assertUniqueIndex('credit_note_reversals', ['credit_note_reversal_number']);
-        $this->assertUniqueIndex('credit_note_reversal_sequences', ['year']);
     }
 
     public function test_member_has_one_billing_customer(): void
