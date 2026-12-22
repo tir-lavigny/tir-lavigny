@@ -226,7 +226,7 @@ class MemberController extends Controller implements HasMiddleware
             return back()->with('error', 'Ce membre a déjà été anonymisé.');
         }
 
-        $result = $action->execute($member);
+        $result = $action->execute($member, $request->user());
 
         if (! $result['dav_success']) {
             $notifier->notify($member, error: $result['dav_error']);
