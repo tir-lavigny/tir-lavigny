@@ -13,7 +13,9 @@
                     <td>
                         <div class="brand-name">{{ $reversal->creditor_name }}</div>
                         <div class="brand-meta">
-                            {{ $reversal->creditor_address }}<br>
+                            @if (filled($reversal->creditor_address))
+                                {{ $reversal->creditor_address }}<br>
+                            @endif
                             {{ $reversal->creditor_postal_code }} {{ $reversal->creditor_city }}<br>
                             {{ $reversal->creditor_country }}
                         </div>
@@ -26,7 +28,9 @@
                     <td class="right">
                         <div class="brand-name">{{ $reversal->creditor_name }}</div>
                         <div class="brand-meta">
-                            {{ $reversal->creditor_address }}<br>
+                            @if (filled($reversal->creditor_address))
+                                {{ $reversal->creditor_address }}<br>
+                            @endif
                             {{ $reversal->creditor_postal_code }} {{ $reversal->creditor_city }}<br>
                             {{ $reversal->creditor_country }}
                         </div>

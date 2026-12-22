@@ -13,7 +13,9 @@
                     <td>
                         <div class="brand-name">{{ $creditNote->creditor_name }}</div>
                         <div class="brand-meta">
-                            {{ $creditNote->creditor_address }}<br>
+                            @if (filled($creditNote->creditor_address))
+                                {{ $creditNote->creditor_address }}<br>
+                            @endif
                             {{ $creditNote->creditor_postal_code }} {{ $creditNote->creditor_city }}<br>
                             {{ $creditNote->creditor_country }}
                         </div>
@@ -26,7 +28,9 @@
                     <td class="right">
                         <div class="brand-name">{{ $creditNote->creditor_name }}</div>
                         <div class="brand-meta">
-                            {{ $creditNote->creditor_address }}<br>
+                            @if (filled($creditNote->creditor_address))
+                                {{ $creditNote->creditor_address }}<br>
+                            @endif
                             {{ $creditNote->creditor_postal_code }} {{ $creditNote->creditor_city }}<br>
                             {{ $creditNote->creditor_country }}
                         </div>

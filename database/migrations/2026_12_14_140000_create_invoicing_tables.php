@@ -433,7 +433,7 @@ return new class extends Migration
             Schema::create('invoicing_settings', function (Blueprint $table) {
                 $table->id();
                 $table->string('creditor_name');
-                $table->string('creditor_address');
+                $table->string('creditor_address')->nullable();
                 $table->string('creditor_postal_code', 20);
                 $table->string('creditor_city');
                 $table->char('creditor_country', 2)->default('CH');

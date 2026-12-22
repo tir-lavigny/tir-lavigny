@@ -217,7 +217,9 @@
                         <td class="content-cell" style="padding-top: 22px; padding-bottom: 24px; background-color: #f8fafc; border-top: 1px solid #e2e8f0;">
                             <div style="font-size: 12px; line-height: 1.65; color: #64748b;">
                                 <strong style="color: #334155;">{{ $invoice->creditor_name }}</strong><br>
-                                {{ $invoice->creditor_address }}<br>
+                                @if (filled($invoice->creditor_address))
+                                    {{ $invoice->creditor_address }}<br>
+                                @endif
                                 {{ $invoice->creditor_postal_code }} {{ $invoice->creditor_city }} · {{ $invoice->creditor_country }}
                             </div>
                         </td>

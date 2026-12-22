@@ -6,11 +6,12 @@ use App\Domains\Invoicing\Enums\EnvelopeWindow;
 use App\Domains\Invoicing\Exceptions\InvoicingSettingsMissing;
 use App\Domains\Invoicing\Models\InvoicingSettings;
 use Sprain\SwissQrBill\DataGroup\Element\CreditorInformation;
-use Sprain\SwissQrBill\DataGroup\Element\StructuredAddress;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 
 class InvoicingSettingsService
 {
+    public function __construct(private readonly CreditorAddressFactory $creditorAddresses) {}
+
     public function current(): ?InvoicingSettings
     {
         return InvoicingSettings::query()->first();
@@ -43,7 +44,6 @@ class InvoicingSettingsService
         $errors = [];
         $required = [
             'creditor_name' => 'Le nom du créancier est obligatoire.',
-            'creditor_address' => 'L’adresse du créancier est obligatoire.',
             'creditor_postal_code' => 'Le code postal du créancier est obligatoire.',
             'creditor_city' => 'La localité du créancier est obligatoire.',
             'creditor_country' => 'Le pays du créancier est obligatoire.',
@@ -60,10 +60,9 @@ class InvoicingSettingsService
             return $errors;
         }
 
-        $address = StructuredAddress::createWithStreet(
+        $address = $this->creditorAddresses->make(
             (string) $data['creditor_name'],
-            (string) $data['creditor_address'],
-            null,
+            $data['creditor_address'] ?? null,
             (string) $data['creditor_postal_code'],
             (string) $data['creditor_city'],
             strtoupper((string) $data['creditor_country']),
@@ -87,7 +86,7 @@ class InvoicingSettingsService
     /**
      * @return array{
      *     creditor_name: string,
-     *     creditor_address: string,
+     *     creditor_address: string|null,
      *     creditor_postal_code: string,
      *     creditor_city: string,
      *     creditor_country: string,

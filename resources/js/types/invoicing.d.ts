@@ -242,7 +242,7 @@ export interface CreditNote {
 
 export interface InvoicingSettings {
     creditor_name: string;
-    creditor_address: string;
+    creditor_address: string | null;
     creditor_postal_code: string;
     creditor_city: string;
     creditor_country: string;

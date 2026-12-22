@@ -62,7 +62,7 @@ const submit = () => {
                 </div>
 
                 <div class="md:col-span-2">
-                    <Label for="creditor_address">Adresse</Label>
+                    <Label for="creditor_address">Rue et numéro <span class="text-muted-foreground text-xs">(Optionnel)</span></Label>
                     <Input id="creditor_address" v-model="form.creditor_address" class="mt-1" autocomplete="street-address" />
                     <p v-if="form.errors.creditor_address" class="text-destructive mt-1 text-sm">{{ form.errors.creditor_address }}</p>
                 </div>

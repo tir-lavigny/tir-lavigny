@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property string|null $creditor_address
  * @property EnvelopeWindow $envelope_window
  * @property string|null $reply_to_email
  */

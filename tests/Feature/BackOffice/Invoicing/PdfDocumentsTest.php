@@ -99,6 +99,43 @@ class PdfDocumentsTest extends TestCase
         $this->assertSame(2, $pageCount);
     }
 
+    public function test_documents_of_a_creditor_without_street_go_from_the_name_to_the_city(): void
+    {
+        InvoicingSettings::query()->update(['creditor_address' => null]);
+        $actor = User::factory()->create();
+        $customer = BillingCustomer::factory()->create();
+        $draft = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
+
+        $invoice = app(IssueInvoice::class)->execute($draft, $actor);
+
+        $this->assertNull($invoice->creditor_address);
+        $this->assertSame(FinancialDocumentStatus::Stored, $invoice->document->status);
+        $this->assertSame(
+            ['S', 'Société de Tir à Lavigny', null, null, '1175', 'Lavigny', 'CH'],
+            app(SwissQrBillFactory::class)->forInvoice($invoice)->getCreditor()->getQrCodeData(),
+        );
+
+        $creditNote = CreditNote::factory()->create([
+            'creditor_name' => 'Société de Tir à Lavigny',
+            'creditor_postal_code' => '1175',
+            'creditor_city' => 'Lavigny',
+        ]);
+        $documents = [
+            view('pdfs.invoice', ['invoice' => $invoice, 'envelopeWindow' => 'left']),
+            view('pdfs.invoice', ['invoice' => $invoice, 'envelopeWindow' => 'right']),
+            view('pdfs.credit-note', ['creditNote' => $creditNote, 'envelopeWindow' => 'left']),
+            view('pdfs.credit-note', ['creditNote' => $creditNote, 'envelopeWindow' => 'right']),
+            view('emails.invoice-issued-text', ['invoice' => $invoice]),
+        ];
+
+        foreach ($documents as $document) {
+            $this->assertMatchesRegularExpression(
+                '#Société de Tir à Lavigny(</div>\s*<div class="brand-meta">)?\s*1175 Lavigny#u',
+                $document->render(),
+            );
+        }
+    }
+
     public function test_an_invoice_without_anything_to_pay_has_no_qr_bill(): void
     {
         $actor = User::factory()->create();

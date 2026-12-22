@@ -15,5 +15,7 @@ Pour toute question concernant cette facture, contactez le comité.
 
 Cordialement,
 {{ $invoice->creditor_name }}
+@if (filled($invoice->creditor_address))
 {{ $invoice->creditor_address }}
+@endif
 {{ $invoice->creditor_postal_code }} {{ $invoice->creditor_city }} · {{ $invoice->creditor_country }}

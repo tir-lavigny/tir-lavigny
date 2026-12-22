@@ -74,6 +74,16 @@ class InvoicingSettingsTest extends TestCase
         ]);
     }
 
+    public function test_the_street_of_the_creditor_is_optional(): void
+    {
+        $this->actingAs($this->admin())
+            ->put(route('bo.invoicing.settings.update'), $this->settingsData(['creditor_address' => '']))
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('success', 'Paramètres de facturation enregistrés.');
+
+        $this->assertNull(InvoicingSettings::sole()->creditor_address);
+    }
+
     public function test_updates_the_existing_settings_whatever_their_id(): void
     {
         InvoicingSettings::query()->update(['id' => 7]);

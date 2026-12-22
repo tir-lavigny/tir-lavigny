@@ -22,7 +22,7 @@ class UpdateInvoicingSettingsRequest extends FormRequest
     {
         return [
             'creditor_name' => ['required', 'string', 'max:70'],
-            'creditor_address' => ['required', 'string', 'max:70'],
+            'creditor_address' => ['nullable', 'string', 'max:70'],
             'creditor_postal_code' => ['required', 'string', 'max:16'],
             'creditor_city' => ['required', 'string', 'max:35'],
             'creditor_country' => ['required', 'string', 'size:2', Rule::in(['CH', 'LI'])],
@@ -68,7 +68,6 @@ class UpdateInvoicingSettingsRequest extends FormRequest
     {
         return [
             'creditor_name.required' => 'Le nom du créancier est obligatoire.',
-            'creditor_address.required' => 'L’adresse du créancier est obligatoire.',
             'creditor_postal_code.required' => 'Le code postal du créancier est obligatoire.',
             'creditor_city.required' => 'La localité du créancier est obligatoire.',
             'creditor_country.required' => 'Le pays du créancier est obligatoire.',

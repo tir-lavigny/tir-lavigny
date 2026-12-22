@@ -13,14 +13,15 @@ use Sprain\SwissQrBill\QrBill;
 
 class SwissQrBillFactory
 {
+    public function __construct(private readonly CreditorAddressFactory $creditorAddresses) {}
+
     public function forInvoice(Invoice $invoice, ?int $amountCents = null, ?string $additionalInformation = null): QrBill
     {
         $qrBill = QrBill::create();
 
-        $qrBill->setCreditor(StructuredAddress::createWithStreet(
+        $qrBill->setCreditor($this->creditorAddresses->make(
             (string) $invoice->creditor_name,
-            (string) $invoice->creditor_address,
-            null,
+            $invoice->creditor_address,
             (string) $invoice->creditor_postal_code,
             (string) $invoice->creditor_city,
             (string) $invoice->creditor_country,

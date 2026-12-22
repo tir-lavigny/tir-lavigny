@@ -13,7 +13,9 @@
                     <td>
                         <div class="brand-name">{{ $invoice->creditor_name }}</div>
                         <div class="brand-meta">
-                            {{ $invoice->creditor_address }}<br>
+                            @if (filled($invoice->creditor_address))
+                                {{ $invoice->creditor_address }}<br>
+                            @endif
                             {{ $invoice->creditor_postal_code }} {{ $invoice->creditor_city }}<br>
                             {{ $invoice->creditor_country }} · {{ $invoice->creditor_iban }}
                         </div>
@@ -26,7 +28,9 @@
                     <td class="right">
                         <div class="brand-name">{{ $invoice->creditor_name }}</div>
                         <div class="brand-meta">
-                            {{ $invoice->creditor_address }}<br>
+                            @if (filled($invoice->creditor_address))
+                                {{ $invoice->creditor_address }}<br>
+                            @endif
                             {{ $invoice->creditor_postal_code }} {{ $invoice->creditor_city }}<br>
                             {{ $invoice->creditor_country }} · {{ $invoice->creditor_iban }}
                         </div>
