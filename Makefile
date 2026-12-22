@@ -32,6 +32,8 @@ setup-dev:	install
 	php artisan migrate
 	@echo "Development environment setup complete"
 
+# Two-factor secrets are encrypted with the APP_KEY of the source environment and passkeys are bound to
+# its domain, so neither works locally. Its queued jobs must not run a second time from here.
 restore-db: ## Restore local MariaDB from database/backups - usage: make restore-db FILE=db-YYYYMMDD-HHMMSS.sql.gz
 	@test -n "$(FILE)" || { echo "Usage: make restore-db FILE=db-YYYYMMDD-HHMMSS.sql.gz"; exit 1; }
 	@case "$(FILE)" in */*|*..*) echo "Invalid file name: $(FILE)"; exit 1;; esac
@@ -63,7 +65,15 @@ restore-db: ## Restore local MariaDB from database/backups - usage: make restore
 		'; \
 		printf 'SET FOREIGN_KEY_CHECKS=1;\nSET UNIQUE_CHECKS=1;\n'; \
 	} | docker compose exec -T db sh -c 'mariadb --default-character-set=utf8mb4 -u root -p"$$MARIADB_ROOT_PASSWORD" "$$MARIADB_DATABASE"'; \
-	echo "Database $$DB_NAME restored from $(FILE)."
+	echo "Database $$DB_NAME restored from $(FILE)."; \
+	echo "Clearing two-factor authentication, passkeys and queued jobs..."; \
+	for sql in \
+		"UPDATE users SET two_factor_secret = NULL, two_factor_recovery_codes = NULL, two_factor_confirmed_at = NULL" \
+		"DELETE FROM passkeys" \
+		"DELETE FROM jobs"; do \
+		docker compose exec -T db sh -c 'exec mariadb -u root -p"$$MARIADB_ROOT_PASSWORD" "$$MARIADB_DATABASE" -e "$$1"' sh "$$sql" \
+			|| echo "WARNING: not applied (expected when the dump is older than the feature): $$sql" >&2; \
+	done
 
 delete-dependencies: ## Delete project dependencies
 	@echo "Deleting project dependencies..."
