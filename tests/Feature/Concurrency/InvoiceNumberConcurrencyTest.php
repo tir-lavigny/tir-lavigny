@@ -3,6 +3,7 @@
 namespace Tests\Feature\Concurrency;
 
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\DocumentSequence;
 use App\Domains\Invoicing\Models\Invoice;
@@ -58,7 +59,7 @@ PHP);
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoices = collect([1, 2])->map(fn (): Invoice => app(CreateInvoice::class)->execute([
+        $invoices = collect([1, 2])->map(fn (): Invoice => app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             'billing_customer_id' => $customer->id,
             'delivery_method' => 'email',
             'issue_date' => now()->format('Y-01-15'),
@@ -66,7 +67,7 @@ PHP);
             'items' => [
                 ['type' => 'fee', 'description' => 'Cotisation', 'quantity' => '1', 'unit_price' => '150.00'],
             ],
-        ], $actor));
+        ]), $actor));
 
         $script = $this->script(<<<'PHP'
 <?php

@@ -7,6 +7,9 @@ use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\DeleteDraftInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
 use App\Domains\Invoicing\Actions\Invoices\UpdateDraftInvoice;
+use App\Domains\Invoicing\Contracts\InvoiceSource;
+use App\Domains\Invoicing\Data\InvoiceData;
+use App\Domains\Invoicing\Data\InvoiceLineData;
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Enums\InvoiceItemType;
@@ -110,7 +113,7 @@ class InvoiceController extends Controller
     public function store(StoreInvoiceRequest $request, CreateInvoice $create): RedirectResponse
     {
         try {
-            $invoice = $create->execute($request->validated(), $request->user());
+            $invoice = $create->execute(InvoiceData::fromArray($request->validated()), $request->user());
         } catch (InvoicingSettingsMissing $exception) {
             return to_route('bo.invoicing.settings.edit')
                 ->withErrors(['settings' => $exception->getMessage()]);
@@ -139,9 +142,13 @@ class InvoiceController extends Controller
         ]);
 
         $outstandingCents = $balances->outstandingCents($invoice);
+        $source = $invoice->hasSource() ? $invoice->source()->first() : null;
 
         return Inertia::render('backOffice/Invoicing/Invoices/Show', [
             'invoice' => $invoice,
+            'source' => $source instanceof InvoiceSource
+                ? ['label' => $source->invoiceSourceLabel(), 'url' => $source->invoiceSourceUrl()]
+                : null,
             'balance' => [
                 'paid_cents' => $balances->paidCents($invoice),
                 'credited_cents' => $balances->creditedCents($invoice),
@@ -180,7 +187,7 @@ class InvoiceController extends Controller
         Invoice $invoice,
         UpdateDraftInvoice $update,
     ): RedirectResponse {
-        $invoice = $update->execute($invoice, $request->validated(), $request->user());
+        $invoice = $update->execute($invoice, InvoiceData::fromArray($request->validated()), $request->user());
 
         return redirect()
             ->route('bo.invoicing.invoices.show', $invoice)
@@ -236,7 +243,9 @@ class InvoiceController extends Controller
 
     public function preview(PreviewInvoiceRequest $request, InvoiceDraftService $draftService): JsonResponse
     {
-        $prepared = $draftService->prepareItems($request->validated('items'));
+        $prepared = $draftService->prepareItems(
+            array_map(InvoiceLineData::fromArray(...), array_values($request->validated('items'))),
+        );
 
         return response()->json([
             'lines' => array_map(fn (array $line): array => [

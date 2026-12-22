@@ -72,10 +72,7 @@ return new class extends Migration
             Schema::create('invoices', function (Blueprint $table) {
                 $table->id();
                 $table->foreignId('billing_customer_id')->constrained()->restrictOnDelete();
-                $table->foreignId('membership_fee_campaign_id')
-                    ->nullable()
-                    ->constrained('membership_fee_campaigns', 'id', 'invoices_campaign_fk')
-                    ->nullOnDelete();
+                $table->nullableMorphs('source');
                 $table->string('type');
                 $table->string('status');
                 $table->string('invoice_number', 16)->nullable()->unique();

@@ -22,7 +22,6 @@ class InvoiceFactory extends Factory
     {
         return [
             'billing_customer_id' => BillingCustomer::factory(),
-            'membership_fee_campaign_id' => null,
             'type' => InvoiceType::OneOff,
             'status' => InvoiceStatus::Draft,
             'invoice_number' => null,

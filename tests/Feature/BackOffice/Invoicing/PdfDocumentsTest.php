@@ -9,6 +9,7 @@ use App\Domains\Invoicing\Actions\CreditNotes\IssueCreditNoteReversal;
 use App\Domains\Invoicing\Actions\CreditNotes\ReverseCreditNoteApplication;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\CreditNote;
@@ -44,7 +45,7 @@ class PdfDocumentsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
 
@@ -104,7 +105,7 @@ class PdfDocumentsTest extends TestCase
         $customer = BillingCustomer::factory()->create();
         $data = $this->invoiceData($customer->id);
         $data['items'][] = ['type' => 'discount', 'description' => 'Exonération', 'quantity' => '1', 'unit_price' => '-150.00'];
-        $draft = app(CreateInvoice::class)->execute($data, $actor);
+        $draft = app(CreateInvoice::class)->execute(InvoiceData::fromArray($data), $actor);
         $invoice = app(IssueInvoice::class)->execute($draft, $actor);
         $archivedPdf = Storage::disk($invoice->document->disk)->path($invoice->document->path);
 
@@ -186,7 +187,7 @@ class PdfDocumentsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         $invoice = app(IssueInvoice::class)->execute($invoice, $actor);
 
         $creditNote = app(CreateCreditNote::class)->execute([

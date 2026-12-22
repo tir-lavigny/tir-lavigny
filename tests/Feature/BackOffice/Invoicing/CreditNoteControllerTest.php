@@ -4,6 +4,7 @@ namespace Tests\Feature\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\Invoice;
@@ -290,7 +291,7 @@ class CreditNoteControllerTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute([
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             'billing_customer_id' => $customer->id,
             'delivery_method' => 'email',
             'issue_date' => '2027-01-15',
@@ -299,7 +300,7 @@ class CreditNoteControllerTest extends TestCase
                 ['type' => 'fee', 'description' => 'Prestation', 'quantity' => '1', 'unit_price' => number_format($amountCents / 100, 2, '.', '')],
                 ...($discountCents > 0 ? [['type' => 'discount', 'description' => 'Remise', 'quantity' => '1', 'unit_price' => number_format(-$discountCents / 100, 2, '.', '')]] : []),
             ],
-        ], $actor);
+        ]), $actor);
 
         return app(IssueInvoice::class)->execute($invoice, $actor);
     }

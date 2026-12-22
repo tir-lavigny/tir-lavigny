@@ -2,13 +2,11 @@
 
 namespace App\Domains\Invoicing\Actions\Invoices;
 
+use App\Domains\Invoicing\Contracts\InvoiceSource;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
-use App\Domains\Invoicing\Enums\MembershipFeeCampaignStatus;
 use App\Domains\Invoicing\Exceptions\InvoiceNotDraft;
 use App\Domains\Invoicing\Models\Invoice;
-use App\Domains\Invoicing\Models\MembershipFeeCampaign;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
-use App\Domains\Invoicing\Services\MembershipFeeCampaignActivityLogger;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
@@ -16,18 +14,15 @@ class DeleteDraftInvoice
 {
     public function __construct(
         private readonly InvoiceActivityLogger $activityLogger,
-        private readonly MembershipFeeCampaignActivityLogger $campaignLogger,
     ) {}
 
     /**
-     * The campaign is locked before the invoice, as in every campaign action, to avoid deadlocks.
+     * The source is locked before the invoice, as in its own actions, to avoid deadlocks.
      */
     public function execute(Invoice $invoice, User $actor): void
     {
         DB::transaction(function () use ($invoice, $actor): void {
-            $campaign = $invoice->membership_fee_campaign_id === null
-                ? null
-                : MembershipFeeCampaign::query()->lockForUpdate()->find($invoice->membership_fee_campaign_id);
+            $source = $invoice->hasSource() ? $invoice->source()->lockForUpdate()->first() : null;
             $locked = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
 
             if ($locked->status !== InvoiceStatus::Draft) {
@@ -38,23 +33,16 @@ class DeleteDraftInvoice
             $this->activityLogger->record($locked, 'invoice.deleted', $actor, metadata: [
                 'invoice_id' => $locked->id,
                 'billing_customer_id' => $locked->billing_customer_id,
-                'membership_fee_campaign_id' => $locked->membership_fee_campaign_id,
+                'source_type' => $locked->source_type,
+                'source_id' => $locked->source_id,
                 'type' => $locked->type->value,
                 'total_cents' => $locked->total_cents,
             ]);
             $locked->delete();
 
-            if ($campaign === null) {
-                return;
+            if ($source instanceof InvoiceSource) {
+                $source->draftInvoiceDeleted($locked, $actor);
             }
-
-            if ($campaign->status === MembershipFeeCampaignStatus::Invoiced) {
-                $campaign->update(['status' => MembershipFeeCampaignStatus::Validated]);
-            }
-
-            $this->campaignLogger->record($campaign, 'campaign.invoice_draft_deleted', $actor, metadata: [
-                'invoice_id' => $locked->id,
-            ]);
         });
     }
 }

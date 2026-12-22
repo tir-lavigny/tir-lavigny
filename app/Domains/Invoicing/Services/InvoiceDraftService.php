@@ -2,10 +2,10 @@
 
 namespace App\Domains\Invoicing\Services;
 
+use App\Domains\Invoicing\Data\InvoiceLineData;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoiceItem;
-use App\Support\Money;
 
 class InvoiceDraftService
 {
@@ -14,7 +14,7 @@ class InvoiceDraftService
     ) {}
 
     /**
-     * @param  array<int, array<string, mixed>>  $items
+     * @param  array<int, InvoiceLineData>  $lines
      * @return array{
      *     lines: array<int, array<string, mixed>>,
      *     subtotal_cents: int,
@@ -22,26 +22,16 @@ class InvoiceDraftService
      *     total_cents: int
      * }
      */
-    public function prepareItems(array $items): array
+    public function prepareItems(array $lines): array
     {
-        $normalized = [];
-
-        foreach (array_values($items) as $item) {
-            $unitPriceCents = array_key_exists('unit_price_cents', $item)
-                ? (int) $item['unit_price_cents']
-                : (Money::toCents($item['unit_price'] ?? null) ?? 0);
-
-            $normalized[] = [
-                'type' => $item['type'],
-                'description' => $item['description'],
-                'quantity' => (string) $item['quantity'],
-                'unit_price_cents' => $unitPriceCents,
-                'product_id' => $item['product_id'] ?? null,
-                'metadata' => $item['metadata'] ?? null,
-            ];
-        }
-
-        return $this->totals->calculate($normalized);
+        return $this->totals->calculate(array_map(fn (InvoiceLineData $line): array => [
+            'type' => $line->type,
+            'description' => $line->description,
+            'quantity' => $line->quantity,
+            'unit_price_cents' => $line->unitPriceCents,
+            'product_id' => $line->productId,
+            'metadata' => $line->metadata,
+        ], $lines));
     }
 
     /**

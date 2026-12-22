@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Contracts\InvoiceSource;
 use App\Domains\Invoicing\Enums\Currency;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
@@ -20,10 +21,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use LogicException;
 
 /**
+ * @property string|null $source_type
+ * @property int|null $source_id
  * @property InvoiceStatus $status
  * @property InvoiceType $type
  * @property InvoiceDeliveryMethod $delivery_method
@@ -43,7 +47,8 @@ class Invoice extends Model
 
     protected $fillable = [
         'billing_customer_id',
-        'membership_fee_campaign_id',
+        'source_type',
+        'source_id',
         'type',
         'status',
         'invoice_number',
@@ -118,11 +123,13 @@ class Invoice extends Model
     }
 
     /**
-     * @return BelongsTo<MembershipFeeCampaign, $this>
+     * The {@see InvoiceSource} that generated the invoice. Empty for an invoice entered by hand.
+     *
+     * @return MorphTo<Model, $this>
      */
-    public function membershipFeeCampaign(): BelongsTo
+    public function source(): MorphTo
     {
-        return $this->belongsTo(MembershipFeeCampaign::class);
+        return $this->morphTo();
     }
 
     /**
@@ -253,6 +260,11 @@ class Invoice extends Model
             ->withTimestamps();
     }
 
+    public function hasSource(): bool
+    {
+        return $this->source_type !== null;
+    }
+
     public function isDraft(): bool
     {
         return $this->status === InvoiceStatus::Draft;
@@ -275,11 +287,11 @@ class Invoice extends Model
     }
 
     /**
-     * Campaign drafts are derived from the campaign member, which stays the only place to change them.
+     * A generated draft is derived from its source, which stays the only place to change it.
      */
     public function isEditable(): bool
     {
-        return $this->isDraft() && $this->membership_fee_campaign_id === null;
+        return $this->isDraft() && ! $this->hasSource();
     }
 
     /**

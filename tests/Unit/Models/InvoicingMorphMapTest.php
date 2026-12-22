@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\CreditNoteReversal;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoicingSettings;
+use App\Domains\Invoicing\Models\MembershipFeeCampaign;
 use App\Domains\Invoicing\Models\MembershipFeeType;
 use App\Domains\Invoicing\Models\Payment;
 use App\Models\Product;
@@ -29,6 +30,7 @@ class InvoicingMorphMapTest extends TestCase
     #[TestWith([Payment::class, 'payment'])]
     #[TestWith([BillingCustomer::class, 'billing_customer'])]
     #[TestWith([InvoicingSettings::class, 'invoicing_settings'])]
+    #[TestWith([MembershipFeeCampaign::class, 'membership_fee_campaign'])]
     #[TestWith([MembershipFeeType::class, 'membership_fee_type'])]
     public function test_invoicing_models_are_stored_under_a_stable_name(string $model, string $name): void
     {

@@ -9,6 +9,7 @@ use App\Domains\Invoicing\Actions\CreditNotes\IssueCreditNoteReversal;
 use App\Domains\Invoicing\Actions\CreditNotes\ReverseCreditNoteApplication;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\Invoice;
@@ -171,7 +172,7 @@ class FinancialDocumentDownloadTest extends TestCase
     private function issuedInvoice(User $actor): Invoice
     {
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         return app(IssueInvoice::class)->execute($invoice, $actor);
     }

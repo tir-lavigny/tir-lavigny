@@ -405,7 +405,7 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $campaign->refresh();
 
         $this->assertSame(MembershipFeeCampaignStatus::Invoiced, $campaign->status);
-        $this->assertSame($campaign->id, $invoice->membership_fee_campaign_id);
+        $this->assertTrue($campaign->is($invoice->source));
         $this->assertSame(12000, $invoice->total_cents);
         $this->assertCount(2, $invoice->items);
         $this->assertSame(InvoiceStatus::Draft, $invoice->status);

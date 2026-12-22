@@ -9,6 +9,7 @@ use App\Domains\Invoicing\Actions\CreditNotes\IssueCreditNoteReversal;
 use App\Domains\Invoicing\Actions\CreditNotes\ReverseCreditNoteApplication;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\CreditNoteStatus;
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Exceptions\CreditNoteNotIssuable;
@@ -191,7 +192,7 @@ class FinancialDocumentTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         Exceptions::fake();
         Log::spy();
@@ -222,7 +223,7 @@ class FinancialDocumentTest extends TestCase
         config(['invoicing.documents.disk' => 'missing-disk']);
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
 
@@ -235,7 +236,7 @@ class FinancialDocumentTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         InvoicingSettings::query()->delete();
 
         $this->expectException(InvoicingSettingsMissing::class);
@@ -263,7 +264,7 @@ class FinancialDocumentTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         app(IssueInvoice::class)->execute($invoice, $actor);
         $creditNote = app(CreateCreditNote::class)->execute([
             'invoice_id' => $invoice->id,
@@ -306,7 +307,7 @@ class FinancialDocumentTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         app(IssueInvoice::class)->execute($invoice, $actor);
         $creditNote = app(CreateCreditNote::class)->execute([
             'invoice_id' => $invoice->id,
@@ -353,7 +354,7 @@ class FinancialDocumentTest extends TestCase
     private function issuedInvoice(): Invoice
     {
         $actor = User::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData(BillingCustomer::factory()->create()->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData(BillingCustomer::factory()->create()->id)), $actor);
 
         return app(IssueInvoice::class)->execute($invoice, $actor);
     }

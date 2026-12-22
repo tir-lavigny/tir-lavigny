@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\DeleteDraftInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
 use App\Domains\Invoicing\Actions\Invoices\UpdateDraftInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\CustomerAccountEntryType;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Events\InvoiceCancelled;
@@ -46,7 +47,7 @@ class InvoiceActionsTest extends TestCase
             'email' => 'alice@example.test',
         ]);
 
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $this->assertSame(InvoiceStatus::Draft, $invoice->status);
         $this->assertNull($invoice->invoice_number);
@@ -68,14 +69,14 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $customer->update(['city' => 'Morges']);
         $data = $this->invoiceData($customer->id, [
             ['type' => 'fee', 'description' => 'Cotisation', 'quantity' => '1', 'unit_price' => '200.00'],
         ]);
 
-        $updated = app(UpdateDraftInvoice::class)->execute($invoice, $data, $actor);
+        $updated = app(UpdateDraftInvoice::class)->execute($invoice, InvoiceData::fromArray($data), $actor);
 
         $this->assertSame(20000, $updated->total_cents);
         $this->assertSame('Morges', $updated->recipient_city);
@@ -90,25 +91,25 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         app(IssueInvoice::class)->execute($invoice, $actor);
 
         $this->expectException(InvoiceNotDraft::class);
 
-        app(UpdateDraftInvoice::class)->execute($invoice->fresh(), $this->invoiceData($customer->id), $actor);
+        app(UpdateDraftInvoice::class)->execute($invoice->fresh(), InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
     }
 
     public function test_deletes_a_draft_invoice_but_not_an_issued_invoice(): void
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $draft = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $draft = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         app(DeleteDraftInvoice::class)->execute($draft, $actor);
 
         $this->assertModelMissing($draft);
 
-        $issued = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $issued = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         app(IssueInvoice::class)->execute($issued, $actor);
 
         $this->expectException(LogicException::class);
@@ -119,7 +120,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $draft = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $draft = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         app(DeleteDraftInvoice::class)->execute($draft, $actor);
 
@@ -128,7 +129,8 @@ class InvoiceActionsTest extends TestCase
         $this->assertEquals([
             'invoice_id' => $draft->id,
             'billing_customer_id' => $customer->id,
-            'membership_fee_campaign_id' => null,
+            'source_type' => null,
+            'source_id' => null,
             'type' => 'one_off',
             'total_cents' => 12000,
         ], $log->metadata);
@@ -141,11 +143,11 @@ class InvoiceActionsTest extends TestCase
         $this->travelTo('2027-06-15');
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute([
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             ...$this->invoiceData($customer->id),
             'issue_date' => $issueDate,
             'due_date' => '2029-02-01',
-        ], $actor);
+        ]), $actor);
 
         try {
             app(IssueInvoice::class)->execute($invoice, $actor);
@@ -168,11 +170,11 @@ class InvoiceActionsTest extends TestCase
         $this->travelTo('2027-06-15');
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute([
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             ...$this->invoiceData($customer->id),
             'issue_date' => $issueDate,
             'due_date' => '2029-02-01',
-        ], $actor);
+        ]), $actor);
 
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
 
@@ -184,7 +186,7 @@ class InvoiceActionsTest extends TestCase
         Event::fake([InvoiceIssued::class]);
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
 
@@ -204,7 +206,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
 
         $this->expectException(LogicException::class);
@@ -217,7 +219,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
 
         $this->expectException(LogicException::class);
@@ -228,7 +230,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         app(IssueInvoice::class)->execute($invoice, $actor);
 
         $item = InvoiceItem::where('invoice_id', $invoice->id)->firstOrFail();
@@ -241,7 +243,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         $invoice->items()->delete();
 
         $this->expectException(InvoiceNotIssuable::class);
@@ -254,7 +256,7 @@ class InvoiceActionsTest extends TestCase
         Event::fake([InvoiceCancelled::class]);
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
         $number = $issued->invoice_number;
 
@@ -276,7 +278,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
 
         $this->expectException(InvoiceNotCancellable::class);
@@ -288,7 +290,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $this->expectException(InvoiceNotCancellable::class);
 
@@ -299,7 +301,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
         $payment = Payment::factory()->create();
         InvoicePayment::factory()->create([
@@ -317,7 +319,7 @@ class InvoiceActionsTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
         $issued = app(IssueInvoice::class)->execute($invoice, $actor);
 
         $this->assertSame(12000, app(CustomerAccountLedger::class)->invoiceOutstandingCents($issued));

@@ -2,8 +2,8 @@
 
 namespace App\Domains\Invoicing\Actions\Invoices;
 
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
-use App\Domains\Invoicing\Enums\InvoiceType;
 use App\Domains\Invoicing\Exceptions\InvoiceNotDraft;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
@@ -19,10 +19,7 @@ class UpdateDraftInvoice
         private readonly InvoiceActivityLogger $activityLogger,
     ) {}
 
-    /**
-     * @param  array<string, mixed>  $data
-     */
-    public function execute(Invoice $invoice, array $data, User $actor): Invoice
+    public function execute(Invoice $invoice, InvoiceData $data, User $actor): Invoice
     {
         return DB::transaction(function () use ($invoice, $data, $actor): Invoice {
             $locked = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
@@ -32,18 +29,18 @@ class UpdateDraftInvoice
             }
 
             if (! $locked->isEditable()) {
-                throw InvoiceNotDraft::managedByCampaign($locked);
+                throw InvoiceNotDraft::managedBySource($locked);
             }
 
-            $billingCustomer = BillingCustomer::query()->whereKey((int) $data['billing_customer_id'])->firstOrFail();
-            $prepared = $this->draftService->prepareItems($data['items']);
+            $billingCustomer = BillingCustomer::query()->whereKey($data->billingCustomerId)->firstOrFail();
+            $prepared = $this->draftService->prepareItems($data->lines);
 
             $locked->update([
                 'billing_customer_id' => $billingCustomer->id,
-                'type' => $data['type'] ?? $locked->type ?? InvoiceType::OneOff,
-                'delivery_method' => $data['delivery_method'],
-                'issue_date' => $data['issue_date'] ?? null,
-                'due_date' => $data['due_date'],
+                'type' => $data->type ?? $locked->type,
+                'delivery_method' => $data->deliveryMethod,
+                'issue_date' => $data->issueDate,
+                'due_date' => $data->dueDate,
                 'subtotal_cents' => $prepared['subtotal_cents'],
                 'total_cents' => $prepared['total_cents'],
                 ...$this->draftService->recipientSnapshot($billingCustomer),

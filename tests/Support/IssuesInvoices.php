@@ -4,6 +4,7 @@ namespace Tests\Support;
 
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
@@ -44,7 +45,7 @@ trait IssuesInvoices
             ...$customerOverrides,
         ]);
 
-        $invoice = app(CreateInvoice::class)->execute([
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             'billing_customer_id' => $customer->id,
             'delivery_method' => $method->value,
             'issue_date' => '2027-01-15',
@@ -53,7 +54,7 @@ trait IssuesInvoices
                 ['type' => 'fee', 'description' => 'Cotisation', 'quantity' => '1', 'unit_price' => '150.00'],
             ],
             ...$invoiceOverrides,
-        ], $actor);
+        ]), $actor);
 
         return app(IssueInvoice::class)->execute($invoice, $actor);
     }

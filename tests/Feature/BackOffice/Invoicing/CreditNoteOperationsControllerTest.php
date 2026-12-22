@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Actions\CreditNotes\IssueCreditNote;
 use App\Domains\Invoicing\Actions\CreditNotes\ReverseCreditNoteApplication;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\CreditNoteStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\CreditNote;
@@ -355,7 +356,7 @@ class CreditNoteOperationsControllerTest extends TestCase
 
     private function issuedInvoice(BillingCustomer $customer, User $actor, string $amount): Invoice
     {
-        $invoice = app(CreateInvoice::class)->execute([
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             'billing_customer_id' => $customer->id,
             'delivery_method' => 'email',
             'issue_date' => '2027-01-15',
@@ -363,7 +364,7 @@ class CreditNoteOperationsControllerTest extends TestCase
             'items' => [
                 ['type' => 'fee', 'description' => 'Prestation', 'quantity' => '1', 'unit_price' => $amount],
             ],
-        ], $actor);
+        ]), $actor);
 
         return app(IssueInvoice::class)->execute($invoice, $actor);
     }

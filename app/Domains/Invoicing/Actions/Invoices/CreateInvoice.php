@@ -2,6 +2,8 @@
 
 namespace App\Domains\Invoicing\Actions\Invoices;
 
+use App\Domains\Invoicing\Contracts\InvoiceSource;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\Currency;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\InvoiceType;
@@ -21,25 +23,23 @@ class CreateInvoice
         private readonly InvoicingSettingsService $settings,
     ) {}
 
-    /**
-     * @param  array<string, mixed>  $data
-     */
-    public function execute(array $data, User $actor): Invoice
+    public function execute(InvoiceData $data, User $actor, ?InvoiceSource $source = null): Invoice
     {
         $this->settings->assertConfigured();
 
-        return DB::transaction(function () use ($data, $actor): Invoice {
-            $billingCustomer = BillingCustomer::query()->whereKey((int) $data['billing_customer_id'])->firstOrFail();
-            $prepared = $this->draftService->prepareItems($data['items']);
+        return DB::transaction(function () use ($data, $actor, $source): Invoice {
+            $billingCustomer = BillingCustomer::query()->whereKey($data->billingCustomerId)->firstOrFail();
+            $prepared = $this->draftService->prepareItems($data->lines);
 
             $invoice = Invoice::create([
                 'billing_customer_id' => $billingCustomer->id,
-                'membership_fee_campaign_id' => $data['membership_fee_campaign_id'] ?? null,
-                'type' => $data['type'] ?? InvoiceType::OneOff,
+                'source_type' => $source?->getMorphClass(),
+                'source_id' => $source?->getKey(),
+                'type' => $data->type ?? InvoiceType::OneOff,
                 'status' => InvoiceStatus::Draft,
-                'delivery_method' => $data['delivery_method'],
-                'issue_date' => $data['issue_date'] ?? null,
-                'due_date' => $data['due_date'],
+                'delivery_method' => $data->deliveryMethod,
+                'issue_date' => $data->issueDate,
+                'due_date' => $data->dueDate,
                 'currency' => Currency::CHF,
                 'subtotal_cents' => $prepared['subtotal_cents'],
                 'total_cents' => $prepared['total_cents'],

@@ -4,6 +4,7 @@ namespace Tests\Feature\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Actions\Customers\SyncMemberBillingCustomer;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
@@ -100,7 +101,7 @@ class InvoiceControllerTest extends TestCase
     {
         $admin = $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create(['email' => 'before@example.test']);
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $admin);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $admin);
         $customer->update(['email' => null]);
 
         $response = $this->post(route('bo.invoicing.invoices.issue', $invoice));
@@ -172,7 +173,7 @@ class InvoiceControllerTest extends TestCase
         $this->travelTo('2027-06-15');
         $actor = $this->actingAsAdmin();
         $data = $this->invoiceData(BillingCustomer::factory()->create()->id);
-        $draft = app(CreateInvoice::class)->execute($data, $actor);
+        $draft = app(CreateInvoice::class)->execute(InvoiceData::fromArray($data), $actor);
         $error = ['issue_date' => 'La date d’émission doit être comprise entre le 01.01.2026 et le 31.12.2028.'];
 
         $this->post(route('bo.invoicing.invoices.store'), [...$data, 'issue_date' => '2019-01-15'])
@@ -217,7 +218,7 @@ class InvoiceControllerTest extends TestCase
     {
         $actor = $this->actingAsAdmin();
         $customer = app(SyncMemberBillingCustomer::class)->execute(Member::factory()->create(['country' => 'France']));
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasNoErrors();
 
@@ -228,7 +229,7 @@ class InvoiceControllerTest extends TestCase
     {
         $actor = $this->actingAsAdmin();
         $customer = app(SyncMemberBillingCustomer::class)->execute(Member::factory()->create(['country' => 'Atlantide']));
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasErrors([
             'action' => "La facture #{$invoice->id} ne peut pas être émise : le pays de facturation est manquant ou n’est pas reconnu.",
@@ -348,10 +349,10 @@ class InvoiceControllerTest extends TestCase
     public function test_a_fully_discounted_invoice_is_paid_once_issued_and_can_still_be_cancelled(): void
     {
         $actor = $this->actingAsAdmin();
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData(BillingCustomer::factory()->create()->id, [
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData(BillingCustomer::factory()->create()->id, [
             ['type' => 'fee', 'description' => 'Cotisation', 'quantity' => '1', 'unit_price' => '150.00'],
             ['type' => 'discount', 'description' => 'Exonération', 'quantity' => '1', 'unit_price' => '-150.00'],
-        ]), $actor);
+        ])), $actor);
 
         $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasNoErrors();
 
@@ -367,7 +368,7 @@ class InvoiceControllerTest extends TestCase
     {
         $actor = $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create(['address' => '', 'city' => str_repeat('a', 36)]);
-        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor);
 
         $this->post(route('bo.invoicing.invoices.issue', $invoice))->assertSessionHasErrors([
             'action' => "La facture #{$invoice->id} ne peut pas être émise : l’adresse de facturation est manquante. La localité de facturation dépasse 35 caractères.",
@@ -379,11 +380,15 @@ class InvoiceControllerTest extends TestCase
     public function test_rejects_editing_a_campaign_draft(): void
     {
         $actor = $this->actingAsAdmin();
+        $campaign = MembershipFeeCampaign::factory()->create(['name' => 'Cotisations 2027']);
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute([
-            ...$this->invoiceData($customer->id),
-            'membership_fee_campaign_id' => MembershipFeeCampaign::factory()->create()->id,
-        ], $actor);
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray($this->invoiceData($customer->id)), $actor, $campaign);
+
+        $this->get(route('bo.invoicing.invoices.show', $invoice))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('source.label', 'Campagne de cotisations « Cotisations 2027 »')
+                ->where('source.url', route('bo.invoicing.membership-fee-campaigns.show', $campaign))
+            );
 
         $this->get(route('bo.invoicing.invoices.edit', $invoice))->assertForbidden();
         $this->put(route('bo.invoicing.invoices.update', $invoice), $this->invoiceData($customer->id, [

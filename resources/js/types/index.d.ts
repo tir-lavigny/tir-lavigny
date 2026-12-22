@@ -347,7 +347,8 @@ export interface InvoicePaymentAllocation {
 export interface Invoice {
     id: number;
     billing_customer_id: number;
-    membership_fee_campaign_id: number | null;
+    source_type: string | null;
+    source_id: number | null;
     type: 'membership_fee' | 'one_off';
     status: 'draft' | 'issued' | 'partially_paid' | 'paid' | 'cancelled';
     invoice_number: string | null;

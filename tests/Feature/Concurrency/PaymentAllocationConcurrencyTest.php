@@ -5,6 +5,7 @@ namespace Tests\Feature\Concurrency;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
 use App\Domains\Invoicing\Actions\Payments\RegisterPayment;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Data\PaymentData;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\PaymentMethod;
@@ -43,13 +44,13 @@ class PaymentAllocationConcurrencyTest extends TestCase
     {
         $actor = User::factory()->create();
         $customer = BillingCustomer::factory()->create();
-        $invoice = app(CreateInvoice::class)->execute([
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             'billing_customer_id' => $customer->id,
             'delivery_method' => 'email',
             'issue_date' => now()->format('Y-01-15'),
             'due_date' => now()->format('Y-02-14'),
             'items' => [['type' => 'fee', 'description' => 'Prestation', 'quantity' => '1', 'unit_price' => '100.00']],
-        ], $actor);
+        ]), $actor);
         $invoice = app(IssueInvoice::class)->execute($invoice, $actor);
 
         $payment = app(RegisterPayment::class)->execute(
@@ -159,13 +160,13 @@ PHP, $payments->map(fn (Payment $payment): array => [
 
     private function issuedInvoice(User $actor): Invoice
     {
-        $invoice = app(CreateInvoice::class)->execute([
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             'billing_customer_id' => BillingCustomer::factory()->create()->id,
             'delivery_method' => 'email',
             'issue_date' => now()->format('Y-01-15'),
             'due_date' => now()->format('Y-02-14'),
             'items' => [['type' => 'fee', 'description' => 'Prestation', 'quantity' => '1', 'unit_price' => '100.00']],
-        ], $actor);
+        ]), $actor);
 
         return app(IssueInvoice::class)->execute($invoice, $actor);
     }

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Concurrency;
 
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
+use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\CampaignMemberStatus;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\MembershipFeeCampaignStatus;
@@ -75,14 +76,13 @@ class CampaignLockOrderConcurrencyTest extends TestCase
         $actor = User::factory()->create();
         $campaign = MembershipFeeCampaign::factory()->create(['status' => MembershipFeeCampaignStatus::Invoiced]);
         $member = MembershipFeeCampaignMember::factory()->for($campaign, 'campaign')->create();
-        $invoice = app(CreateInvoice::class)->execute([
+        $invoice = app(CreateInvoice::class)->execute(InvoiceData::fromArray([
             'billing_customer_id' => $member->billing_customer_id,
-            'membership_fee_campaign_id' => $campaign->id,
             'delivery_method' => 'email',
             'issue_date' => now()->toDateString(),
             'due_date' => now()->addMonth()->toDateString(),
             'items' => [['type' => 'fee', 'description' => 'Cotisation', 'quantity' => '1', 'unit_price' => '100.00']],
-        ], $actor);
+        ]), $actor, $campaign);
 
         $output = $this->runWhileCampaignIsLocked(
             $campaign,

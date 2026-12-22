@@ -12,8 +12,8 @@ class InvoiceNotDraft extends RuntimeException
         return new self("La facture #{$invoice->id} n’est plus un brouillon.");
     }
 
-    public static function managedByCampaign(Invoice $invoice): self
+    public static function managedBySource(Invoice $invoice): self
     {
-        return new self("La facture #{$invoice->id} provient d’une campagne de cotisations et se modifie depuis celle-ci.");
+        return new self("La facture #{$invoice->id} a été générée automatiquement et se modifie depuis son origine.");
     }
 }

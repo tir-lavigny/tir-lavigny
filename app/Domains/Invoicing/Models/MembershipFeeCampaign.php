@@ -2,6 +2,8 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Actions\MembershipFees\HandleDeletedCampaignDraft;
+use App\Domains\Invoicing\Contracts\InvoiceSource;
 use App\Domains\Invoicing\Enums\CampaignMemberStatus;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\MembershipFeeCampaignStatus;
@@ -13,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -24,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @property string $name
  */
 #[UsePolicy(MembershipFeeCampaignPolicy::class)]
-class MembershipFeeCampaign extends Model
+class MembershipFeeCampaign extends Model implements InvoiceSource
 {
     /** @use HasFactory<MembershipFeeCampaignFactory> */
     use HasFactory;
@@ -70,11 +73,11 @@ class MembershipFeeCampaign extends Model
     }
 
     /**
-     * @return HasMany<Invoice, $this>
+     * @return MorphMany<Invoice, $this>
      */
-    public function invoices(): HasMany
+    public function invoices(): MorphMany
     {
-        return $this->hasMany(Invoice::class);
+        return $this->morphMany(Invoice::class, 'source');
     }
 
     /**
@@ -91,6 +94,21 @@ class MembershipFeeCampaign extends Model
     public function includedMembers(): HasMany
     {
         return $this->members()->where('status', '!=', CampaignMemberStatus::Excluded->value);
+    }
+
+    public function invoiceSourceLabel(): string
+    {
+        return "Campagne de cotisations « {$this->name} »";
+    }
+
+    public function invoiceSourceUrl(): string
+    {
+        return route('bo.invoicing.membership-fee-campaigns.show', $this);
+    }
+
+    public function draftInvoiceDeleted(Invoice $invoice, User $actor): void
+    {
+        app(HandleDeletedCampaignDraft::class)->execute($this, $invoice, $actor);
     }
 
     public function hasPendingMembers(): bool
