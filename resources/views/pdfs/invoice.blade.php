@@ -54,7 +54,7 @@
     </div>
 
     <div class="doc-summary">
-        <div><span class="type">Facture</span><span class="ref">{{ $invoice->invoice_number }}</span></div>
+        <div><span class="type">Facture</span><span class="ref">{{ $invoice->invoice_number }}</span>@if (filled($invoice->subject))<span class="subject"> · {{ $invoice->subject }}</span>@endif</div>
         <div class="meta">
             Émise le {{ $invoice->issue_date?->format('d.m.Y') }}@if ($invoice->requiresPayment()) · Échéance le {{ $invoice->due_date?->format('d.m.Y') }}@endif · {{ $invoice->currency->value }}
         </div>

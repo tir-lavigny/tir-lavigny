@@ -19,6 +19,7 @@ final readonly class InvoiceData
         public array $lines,
         public ?CarbonImmutable $issueDate = null,
         public ?InvoiceType $type = null,
+        public ?string $subject = null,
     ) {}
 
     /**
@@ -33,6 +34,7 @@ final readonly class InvoiceData
             lines: array_map(InvoiceLineData::fromArray(...), array_values($data['items'])),
             issueDate: isset($data['issue_date']) ? CarbonImmutable::parse((string) $data['issue_date'])->startOfDay() : null,
             type: isset($data['type']) ? InvoiceType::from((string) $data['type']) : null,
+            subject: $data['subject'] ?? null,
         );
     }
 }

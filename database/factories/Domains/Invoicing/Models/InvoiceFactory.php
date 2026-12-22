@@ -23,6 +23,7 @@ class InvoiceFactory extends Factory
         return [
             'billing_customer_id' => BillingCustomer::factory(),
             'type' => InvoiceType::OneOff,
+            'subject' => null,
             'status' => InvoiceStatus::Draft,
             'invoice_number' => null,
             'recipient_name' => fake()->name(),

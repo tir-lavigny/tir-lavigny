@@ -6,6 +6,7 @@ import AppExportMenu from '@/components/back-office/Invoicing/AppExportMenu.vue'
 import { H1 } from '@/components/typography/headings';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -15,8 +16,8 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, formatMoney, hasAnyPermission, hasPermissionTo } from '@/lib/utils';
 import type { BreadcrumbItem, Invoice, PaginatedInvoices, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
-import { CheckCircle2, Eye, Pencil, Plus, Search, Trash2, XCircle } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { CheckCircle2, Copy, Eye, Pencil, Plus, Search, Trash2, XCircle } from '@lucide/vue';
+import { computed, ref, watch } from 'vue';
 
 const props = defineProps<{
     invoices: PaginatedInvoices;
@@ -84,9 +85,41 @@ const issueInvoice = (invoice: Invoice) => {
         {},
         {
             preserveScroll: true,
+            onSuccess: () => toggleDrafts([invoice.id], false),
         },
     );
 };
+
+const selectedIds = ref<number[]>([]);
+const issuing = ref(false);
+const draftIds = computed(() => (canIssue.value ? (props.invoices.data ?? []).filter(({ status }) => status === 'draft').map(({ id }) => id) : []));
+const allDraftsSelected = computed(() => draftIds.value.length > 0 && draftIds.value.every((id) => selectedIds.value.includes(id)));
+
+/** The drafts selected on another page of the list stay selected. */
+const toggleDrafts = (ids: number[], checked: boolean): void => {
+    const others = selectedIds.value.filter((id) => !ids.includes(id));
+
+    selectedIds.value = checked ? [...others, ...ids] : others;
+};
+
+const clearSelection = (): void => {
+    selectedIds.value = [];
+};
+
+const issueSelection = (): void => {
+    router.post(
+        route('bo.invoicing.invoices.issue-selection'),
+        { invoice_ids: selectedIds.value },
+        {
+            preserveScroll: true,
+            onStart: () => (issuing.value = true),
+            onSuccess: clearSelection,
+            onFinish: () => (issuing.value = false),
+        },
+    );
+};
+
+watch(filters, clearSelection, { deep: true });
 
 const openCancelDialog = (invoice: Invoice) => {
     cancelTarget.value = invoice;
@@ -110,6 +143,7 @@ const submitCancel = () => {
 const deleteInvoice = (invoice: Invoice) => {
     router.delete(route('bo.invoicing.invoices.destroy', invoice.id), {
         preserveScroll: true,
+        onSuccess: () => toggleDrafts([invoice.id], false),
     });
 };
 
@@ -127,6 +161,22 @@ const goToPage = (pageNumber: number) => {
         <div class="m-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <H1>Factures</H1>
             <div class="flex flex-wrap gap-2">
+                <AppAlertDialog
+                    v-if="selectedIds.length > 0"
+                    :title="`Émettre ${selectedIds.length} facture(s) ?`"
+                    description="Un numéro définitif sera attribué à chacune. Elles ne pourront plus être modifiées."
+                    cancel-text="Annuler"
+                >
+                    <template #trigger>
+                        <Button :disabled="issuing">
+                            <CheckCircle2 class="mr-2 h-4 w-4" />
+                            {{ issuing ? 'Émission en cours…' : `Émettre la sélection (${selectedIds.length})` }}
+                        </Button>
+                    </template>
+                    <template #action>
+                        <Button @click="issueSelection">Émettre</Button>
+                    </template>
+                </AppAlertDialog>
                 <AppExportMenu route-name="bo.invoicing.invoices.export" :filters="filters" />
                 <Button v-if="canCreateInvoice" as-child>
                     <Link :href="route('bo.invoicing.invoices.create')"> <Plus class="mr-2 h-4 w-4" /> Nouvelle facture </Link>
@@ -148,7 +198,7 @@ const goToPage = (pageNumber: number) => {
                     <Label for="search">Rechercher</Label>
                     <div class="relative">
                         <Search class="text-muted-foreground absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
-                        <Input id="search" v-model="filters.search" class="pl-8" placeholder="Numéro ou client" />
+                        <Input id="search" v-model="filters.search" class="pl-8" placeholder="Numéro, client ou objet" />
                     </div>
                 </div>
                 <div class="grid gap-2 md:w-44">
@@ -205,6 +255,14 @@ const goToPage = (pageNumber: number) => {
                 <table class="w-full text-sm">
                     <thead class="bg-muted/50">
                         <tr>
+                            <th v-if="canIssue" class="w-10 px-4 py-3">
+                                <Checkbox
+                                    aria-label="Sélectionner tous les brouillons de la page"
+                                    :model-value="allDraftsSelected"
+                                    :disabled="draftIds.length === 0"
+                                    @update:model-value="(value) => toggleDrafts(draftIds, value === true)"
+                                />
+                            </th>
                             <th class="px-4 py-3 text-left font-medium">Numéro</th>
                             <th class="px-4 py-3 text-left font-medium">Client</th>
                             <th class="px-4 py-3 text-left font-medium">Type</th>
@@ -217,12 +275,23 @@ const goToPage = (pageNumber: number) => {
                     </thead>
                     <tbody>
                         <tr v-for="invoice in invoices.data" :key="invoice.id" class="border-sidebar-border/70 dark:border-sidebar-border border-t">
+                            <td v-if="canIssue" class="px-4 py-3">
+                                <Checkbox
+                                    v-if="invoice.status === 'draft'"
+                                    :aria-label="`Sélectionner le brouillon de ${invoice.recipient_name}`"
+                                    :model-value="selectedIds.includes(invoice.id)"
+                                    @update:model-value="(value) => toggleDrafts([invoice.id], value === true)"
+                                />
+                            </td>
                             <td class="px-4 py-3 font-mono">{{ invoice.invoice_number ?? 'Brouillon' }}</td>
                             <td class="px-4 py-3">
                                 <div class="font-medium">{{ invoice.recipient_name }}</div>
                                 <div class="text-muted-foreground">{{ invoice.recipient_email || '—' }}</div>
                             </td>
-                            <td class="px-4 py-3">{{ typeLabel(invoice.type) }}</td>
+                            <td class="px-4 py-3">
+                                <div>{{ typeLabel(invoice.type) }}</div>
+                                <div v-if="invoice.subject" class="text-muted-foreground">{{ invoice.subject }}</div>
+                            </td>
                             <td class="px-4 py-3">
                                 <Badge variant="secondary">{{ statusLabel(invoice.status) }}</Badge>
                             </td>
@@ -245,6 +314,13 @@ const goToPage = (pageNumber: number) => {
                                         :href="route('bo.invoicing.invoices.edit', invoice.id)"
                                     >
                                         <Pencil class="h-4 w-4" />
+                                    </AppTooltipIconButton>
+                                    <AppTooltipIconButton
+                                        v-if="canCreateInvoice"
+                                        label="Dupliquer la facture"
+                                        :href="route('bo.invoicing.invoices.create', { duplicate: invoice.id })"
+                                    >
+                                        <Copy class="h-4 w-4" />
                                     </AppTooltipIconButton>
                                     <AppAlertDialog
                                         v-if="invoice.status === 'draft' && canIssue"

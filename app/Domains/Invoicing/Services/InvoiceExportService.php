@@ -43,6 +43,7 @@ class InvoiceExportService
             'Reste CHF',
             'Jours de retard',
             'Mode d’envoi',
+            'Objet',
         ];
     }
 
@@ -70,6 +71,7 @@ class InvoiceExportService
                 Money::fromCents((int) $invoice->getAttribute('remaining_cents')) ?? '0.00',
                 (int) $invoice->getAttribute('days_overdue'),
                 $invoice->delivery_method->label(),
+                $invoice->subject ?? '',
             ];
         }
     }
@@ -94,6 +96,7 @@ class InvoiceExportService
             12 => 14,
             13 => 14,
             14 => 14,
+            15 => 30,
         ];
     }
 }

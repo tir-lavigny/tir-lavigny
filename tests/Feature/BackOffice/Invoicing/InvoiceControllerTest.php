@@ -78,7 +78,7 @@ class InvoiceControllerTest extends TestCase
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
 
-        $response = $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id));
+        $response = $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id));
 
         $invoice = Invoice::firstOrFail();
         $response->assertRedirect(route('bo.invoicing.invoices.show', $invoice));
@@ -91,7 +91,7 @@ class InvoiceControllerTest extends TestCase
     public function test_a_one_off_invoice_can_be_counted_as_a_membership_fee(): void
     {
         $this->actingAsAdmin();
-        $data = [...$this->invoiceData(BillingCustomer::factory()->create()->id), 'type' => 'membership_fee'];
+        $data = [...$this->creationData(BillingCustomer::factory()->create()->id), 'type' => 'membership_fee'];
 
         $this->post(route('bo.invoicing.invoices.store'), $data)->assertSessionHasNoErrors();
 
@@ -106,11 +106,13 @@ class InvoiceControllerTest extends TestCase
     public function test_rejects_email_delivery_when_customer_has_no_email(): void
     {
         $this->actingAsAdmin();
-        $customer = BillingCustomer::factory()->create(['email' => null]);
+        $customer = BillingCustomer::factory()->create(['first_name' => 'Alice', 'last_name' => 'Martin', 'email' => null]);
 
-        $response = $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id));
+        $response = $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id));
 
-        $response->assertSessionHasErrors('delivery_method');
+        $response->assertSessionHasErrors([
+            'recipients' => 'Aucun brouillon n’a été créé. Alice Martin : l’adresse email est manquante pour un envoi par email.',
+        ]);
         $this->assertDatabaseCount('invoices', 0);
     }
 
@@ -176,7 +178,7 @@ class InvoiceControllerTest extends TestCase
         $customer = BillingCustomer::factory()->create();
 
         $response = $this->post(route('bo.invoicing.invoices.store'), [
-            ...$this->invoiceData($customer->id),
+            ...$this->creationData($customer->id),
             'items' => [],
         ]);
 
@@ -188,7 +190,7 @@ class InvoiceControllerTest extends TestCase
     {
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
-        $data = $this->invoiceData($customer->id);
+        $data = $this->creationData($customer->id);
         $data['items'] = [
             ['type' => 'fee', 'description' => 'Frais', 'quantity' => '1', 'unit_price' => '10.00'],
             ['type' => 'discount', 'description' => 'Remise', 'quantity' => '1', 'unit_price' => '-20.00'],
@@ -205,7 +207,7 @@ class InvoiceControllerTest extends TestCase
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
 
-        $response = $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id, [
+        $response = $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id, [
             ['type' => 'discount', 'description' => 'Remise', 'quantity' => '1', 'unit_price' => '-30.00'],
         ]));
 
@@ -217,7 +219,7 @@ class InvoiceControllerTest extends TestCase
     {
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
-        $data = $this->invoiceData($customer->id);
+        $data = $this->creationData($customer->id);
         $data['items'][1]['unit_price'] = '30.00';
 
         $response = $this->post(route('bo.invoicing.invoices.store'), $data);
@@ -233,7 +235,7 @@ class InvoiceControllerTest extends TestCase
         $draft = app(CreateInvoice::class)->execute(InvoiceData::fromArray($data), $actor);
         $error = ['issue_date' => 'La date d’émission doit être comprise entre le 01.01.2026 et le 31.12.2028.'];
 
-        $this->post(route('bo.invoicing.invoices.store'), [...$data, 'issue_date' => '2019-01-15'])
+        $this->post(route('bo.invoicing.invoices.store'), [...$data, 'billing_customer_ids' => [$data['billing_customer_id']], 'issue_date' => '2019-01-15'])
             ->assertSessionHasErrors($error);
         $this->put(route('bo.invoicing.invoices.update', $draft), [...$data, 'issue_date' => '2019-01-15'])
             ->assertSessionHasErrors($error);
@@ -245,7 +247,7 @@ class InvoiceControllerTest extends TestCase
     {
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
-        $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id));
+        $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id));
         $invoice = Invoice::firstOrFail();
 
         $response = $this->put(route('bo.invoicing.invoices.update', $invoice), $this->invoiceData($customer->id, [
@@ -260,7 +262,7 @@ class InvoiceControllerTest extends TestCase
     {
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
-        $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id));
+        $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id));
         $invoice = Invoice::firstOrFail();
 
         $response = $this->post(route('bo.invoicing.invoices.issue', $invoice));
@@ -299,7 +301,7 @@ class InvoiceControllerTest extends TestCase
     {
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
-        $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id));
+        $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id));
         $invoice = Invoice::firstOrFail();
         $this->post(route('bo.invoicing.invoices.issue', $invoice));
 
@@ -311,7 +313,7 @@ class InvoiceControllerTest extends TestCase
     {
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
-        $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id));
+        $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id));
         $invoice = Invoice::firstOrFail();
         $this->post(route('bo.invoicing.invoices.issue', $invoice));
         $number = $invoice->fresh()->invoice_number;
@@ -331,7 +333,7 @@ class InvoiceControllerTest extends TestCase
     {
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
-        $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id));
+        $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id));
         $invoice = Invoice::firstOrFail();
         $this->post(route('bo.invoicing.invoices.issue', $invoice));
 
@@ -343,7 +345,7 @@ class InvoiceControllerTest extends TestCase
     {
         $this->actingAsAdmin();
         $customer = BillingCustomer::factory()->create();
-        $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id));
+        $this->post(route('bo.invoicing.invoices.store'), $this->creationData($customer->id));
         $invoice = Invoice::firstOrFail();
 
         $this->delete(route('bo.invoicing.invoices.destroy', $invoice))
@@ -455,6 +457,20 @@ class InvoiceControllerTest extends TestCase
         ]))->assertForbidden();
 
         $this->assertSame(12000, $invoice->fresh()->total_cents);
+    }
+
+    /**
+     * The creation form invoices a list of customers.
+     *
+     * @param  array<int, array<string, mixed>>|null  $items
+     * @return array<string, mixed>
+     */
+    private function creationData(int $customerId, ?array $items = null): array
+    {
+        $data = $this->invoiceData($customerId, $items);
+        unset($data['billing_customer_id']);
+
+        return [...$data, 'billing_customer_ids' => [$customerId]];
     }
 
     private function actingAsAdmin(): User

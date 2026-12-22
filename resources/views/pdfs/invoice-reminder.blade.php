@@ -53,7 +53,7 @@
     </div>
 
     <div class="doc-summary">
-        <div><span class="type">Rappel de paiement</span><span class="ref">{{ $invoice->invoice_number }}</span></div>
+        <div><span class="type">Rappel de paiement</span><span class="ref">{{ $invoice->invoice_number }}</span>@if (filled($invoice->subject))<span class="subject"> · {{ $invoice->subject }}</span>@endif</div>
         <div class="meta">
             Facture émise le {{ $invoice->issue_date?->format('d.m.Y') }} · Échéance le {{ $invoice->due_date?->format('d.m.Y') }}
         </div>

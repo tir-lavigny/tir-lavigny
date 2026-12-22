@@ -109,6 +109,7 @@
         font-size: 10pt;
         font-weight: 600;
     }
+    .doc-summary .subject { font-size: 10pt; }
     .doc-summary .meta {
         color: #64748b;
         font-size: 8pt;

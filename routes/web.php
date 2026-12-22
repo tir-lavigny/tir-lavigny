@@ -489,6 +489,10 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
             Route::get('invoices/{invoice}/pdf', [BackOfficeInvoiceController::class, 'downloadPdf'])->name('invoices.pdf');
         });
 
+        Route::post('invoices/issue', [BackOfficeInvoiceController::class, 'issueSelection'])
+            ->middleware('permission:issue invoices|manage invoicing')
+            ->name('invoices.issue-selection');
+
         Route::post('invoices/{invoice}/issue', [BackOfficeInvoiceController::class, 'issue'])
             ->middleware('permission:issue invoices|manage invoicing')
             ->name('invoices.issue');
