@@ -349,6 +349,40 @@ class BillingCustomerControllerTest extends TestCase
         $this->assertSame('Morges', $billingCustomer->fresh()->city);
     }
 
+    public function test_updates_the_customer_of_an_archived_member(): void
+    {
+        $this->actingAsAdmin();
+        $member = Member::factory()->create(['city' => 'Lausanne']);
+        $billingCustomer = BillingCustomer::factory()->forMember($member)->create(['city' => 'Lausanne']);
+        $member->delete();
+
+        $response = $this->put(
+            route('bo.invoicing.billing-customers.update', $billingCustomer),
+            $this->customerData(['city' => 'Morges', 'sync_with_member' => true]),
+        );
+
+        $response->assertRedirect(route('bo.invoicing.billing-customers.edit', $billingCustomer));
+        $response->assertSessionHasNoErrors();
+        $this->assertSame('Morges', $billingCustomer->fresh()->city);
+    }
+
+    public function test_a_closed_customer_never_syncs_again(): void
+    {
+        $this->actingAsAdmin();
+        $member = Member::factory()->create(['city' => 'Lausanne']);
+        $billingCustomer = BillingCustomer::factory()->forMember($member)->create();
+        $billingCustomer->close();
+
+        $this->put(
+            route('bo.invoicing.billing-customers.update', $billingCustomer),
+            $this->customerData(['city' => 'Morges', 'sync_with_member' => true]),
+        )->assertSessionHasNoErrors();
+
+        $billingCustomer->refresh();
+        $this->assertFalse($billingCustomer->sync_with_member);
+        $this->assertSame('Morges', $billingCustomer->city);
+    }
+
     public function test_creates_billing_customer_from_member(): void
     {
         $this->actingAsAdmin();
@@ -476,5 +510,27 @@ class BillingCustomerControllerTest extends TestCase
         $this->actingAs($admin);
 
         return $admin;
+    }
+
+    /**
+     * @param  array<string, mixed>  $overrides
+     * @return array<string, mixed>
+     */
+    private function customerData(array $overrides = []): array
+    {
+        return [
+            'type' => 'individual',
+            'first_name' => 'Alice',
+            'last_name' => 'Martin',
+            'organization_name' => '',
+            'address' => 'Rue du Lac 4',
+            'postal_code' => '1003',
+            'city' => 'Lausanne',
+            'country' => 'CH',
+            'email' => 'alice@example.test',
+            'phone' => '',
+            'preferred_invoice_delivery' => 'email',
+            ...$overrides,
+        ];
     }
 }

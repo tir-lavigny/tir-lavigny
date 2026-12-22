@@ -57,7 +57,7 @@ const syncMember = () => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="m-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <H1>Modifier le client de facturation</H1>
-            <Button v-if="billingCustomer.member_id && !billingCustomer.closed_at" variant="outline" @click="syncMember">
+            <Button v-if="billingCustomer.member && !billingCustomer.closed_at" variant="outline" @click="syncMember">
                 <RefreshCw class="mr-2 h-4 w-4" /> Synchroniser avec le membre
             </Button>
         </div>
@@ -83,7 +83,7 @@ const syncMember = () => {
                 :form-defaults="formDefaults"
                 :types="types"
                 :delivery-methods="deliveryMethods"
-                :member-linked="billingCustomer.member_id !== null"
+                :member-linked="billingCustomer.member_id !== null && !billingCustomer.closed_at"
                 submit-label="Enregistrer"
                 :on-submit="submit"
             />
