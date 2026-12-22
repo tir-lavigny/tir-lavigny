@@ -4,9 +4,10 @@ import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useTotalsPreview } from '@/composables/useTotalsPreview';
 import { useForm } from '@inertiajs/vue3';
 import { Plus, Trash2 } from '@lucide/vue';
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, watch } from 'vue';
 
 interface CreditNoteLineForm {
     invoice_item_id: number | null;
@@ -36,6 +37,8 @@ const props = defineProps<{
     onSubmit: (form: any) => void;
 }>();
 
+const NO_TOTAL = '–';
+
 const blankLine = (): CreditNoteLineForm => ({
     invoice_item_id: null,
     description: '',
@@ -48,38 +51,10 @@ const form = useForm<any>({
     items: props.formDefaults.items.length > 0 ? props.formDefaults.items : [blankLine()],
 });
 
-const totals = ref<CreditNoteTotalsPreview | null>(null);
-let previewTimer: ReturnType<typeof setTimeout> | undefined;
-
-const fetchPreview = async () => {
-    if (form.items.length === 0) {
-        totals.value = null;
-        return;
-    }
-
-    const xsrfToken = document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1];
-    const response = await fetch(props.previewUrl, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-            ...(xsrfToken ? { 'X-XSRF-TOKEN': decodeURIComponent(xsrfToken) } : {}),
-        },
-        body: JSON.stringify({ items: form.items }),
-    });
-
-    if (response.ok) {
-        totals.value = (await response.json()) as CreditNoteTotalsPreview;
-    }
-};
-
-const schedulePreview = () => {
-    if (previewTimer) {
-        clearTimeout(previewTimer);
-    }
-
-    previewTimer = setTimeout(fetchPreview, 300);
-};
+const { totals, fetchPreview, schedulePreview } = useTotalsPreview<CreditNoteTotalsPreview>(
+    () => props.previewUrl,
+    () => form.items,
+);
 
 watch(
     () => form.items,
@@ -111,7 +86,7 @@ const handleSubmit = () => {
     props.onSubmit(form);
 };
 
-const lineTotal = (index: number | string): string => totals.value?.lines[Number(index)]?.total ?? '0.00';
+const lineTotal = (index: number | string): string => totals.value?.lines[Number(index)]?.total ?? NO_TOTAL;
 </script>
 
 <template>
@@ -179,8 +154,9 @@ const lineTotal = (index: number | string): string => totals.value?.lines[Number
 
         <div class="flex flex-col items-end gap-1 text-sm">
             <div class="text-base font-semibold">
-                Total: <span class="font-mono">{{ totals?.total ?? '0.00' }}</span>
+                Total: <span class="font-mono">{{ totals?.total ?? NO_TOTAL }}</span>
             </div>
+            <p v-if="!totals" class="text-muted-foreground text-xs">Le total s’affiche dès que les lignes sont complètes et valides.</p>
         </div>
 
         <div class="flex justify-end">

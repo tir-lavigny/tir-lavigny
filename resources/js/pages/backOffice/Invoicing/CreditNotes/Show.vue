@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppAlertDialog from '@/components/AppAlertDialog.vue';
+import AppSearchableSelect from '@/components/AppSearchableSelect.vue';
 import { H1, H3 } from '@/components/typography/headings';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -52,6 +53,13 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 const applyDialogOpen = ref(false);
 const applyForm = useForm({ invoice_id: '', amount: '' });
+const targetInvoiceOptions = computed(() =>
+    props.targetInvoices.map((invoice) => ({
+        value: String(invoice.id),
+        label: `${invoice.invoice_number} · ${invoice.recipient_name}`,
+        detail: formatMoney(invoice.total),
+    })),
+);
 const refundDialogOpen = ref(false);
 const refundForm = useForm({
     amount: '',
@@ -552,16 +560,14 @@ const statusLabel = computed(() => {
                 </DialogHeader>
                 <div class="grid gap-2">
                     <Label for="target_invoice">Facture</Label>
-                    <Select v-model="applyForm.invoice_id">
-                        <SelectTrigger id="target_invoice" class="w-full">
-                            <SelectValue placeholder="Sélectionner une facture" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem v-for="invoice in targetInvoices" :key="invoice.id" :value="String(invoice.id)">
-                                {{ invoice.invoice_number }} · {{ invoice.recipient_name }} · {{ formatMoney(invoice.total) }}
-                            </SelectItem>
-                        </SelectContent>
-                    </Select>
+                    <AppSearchableSelect
+                        id="target_invoice"
+                        v-model="applyForm.invoice_id"
+                        :options="targetInvoiceOptions"
+                        placeholder="Sélectionner une facture"
+                        search-placeholder="Rechercher une facture…"
+                        empty-message="Aucune facture trouvée."
+                    />
                     <Label for="apply_amount">Montant</Label>
                     <Input id="apply_amount" v-model="applyForm.amount" type="number" step="0.01" min="0.01" />
                     <p v-if="applyForm.errors.amount" class="text-destructive text-sm">{{ applyForm.errors.amount }}</p>

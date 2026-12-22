@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSearchableSelect from '@/components/AppSearchableSelect.vue';
 import AuditHistory from '@/components/back-office/Invoicing/AuditHistory.vue';
 import { H1, H3 } from '@/components/typography/headings';
 import { Badge } from '@/components/ui/badge';
@@ -6,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { billingCustomerName } from '@/lib/billingCustomer';
@@ -46,6 +46,13 @@ const allocationForm = useForm({
     idempotency_key: props.allocationIdempotencyKey,
 });
 
+const invoiceOptions = computed(() =>
+    props.allocatableInvoices.map((invoice) => ({
+        value: String(invoice.id),
+        label: `${invoice.invoice_number} · ${invoice.recipient_name}`,
+        detail: `reste ${formatMoney(invoice.outstanding_cents / 100)} CHF`,
+    })),
+);
 const selectedInvoice = computed(() => props.allocatableInvoices.find((invoice) => String(invoice.id) === String(allocationForm.invoice_id)));
 
 const refreshDefaultAllocationAmount = (): void => {
@@ -258,15 +265,14 @@ const goToEdit = (): void => {
             <form class="mt-4 grid gap-4 md:grid-cols-2" @submit.prevent="allocate">
                 <div class="grid gap-2">
                     <Label for="invoice_id">Facture</Label>
-                    <Select v-model="allocationForm.invoice_id">
-                        <SelectTrigger id="invoice_id" class="w-full"><SelectValue placeholder="Sélectionner une facture" /></SelectTrigger>
-                        <SelectContent>
-                            <SelectItem v-for="invoice in allocatableInvoices" :key="invoice.id" :value="String(invoice.id)">
-                                {{ invoice.invoice_number }} · {{ invoice.recipient_name }} · reste
-                                {{ formatMoney(invoice.outstanding_cents / 100) }} CHF
-                            </SelectItem>
-                        </SelectContent>
-                    </Select>
+                    <AppSearchableSelect
+                        id="invoice_id"
+                        v-model="allocationForm.invoice_id"
+                        :options="invoiceOptions"
+                        placeholder="Sélectionner une facture"
+                        search-placeholder="Rechercher par numéro ou destinataire…"
+                        empty-message="Aucune facture trouvée."
+                    />
                     <p v-if="allocationForm.errors.invoice_id" class="text-destructive text-sm">{{ allocationForm.errors.invoice_id }}</p>
                 </div>
 

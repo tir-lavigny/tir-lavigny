@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AppAlertDialog from '@/components/AppAlertDialog.vue';
 import AppPagination from '@/components/AppPagination.vue';
+import AppSearchableSelect from '@/components/AppSearchableSelect.vue';
 import AppTooltipIconButton from '@/components/AppTooltipIconButton.vue';
 import { H1 } from '@/components/typography/headings';
 import { Badge } from '@/components/ui/badge';
@@ -53,6 +54,14 @@ const deliveryFilter = computed({
 
 const syncDialogOpen = ref(false);
 const syncForm = useForm({ member_id: '' });
+
+const memberOptions = computed(() =>
+    props.members.map((member) => ({
+        value: String(member.id),
+        label: `${member.first_name} ${member.last_name}`.trim(),
+        detail: member.email,
+    })),
+);
 
 const submitSync = () => {
     syncForm.post(route('bo.invoicing.billing-customers.sync-member'), {
@@ -210,20 +219,14 @@ const goToPage = (pageNumber: number) => {
                 </DialogHeader>
                 <div class="grid gap-2">
                     <Label for="member_id">Membre</Label>
-                    <Select v-model="syncForm.member_id">
-                        <SelectTrigger id="member_id" class="w-full">
-                            <SelectValue placeholder="Sélectionner un membre" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem v-for="member in members" :key="member.id" :value="String(member.id)">
-                                {{ member.first_name }} {{ member.last_name }}
-                                <span v-if="member.email">· {{ member.email }}</span>
-                            </SelectItem>
-                            <div v-if="members.length === 0" class="text-muted-foreground px-2 py-1.5 text-sm">
-                                Aucun membre disponible à facturer.
-                            </div>
-                        </SelectContent>
-                    </Select>
+                    <AppSearchableSelect
+                        id="member_id"
+                        v-model="syncForm.member_id"
+                        :options="memberOptions"
+                        placeholder="Sélectionner un membre"
+                        search-placeholder="Rechercher un membre…"
+                        :empty-message="members.length === 0 ? 'Aucun membre disponible à facturer.' : 'Aucun membre trouvé.'"
+                    />
                     <p v-if="syncForm.errors.member_id" class="text-destructive text-sm">{{ syncForm.errors.member_id }}</p>
                 </div>
                 <DialogFooter>

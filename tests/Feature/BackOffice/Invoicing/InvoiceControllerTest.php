@@ -169,6 +169,19 @@ class InvoiceControllerTest extends TestCase
         $this->assertDatabaseCount('invoices', 0);
     }
 
+    public function test_rejects_an_invoice_with_discount_lines_only(): void
+    {
+        $this->actingAsAdmin();
+        $customer = BillingCustomer::factory()->create();
+
+        $response = $this->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id, [
+            ['type' => 'discount', 'description' => 'Remise', 'quantity' => '1', 'unit_price' => '-30.00'],
+        ]));
+
+        $response->assertSessionHasErrors(['items' => 'La facture doit contenir au moins une ligne autre qu’une remise.']);
+        $this->assertDatabaseCount('invoices', 0);
+    }
+
     public function test_rejects_a_positive_discount_line(): void
     {
         $this->actingAsAdmin();

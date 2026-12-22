@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppSearchableSelect from '@/components/AppSearchableSelect.vue';
 import InputError from '@/components/InputError.vue';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -8,7 +9,7 @@ import { computed } from 'vue';
 
 const NO_CUSTOMER = 'none';
 
-defineProps<{
+const props = defineProps<{
     /** Left out when the payment is registered from an invoice: it then belongs to the customer of the invoice. */
     billingCustomers?: Array<{ id: number; name: string }>;
     methods: Array<{ value: string; label: string }>;
@@ -24,6 +25,11 @@ const reference = defineModel<string>('reference', { default: '' });
 const notes = defineModel<string>('notes', { default: '' });
 const billingCustomerId = defineModel<number | null>('billingCustomerId', { default: null });
 
+const customerOptions = computed(() => [
+    { value: NO_CUSTOMER, label: 'Non identifié' },
+    ...(props.billingCustomers ?? []).map((customer) => ({ value: String(customer.id), label: customer.name })),
+]);
+
 const selectedCustomer = computed({
     get: () => (billingCustomerId.value === null ? NO_CUSTOMER : String(billingCustomerId.value)),
     set: (value: string) => {
@@ -36,15 +42,13 @@ const selectedCustomer = computed({
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div v-if="billingCustomers" class="grid gap-2 md:col-span-2">
             <Label for="billing_customer_id">Client</Label>
-            <Select v-model="selectedCustomer">
-                <SelectTrigger id="billing_customer_id" class="w-full">
-                    <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem :value="NO_CUSTOMER">Non identifié</SelectItem>
-                    <SelectItem v-for="customer in billingCustomers" :key="customer.id" :value="String(customer.id)">{{ customer.name }}</SelectItem>
-                </SelectContent>
-            </Select>
+            <AppSearchableSelect
+                id="billing_customer_id"
+                v-model="selectedCustomer"
+                :options="customerOptions"
+                search-placeholder="Rechercher un client…"
+                empty-message="Aucun client trouvé."
+            />
             <p class="text-muted-foreground text-xs">
                 Client à qui revient le montant non alloué. Le paiement peut régler les factures d’autres clients.
             </p>
@@ -53,7 +57,15 @@ const selectedCustomer = computed({
 
         <div class="grid gap-2">
             <Label for="amount">Montant</Label>
-            <Input id="amount" v-model="amount" type="number" min="0.01" step="0.01" :disabled="amountDisabled" />
+            <Input
+                id="amount"
+                :model-value="amount"
+                type="number"
+                min="0.01"
+                step="0.01"
+                :disabled="amountDisabled"
+                @update:model-value="amount = String($event)"
+            />
             <p v-if="amountHint" class="text-muted-foreground text-xs">{{ amountHint }}</p>
             <InputError :message="errors.amount" />
         </div>

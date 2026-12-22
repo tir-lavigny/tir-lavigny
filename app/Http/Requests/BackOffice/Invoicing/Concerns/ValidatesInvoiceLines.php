@@ -64,7 +64,7 @@ trait ValidatesInvoiceLines
         }
 
         if (! $hasNonDiscountLine) {
-            $validator->errors()->add('items', 'La facture doit contenir au moins une ligne non-discount.');
+            $validator->errors()->add('items', 'La facture doit contenir au moins une ligne autre qu’une remise.');
 
             return;
         }

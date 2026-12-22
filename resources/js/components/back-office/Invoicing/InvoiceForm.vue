@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import InputError from '@/components/InputError.vue';
+import AppSearchableSelect from '@/components/AppSearchableSelect.vue';
 import AppTooltipIconButton from '@/components/AppTooltipIconButton.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useTotalsPreview } from '@/composables/useTotalsPreview';
 import { useForm } from '@inertiajs/vue3';
 import { Info, Plus, Trash2 } from '@lucide/vue';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, watch } from 'vue';
 
 export interface InvoiceLineForm {
     type: string;
@@ -49,6 +51,8 @@ const props = defineProps<{
     onSubmit: (form: any) => void;
 }>();
 
+const NO_TOTAL = '–';
+
 const blankLine = (): InvoiceLineForm => ({
     type: 'product',
     description: '',
@@ -65,6 +69,9 @@ const form = useForm<any>({
     items: initialItems,
 });
 
+const customerOptions = computed(() =>
+    props.billingCustomers.map((customer) => ({ value: String(customer.id), label: customer.name, detail: customer.email })),
+);
 const selectedCustomer = computed(() => props.billingCustomers.find((customer) => String(customer.id) === String(form.billing_customer_id)));
 const customerHasEmail = computed(() => Boolean(selectedCustomer.value?.email));
 const availableDeliveryMethods = computed(() => props.deliveryMethods.filter((method) => method.value !== 'email' || customerHasEmail.value));
@@ -82,38 +89,10 @@ watch(
     },
 );
 
-const totals = ref<InvoiceTotalsPreview | null>(null);
-let previewTimer: ReturnType<typeof setTimeout> | undefined;
-
-const fetchPreview = async () => {
-    if (form.items.length === 0) {
-        totals.value = null;
-        return;
-    }
-
-    const xsrfToken = document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1];
-    const response = await fetch(props.previewUrl, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-            ...(xsrfToken ? { 'X-XSRF-TOKEN': decodeURIComponent(xsrfToken) } : {}),
-        },
-        body: JSON.stringify({ items: form.items }),
-    });
-
-    if (response.ok) {
-        totals.value = (await response.json()) as InvoiceTotalsPreview;
-    }
-};
-
-const schedulePreview = () => {
-    if (previewTimer) {
-        clearTimeout(previewTimer);
-    }
-
-    previewTimer = setTimeout(fetchPreview, 300);
-};
+const { totals, fetchPreview, schedulePreview } = useTotalsPreview<InvoiceTotalsPreview>(
+    () => props.previewUrl,
+    () => form.items,
+);
 
 watch(
     () => form.items,
@@ -151,7 +130,9 @@ const handleSubmit = () => {
     props.onSubmit(form);
 };
 
-const lineTotal = (index: number | string): string => totals.value?.lines[Number(index)]?.total ?? '0.00';
+const lineTotal = (index: number | string): string => totals.value?.lines[Number(index)]?.total ?? NO_TOTAL;
+
+const isPositiveDiscount = (item: InvoiceLineForm): boolean => item.type === 'discount' && Number(item.unit_price) > 0;
 </script>
 
 <template>
@@ -159,17 +140,14 @@ const lineTotal = (index: number | string): string => totals.value?.lines[Number
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="grid gap-2 md:col-span-2">
                 <Label for="billing_customer_id">Client de facturation</Label>
-                <Select v-model="form.billing_customer_id">
-                    <SelectTrigger id="billing_customer_id" class="w-full">
-                        <SelectValue placeholder="Sélectionner un client" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem v-for="customer in billingCustomers" :key="customer.id" :value="String(customer.id)">
-                            {{ customer.name }}
-                            <span v-if="customer.email">· {{ customer.email }}</span>
-                        </SelectItem>
-                    </SelectContent>
-                </Select>
+                <AppSearchableSelect
+                    id="billing_customer_id"
+                    v-model="form.billing_customer_id"
+                    :options="customerOptions"
+                    placeholder="Sélectionner un client"
+                    search-placeholder="Rechercher un client…"
+                    empty-message="Aucun client trouvé."
+                />
                 <InputError :message="form.errors.billing_customer_id" />
             </div>
 
@@ -293,8 +271,22 @@ const lineTotal = (index: number | string): string => totals.value?.lines[Number
                                 <InputError :message="form.errors[`items.${index}.quantity`]" />
                             </td>
                             <td class="px-3 py-2">
-                                <Input v-model="item.unit_price" type="number" step="0.01" required />
-                                <InputError :message="form.errors[`items.${index}.unit_price`]" />
+                                <Input
+                                    v-model="item.unit_price"
+                                    type="number"
+                                    step="0.01"
+                                    :max="item.type === 'discount' ? 0 : undefined"
+                                    :placeholder="item.type === 'discount' ? '-10.00' : undefined"
+                                    :aria-label="`Prix unitaire de la ligne ${Number(index) + 1}`"
+                                    required
+                                />
+                                <InputError
+                                    :message="
+                                        isPositiveDiscount(item)
+                                            ? 'Une remise se saisit avec un montant négatif.'
+                                            : form.errors[`items.${index}.unit_price`]
+                                    "
+                                />
                             </td>
                             <td class="px-3 py-2 text-right font-mono">{{ lineTotal(index) }}</td>
                             <td class="px-3 py-2">
@@ -310,14 +302,15 @@ const lineTotal = (index: number | string): string => totals.value?.lines[Number
 
         <div class="flex flex-col items-end gap-1 text-sm">
             <div>
-                Sous-total: <span class="font-mono">{{ totals?.subtotal ?? '0.00' }}</span>
+                Sous-total: <span class="font-mono">{{ totals?.subtotal ?? NO_TOTAL }}</span>
             </div>
             <div>
-                Remises: <span class="font-mono">{{ totals?.discounts ?? '0.00' }}</span>
+                Remises: <span class="font-mono">{{ totals?.discounts ?? NO_TOTAL }}</span>
             </div>
             <div class="text-base font-semibold">
-                Total: <span class="font-mono">{{ totals?.total ?? '0.00' }}</span>
+                Total: <span class="font-mono">{{ totals?.total ?? NO_TOTAL }}</span>
             </div>
+            <p v-if="!totals" class="text-muted-foreground text-xs">Les totaux s’affichent dès que les lignes sont complètes et valides.</p>
         </div>
 
         <div class="flex justify-end">
