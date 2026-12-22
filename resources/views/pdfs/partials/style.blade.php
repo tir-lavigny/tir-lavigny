@@ -1,5 +1,5 @@
 @php
-    $instrumentSans = storage_path('fonts/Instrument_Sans/InstrumentSans-VariableFont_wdth,wght.ttf');
+    $instrumentSans = resource_path('fonts/instrument-sans/InstrumentSans-Variable.ttf');
 @endphp
 <style>
     @font-face {

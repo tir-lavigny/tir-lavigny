@@ -22,6 +22,7 @@ use App\Domains\Invoicing\Services\PdfFinancialDocumentGenerator;
 use App\Domains\Invoicing\Services\SwissQrBillFactory;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use setasign\Fpdi\Fpdi;
 use Tests\Support\TravelsToInvoicingYear;
@@ -52,6 +53,27 @@ class PdfDocumentsTest extends TestCase
         $this->assertNotNull($issued->payment_reference);
         $this->assertSame('CH9300762011623852957', $issued->creditor_iban);
         $this->assertSame('invoices/2027/'.$issued->invoice_number.'.pdf', $issued->document->path);
+    }
+
+    public function test_embeds_the_font_when_the_storage_volume_has_no_font_directory(): void
+    {
+        $invoice = $this->issuedInvoice();
+        $volume = sys_get_temp_dir().'/'.uniqid('storage-volume-');
+        File::makeDirectory("{$volume}/framework/views", recursive: true);
+        $this->app->useStoragePath($volume);
+        config([
+            'laravel-pdf.dompdf.font_dir' => storage_path('fonts'),
+            'laravel-pdf.dompdf.font_cache' => storage_path('fonts'),
+        ]);
+
+        try {
+            $pdf = app(FinancialDocumentGenerator::class)->invoice($invoice);
+        } finally {
+            File::deleteDirectory($volume);
+        }
+
+        $this->assertStringContainsString('InstrumentSans', $pdf);
+        $this->assertStringNotContainsString('Times', $pdf);
     }
 
     public function test_generates_and_archives_an_invoice_pdf_with_qr_bill_page(): void

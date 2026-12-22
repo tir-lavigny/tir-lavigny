@@ -5,11 +5,11 @@ namespace App\Domains\Invoicing\Services;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\CreditNoteReversal;
 use App\Domains\Invoicing\Models\Invoice;
-use Spatie\LaravelPdf\Facades\Pdf;
 
 class PdfFinancialDocumentGenerator implements FinancialDocumentGenerator
 {
     public function __construct(
+        private readonly PdfRenderer $renderer,
         private readonly SwissQrBillFactory $qrBills,
         private readonly SwissQrBillPdfAppender $qrBillAppender,
         private readonly InvoicingSettingsService $settings,
@@ -17,13 +17,10 @@ class PdfFinancialDocumentGenerator implements FinancialDocumentGenerator
 
     public function invoice(Invoice $invoice): string
     {
-        $content = Pdf::view('pdfs.invoice', [
+        $content = $this->renderer->render('pdfs.invoice', [
             'invoice' => $invoice,
             'envelopeWindow' => $this->settings->envelopeWindow()->value,
-        ])
-            ->driver('dompdf')
-            ->format('a4')
-            ->generatePdfContent();
+        ]);
 
         if (! $invoice->requiresPayment()) {
             return $content;
@@ -34,23 +31,17 @@ class PdfFinancialDocumentGenerator implements FinancialDocumentGenerator
 
     public function creditNote(CreditNote $creditNote): string
     {
-        return Pdf::view('pdfs.credit-note', [
+        return $this->renderer->render('pdfs.credit-note', [
             'creditNote' => $creditNote,
             'envelopeWindow' => $this->settings->envelopeWindow()->value,
-        ])
-            ->driver('dompdf')
-            ->format('a4')
-            ->generatePdfContent();
+        ]);
     }
 
     public function creditNoteReversal(CreditNoteReversal $reversal): string
     {
-        return Pdf::view('pdfs.credit-note-reversal', [
+        return $this->renderer->render('pdfs.credit-note-reversal', [
             'reversal' => $reversal,
             'envelopeWindow' => $this->settings->envelopeWindow()->value,
-        ])
-            ->driver('dompdf')
-            ->format('a4')
-            ->generatePdfContent();
+        ]);
     }
 }

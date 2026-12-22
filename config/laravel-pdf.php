@@ -5,7 +5,7 @@ return [
 
     'dompdf' => [
         'is_remote_enabled' => false,
-        'chroot' => storage_path(),
+        'chroot' => resource_path('fonts'),
         'font_dir' => storage_path('fonts'),
         'font_cache' => storage_path('fonts'),
     ],
