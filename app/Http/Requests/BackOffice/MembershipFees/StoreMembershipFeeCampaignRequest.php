@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests\BackOffice\MembershipFees;
 
-use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Domains\Invoicing\Rules\WithinIssueDateWindow;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 

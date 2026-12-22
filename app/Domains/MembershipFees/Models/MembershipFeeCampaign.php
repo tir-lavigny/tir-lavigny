@@ -2,11 +2,11 @@
 
 namespace App\Domains\MembershipFees\Models;
 
+use App\Domains\Invoicing\Contracts\InvoiceSource;
+use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\MembershipFees\Actions\HandleDeletedCampaignDraft;
-use App\Domains\Invoicing\Contracts\InvoiceSource;
 use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
-use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
 use App\Domains\MembershipFees\Policies\MembershipFeeCampaignPolicy;
 use App\Models\User;

@@ -2,9 +2,9 @@
 
 namespace Database\Factories\Domains\MembershipFees\Models;
 
-use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Models\BillingCustomer;
+use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use App\Models\Member;

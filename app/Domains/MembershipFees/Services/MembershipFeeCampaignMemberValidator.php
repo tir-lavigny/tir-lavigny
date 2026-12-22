@@ -2,8 +2,8 @@
 
 namespace App\Domains\MembershipFees\Services;
 
-use App\Domains\Invoicing\Services\BillingAddressValidator;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
+use App\Domains\Invoicing\Services\BillingAddressValidator;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 
 class MembershipFeeCampaignMemberValidator

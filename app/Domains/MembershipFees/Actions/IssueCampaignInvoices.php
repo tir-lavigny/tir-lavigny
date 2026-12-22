@@ -4,10 +4,10 @@ namespace App\Domains\MembershipFees\Actions;
 
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
-use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
 use App\Domains\Invoicing\Exceptions\InvoiceNotIssuable;
 use App\Domains\Invoicing\Exceptions\InvoicingSettingsMissing;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Domains\MembershipFees\Services\MembershipFeeCampaignActivityLogger;
 use App\Models\User;
