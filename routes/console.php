@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
+use Laravel\Nightwatch\Console\Sample;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -21,4 +22,6 @@ Schedule::command('queue:work', [
     '--backoff=60',
 ])
     ->everyMinute()
-    ->withoutOverlapping(2);
+    ->withoutOverlapping(2)
+    // Runs 43,200 times a month: sampling it would eat the Nightwatch quota. Its jobs are still reported.
+    ->tap(Sample::never());
