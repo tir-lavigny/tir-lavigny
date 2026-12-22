@@ -11,16 +11,19 @@ use App\Domains\Invoicing\Services\PdfFinancialDocumentGenerator;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use setasign\Fpdi\Fpdi;
 use setasign\Fpdi\PdfParser\StreamReader;
 use Tests\Support\IssuesInvoices;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class InvoicePostalDeliveryTest extends TestCase
 {
     use IssuesInvoices;
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {
@@ -117,6 +120,24 @@ class InvoicePostalDeliveryTest extends TestCase
         $response->assertUnprocessable()->assertJson([
             'message' => 'Le PDF archivé de cette facture est introuvable.',
         ]);
+        $this->assertDatabaseCount('invoice_deliveries', 0);
+    }
+
+    public function test_does_not_print_an_altered_pdf(): void
+    {
+        $intact = $this->issueInvoice(InvoiceDeliveryMethod::Postal);
+        $altered = $this->issueInvoice(InvoiceDeliveryMethod::Postal);
+        Storage::disk($altered->document->disk)->put(
+            $altered->document->path,
+            Storage::disk($intact->document->disk)->get($intact->document->path),
+        );
+
+        $this->postJson(route('bo.invoicing.deliveries.postal.print'), [
+            'invoice_ids' => [$intact->id, $altered->id],
+        ])->assertUnprocessable()->assertJson([
+            'message' => 'Le PDF archivé de la facture 2027-0002 ne correspond plus au document émis. Contactez un administrateur.',
+        ]);
+
         $this->assertDatabaseCount('invoice_deliveries', 0);
     }
 

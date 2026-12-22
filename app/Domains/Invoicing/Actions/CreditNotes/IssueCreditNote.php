@@ -17,6 +17,7 @@ use App\Domains\Invoicing\Services\CustomerAccountLedger;
 use App\Domains\Invoicing\Services\FinancialDocumentArchiver;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
+use App\Domains\Invoicing\Support\IssueDateWindow;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -66,6 +67,11 @@ class IssueCreditNote
             }
 
             $issueDate = $locked->issue_date ?? now()->startOfDay();
+
+            if (! IssueDateWindow::contains($issueDate)) {
+                throw CreditNoteNotIssuable::for($locked, IssueDateWindow::requirement());
+            }
+
             $number = $this->numberGenerator->allocate((int) $issueDate->format('Y'));
 
             $locked->update([

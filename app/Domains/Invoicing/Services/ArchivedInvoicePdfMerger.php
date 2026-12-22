@@ -2,14 +2,19 @@
 
 namespace App\Domains\Invoicing\Services;
 
+use App\Domains\Invoicing\Exceptions\FinancialDocumentAltered;
+use App\Domains\Invoicing\Exceptions\FinancialDocumentUnavailable;
 use App\Domains\Invoicing\Exceptions\InvoiceDeliveryException;
 use App\Domains\Invoicing\Models\Invoice;
-use Illuminate\Support\Facades\Storage;
 use setasign\Fpdi\Fpdi;
 use setasign\Fpdi\PdfParser\StreamReader;
 
 class ArchivedInvoicePdfMerger
 {
+    public function __construct(
+        private readonly FinancialDocumentArchiver $archiver,
+    ) {}
+
     /**
      * @param  iterable<int, Invoice>  $invoices
      */
@@ -19,22 +24,12 @@ class ArchivedInvoicePdfMerger
         $hasPages = false;
 
         foreach ($invoices as $invoice) {
-            $document = $invoice->document;
-
-            if (! $document?->isStored()) {
+            try {
+                $source = $this->archiver->read($invoice->document);
+            } catch (FinancialDocumentUnavailable) {
                 throw InvoiceDeliveryException::documentUnavailable();
-            }
-
-            $disk = Storage::disk($document->disk);
-
-            if (! $disk->exists($document->path)) {
-                throw InvoiceDeliveryException::documentUnavailable();
-            }
-
-            $source = $disk->get($document->path);
-
-            if (! is_string($source) || $source === '') {
-                throw InvoiceDeliveryException::documentUnavailable();
+            } catch (FinancialDocumentAltered) {
+                throw InvoiceDeliveryException::documentAltered($invoice);
             }
 
             $pageCount = $pdf->setSourceFile(StreamReader::createByString($source));

@@ -6,6 +6,7 @@ use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\CreditNoteCreditLimit;
 use App\Domains\Invoicing\Services\CreditNoteDraftService;
+use App\Rules\WithinIssueDateWindow;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -25,9 +26,13 @@ class StoreCreditNoteRequest extends FormRequest
         return [
             'invoice_id' => ['required', 'integer', Rule::exists('invoices', 'id')],
             'reason' => ['required', 'string', 'max:1000'],
-            'issue_date' => ['nullable', 'date'],
+            'issue_date' => ['nullable', 'date', new WithinIssueDateWindow],
             'items' => ['required', 'array', 'min:1'],
-            'items.*.invoice_item_id' => ['nullable', 'integer', Rule::exists('invoice_items', 'id')],
+            'items.*.invoice_item_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('invoice_items', 'id')->where('invoice_id', $this->integer('invoice_id')),
+            ],
             'items.*.description' => ['required', 'string', 'max:500'],
             'items.*.quantity' => ['required', 'numeric', 'gt:0'],
             'items.*.unit_price' => ['required', 'numeric'],
@@ -78,6 +83,7 @@ class StoreCreditNoteRequest extends FormRequest
             'invoice_id.required' => 'La facture est obligatoire.',
             'reason.required' => "Le motif de l'avoir est obligatoire.",
             'items.required' => "L'avoir doit contenir au moins une ligne.",
+            'items.*.invoice_item_id.exists' => 'La ligne d’origine n’appartient pas à la facture créditée.',
             'items.*.quantity.gt' => 'La quantité doit être positive.',
         ];
     }

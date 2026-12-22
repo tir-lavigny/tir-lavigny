@@ -128,47 +128,53 @@ const selectedYear = computed({
                     </Card>
                 </Link>
 
-                <Link class="block h-full" :href="route('bo.invoicing.invoices.index', { year: summary.year })">
+                <Link class="block h-full" :href="route('bo.invoicing.invoices.index')">
                     <Card class="h-full transition hover:border-blue-400">
                         <CardHeader>
                             <CardDescription class="flex items-center gap-2"><Clock class="h-4 w-4" /> Solde ouvert</CardDescription>
                             <CardTitle class="text-2xl">{{ formatMoney(summary.outstanding_cents / 100) }} CHF</CardTitle>
                         </CardHeader>
                         <CardContent class="text-muted-foreground text-sm"
-                            >{{ summary.awaiting_payment_count }} facture(s) en attente de paiement</CardContent
+                            >{{ summary.awaiting_payment_count }} facture(s) en attente de paiement, toutes années confondues</CardContent
                         >
                     </Card>
                 </Link>
 
-                <Link class="block h-full" :href="route('bo.invoicing.reminders.overdue.index', { year: summary.year })">
+                <Link class="block h-full" :href="route('bo.invoicing.reminders.overdue.index')">
                     <Card class="h-full transition hover:border-red-400">
                         <CardHeader>
                             <CardDescription class="flex items-center gap-2"><AlertTriangle class="h-4 w-4" /> En retard</CardDescription>
                             <CardTitle class="text-2xl text-red-600">{{ formatMoney(summary.overdue_cents / 100) }} CHF</CardTitle>
                         </CardHeader>
-                        <CardContent class="text-muted-foreground text-sm">{{ summary.overdue_count }} facture(s) en retard</CardContent>
+                        <CardContent class="text-muted-foreground text-sm"
+                            >{{ summary.overdue_count }} facture(s) en retard, toutes années confondues</CardContent
+                        >
                     </Card>
                 </Link>
             </div>
 
             <div class="grid gap-4 md:grid-cols-3">
-                <Link class="block h-full" :href="route('bo.invoicing.deliveries.email.index', { year: summary.year })">
+                <Link class="block h-full" :href="route('bo.invoicing.deliveries.email.index')">
                     <Card class="h-full transition hover:border-blue-400">
                         <CardHeader>
                             <CardDescription class="flex items-center gap-2"><Mail class="h-4 w-4" /> Emails à envoyer</CardDescription>
                             <CardTitle class="text-2xl">{{ summary.awaiting_email_count }}</CardTitle>
                         </CardHeader>
-                        <CardContent class="text-muted-foreground text-sm">Factures en attente de distribution email.</CardContent>
+                        <CardContent class="text-muted-foreground text-sm"
+                            >Factures en attente de distribution email, toutes années confondues.</CardContent
+                        >
                     </Card>
                 </Link>
 
-                <Link class="block h-full" :href="route('bo.invoicing.deliveries.postal.index', { year: summary.year })">
+                <Link class="block h-full" :href="route('bo.invoicing.deliveries.postal.index')">
                     <Card class="h-full transition hover:border-blue-400">
                         <CardHeader>
                             <CardDescription class="flex items-center gap-2"><Printer class="h-4 w-4" /> Impressions à faire</CardDescription>
                             <CardTitle class="text-2xl">{{ summary.awaiting_postal_count }}</CardTitle>
                         </CardHeader>
-                        <CardContent class="text-muted-foreground text-sm">Factures en attente d’impression postale.</CardContent>
+                        <CardContent class="text-muted-foreground text-sm"
+                            >Factures en attente d’impression postale, toutes années confondues.</CardContent
+                        >
                     </Card>
                 </Link>
 

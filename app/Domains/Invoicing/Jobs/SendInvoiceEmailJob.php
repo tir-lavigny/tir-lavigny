@@ -4,7 +4,10 @@ namespace App\Domains\Invoicing\Jobs;
 
 use App\Domains\Invoicing\Enums\DeliveryStatus;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
+use App\Domains\Invoicing\Exceptions\FinancialDocumentAltered;
+use App\Domains\Invoicing\Exceptions\FinancialDocumentUnavailable;
 use App\Domains\Invoicing\Models\InvoiceDelivery;
+use App\Domains\Invoicing\Services\FinancialDocumentArchiver;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
 use App\Domains\Invoicing\Services\InvoicingSettingsService;
 use App\Mail\InvoiceIssuedMail;
@@ -16,9 +19,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use RuntimeException;
 use Throwable;
 
 class SendInvoiceEmailJob implements ShouldQueue
@@ -33,8 +34,11 @@ class SendInvoiceEmailJob implements ShouldQueue
         public int $deliveryId,
     ) {}
 
-    public function handle(InvoiceActivityLogger $logger, InvoicingSettingsService $settings): void
-    {
+    public function handle(
+        InvoiceActivityLogger $logger,
+        InvoicingSettingsService $settings,
+        FinancialDocumentArchiver $archiver,
+    ): void {
         $delivery = InvoiceDelivery::query()
             ->with(['invoice.document', 'processor'])
             ->find($this->deliveryId);
@@ -63,26 +67,12 @@ class SendInvoiceEmailJob implements ShouldQueue
             'error' => null,
         ]);
 
-        $document = $invoice->document;
-
-        if (! $document?->isStored()) {
-            $this->failDelivery($delivery, $logger, 'Le PDF archivé de la facture est introuvable.');
-
-            return;
-        }
-
-        $disk = Storage::disk($document->disk);
-
-        if (! $disk->exists($document->path)) {
-            $this->failDelivery($delivery, $logger, 'Le fichier PDF archivé est introuvable.');
+        try {
+            $pdf = $archiver->read($invoice->document);
+        } catch (FinancialDocumentUnavailable|FinancialDocumentAltered $exception) {
+            $this->failDelivery($delivery, $logger, $exception->getMessage());
 
             return;
-        }
-
-        $pdf = $disk->get($document->path);
-
-        if (! is_string($pdf) || $pdf === '') {
-            throw new RuntimeException('Le PDF archivé n’a pas pu être lu.');
         }
 
         try {

@@ -28,6 +28,7 @@ use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\CreditNoteBalanceCalculator;
 use App\Domains\Invoicing\Services\CreditNoteCreditLimit;
 use App\Domains\Invoicing\Services\CreditNoteDraftService;
+use App\Http\Controllers\BackOffice\Invoicing\Concerns\DownloadsFinancialDocuments;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\ApplyCreditNoteRequest;
 use App\Http\Requests\BackOffice\Invoicing\IssueCreditNoteRequest;
@@ -48,7 +49,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -57,6 +57,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CreditNoteController extends Controller
 {
+    use DownloadsFinancialDocuments;
     use PaginatesWithinRange;
     use RedirectsToPreviousList;
     use SearchesAccentInsensitively;
@@ -153,44 +154,18 @@ class CreditNoteController extends Controller
         ]);
     }
 
-    public function downloadPdf(CreditNote $creditNote): StreamedResponse
+    public function downloadPdf(CreditNote $creditNote): StreamedResponse|RedirectResponse
     {
         Gate::authorize('view', $creditNote);
 
-        $document = $creditNote->document()->first();
-
-        abort_unless(
-            $document !== null
-                && $document->isStored()
-                && Storage::disk($document->disk)->exists($document->path),
-            404,
-        );
-
-        return Storage::disk($document->disk)->download(
-            $document->path,
-            "avoir-{$creditNote->credit_note_number}.pdf",
-            ['Content-Type' => 'application/pdf'],
-        );
+        return $this->downloadFinancialDocument($creditNote->document, "avoir-{$creditNote->credit_note_number}.pdf");
     }
 
-    public function downloadReversalPdf(CreditNoteReversal $creditNoteReversal): StreamedResponse
+    public function downloadReversalPdf(CreditNoteReversal $creditNoteReversal): StreamedResponse|RedirectResponse
     {
         Gate::authorize('view', $creditNoteReversal->creditNote);
 
-        $document = $creditNoteReversal->document()->first();
-
-        abort_unless(
-            $document !== null
-                && $document->isStored()
-                && Storage::disk($document->disk)->exists($document->path),
-            404,
-        );
-
-        return Storage::disk($document->disk)->download(
-            $document->path,
-            "avoir-annulation-{$creditNoteReversal->credit_note_reversal_number}.pdf",
-            ['Content-Type' => 'application/pdf'],
-        );
+        return $this->downloadFinancialDocument($creditNoteReversal->document, "avoir-annulation-{$creditNoteReversal->credit_note_reversal_number}.pdf");
     }
 
     public function edit(CreditNote $creditNote, CreditNoteCreditLimit $creditLimit): Response

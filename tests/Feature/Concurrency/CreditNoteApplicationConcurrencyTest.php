@@ -105,8 +105,8 @@ PHP);
         $invoice = app(CreateInvoice::class)->execute([
             'billing_customer_id' => $customer->id,
             'delivery_method' => 'email',
-            'issue_date' => '2027-01-15',
-            'due_date' => '2027-02-14',
+            'issue_date' => now()->format('Y-01-15'),
+            'due_date' => now()->format('Y-02-14'),
             'items' => [
                 ['type' => 'fee', 'description' => 'Prestation', 'quantity' => '1', 'unit_price' => $amount],
             ],
@@ -120,7 +120,7 @@ PHP);
         $creditNote = app(CreateCreditNote::class)->execute([
             'invoice_id' => $invoice->id,
             'reason' => 'Correction',
-            'issue_date' => '2027-01-20',
+            'issue_date' => now()->format('Y-01-20'),
             'items' => [['description' => 'Avoir', 'quantity' => '1', 'unit_price' => $amount]],
         ], $actor);
 

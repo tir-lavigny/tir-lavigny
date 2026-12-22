@@ -19,24 +19,30 @@ class DeleteDraftInvoice
         private readonly MembershipFeeCampaignActivityLogger $campaignLogger,
     ) {}
 
+    /**
+     * The campaign is locked before the invoice, as in every campaign action, to avoid deadlocks.
+     */
     public function execute(Invoice $invoice, User $actor): void
     {
         DB::transaction(function () use ($invoice, $actor): void {
+            $campaign = $invoice->membership_fee_campaign_id === null
+                ? null
+                : MembershipFeeCampaign::query()->lockForUpdate()->find($invoice->membership_fee_campaign_id);
             $locked = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
 
             if ($locked->status !== InvoiceStatus::Draft) {
                 throw InvoiceNotDraft::for($locked);
             }
 
-            $campaignId = $locked->membership_fee_campaign_id;
-            $this->activityLogger->record($locked, 'invoice.deleted', $actor);
+            // Deleting the invoice clears the invoice_id of its logs: only the metadata still identifies it.
+            $this->activityLogger->record($locked, 'invoice.deleted', $actor, metadata: [
+                'invoice_id' => $locked->id,
+                'billing_customer_id' => $locked->billing_customer_id,
+                'membership_fee_campaign_id' => $locked->membership_fee_campaign_id,
+                'type' => $locked->type->value,
+                'total_cents' => $locked->total_cents,
+            ]);
             $locked->delete();
-
-            if ($campaignId === null) {
-                return;
-            }
-
-            $campaign = MembershipFeeCampaign::query()->lockForUpdate()->find($campaignId);
 
             if ($campaign === null) {
                 return;

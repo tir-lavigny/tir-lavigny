@@ -19,6 +19,12 @@ class InvoicingRegenerateDocuments extends Command
 
     public function handle(FinancialDocumentArchiver $archiver, FinancialDocumentGenerator $generator): int
     {
+        if (! app()->environment(['local', 'testing', 'staging'])) {
+            $this->error('Les PDF archivés sont des pièces comptables : cette commande est réservée aux environnements de test.');
+
+            return self::FAILURE;
+        }
+
         $documents = FinancialDocument::query()->orderBy('id')->get();
 
         if ($documents->isEmpty()) {
@@ -37,7 +43,7 @@ class InvoicingRegenerateDocuments extends Command
 
         if (! $this->option('force')) {
             $this->error('Cette commande remplace les PDF archivés.');
-            $this->line('Utilisez --force après avoir vérifié que vous êtes sur un environnement de test.');
+            $this->line('Utilisez --force pour confirmer.');
 
             return self::FAILURE;
         }
@@ -46,7 +52,7 @@ class InvoicingRegenerateDocuments extends Command
 
         foreach ($documents as $document) {
             try {
-                $document = $archiver->retry($document, $generator);
+                $document = $archiver->regenerate($document, $generator);
             } catch (Throwable $exception) {
                 report($exception);
                 $failures++;

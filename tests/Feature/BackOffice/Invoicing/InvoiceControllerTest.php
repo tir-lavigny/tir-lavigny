@@ -13,11 +13,13 @@ use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class InvoiceControllerTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {
@@ -163,6 +165,22 @@ class InvoiceControllerTest extends TestCase
         $response = $this->post(route('bo.invoicing.invoices.store'), $data);
 
         $response->assertSessionHasErrors('items.1.unit_price');
+    }
+
+    public function test_rejects_an_issue_date_outside_the_open_years(): void
+    {
+        $this->travelTo('2027-06-15');
+        $actor = $this->actingAsAdmin();
+        $data = $this->invoiceData(BillingCustomer::factory()->create()->id);
+        $draft = app(CreateInvoice::class)->execute($data, $actor);
+        $error = ['issue_date' => 'La date d’émission doit être comprise entre le 01.01.2026 et le 31.12.2028.'];
+
+        $this->post(route('bo.invoicing.invoices.store'), [...$data, 'issue_date' => '2019-01-15'])
+            ->assertSessionHasErrors($error);
+        $this->put(route('bo.invoicing.invoices.update', $draft), [...$data, 'issue_date' => '2019-01-15'])
+            ->assertSessionHasErrors($error);
+
+        $this->assertSame('2027-01-15', Invoice::sole()->issue_date->toDateString());
     }
 
     public function test_updates_a_draft_invoice(): void

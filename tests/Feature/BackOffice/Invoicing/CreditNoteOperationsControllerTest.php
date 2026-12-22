@@ -18,11 +18,13 @@ use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class CreditNoteOperationsControllerTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {
@@ -181,6 +183,43 @@ class CreditNoteOperationsControllerTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertSame('CNR-2027-0001', $reversal->fresh()->credit_note_reversal_number);
+    }
+
+    public function test_rejects_a_reversal_with_a_foreign_line_or_a_date_outside_the_open_years(): void
+    {
+        $this->travelTo('2027-06-15');
+        $admin = $this->actingAsAdmin();
+        $creditNote = $this->refundableCreditNote($admin);
+        $foreignItem = $this->refundableCreditNote($admin)->items->sole();
+
+        $this->post(route('bo.invoicing.credit-notes.reversals.store', $creditNote), [
+            'reason' => 'Correction',
+            'issue_date' => '2019-03-01',
+            'items' => [['credit_note_item_id' => $foreignItem->id, 'description' => 'Annulation', 'amount' => '20.00']],
+        ])->assertSessionHasErrors([
+            'issue_date' => 'La date d’émission doit être comprise entre le 01.01.2026 et le 31.12.2028.',
+            'items.0.credit_note_item_id' => 'La ligne d’origine n’appartient pas à l’avoir annulé.',
+        ]);
+
+        $this->assertDatabaseCount('credit_note_reversals', 0);
+    }
+
+    public function test_refuses_to_issue_a_reversal_dated_outside_the_open_years(): void
+    {
+        $this->travelTo('2027-06-15');
+        $creditNote = $this->refundableCreditNote($this->actingAsAdmin());
+        $this->post(route('bo.invoicing.credit-notes.reversals.store', $creditNote), [
+            'reason' => 'Correction',
+            'issue_date' => '2027-03-01',
+            'items' => [['description' => 'Annulation', 'amount' => '20.00']],
+        ]);
+        $reversal = CreditNoteReversal::sole();
+        $this->travelTo('2029-01-01');
+
+        $this->post(route('bo.invoicing.credit-note-reversals.issue', $reversal))->assertSessionHasErrors();
+
+        $this->assertSame('draft', $reversal->fresh()->status->value);
+        $this->assertNull($reversal->fresh()->credit_note_reversal_number);
     }
 
     public function test_rejects_a_refund_above_the_available_credit(): void

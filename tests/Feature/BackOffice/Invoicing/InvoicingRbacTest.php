@@ -11,11 +11,13 @@ use App\Domains\Invoicing\Models\MembershipFeeCampaign;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class InvoicingRbacTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {

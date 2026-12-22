@@ -22,6 +22,7 @@ use App\Domains\Invoicing\Services\InvoiceBalanceCalculator;
 use App\Domains\Invoicing\Services\InvoiceDraftService;
 use App\Domains\Invoicing\Services\InvoiceListQuery;
 use App\Domains\Invoicing\Services\InvoicingSettingsService;
+use App\Http\Controllers\BackOffice\Invoicing\Concerns\DownloadsFinancialDocuments;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\CancelInvoiceRequest;
 use App\Http\Requests\BackOffice\Invoicing\PreviewInvoiceRequest;
@@ -34,7 +35,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -42,6 +42,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InvoiceController extends Controller
 {
+    use DownloadsFinancialDocuments;
     use PaginatesWithinRange;
     use RedirectsToPreviousList;
 
@@ -152,24 +153,11 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function downloadPdf(Invoice $invoice): StreamedResponse
+    public function downloadPdf(Invoice $invoice): StreamedResponse|RedirectResponse
     {
         Gate::authorize('view', $invoice);
 
-        $document = $invoice->document()->first();
-
-        abort_unless(
-            $document !== null
-                && $document->isStored()
-                && Storage::disk($document->disk)->exists($document->path),
-            404,
-        );
-
-        return Storage::disk($document->disk)->download(
-            $document->path,
-            "facture-{$invoice->invoice_number}.pdf",
-            ['Content-Type' => 'application/pdf'],
-        );
+        return $this->downloadFinancialDocument($invoice->document, "facture-{$invoice->invoice_number}.pdf");
     }
 
     public function edit(Invoice $invoice): Response

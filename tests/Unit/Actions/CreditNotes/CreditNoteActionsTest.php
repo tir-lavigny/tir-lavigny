@@ -18,11 +18,13 @@ use App\Domains\Invoicing\Services\CustomerAccountLedger;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class CreditNoteActionsTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     public function test_creates_and_issues_a_full_credit_note_and_applies_it_to_the_original_invoice(): void
     {

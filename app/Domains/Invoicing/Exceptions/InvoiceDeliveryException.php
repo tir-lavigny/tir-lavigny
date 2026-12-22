@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Exceptions;
 
+use App\Domains\Invoicing\Models\Invoice;
 use RuntimeException;
 
 final class InvoiceDeliveryException extends RuntimeException
@@ -14,6 +15,11 @@ final class InvoiceDeliveryException extends RuntimeException
     public static function documentUnavailable(): self
     {
         return new self('Le PDF archivé de cette facture est introuvable.');
+    }
+
+    public static function documentAltered(Invoice $invoice): self
+    {
+        return new self("Le PDF archivé de la facture {$invoice->invoice_number} ne correspond plus au document émis. Contactez un administrateur.");
     }
 
     public static function emailUnavailable(): self

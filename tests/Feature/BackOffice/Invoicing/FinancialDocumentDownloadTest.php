@@ -15,12 +15,15 @@ use App\Domains\Invoicing\Models\Invoice;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class FinancialDocumentDownloadTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {
@@ -83,6 +86,26 @@ class FinancialDocumentDownloadTest extends TestCase
         $this->actingAs($this->admin())
             ->get(route('bo.invoicing.invoices.pdf', $invoice))
             ->assertNotFound();
+    }
+
+    public function test_an_altered_pdf_is_not_downloaded(): void
+    {
+        Log::spy();
+        $admin = $this->admin();
+        $invoice = $this->issuedInvoice($admin);
+        $document = $invoice->document;
+        Storage::disk($document->disk)->put($document->path, 'altered');
+
+        $this->actingAs($admin)
+            ->from(route('bo.invoicing.invoices.show', $invoice))
+            ->get(route('bo.invoicing.invoices.pdf', $invoice))
+            ->assertRedirect(route('bo.invoicing.invoices.show', $invoice))
+            ->assertSessionHas('error', 'Le PDF archivé ne correspond plus au document émis. Contactez un administrateur.');
+
+        Log::shouldHaveReceived('error')->withArgs(
+            fn (string $message, array $context): bool => $message === 'Archived financial document does not match its hash'
+                && $context['financial_document_id'] === $document->id,
+        );
     }
 
     public function test_credit_note_pdf_can_be_downloaded(): void

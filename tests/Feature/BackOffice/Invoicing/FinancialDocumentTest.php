@@ -13,6 +13,7 @@ use App\Domains\Invoicing\Enums\CreditNoteStatus;
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Exceptions\CreditNoteNotIssuable;
 use App\Domains\Invoicing\Exceptions\CreditNoteReversalNotIssuable;
+use App\Domains\Invoicing\Exceptions\FinancialDocumentAlreadyArchived;
 use App\Domains\Invoicing\Exceptions\InvoiceNotIssuable;
 use App\Domains\Invoicing\Exceptions\InvoicingSettingsMissing;
 use App\Domains\Invoicing\Models\BillingCustomer;
@@ -30,12 +31,15 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class FinancialDocumentTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     public function test_marks_document_failed_when_storage_write_fails(): void
     {
@@ -191,6 +195,33 @@ class FinancialDocumentTest extends TestCase
             ->assertSuccessful();
 
         $this->assertSame(FinancialDocumentStatus::Stored, $document->fresh()->status);
+    }
+
+    public function test_regenerate_command_never_replaces_archived_pdfs_in_production(): void
+    {
+        $document = $this->issuedInvoice()->document;
+        Storage::disk($document->disk)->put($document->path, 'as issued');
+        $this->app->detectEnvironment(fn (): string => 'production');
+
+        $this->artisan('invoicing:regenerate-documents', ['--force' => true])
+            ->expectsOutputToContain('réservée aux environnements de test')
+            ->assertFailed();
+
+        $this->assertSame('as issued', Storage::disk($document->disk)->get($document->path));
+        $this->assertSame($document->sha256, $document->fresh()->sha256);
+    }
+
+    public function test_an_archived_document_cannot_be_retried(): void
+    {
+        $document = $this->issuedInvoice()->document;
+        Storage::disk($document->disk)->put($document->path, 'as issued');
+
+        try {
+            app(FinancialDocumentArchiver::class)->retry($document, app(FinancialDocumentGenerator::class));
+            $this->fail('The archived document should not have been retried.');
+        } catch (FinancialDocumentAlreadyArchived) {
+            $this->assertSame('as issued', Storage::disk($document->disk)->get($document->path));
+        }
     }
 
     public function test_pdf_generation_failure_rolls_back_issuance(): void
@@ -354,6 +385,14 @@ class FinancialDocumentTest extends TestCase
             'documentable_type' => $reversal->getMorphClass(),
             'documentable_id' => $reversal->id,
         ]);
+    }
+
+    private function issuedInvoice(): Invoice
+    {
+        $actor = User::factory()->create();
+        $invoice = app(CreateInvoice::class)->execute($this->invoiceData(BillingCustomer::factory()->create()->id), $actor);
+
+        return app(IssueInvoice::class)->execute($invoice, $actor);
     }
 
     private function failingGenerator(): FinancialDocumentGenerator

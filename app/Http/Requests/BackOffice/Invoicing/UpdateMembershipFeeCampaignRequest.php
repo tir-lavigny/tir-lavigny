@@ -3,6 +3,7 @@
 namespace App\Http\Requests\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Models\MembershipFeeCampaign;
+use App\Rules\WithinIssueDateWindow;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -32,7 +33,7 @@ class UpdateMembershipFeeCampaignRequest extends FormRequest
                 Rule::unique('membership_fee_campaigns', 'year')->ignore($campaign instanceof MembershipFeeCampaign ? $campaign->id : null),
             ],
             'name' => ['required', 'string', 'max:255'],
-            'issue_date' => ['required', 'date'],
+            'issue_date' => ['required', 'date', new WithinIssueDateWindow],
             'due_date' => ['required', 'date', 'after_or_equal:issue_date'],
         ];
     }

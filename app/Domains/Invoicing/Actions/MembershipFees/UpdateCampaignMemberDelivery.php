@@ -24,8 +24,9 @@ class UpdateCampaignMemberDelivery
         User $actor,
     ): MembershipFeeCampaignMember {
         return DB::transaction(function () use ($campaignMember, $deliveryMethod, $actor): MembershipFeeCampaignMember {
+            // Campaign first, as in the actions covering all its members: the reverse order would deadlock.
+            $campaign = MembershipFeeCampaign::query()->lockForUpdate()->findOrFail($campaignMember->membership_fee_campaign_id);
             $locked = MembershipFeeCampaignMember::query()->lockForUpdate()->findOrFail($campaignMember->id);
-            $campaign = MembershipFeeCampaign::query()->lockForUpdate()->findOrFail($locked->membership_fee_campaign_id);
 
             if (! $campaign->isEditable()) {
                 throw MembershipFeeException::campaignNotEditable();

@@ -15,6 +15,7 @@ use App\Domains\Invoicing\Exceptions\InvoiceNotCancellable;
 use App\Domains\Invoicing\Exceptions\InvoiceNotDraft;
 use App\Domains\Invoicing\Exceptions\InvoiceNotIssuable;
 use App\Domains\Invoicing\Models\BillingCustomer;
+use App\Domains\Invoicing\Models\InvoiceActivityLog;
 use App\Domains\Invoicing\Models\InvoiceItem;
 use App\Domains\Invoicing\Models\InvoicePayment;
 use App\Domains\Invoicing\Models\Payment;
@@ -23,11 +24,14 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
 use LogicException;
+use PHPUnit\Framework\Attributes\TestWith;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class InvoiceActionsTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     public function test_creates_a_draft_invoice_with_lines_and_snapshot(): void
     {
@@ -111,6 +115,70 @@ class InvoiceActionsTest extends TestCase
         $issued->fresh()->delete();
     }
 
+    public function test_the_audit_log_still_identifies_a_deleted_draft(): void
+    {
+        $actor = User::factory()->create();
+        $customer = BillingCustomer::factory()->create();
+        $draft = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+
+        app(DeleteDraftInvoice::class)->execute($draft, $actor);
+
+        $log = InvoiceActivityLog::query()->where('action', 'invoice.deleted')->sole();
+        $this->assertSame($actor->id, $log->user_id);
+        $this->assertEquals([
+            'invoice_id' => $draft->id,
+            'billing_customer_id' => $customer->id,
+            'membership_fee_campaign_id' => null,
+            'type' => 'one_off',
+            'total_cents' => 12000,
+        ], $log->metadata);
+    }
+
+    #[TestWith(['2025-12-31'])]
+    #[TestWith(['2029-01-01'])]
+    public function test_rejects_issuing_with_a_date_outside_the_open_years(string $issueDate): void
+    {
+        $this->travelTo('2027-06-15');
+        $actor = User::factory()->create();
+        $customer = BillingCustomer::factory()->create();
+        $invoice = app(CreateInvoice::class)->execute([
+            ...$this->invoiceData($customer->id),
+            'issue_date' => $issueDate,
+            'due_date' => '2029-02-01',
+        ], $actor);
+
+        try {
+            app(IssueInvoice::class)->execute($invoice, $actor);
+            $this->fail('Issuance should have been refused.');
+        } catch (InvoiceNotIssuable $exception) {
+            $this->assertStringContainsString(
+                'la date d’émission doit être comprise entre le 01.01.2026 et le 31.12.2028.',
+                $exception->getMessage(),
+            );
+        }
+
+        $this->assertSame(InvoiceStatus::Draft, $invoice->fresh()->status);
+        $this->assertDatabaseCount('invoice_sequences', 0);
+    }
+
+    #[TestWith(['2026-01-01', '2026-0001'])]
+    #[TestWith(['2028-12-31', '2028-0001'])]
+    public function test_issues_with_a_date_at_the_limits_of_the_open_years(string $issueDate, string $number): void
+    {
+        $this->travelTo('2027-06-15');
+        $actor = User::factory()->create();
+        $customer = BillingCustomer::factory()->create();
+        $invoice = app(CreateInvoice::class)->execute([
+            ...$this->invoiceData($customer->id),
+            'issue_date' => $issueDate,
+            'due_date' => '2029-02-01',
+        ], $actor);
+
+        $issued = app(IssueInvoice::class)->execute($invoice, $actor);
+
+        $this->assertSame($number, $issued->invoice_number);
+    }
+
     public function test_issues_a_draft_invoice_with_a_number_and_ledger_entry(): void
     {
         Event::fake([InvoiceIssued::class]);
@@ -141,6 +209,19 @@ class InvoiceActionsTest extends TestCase
 
         $this->expectException(LogicException::class);
         $issued->fresh()->update(['recipient_name' => 'Changed']);
+    }
+
+    #[TestWith(['payment_reference', 'RF00CHANGED'])]
+    #[TestWith(['issued_at', '2020-01-01 00:00:00'])]
+    public function test_the_payment_reference_and_issue_time_are_immutable_once_issued(string $attribute, string $value): void
+    {
+        $actor = User::factory()->create();
+        $customer = BillingCustomer::factory()->create();
+        $invoice = app(CreateInvoice::class)->execute($this->invoiceData($customer->id), $actor);
+        $issued = app(IssueInvoice::class)->execute($invoice, $actor);
+
+        $this->expectException(LogicException::class);
+        $issued->fresh()->update([$attribute => $value]);
     }
 
     public function test_issued_invoice_lines_are_immutable(): void

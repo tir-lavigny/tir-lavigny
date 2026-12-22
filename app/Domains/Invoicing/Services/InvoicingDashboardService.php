@@ -16,6 +16,9 @@ class InvoicingDashboardService
     ) {}
 
     /**
+     * The year only selects what was billed. What is still open or to be sent covers every year: an unpaid
+     * invoice must not disappear from the dashboard on 1 January.
+     *
      * @return array{
      *     year: int,
      *     issued_count: int,
@@ -46,10 +49,12 @@ class InvoicingDashboardService
             InvoiceStatus::PartiallyPaid,
             InvoiceStatus::Paid,
         ]);
-        $outstanding = $settled->whereIn('status', [
-            InvoiceStatus::Issued,
-            InvoiceStatus::PartiallyPaid,
-        ])->filter(fn (Invoice $invoice): bool => (int) $invoice->getAttribute('remaining_cents') > 0);
+        $outstanding = $this->invoices
+            ->filtered()
+            ->whereIn('status', [InvoiceStatus::Issued, InvoiceStatus::PartiallyPaid])
+            ->get()
+            ->map(fn (Invoice $invoice): Invoice => $this->invoices->applyBalanceAttributes($invoice))
+            ->filter(fn (Invoice $invoice): bool => (int) $invoice->getAttribute('remaining_cents') > 0);
         $overdue = $outstanding->filter(fn (Invoice $invoice): bool => (int) $invoice->getAttribute('days_overdue') > 0);
 
         return [
@@ -64,11 +69,9 @@ class InvoicingDashboardService
             'awaiting_payment_count' => $outstanding->count(),
             'awaiting_email_count' => $this->deliveryQueue
                 ->pending(InvoiceDeliveryMethod::Email)
-                ->whereYear('issue_date', $year)
                 ->count(),
             'awaiting_postal_count' => $this->deliveryQueue
                 ->pending(InvoiceDeliveryMethod::Postal)
-                ->whereYear('issue_date', $year)
                 ->count(),
             'reminders_count' => InvoiceReminder::query()
                 ->whereIn('status', [DeliveryStatus::Sent, DeliveryStatus::Printed])

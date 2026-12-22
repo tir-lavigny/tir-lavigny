@@ -28,7 +28,7 @@ final class PaymentException extends RuntimeException
 
     public static function idempotencyConflict(): self
     {
-        return new self('Cette demande a déjà été traitée avec des données différentes.');
+        return new self('Cette demande a déjà été traitée avec des données différentes. Rechargez la page.');
     }
 
     public static function paymentVoided(): self

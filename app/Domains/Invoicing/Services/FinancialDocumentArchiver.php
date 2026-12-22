@@ -3,6 +3,9 @@
 namespace App\Domains\Invoicing\Services;
 
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
+use App\Domains\Invoicing\Exceptions\FinancialDocumentAlreadyArchived;
+use App\Domains\Invoicing\Exceptions\FinancialDocumentAltered;
+use App\Domains\Invoicing\Exceptions\FinancialDocumentUnavailable;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\CreditNoteReversal;
 use App\Domains\Invoicing\Models\FinancialDocument;
@@ -23,21 +26,17 @@ class FinancialDocumentArchiver
         $year = $issueDate instanceof \DateTimeInterface ? $issueDate->format('Y') : now()->format('Y');
         $path = trim($directory, '/').'/'.$year.'/'.$filename;
 
-        $document = FinancialDocument::query()->updateOrCreate(
-            [
-                'documentable_type' => $documentable->getMorphClass(),
-                'documentable_id' => $documentable->getKey(),
-            ],
-            [
-                'status' => FinancialDocumentStatus::Pending,
-                'disk' => config('invoicing.documents.disk', 'local'),
-                'path' => $path,
-                'sha256' => hash('sha256', $pdf),
-                'error' => null,
-                'generated_at' => now(),
-                'archived_at' => null,
-            ],
-        );
+        $document = FinancialDocument::create([
+            'documentable_type' => $documentable->getMorphClass(),
+            'documentable_id' => $documentable->getKey(),
+            'status' => FinancialDocumentStatus::Pending,
+            'disk' => config('invoicing.documents.disk', 'local'),
+            'path' => $path,
+            'sha256' => hash('sha256', $pdf),
+            'error' => null,
+            'generated_at' => now(),
+            'archived_at' => null,
+        ]);
 
         DB::afterCommit(fn () => $this->store($document->id, $pdf));
 
@@ -81,7 +80,52 @@ class FinancialDocumentArchiver
         }
     }
 
+    /**
+     * Returns the archived PDF after checking that it still is the one that was issued.
+     */
+    public function read(?FinancialDocument $document): string
+    {
+        if (! $document?->isStored() || ! Storage::disk($document->disk)->exists($document->path)) {
+            throw FinancialDocumentUnavailable::make();
+        }
+
+        $pdf = Storage::disk($document->disk)->get($document->path);
+
+        if (! is_string($pdf)) {
+            throw new RuntimeException('Le PDF archivé n’a pas pu être lu.');
+        }
+
+        if (! hash_equals($document->sha256, hash('sha256', $pdf))) {
+            Log::error('Archived financial document does not match its hash', [
+                'financial_document_id' => $document->id,
+                'documentable_type' => $document->documentable_type,
+                'documentable_id' => $document->documentable_id,
+                'disk' => $document->disk,
+                'path' => $document->path,
+            ]);
+
+            throw FinancialDocumentAltered::make();
+        }
+
+        return $pdf;
+    }
+
+    /**
+     * Archives a document whose first attempt failed. An archived PDF is never replaced.
+     */
     public function retry(FinancialDocument $document, FinancialDocumentGenerator $generator): FinancialDocument
+    {
+        if ($document->isStored()) {
+            throw FinancialDocumentAlreadyArchived::for($document);
+        }
+
+        return $this->regenerate($document, $generator);
+    }
+
+    /**
+     * Replaces the PDF even when it is archived: only for test environments, see invoicing:regenerate-documents.
+     */
+    public function regenerate(FinancialDocument $document, FinancialDocumentGenerator $generator): FinancialDocument
     {
         $documentable = $document->documentable()->firstOrFail();
 

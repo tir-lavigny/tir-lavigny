@@ -24,11 +24,13 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use setasign\Fpdi\Fpdi;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class PdfDocumentsTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {

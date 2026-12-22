@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Enums\InvoiceType;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Http\Requests\BackOffice\Invoicing\Concerns\ValidatesInvoiceDelivery;
 use App\Http\Requests\BackOffice\Invoicing\Concerns\ValidatesInvoiceLines;
+use App\Rules\WithinIssueDateWindow;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -30,7 +31,7 @@ class StoreInvoiceRequest extends FormRequest
             'billing_customer_id' => ['required', 'integer', Rule::exists('billing_customers', 'id')],
             'type' => ['sometimes', 'required', Rule::enum(InvoiceType::class)],
             'delivery_method' => ['required', Rule::enum(InvoiceDeliveryMethod::class)],
-            'issue_date' => ['nullable', 'date'],
+            'issue_date' => ['nullable', 'date', new WithinIssueDateWindow],
             'due_date' => ['required', 'date', Rule::when($this->filled('issue_date'), ['after_or_equal:issue_date'])],
             ...$this->invoiceLineRules(),
         ];

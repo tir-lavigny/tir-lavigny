@@ -27,12 +27,14 @@ use RuntimeException;
 use setasign\Fpdi\Fpdi;
 use setasign\Fpdi\PdfParser\StreamReader;
 use Tests\Support\IssuesInvoices;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class InvoiceReminderControllerTest extends TestCase
 {
     use IssuesInvoices;
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {

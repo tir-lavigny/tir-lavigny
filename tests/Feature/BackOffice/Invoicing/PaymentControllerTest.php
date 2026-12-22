@@ -18,12 +18,14 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\IssuesInvoices;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class PaymentControllerTest extends TestCase
 {
     use IssuesInvoices;
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     private User $actor;
 
@@ -114,6 +116,19 @@ class PaymentControllerTest extends TestCase
         $this->assertSame(10000, $payment->amount_cents);
         $this->assertSame(PaymentMethod::BankTransfer, $payment->method);
         $this->assertSame(0, InvoicePayment::count());
+    }
+
+    public function test_reports_a_form_submitted_again_with_other_data(): void
+    {
+        $data = $this->paymentData(10000);
+        $this->post(route('bo.invoicing.payments.store'), $data)->assertSessionHasNoErrors();
+
+        $this->post(route('bo.invoicing.payments.store'), [...$data, 'amount' => '25.00'])
+            ->assertSessionHasErrors([
+                'action' => 'Cette demande a déjà été traitée avec des données différentes. Rechargez la page.',
+            ]);
+
+        $this->assertSame(10000, Payment::sole()->amount_cents);
     }
 
     public function test_registers_and_allocates_payment_from_invoice(): void

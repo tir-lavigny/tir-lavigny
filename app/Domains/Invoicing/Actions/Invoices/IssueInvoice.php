@@ -17,6 +17,7 @@ use App\Domains\Invoicing\Services\InvoiceDraftService;
 use App\Domains\Invoicing\Services\InvoiceNumberGenerator;
 use App\Domains\Invoicing\Services\InvoicingSettingsService;
 use App\Domains\Invoicing\Services\PaymentReferenceGenerator;
+use App\Domains\Invoicing\Support\IssueDateWindow;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -66,6 +67,10 @@ class IssueInvoice
             }
 
             $issueDate = $locked->issue_date ?? now()->startOfDay();
+
+            if (! IssueDateWindow::contains($issueDate)) {
+                throw InvoiceNotIssuable::for($locked, IssueDateWindow::requirement());
+            }
 
             if ($locked->due_date->lt($issueDate)) {
                 throw InvoiceNotIssuable::for($locked, 'la date d’échéance est antérieure à la date d’émission.');

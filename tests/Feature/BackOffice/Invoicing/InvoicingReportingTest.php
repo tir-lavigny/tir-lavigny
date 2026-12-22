@@ -89,6 +89,26 @@ class InvoicingReportingTest extends TestCase
             );
     }
 
+    public function test_dashboard_still_shows_what_is_open_from_previous_years(): void
+    {
+        $this->travelTo('2028-02-01 12:00:00');
+        $this->issueInvoice();
+        $this->issueInvoice(InvoiceDeliveryMethod::Postal);
+
+        $this->get(route('bo.invoicing.dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('summary.year', 2028)
+                ->where('summary.issued_count', 0)
+                ->where('summary.issued_total_cents', 0)
+                ->where('summary.outstanding_cents', 30000)
+                ->where('summary.overdue_count', 2)
+                ->where('summary.overdue_cents', 30000)
+                ->where('summary.awaiting_payment_count', 2)
+                ->where('summary.awaiting_email_count', 1)
+                ->where('summary.awaiting_postal_count', 1)
+            );
+    }
+
     public function test_user_without_invoicing_permission_cannot_view_dashboard(): void
     {
         $user = User::factory()->create();

@@ -6,6 +6,7 @@ use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\CreditNoteCreditLimit;
 use App\Domains\Invoicing\Services\CreditNoteDraftService;
+use App\Rules\WithinIssueDateWindow;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -22,11 +23,18 @@ class UpdateCreditNoteRequest extends FormRequest
      */
     public function rules(): array
     {
+        /** @var CreditNote $creditNote */
+        $creditNote = $this->route('creditNote');
+
         return [
             'reason' => ['required', 'string', 'max:1000'],
-            'issue_date' => ['nullable', 'date'],
+            'issue_date' => ['nullable', 'date', new WithinIssueDateWindow],
             'items' => ['required', 'array', 'min:1'],
-            'items.*.invoice_item_id' => ['nullable', 'integer', Rule::exists('invoice_items', 'id')],
+            'items.*.invoice_item_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('invoice_items', 'id')->where('invoice_id', $creditNote->invoice_id),
+            ],
             'items.*.description' => ['required', 'string', 'max:500'],
             'items.*.quantity' => ['required', 'numeric', 'gt:0'],
             'items.*.unit_price' => ['required', 'numeric'],
@@ -67,6 +75,16 @@ class UpdateCreditNoteRequest extends FormRequest
                     $validator->errors()->add('items', 'Le montant dépasse le montant encore créditable de la facture.');
                 }
             },
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'items.*.invoice_item_id.exists' => 'La ligne d’origine n’appartient pas à la facture créditée.',
         ];
     }
 }

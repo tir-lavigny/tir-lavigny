@@ -22,11 +22,13 @@ use App\Domains\Invoicing\Services\CustomerAccountLedger;
 use App\Domains\Invoicing\Services\InvoiceBalanceCalculator;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class CreditNoteOperationsTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     public function test_applies_credit_to_another_invoice_of_the_same_customer(): void
     {

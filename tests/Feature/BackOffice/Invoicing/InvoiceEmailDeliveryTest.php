@@ -9,8 +9,6 @@ use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Jobs\SendInvoiceEmailJob;
 use App\Domains\Invoicing\Models\InvoiceDelivery;
 use App\Domains\Invoicing\Models\InvoicingSettings;
-use App\Domains\Invoicing\Services\InvoiceActivityLogger;
-use App\Domains\Invoicing\Services\InvoicingSettingsService;
 use App\Mail\InvoiceIssuedMail;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -22,12 +20,14 @@ use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use RuntimeException;
 use Tests\Support\IssuesInvoices;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class InvoiceEmailDeliveryTest extends TestCase
 {
     use IssuesInvoices;
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {
@@ -59,7 +59,6 @@ class InvoiceEmailDeliveryTest extends TestCase
         Mail::fake();
         $invoice = $this->issueInvoice();
         $delivery = app(SendInvoiceEmail::class)->execute($invoice, User::firstOrFail());
-        Storage::disk($invoice->document->disk)->put($invoice->document->path, 'archived-invoice');
 
         $this->handleJob($delivery);
 
@@ -115,6 +114,26 @@ class InvoiceEmailDeliveryTest extends TestCase
         Mail::assertNothingSent();
     }
 
+    public function test_does_not_send_an_altered_pdf(): void
+    {
+        Queue::fake();
+        Mail::fake();
+        $invoice = $this->issueInvoice();
+        $delivery = app(SendInvoiceEmail::class)->execute($invoice, User::firstOrFail());
+        Storage::disk($invoice->document->disk)->put($invoice->document->path, 'altered');
+
+        $this->handleJob($delivery);
+
+        $delivery->refresh();
+        $this->assertSame(DeliveryStatus::Failed, $delivery->status);
+        $this->assertSame(
+            'Le PDF archivé ne correspond plus au document émis. Contactez un administrateur.',
+            $delivery->error,
+        );
+        $this->assertNull($invoice->fresh()->sent_at);
+        Mail::assertNothingSent();
+    }
+
     public function test_marks_email_as_failed_after_smtp_retries_are_exhausted(): void
     {
         Queue::fake();
@@ -125,7 +144,7 @@ class InvoiceEmailDeliveryTest extends TestCase
         $job = new SendInvoiceEmailJob($delivery->id);
 
         try {
-            $job->handle(app(InvoiceActivityLogger::class), app(InvoicingSettingsService::class));
+            $this->app->call([$job, 'handle']);
             $this->fail('The job should have rethrown the mail exception.');
         } catch (RuntimeException $exception) {
             $this->assertSame('SMTP indisponible', $exception->getMessage());
@@ -162,12 +181,13 @@ class InvoiceEmailDeliveryTest extends TestCase
         $invoice = $this->issueInvoice();
         $first = app(SendInvoiceEmail::class)->execute($invoice, User::firstOrFail());
         $path = $invoice->document->path;
+        $pdf = Storage::disk($invoice->document->disk)->get($path);
         Storage::disk($invoice->document->disk)->delete($path);
 
         $this->handleJob($first);
         $this->assertSame(DeliveryStatus::Failed, $first->fresh()->status);
 
-        Storage::disk($invoice->document->disk)->put($path, '%PDF-1.4 retried');
+        Storage::disk($invoice->document->disk)->put($path, $pdf);
 
         $second = app(SendInvoiceEmail::class)->execute($invoice->fresh(), User::firstOrFail());
         $this->handleJob($second);
@@ -374,9 +394,6 @@ class InvoiceEmailDeliveryTest extends TestCase
 
     private function handleJob(InvoiceDelivery $delivery): void
     {
-        (new SendInvoiceEmailJob($delivery->id))->handle(
-            app(InvoiceActivityLogger::class),
-            app(InvoicingSettingsService::class),
-        );
+        $this->app->call([new SendInvoiceEmailJob($delivery->id), 'handle']);
     }
 }

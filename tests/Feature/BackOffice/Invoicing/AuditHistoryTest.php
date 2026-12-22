@@ -14,12 +14,14 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use LogicException;
 use Tests\Support\IssuesInvoices;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class AuditHistoryTest extends TestCase
 {
     use IssuesInvoices;
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     private User $actor;
 

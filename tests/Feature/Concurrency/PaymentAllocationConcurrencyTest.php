@@ -44,8 +44,8 @@ class PaymentAllocationConcurrencyTest extends TestCase
         $invoice = app(CreateInvoice::class)->execute([
             'billing_customer_id' => $customer->id,
             'delivery_method' => 'email',
-            'issue_date' => '2027-01-15',
-            'due_date' => '2027-02-14',
+            'issue_date' => now()->format('Y-01-15'),
+            'due_date' => now()->format('Y-02-14'),
             'items' => [['type' => 'fee', 'description' => 'Prestation', 'quantity' => '1', 'unit_price' => '100.00']],
         ], $actor);
         $invoice = app(IssueInvoice::class)->execute($invoice, $actor);
@@ -159,8 +159,8 @@ PHP, $payments->map(fn (Payment $payment): array => [
         $invoice = app(CreateInvoice::class)->execute([
             'billing_customer_id' => BillingCustomer::factory()->create()->id,
             'delivery_method' => 'email',
-            'issue_date' => '2027-01-15',
-            'due_date' => '2027-02-14',
+            'issue_date' => now()->format('Y-01-15'),
+            'due_date' => now()->format('Y-02-14'),
             'items' => [['type' => 'fee', 'description' => 'Prestation', 'quantity' => '1', 'unit_price' => '100.00']],
         ], $actor);
 

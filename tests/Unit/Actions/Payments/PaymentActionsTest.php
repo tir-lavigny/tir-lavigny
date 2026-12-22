@@ -25,12 +25,14 @@ use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\Support\IssuesInvoices;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class PaymentActionsTest extends TestCase
 {
     use IssuesInvoices;
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     private User $actor;
 
@@ -54,6 +56,66 @@ class PaymentActionsTest extends TestCase
         $this->assertSame($this->actor->id, $payment->created_by);
         $this->assertSame(10000, app(PaymentBalanceCalculator::class)->availableCents($payment));
         $this->assertDatabaseCount('payments', 1);
+    }
+
+    public function test_registering_the_same_invoice_payment_twice_allocates_it_once(): void
+    {
+        $invoice = $this->issueInvoice(actor: $this->actor);
+        $data = $this->paymentData(5000, (string) Str::uuid());
+
+        $payment = app(RegisterPayment::class)->execute($data, $this->actor, $invoice);
+        $again = app(RegisterPayment::class)->execute($data, $this->actor, $invoice);
+
+        $this->assertSame($payment->id, $again->id);
+        $this->assertSame(5000, (int) $invoice->paymentAllocations()->sum('amount_cents'));
+    }
+
+    public function test_an_idempotency_key_cannot_be_reused_for_another_amount(): void
+    {
+        $key = (string) Str::uuid();
+        $payment = app(RegisterPayment::class)->execute($this->paymentData(10000, $key), $this->actor);
+
+        try {
+            app(RegisterPayment::class)->execute($this->paymentData(2500, $key), $this->actor);
+            $this->fail('The second payment should have been refused.');
+        } catch (PaymentException $exception) {
+            $this->assertSame(
+                'Cette demande a déjà été traitée avec des données différentes. Rechargez la page.',
+                $exception->getMessage(),
+            );
+        }
+
+        $this->assertSame(10000, Payment::sole()->amount_cents);
+        $this->assertTrue($payment->is(Payment::sole()));
+    }
+
+    public function test_an_idempotency_key_cannot_be_reused_for_another_invoice(): void
+    {
+        $paid = $this->issueInvoice(actor: $this->actor);
+        $other = $this->issueInvoice(actor: $this->actor);
+        $data = $this->paymentData(5000, (string) Str::uuid());
+        app(RegisterPayment::class)->execute($data, $this->actor, $paid);
+
+        try {
+            app(RegisterPayment::class)->execute($data, $this->actor, $other);
+            $this->fail('The second payment should have been refused.');
+        } catch (PaymentException) {
+            $this->assertSame(InvoiceStatus::Issued, $other->fresh()->status);
+        }
+
+        $this->assertDatabaseCount('payments', 1);
+        $this->assertSame($paid->id, InvoicePayment::sole()->invoice_id);
+    }
+
+    public function test_the_idempotency_key_of_a_voided_payment_cannot_be_reused(): void
+    {
+        $data = $this->paymentData(10000, (string) Str::uuid());
+        $payment = app(RegisterPayment::class)->execute($data, $this->actor);
+        app(VoidPayment::class)->execute($payment, 'Erreur', $this->actor);
+
+        $this->expectExceptionObject(PaymentException::paymentVoided());
+
+        app(RegisterPayment::class)->execute($data, $this->actor);
     }
 
     public function test_allocating_a_partial_payment_updates_invoice_status_and_ledger(): void

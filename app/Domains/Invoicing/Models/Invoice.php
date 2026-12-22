@@ -313,13 +313,11 @@ class Invoice extends Model
 
             $allowed = [
                 'status',
-                'issued_at',
                 'sent_at',
                 'delivery_method',
                 'cancelled_at',
                 'cancelled_by',
                 'cancellation_reason',
-                'payment_reference',
             ];
 
             if (array_diff(array_keys($invoice->getDirty()), $allowed) !== []) {

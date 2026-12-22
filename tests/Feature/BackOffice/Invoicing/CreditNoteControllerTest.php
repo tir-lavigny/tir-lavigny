@@ -12,11 +12,13 @@ use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class CreditNoteControllerTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {
@@ -198,6 +200,70 @@ class CreditNoteControllerTest extends TestCase
             ->assertRedirect($listUrl);
 
         $this->assertModelMissing($creditNote);
+    }
+
+    public function test_rejects_a_line_of_another_invoice(): void
+    {
+        $this->actingAsAdmin();
+        $invoice = $this->issuedInvoice(10000);
+        $foreignItem = $this->issuedInvoice(10000)->items->sole();
+        $data = [
+            'invoice_id' => $invoice->id,
+            'reason' => 'Correction',
+            'items' => [
+                ['invoice_item_id' => $invoice->items->sole()->id, 'description' => 'Avoir', 'quantity' => '1', 'unit_price' => '40.00'],
+            ],
+        ];
+        $this->post(route('bo.invoicing.credit-notes.store'), $data)->assertSessionHasNoErrors();
+        $creditNote = CreditNote::sole();
+        $data['items'][0]['invoice_item_id'] = $foreignItem->id;
+        $error = ['items.0.invoice_item_id' => 'La ligne d’origine n’appartient pas à la facture créditée.'];
+
+        $this->post(route('bo.invoicing.credit-notes.store'), $data)->assertSessionHasErrors($error);
+        $this->put(route('bo.invoicing.credit-notes.update', $creditNote), $data)->assertSessionHasErrors($error);
+
+        $this->assertDatabaseCount('credit_notes', 1);
+        $this->assertSame($invoice->items->sole()->id, $creditNote->items()->sole()->invoice_item_id);
+    }
+
+    public function test_rejects_an_issue_date_outside_the_open_years(): void
+    {
+        $this->travelTo('2027-06-15');
+        $this->actingAsAdmin();
+        $data = [
+            'invoice_id' => $this->issuedInvoice(10000)->id,
+            'reason' => 'Correction',
+            'issue_date' => '2027-01-20',
+            'items' => [['description' => 'Avoir', 'quantity' => '1', 'unit_price' => '40.00']],
+        ];
+        $this->post(route('bo.invoicing.credit-notes.store'), $data)->assertSessionHasNoErrors();
+        $creditNote = CreditNote::sole();
+        $data['issue_date'] = '2019-01-20';
+        $error = ['issue_date' => 'La date d’émission doit être comprise entre le 01.01.2026 et le 31.12.2028.'];
+
+        $this->post(route('bo.invoicing.credit-notes.store'), $data)->assertSessionHasErrors($error);
+        $this->put(route('bo.invoicing.credit-notes.update', $creditNote), $data)->assertSessionHasErrors($error);
+
+        $this->assertSame('2027-01-20', CreditNote::sole()->issue_date->toDateString());
+    }
+
+    public function test_refuses_to_issue_a_draft_dated_outside_the_open_years(): void
+    {
+        $this->travelTo('2027-06-15');
+        $this->actingAsAdmin();
+        $this->post(route('bo.invoicing.credit-notes.store'), [
+            'invoice_id' => $this->issuedInvoice(10000)->id,
+            'reason' => 'Correction',
+            'issue_date' => '2027-01-20',
+            'items' => [['description' => 'Avoir', 'quantity' => '1', 'unit_price' => '40.00']],
+        ]);
+        $creditNote = CreditNote::sole();
+        $this->travelTo('2029-01-01');
+
+        $this->post(route('bo.invoicing.credit-notes.issue', $creditNote))->assertSessionHasErrors();
+
+        $this->assertSame('draft', $creditNote->fresh()->status->value);
+        $this->assertNull($creditNote->fresh()->credit_note_number);
     }
 
     public function test_view_only_user_cannot_create_credit_notes(): void

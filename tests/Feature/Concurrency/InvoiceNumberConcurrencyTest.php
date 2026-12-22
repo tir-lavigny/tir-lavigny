@@ -61,8 +61,8 @@ PHP);
         $invoices = collect([1, 2])->map(fn (): Invoice => app(CreateInvoice::class)->execute([
             'billing_customer_id' => $customer->id,
             'delivery_method' => 'email',
-            'issue_date' => '2027-01-15',
-            'due_date' => '2027-02-14',
+            'issue_date' => now()->format('Y-01-15'),
+            'due_date' => now()->format('Y-02-14'),
             'items' => [
                 ['type' => 'fee', 'description' => 'Cotisation', 'quantity' => '1', 'unit_price' => '150.00'],
             ],
@@ -104,13 +104,14 @@ PHP);
             $numbers = array_map(fn (Process $process): string => trim($process->getOutput()), $processes);
             sort($numbers);
 
-            $this->assertSame(['2027-0001', '2027-0002'], $numbers);
+            $expected = [now()->year.'-0001', now()->year.'-0002'];
+            $this->assertSame($expected, $numbers);
             $this->assertSame(
-                ['2027-0001', '2027-0002'],
+                $expected,
                 Invoice::query()->whereKey($invoices->pluck('id')->all())->orderBy('invoice_number')->pluck('invoice_number')->all(),
             );
         } finally {
-            InvoiceSequence::query()->where('year', 2027)->delete();
+            InvoiceSequence::query()->where('year', now()->year)->delete();
             @unlink($script);
         }
     }

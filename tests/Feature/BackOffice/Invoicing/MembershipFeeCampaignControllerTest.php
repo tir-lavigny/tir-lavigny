@@ -22,11 +22,13 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
 use Inertia\Testing\AssertableInertia as Assert;
 use RuntimeException;
+use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
 class MembershipFeeCampaignControllerTest extends TestCase
 {
     use RefreshDatabase;
+    use TravelsToInvoicingYear;
 
     protected function setUp(): void
     {
@@ -548,6 +550,19 @@ class MembershipFeeCampaignControllerTest extends TestCase
         $this->assertSame('2027-07-31', $secondInvoice->due_date->toDateString());
         $this->assertSame('2027-0002', $secondInvoice->invoice_number);
         $this->assertSame(MembershipFeeCampaignStatus::Issued, $campaign->fresh()->status);
+    }
+
+    public function test_rejects_a_campaign_issue_date_outside_the_open_years(): void
+    {
+        $this->actingAsAdmin();
+        $campaign = $this->campaign();
+        $data = ['year' => 2019, 'name' => 'Cotisations 2019', 'issue_date' => '2019-01-01', 'due_date' => '2027-07-31'];
+        $error = ['issue_date' => 'La date d’émission doit être comprise entre le 01.01.2026 et le 31.12.2028.'];
+
+        $this->post(route('bo.invoicing.membership-fee-campaigns.store'), $data)->assertSessionHasErrors($error);
+        $this->put(route('bo.invoicing.membership-fee-campaigns.update', $campaign), $data)->assertSessionHasErrors($error);
+
+        $this->assertSame('2027-01-01', MembershipFeeCampaign::sole()->issue_date->toDateString());
     }
 
     public function test_the_year_of_an_invoiced_campaign_is_locked(): void

@@ -98,7 +98,11 @@ class PaymentController extends Controller
             'idempotency_key' => (string) $validated['idempotency_key'],
         ];
 
-        $payment = $register->execute($data, $request->user());
+        try {
+            $payment = $register->execute($data, $request->user());
+        } catch (PaymentException $exception) {
+            return back()->withErrors(['action' => $exception->getMessage()]);
+        }
 
         return redirect()
             ->route('bo.invoicing.payments.show', $payment)
