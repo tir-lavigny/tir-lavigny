@@ -8,7 +8,7 @@ vi.mock('@inertiajs/vue3', async () => ({
     Head: { render: () => null },
 }));
 
-const member = { id: 7, first_name: 'Alice', last_name: 'Martin', email: null };
+const member = { id: 7, name: 'Alice Martin', email: null };
 
 const mountPage = (customer: object) =>
     mount(Edit, {
@@ -17,6 +17,7 @@ const mountPage = (customer: object) =>
                 id: 1,
                 member_id: 7,
                 member,
+                name: 'Alice Martin',
                 type: 'individual',
                 first_name: 'Alice',
                 last_name: 'Martin',

@@ -8,6 +8,7 @@ use App\Domains\Invoicing\Exceptions\InvoiceReminderException;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\InvoiceListQuery;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\BackOffice\Invoicing\InvoiceResource;
 use App\Traits\PaginatesWithinRange;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -33,14 +34,13 @@ class InvoiceReminderController extends Controller
                 'search' => is_string($search) ? $search : null,
                 'year' => $year,
             ])
-            ->with(['latestReminder.processor'])
-            ->withCount('reminders')
+            ->with('latestReminder')
             ->orderBy('due_date')
             ->orderBy('invoice_number');
 
         $overdue = $this->paginateWithinRange($query, 20)->withQueryString();
 
-        $overdue->through(fn (Invoice $invoice): Invoice => $invoices->applyBalanceAttributes($invoice));
+        $overdue->through(fn (Invoice $invoice): InvoiceResource => new InvoiceResource($invoices->applyBalanceAttributes($invoice)));
 
         return Inertia::render('backOffice/Invoicing/Reminders/Overdue', [
             'invoices' => $overdue,

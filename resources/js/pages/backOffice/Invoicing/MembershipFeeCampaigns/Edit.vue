@@ -18,8 +18,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 const formDefaults = {
     year: String(props.campaign.year),
     name: props.campaign.name,
-    issue_date: props.campaign.issue_date.slice(0, 10),
-    due_date: props.campaign.due_date.slice(0, 10),
+    issue_date: props.campaign.issue_date,
+    due_date: props.campaign.due_date,
 };
 
 const submit = (form: any) => {

@@ -53,7 +53,7 @@ const syncMember = () => {
 </script>
 
 <template>
-    <Head :title="'Modifier ' + (billingCustomer.organization_name || billingCustomer.first_name + ' ' + billingCustomer.last_name)" />
+    <Head :title="'Modifier ' + billingCustomer.name" />
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="m-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <H1>Modifier le client de facturation</H1>
@@ -70,7 +70,7 @@ const syncMember = () => {
         <div v-if="billingCustomer.member" class="border-sidebar-border/70 dark:border-sidebar-border mx-4 mb-4 rounded-xl border p-4">
             <H3>Membre lié</H3>
             <p class="text-muted-foreground mt-2 text-sm">
-                {{ billingCustomer.member.first_name }} {{ billingCustomer.member.last_name }}
+                {{ billingCustomer.member.name }}
                 <span v-if="billingCustomer.member.email">· {{ billingCustomer.member.email }}</span>
             </p>
             <p v-if="billingCustomer.last_synced_at" class="text-muted-foreground mt-1 text-xs">

@@ -16,6 +16,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\StoreBillingCustomerRequest;
 use App\Http\Requests\BackOffice\Invoicing\SyncMemberBillingCustomerRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateBillingCustomerRequest;
+use App\Http\Resources\BackOffice\Invoicing\BillingCustomerResource;
+use App\Http\Resources\BackOffice\MemberReferenceResource;
 use App\Models\Member;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
@@ -56,7 +58,7 @@ class BillingCustomerController extends Controller
             'billingCustomers' => $this->paginateWithinRange(
                 $query->orderByDisplayName(),
                 20,
-            )->withQueryString(),
+            )->withQueryString()->through(fn (BillingCustomer $customer): BillingCustomerResource => new BillingCustomerResource($customer)),
             'filters' => [
                 'search' => $search,
                 'type' => $type,
@@ -70,6 +72,7 @@ class BillingCustomerController extends Controller
                     ->whereNotIn('id', BillingCustomer::query()->whereNotNull('member_id')->select('member_id'))
                     ->orderByName()
                     ->get(['id', 'first_name', 'last_name', 'email'])
+                    ->mapInto(MemberReferenceResource::class)
                 : [],
         ]);
     }
@@ -98,7 +101,7 @@ class BillingCustomerController extends Controller
         $billingCustomer->load('member');
 
         return Inertia::render('backOffice/Invoicing/BillingCustomers/Edit', [
-            'billingCustomer' => $billingCustomer,
+            'billingCustomer' => new BillingCustomerResource($billingCustomer),
             'auditLogs' => $auditTrail->present($billingCustomer),
             'types' => $this->typeOptions(),
             'deliveryMethods' => $this->deliveryOptions(),

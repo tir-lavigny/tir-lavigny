@@ -22,7 +22,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 const formDefaults = {
     invoice_id: props.creditNote.invoice_id,
     reason: props.creditNote.reason,
-    issue_date: props.creditNote.issue_date?.slice(0, 10) ?? '',
+    issue_date: props.creditNote.issue_date ?? '',
     items: (props.creditNote.items ?? []).map((item) => ({
         invoice_item_id: item.invoice_item_id,
         description: item.description,

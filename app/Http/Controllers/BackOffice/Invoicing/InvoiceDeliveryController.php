@@ -13,12 +13,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\PrintInvoiceDocumentsRequest;
 use App\Http\Requests\BackOffice\Invoicing\SendInvoiceEmailsRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateInvoiceDeliveryMethodRequest;
+use App\Http\Resources\BackOffice\Invoicing\InvoiceResource;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -35,7 +37,7 @@ class InvoiceDeliveryController extends Controller
         Gate::authorize('viewAny', Invoice::class);
 
         return Inertia::render('backOffice/Invoicing/Deliveries/Email', [
-            'invoices' => $this->paginateWithinRange($this->queueQuery($request, InvoiceDeliveryMethod::Email, $queue), 20)->withQueryString(),
+            'invoices' => $this->queuedInvoices($request, InvoiceDeliveryMethod::Email, $queue),
             'filters' => $this->filters($request),
             'years' => $this->yearOptions(),
         ]);
@@ -46,7 +48,7 @@ class InvoiceDeliveryController extends Controller
         Gate::authorize('viewAny', Invoice::class);
 
         return Inertia::render('backOffice/Invoicing/Deliveries/Postal', [
-            'invoices' => $this->paginateWithinRange($this->queueQuery($request, InvoiceDeliveryMethod::Postal, $queue), 20)->withQueryString(),
+            'invoices' => $this->queuedInvoices($request, InvoiceDeliveryMethod::Postal, $queue),
             'filters' => $this->filters($request),
             'years' => $this->yearOptions(),
         ]);
@@ -153,11 +155,21 @@ class InvoiceDeliveryController extends Controller
     }
 
     /**
+     * @return LengthAwarePaginator<int, InvoiceResource>
+     */
+    private function queuedInvoices(Request $request, InvoiceDeliveryMethod $channel, InvoiceDeliveryQueue $queue): LengthAwarePaginator
+    {
+        return $this->paginateWithinRange($this->queueQuery($request, $channel, $queue), 20)
+            ->withQueryString()
+            ->through(fn (Invoice $invoice): InvoiceResource => new InvoiceResource($invoice));
+    }
+
+    /**
      * @return Builder<Invoice>
      */
     private function queueQuery(Request $request, InvoiceDeliveryMethod $channel, InvoiceDeliveryQueue $queue): Builder
     {
-        $query = $queue->pending($channel)->with(['document', 'latestDelivery.processor']);
+        $query = $queue->pending($channel)->with(['document', 'latestDelivery']);
 
         $search = $request->input('search');
 

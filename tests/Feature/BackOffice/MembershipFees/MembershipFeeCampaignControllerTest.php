@@ -208,7 +208,7 @@ class MembershipFeeCampaignControllerTest extends TestCase
         ]))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('members.data.0.member_id', $elodie->id)
-                ->where('members.data.0.member.first_name', 'Élodie')
+                ->where('members.data.0.member.name', 'Élodie Rochat')
                 ->has('members.data', 1)
             );
     }
@@ -238,9 +238,9 @@ class MembershipFeeCampaignControllerTest extends TestCase
 
         $this->get(route('bo.invoicing.membership-fee-campaigns.show', $campaign))
             ->assertInertia(fn (Assert $page) => $page
-                ->where('members.data.0.member.first_name', 'Bob')
-                ->where('members.data.1.member.first_name', 'Élodie')
-                ->where('members.data.2.member.first_name', 'Zoé')
+                ->where('members.data.0.member.name', 'Bob Zurcher')
+                ->where('members.data.1.member.name', 'Élodie Rochat')
+                ->where('members.data.2.member.name', 'Zoé Abt')
             );
 
         $export = $this->get(route('bo.invoicing.membership-fee-campaigns.export', [$campaign, 'format' => 'csv']))->streamedContent();

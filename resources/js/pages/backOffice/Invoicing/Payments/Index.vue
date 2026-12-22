@@ -11,7 +11,6 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useListFilters } from '@/composables/useListFilters';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { billingCustomerName } from '@/lib/billingCustomer';
 import { formatDate, formatMoney, hasAnyPermission } from '@/lib/utils';
 import type { BreadcrumbItem, PaginatedPayments, SharedData } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
@@ -176,7 +175,7 @@ const goToPage = (pageNumber: number): void => {
                         <tr v-for="payment in payments.data" :key="payment.id" class="border-sidebar-border/70 dark:border-sidebar-border border-t">
                             <td class="px-4 py-3">{{ formatDate(payment.payment_date, 'DD.MM.YYYY') }}</td>
                             <td class="px-4 py-3">
-                                {{ payment.billing_customer ? billingCustomerName(payment.billing_customer) : 'Non identifié' }}
+                                {{ payment.billing_customer?.name ?? 'Non identifié' }}
                             </td>
                             <td class="px-4 py-3">{{ payment.method_label }}</td>
                             <td class="px-4 py-3">{{ payment.reference || '—' }}</td>

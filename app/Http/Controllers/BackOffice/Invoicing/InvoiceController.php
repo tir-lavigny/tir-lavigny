@@ -31,6 +31,7 @@ use App\Http\Requests\BackOffice\Invoicing\CancelInvoiceRequest;
 use App\Http\Requests\BackOffice\Invoicing\PreviewInvoiceRequest;
 use App\Http\Requests\BackOffice\Invoicing\StoreInvoiceRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateInvoiceRequest;
+use App\Http\Resources\BackOffice\Invoicing\InvoiceResource;
 use App\Support\Money;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
@@ -75,7 +76,7 @@ class InvoiceController extends Controller
 
         $paginated = $this->paginateWithinRange($query, 20)->withQueryString();
 
-        $paginated->through(fn (Invoice $invoice): Invoice => $invoices->applyBalanceAttributes($invoice));
+        $paginated->through(fn (Invoice $invoice): InvoiceResource => new InvoiceResource($invoices->applyBalanceAttributes($invoice)));
 
         return Inertia::render('backOffice/Invoicing/Invoices/Index', [
             'invoices' => $paginated,
@@ -129,8 +130,7 @@ class InvoiceController extends Controller
         Gate::authorize('view', $invoice);
 
         $invoice->load([
-            'items.product',
-            'billingCustomer',
+            'items',
             'activityLogs.user',
             'creditNoteApplications.creditNote',
             'creditNoteApplications.reversals',
@@ -145,7 +145,7 @@ class InvoiceController extends Controller
         $source = $invoice->hasSource() ? $invoice->source()->first() : null;
 
         return Inertia::render('backOffice/Invoicing/Invoices/Show', [
-            'invoice' => $invoice,
+            'invoice' => new InvoiceResource($invoice),
             'source' => $source instanceof InvoiceSource
                 ? ['label' => $source->invoiceSourceLabel(), 'url' => $source->invoiceSourceUrl()]
                 : null,
@@ -174,7 +174,7 @@ class InvoiceController extends Controller
         $invoice->load('items');
 
         return Inertia::render('backOffice/Invoicing/Invoices/Edit', [
-            'invoice' => $invoice,
+            'invoice' => new InvoiceResource($invoice),
             'billingCustomers' => $this->billingCustomerOptions(),
             'deliveryMethods' => $this->deliveryOptions(),
             'itemTypes' => $this->itemTypeOptions(),

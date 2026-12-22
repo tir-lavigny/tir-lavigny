@@ -114,11 +114,7 @@ const statusDescription = (value: string): string => {
 
 const memberStatusLabel = (value: string): string => props.memberStatuses.find((status) => status.value === value)?.label ?? value;
 const deliveryLabel = (value: string): string => props.deliveryMethods.find((method) => method.value === value)?.label ?? value;
-const memberName = (member: MembershipFeeCampaignMember): string => {
-    const value = member.member;
-
-    return value ? `${value.first_name} ${value.last_name}`.trim() : `Membre #${member.member_id}`;
-};
+const memberName = (member: MembershipFeeCampaignMember): string => member.member?.name ?? `Membre #${member.member_id}`;
 
 const runAction = (routeName: string): void => {
     router.post(
@@ -537,7 +533,7 @@ const submitDelivery = (): void => {
                                     <Badge v-if="member.invoice.status === 'cancelled'" variant="outline" class="ml-2">Annulée</Badge>
                                 </div>
                             </td>
-                            <td class="px-4 py-3">{{ member.fee_type_name || member.fee_type?.name || '—' }}</td>
+                            <td class="px-4 py-3">{{ member.fee_type_name || '—' }}</td>
                             <td class="px-4 py-3 text-right font-mono">{{ formatMoney(member.base_amount) }}</td>
                             <td class="px-4 py-3 text-right">
                                 <div class="font-mono">{{ formatMoney(member.discount_amount) }}</div>
@@ -635,9 +631,7 @@ const submitDelivery = (): void => {
                     >
                         <div class="flex flex-wrap items-center gap-2 text-sm">
                             <span class="font-medium">{{ log.action_label || log.action }}</span>
-                            <span v-if="log.campaign_member?.member" class="text-muted-foreground">
-                                · {{ log.campaign_member.member.first_name }} {{ log.campaign_member.member.last_name }}
-                            </span>
+                            <span v-if="log.member" class="text-muted-foreground"> · {{ log.member.name }} </span>
                             <span class="text-muted-foreground">· {{ log.user?.name || 'Système' }}</span>
                             <span class="text-muted-foreground">· {{ formatDate(log.created_at, 'DD.MM.YYYY HH:mm') }}</span>
                         </div>

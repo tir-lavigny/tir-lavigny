@@ -7,7 +7,11 @@ use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
+use App\Domains\Invoicing\Models\CreditNote;
+use App\Domains\Invoicing\Models\CreditNoteApplication;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Models\InvoicePayment;
+use App\Domains\Invoicing\Models\Payment;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Models\Member;
 use App\Models\User;
@@ -136,6 +140,33 @@ class InvoiceControllerTest extends TestCase
                 ->where('balance.paid_cents', 0)
                 ->where('balance.credited_cents', 0)
                 ->where('balance.outstanding_cents', 12000)
+            );
+    }
+
+    public function test_show_sends_the_payments_and_credits_without_the_columns_the_page_does_not_use(): void
+    {
+        $this->actingAsAdmin();
+        $treasurer = User::factory()->create(['name' => 'Claire Caissière']);
+        $invoice = Invoice::factory()->create(['status' => InvoiceStatus::Issued, 'due_date' => '2027-02-14']);
+        $payment = Payment::factory()->create(['created_by' => $treasurer->id, 'payment_date' => '2027-01-20']);
+        InvoicePayment::factory()->for($invoice)->for($payment)->create([
+            'amount_cents' => 2500,
+            'reversed_at' => now(),
+            'reversed_by' => $treasurer->id,
+        ]);
+        $creditNote = CreditNote::factory()->create(['credit_note_number' => 'AV-2027-0001']);
+        CreditNoteApplication::factory()->for($invoice)->for($creditNote)->create();
+
+        $this->get(route('bo.invoicing.invoices.show', $invoice))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('invoice.due_date', '2027-02-14')
+                ->where('invoice.payment_allocations.0.amount', '25.00')
+                ->where('invoice.payment_allocations.0.payment.payment_date', '2027-01-20')
+                ->where('invoice.payment_allocations.0.payment.creator', ['id' => $treasurer->id, 'name' => 'Claire Caissière'])
+                ->where('invoice.payment_allocations.0.reverser.name', 'Claire Caissière')
+                ->where('invoice.credit_note_applications.0.credit_note_number', 'AV-2027-0001')
+                ->missing('invoice.creditor_iban')
+                ->missing('invoice.payment_reference')
             );
     }
 

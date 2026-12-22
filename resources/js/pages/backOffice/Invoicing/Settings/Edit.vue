@@ -6,19 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { AuditLogEntry, BreadcrumbItem } from '@/types';
+import type { AuditLogEntry, BreadcrumbItem, InvoicingSettings } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
-
-interface InvoicingSettings {
-    creditor_name: string;
-    creditor_address: string;
-    creditor_postal_code: string;
-    creditor_city: string;
-    creditor_country: string;
-    creditor_iban: string;
-    reply_to_email: string | null;
-    envelope_window: 'left' | 'right';
-}
 
 const props = defineProps<{
     settings: InvoicingSettings | null;

@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, formatMoney, hasAnyPermission } from '@/lib/utils';
-import type { BreadcrumbItem, CreditNote, CreditNoteApplication, CreditNoteRefund, SharedData } from '@/types';
+import type { BreadcrumbItem, CreditNote, CreditNoteApplication, CreditNoteRefund, InvoiceReference, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { CheckCircle2, Download, Info, Pencil, RefreshCw, Trash2 } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
@@ -23,7 +23,7 @@ const props = defineProps<{
     appliedCents: number;
     refundedCents: number;
     reversedCents: number;
-    targetInvoices: Array<{ id: number; invoice_number: string | null; recipient_name: string; total: string; status: string }>;
+    targetInvoices: InvoiceReference[];
     refundIdempotencyKey: string;
 }>();
 
@@ -476,7 +476,7 @@ const statusLabel = computed(() => {
                 <TableBody>
                     <TableRow v-for="refund in creditNote.refunds" :key="refund.id">
                         <TableCell>{{ formatDate(refund.refund_date, 'DD.MM.YYYY') }}</TableCell>
-                        <TableCell>{{ refund.payment_method_label ?? refund.payment_method }}</TableCell>
+                        <TableCell>{{ refund.payment_method_label }}</TableCell>
                         <TableCell class="text-right font-mono">
                             <span :class="{ 'text-muted-foreground line-through': refund.reversed_at }">{{ formatMoney(refund.amount) }}</span>
                         </TableCell>

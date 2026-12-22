@@ -33,6 +33,9 @@ use App\Http\Requests\BackOffice\MembershipFees\StoreMembershipFeeCampaignReques
 use App\Http\Requests\BackOffice\MembershipFees\UpdateCampaignMemberDeliveryRequest;
 use App\Http\Requests\BackOffice\MembershipFees\UpdateCampaignMemberDiscountRequest;
 use App\Http\Requests\BackOffice\MembershipFees\UpdateMembershipFeeCampaignRequest;
+use App\Http\Resources\BackOffice\MembershipFees\MembershipFeeCampaignActivityLogResource;
+use App\Http\Resources\BackOffice\MembershipFees\MembershipFeeCampaignMemberResource;
+use App\Http\Resources\BackOffice\MembershipFees\MembershipFeeCampaignResource;
 use App\Models\Member;
 use App\Support\Money;
 use App\Support\SpreadsheetExporter;
@@ -62,7 +65,6 @@ class MembershipFeeCampaignController extends Controller
         $year = $request->integer('year') ?: null;
 
         $query = MembershipFeeCampaign::query()
-            ->with('creator')
             ->withCount('members')
             ->withCount([
                 'invoices as draft_invoices_count' => fn (Builder $query) => $query->where('status', InvoiceStatus::Draft->value),
@@ -80,7 +82,9 @@ class MembershipFeeCampaignController extends Controller
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeCampaigns/Index', [
-            'campaigns' => $this->paginateWithinRange($query->orderByDesc('year'), 20)->withQueryString(),
+            'campaigns' => $this->paginateWithinRange($query->orderByDesc('year'), 20)
+                ->withQueryString()
+                ->through(fn (MembershipFeeCampaign $campaign): MembershipFeeCampaignResource => new MembershipFeeCampaignResource($campaign)),
             'filters' => [
                 'search' => $search,
                 'status' => $status,
@@ -118,7 +122,7 @@ class MembershipFeeCampaignController extends Controller
         $memberStatus = $request->input('member_status');
 
         $members = $membershipFeeCampaign->members()->getQuery()
-            ->with(['member', 'billingCustomer', 'feeType', 'invoice', 'validator'])
+            ->with(['member', 'feeType', 'invoice', 'validator'])
             ->when(in_array($memberStatus, array_column(CampaignMemberStatus::cases(), 'value'), true), fn (Builder $query) => $query->where('status', $memberStatus))
             ->when(filled($search), function (Builder $query) use ($search): void {
                 $memberQuery = Member::query();
@@ -128,8 +132,10 @@ class MembershipFeeCampaignController extends Controller
             ->orderByMemberName();
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeCampaigns/Show', [
-            'campaign' => $membershipFeeCampaign->load('creator'),
-            'members' => $this->paginateWithinRange($members, 50)->withQueryString(),
+            'campaign' => new MembershipFeeCampaignResource($membershipFeeCampaign),
+            'members' => $this->paginateWithinRange($members, 50)
+                ->withQueryString()
+                ->through(fn (MembershipFeeCampaignMember $campaignMember): MembershipFeeCampaignMemberResource => new MembershipFeeCampaignMemberResource($campaignMember)),
             'filters' => [
                 'search' => $search,
                 'member_status' => $memberStatus,
@@ -138,7 +144,8 @@ class MembershipFeeCampaignController extends Controller
             'activityLogs' => $membershipFeeCampaign->activityLogs()
                 ->with(['user', 'campaignMember.member'])
                 ->limit(50)
-                ->get(),
+                ->get()
+                ->mapInto(MembershipFeeCampaignActivityLogResource::class),
             'memberStatuses' => $this->memberStatusOptions(),
             'deliveryMethods' => $this->deliveryOptions(),
             'invoicingConfigured' => $settings->isConfigured(),
@@ -155,7 +162,7 @@ class MembershipFeeCampaignController extends Controller
         Gate::authorize('update', $membershipFeeCampaign);
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeCampaigns/Edit', [
-            'campaign' => $membershipFeeCampaign,
+            'campaign' => new MembershipFeeCampaignResource($membershipFeeCampaign),
         ]);
     }
 

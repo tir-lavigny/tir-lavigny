@@ -23,6 +23,7 @@ use App\Http\Requests\BackOffice\Invoicing\ReversePaymentAllocationRequest;
 use App\Http\Requests\BackOffice\Invoicing\StorePaymentRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdatePaymentRequest;
 use App\Http\Requests\BackOffice\Invoicing\VoidPaymentRequest;
+use App\Http\Resources\BackOffice\Invoicing\PaymentResource;
 use App\Support\Money;
 use App\Traits\PaginatesWithinRange;
 use Illuminate\Database\Eloquent\Builder;
@@ -59,7 +60,7 @@ class PaymentController extends Controller
 
         $paginated = $this->paginateWithinRange($query, 20)->withQueryString();
 
-        $paginated->through(fn (Payment $payment): Payment => $payments->applyAmounts($payment));
+        $paginated->through(fn (Payment $payment): PaymentResource => new PaymentResource($payments->applyAmounts($payment)));
 
         return Inertia::render('backOffice/Invoicing/Payments/Index', [
             'payments' => $paginated,
@@ -132,7 +133,7 @@ class PaymentController extends Controller
             'billingCustomer',
             'creator',
             'voider',
-            'allocations.invoice.billingCustomer',
+            'allocations.invoice',
             'allocations.reverser',
         ]);
 
@@ -175,7 +176,7 @@ class PaymentController extends Controller
             : [];
 
         return Inertia::render('backOffice/Invoicing/Payments/Show', [
-            'payment' => $payment,
+            'payment' => new PaymentResource($payment),
             'allocatedCents' => $allocated,
             'availableCents' => $available,
             'allocatableInvoices' => $allocatableInvoices,
@@ -192,10 +193,8 @@ class PaymentController extends Controller
                 ->withErrors(['action' => 'Un paiement annulé ne peut plus être modifié.']);
         }
 
-        $payment->load('creator');
-
         return Inertia::render('backOffice/Invoicing/Payments/Edit', [
-            'payment' => $payment,
+            'payment' => new PaymentResource($payment),
             'billingCustomers' => $this->billingCustomerOptions(),
             'methods' => $this->methodOptions(),
             'hasActiveAllocations' => $balances->allocatedCents($payment) > 0,

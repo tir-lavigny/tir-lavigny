@@ -12,9 +12,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useListFilters } from '@/composables/useListFilters';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { billingCustomerName } from '@/lib/billingCustomer';
 import { hasPermissionTo } from '@/lib/utils';
-import type { BillingCustomer, BreadcrumbItem, PaginatedBillingCustomers, SharedData } from '@/types';
+import type { BillingCustomer, BreadcrumbItem, MemberReference, PaginatedBillingCustomers, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, RefreshCw, Search, Trash2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
@@ -24,7 +23,7 @@ const props = defineProps<{
     filters: { search?: string | null; type?: string | null; delivery?: string | null };
     types: Array<{ value: string; label: string }>;
     deliveryMethods: Array<{ value: string; label: string }>;
-    members: Array<{ id: number; first_name: string; last_name: string; email: string | null }>;
+    members: MemberReference[];
 }>();
 
 const page = usePage<SharedData>();
@@ -58,7 +57,7 @@ const syncForm = useForm({ member_id: '' });
 const memberOptions = computed(() =>
     props.members.map((member) => ({
         value: String(member.id),
-        label: `${member.first_name} ${member.last_name}`.trim(),
+        label: member.name,
         detail: member.email,
     })),
 );
@@ -155,7 +154,7 @@ const goToPage = (pageNumber: number) => {
                         >
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-2 font-medium">
-                                    {{ billingCustomerName(customer) }}
+                                    {{ customer.name }}
                                     <Badge v-if="customer.closed_at" variant="outline">Clôturé</Badge>
                                 </div>
                                 <div class="text-muted-foreground">{{ customer.postal_code }} {{ customer.city }}</div>
@@ -164,7 +163,7 @@ const goToPage = (pageNumber: number) => {
                             <td class="px-4 py-3">{{ customer.email || '—' }}</td>
                             <td class="px-4 py-3">{{ deliveryLabel(customer.preferred_invoice_delivery) }}</td>
                             <td class="px-4 py-3">
-                                <span v-if="customer.member">{{ customer.member.first_name }} {{ customer.member.last_name }}</span>
+                                <span v-if="customer.member">{{ customer.member.name }}</span>
                                 <span v-else class="text-muted-foreground">—</span>
                             </td>
                             <td class="px-4 py-3">

@@ -23,15 +23,15 @@ const formDefaults = {
     billing_customer_id: String(props.invoice.billing_customer_id),
     type: props.invoice.type,
     delivery_method: props.invoice.delivery_method,
-    issue_date: props.invoice.issue_date?.slice(0, 10) ?? '',
-    due_date: props.invoice.due_date?.slice(0, 10) ?? '',
+    issue_date: props.invoice.issue_date ?? '',
+    due_date: props.invoice.due_date ?? '',
     items: (props.invoice.items ?? []).map((item) => ({
         type: item.type,
         description: item.description,
         quantity: String(item.quantity),
         unit_price: item.unit_price,
         product_id: item.product_id,
-        metadata: item.metadata ?? null,
+        metadata: item.metadata,
     })),
 };
 

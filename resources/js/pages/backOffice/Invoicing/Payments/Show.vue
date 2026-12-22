@@ -9,9 +9,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { billingCustomerName } from '@/lib/billingCustomer';
 import { formatDate, formatMoney, hasAnyPermission } from '@/lib/utils';
-import type { AuditLogEntry, BreadcrumbItem, InvoicePaymentAllocation, Payment, SharedData } from '@/types';
+import type { AuditLogEntry, BreadcrumbItem, Payment, PaymentAllocation, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, RotateCcw, Trash2 } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
@@ -101,10 +100,10 @@ const submitVoid = (): void => {
 };
 
 const reverseDialogOpen = ref(false);
-const reverseTarget = ref<InvoicePaymentAllocation | null>(null);
+const reverseTarget = ref<PaymentAllocation | null>(null);
 const reverseForm = useForm({ reason: '' });
 
-const openReverseDialog = (allocation: InvoicePaymentAllocation): void => {
+const openReverseDialog = (allocation: PaymentAllocation): void => {
     reverseTarget.value = allocation;
     reverseForm.reset();
     reverseDialogOpen.value = true;
@@ -124,7 +123,7 @@ const submitReverse = (): void => {
     });
 };
 
-const allocationStatusLabel = (allocation: InvoicePaymentAllocation): string => (allocation.reversed_at ? 'Annulée' : 'Active');
+const allocationStatusLabel = (allocation: PaymentAllocation): string => (allocation.reversed_at ? 'Annulée' : 'Active');
 
 const allocationActionError = computed(() => (allocationForm.errors as Record<string, string>).action);
 const voidActionError = computed(() => (voidForm.errors as Record<string, string>).action);
@@ -172,7 +171,7 @@ const goToEdit = (): void => {
                     </div>
                     <div>
                         <div class="text-muted-foreground">Client</div>
-                        <div>{{ payment.billing_customer ? billingCustomerName(payment.billing_customer) : 'Non identifié' }}</div>
+                        <div>{{ payment.billing_customer?.name ?? 'Non identifié' }}</div>
                     </div>
                     <div>
                         <div class="text-muted-foreground">Enregistré par</div>

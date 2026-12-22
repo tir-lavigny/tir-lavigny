@@ -490,7 +490,7 @@ const submitPayment = (): void => {
                 </TableHeader>
                 <TableBody>
                     <TableRow v-for="application in invoice.credit_note_applications" :key="application.id">
-                        <TableCell class="font-mono">{{ application.credit_note?.credit_note_number ?? `#${application.credit_note_id}` }}</TableCell>
+                        <TableCell class="font-mono">{{ application.credit_note_number ?? `#${application.credit_note_id}` }}</TableCell>
                         <TableCell>{{ formatDate(application.applied_at, 'DD.MM.YYYY') }}</TableCell>
                         <TableCell class="text-right font-mono">{{ formatMoney(application.amount) }}</TableCell>
                         <TableCell class="text-right font-mono">{{

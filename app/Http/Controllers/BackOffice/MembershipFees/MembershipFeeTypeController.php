@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\BackOffice\MembershipFees;
 
-use App\Domains\MembershipFees\Models\MembershipFeeType;
 use App\Domains\Invoicing\Services\AuditTrailPresenter;
+use App\Domains\MembershipFees\Models\MembershipFeeType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\MembershipFees\StoreMembershipFeeTypeRequest;
 use App\Http\Requests\BackOffice\MembershipFees\UpdateMembershipFeeTypeRequest;
+use App\Http\Resources\BackOffice\MembershipFees\MembershipFeeTypeResource;
 use App\MemberStatus;
 use App\Support\Money;
 use App\Traits\PaginatesWithinRange;
@@ -38,7 +39,9 @@ class MembershipFeeTypeController extends Controller
         $this->whereAccentInsensitiveLike($query, ['name'], $search);
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeTypes/Index', [
-            'feeTypes' => $this->paginateWithinRange($query->orderByDesc('is_active')->orderBy('member_status')->orderBy('name'), 20)->withQueryString(),
+            'feeTypes' => $this->paginateWithinRange($query->orderByDesc('is_active')->orderBy('member_status')->orderBy('name'), 20)
+                ->withQueryString()
+                ->through(fn (MembershipFeeType $feeType): MembershipFeeTypeResource => new MembershipFeeTypeResource($feeType)),
             'filters' => [
                 'search' => $search,
                 'member_status' => $memberStatus,
@@ -77,7 +80,7 @@ class MembershipFeeTypeController extends Controller
         Gate::authorize('update', $membershipFeeType);
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeTypes/Edit', [
-            'feeType' => $membershipFeeType,
+            'feeType' => new MembershipFeeTypeResource($membershipFeeType),
             'auditLogs' => $auditTrail->present($membershipFeeType),
             'memberStatuses' => $this->memberStatusOptions(),
         ]);

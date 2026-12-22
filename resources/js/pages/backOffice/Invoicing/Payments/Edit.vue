@@ -23,7 +23,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 const form = useForm({
     billing_customer_id: props.payment.billing_customer_id,
     amount: props.payment.amount,
-    payment_date: props.payment.payment_date.slice(0, 10),
+    payment_date: props.payment.payment_date,
     method: props.payment.method,
     reference: props.payment.reference ?? '',
     notes: props.payment.notes ?? '',

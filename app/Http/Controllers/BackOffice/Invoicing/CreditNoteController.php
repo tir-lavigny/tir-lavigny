@@ -40,6 +40,9 @@ use App\Http\Requests\BackOffice\Invoicing\ReverseCreditNoteRefundRequest;
 use App\Http\Requests\BackOffice\Invoicing\StoreCreditNoteRequest;
 use App\Http\Requests\BackOffice\Invoicing\StoreCreditNoteReversalRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateCreditNoteRequest;
+use App\Http\Resources\BackOffice\Invoicing\CreditNoteResource;
+use App\Http\Resources\BackOffice\Invoicing\InvoiceReferenceResource;
+use App\Http\Resources\BackOffice\Invoicing\InvoiceResource;
 use App\Support\Money;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
@@ -69,7 +72,7 @@ class CreditNoteController extends Controller
         $search = $request->input('search');
         $status = $request->input('status');
 
-        $query = CreditNote::query()->with(['invoice', 'billingCustomer']);
+        $query = CreditNote::query()->with('invoice');
 
         if (in_array($status, array_column(CreditNoteStatus::cases(), 'value'), true)) {
             $query->where('status', $status);
@@ -83,7 +86,9 @@ class CreditNoteController extends Controller
         }
 
         return Inertia::render('backOffice/Invoicing/CreditNotes/Index', [
-            'creditNotes' => $this->paginateWithinRange($query->orderByDesc('created_at')->orderByDesc('id'), 20)->withQueryString(),
+            'creditNotes' => $this->paginateWithinRange($query->orderByDesc('created_at')->orderByDesc('id'), 20)
+                ->withQueryString()
+                ->through(fn (CreditNote $creditNote): CreditNoteResource => new CreditNoteResource($creditNote)),
             'filters' => [
                 'search' => $search,
                 'status' => $status,
@@ -106,7 +111,7 @@ class CreditNoteController extends Controller
         $invoice = Invoice::query()->with('items')->findOrFail((int) $validated['invoice_id']);
 
         return Inertia::render('backOffice/Invoicing/CreditNotes/Create', [
-            'invoice' => $invoice,
+            'invoice' => new InvoiceResource($invoice),
             'remainingCreditableCents' => $creditLimit->remainingFor($invoice),
         ]);
     }
@@ -130,17 +135,16 @@ class CreditNoteController extends Controller
 
         $creditNote->load([
             'invoice',
-            'items.invoiceItem',
+            'items',
             'applications.invoice',
             'applications.reversals',
             'refunds.reverser',
-            'reversals.items',
             'reversals.document',
             'document',
         ]);
 
         return Inertia::render('backOffice/Invoicing/CreditNotes/Show', [
-            'creditNote' => $creditNote,
+            'creditNote' => new CreditNoteResource($creditNote),
             'availableCents' => $balances->availableCents($creditNote),
             'appliedCents' => $balances->appliedCents($creditNote),
             'refundedCents' => $balances->refundedCents($creditNote),
@@ -149,7 +153,8 @@ class CreditNoteController extends Controller
                 ->where('billing_customer_id', $creditNote->billing_customer_id)
                 ->whereIn('status', ['issued', 'partially_paid'])
                 ->orderByDesc('issued_at')
-                ->get(['id', 'invoice_number', 'recipient_name', 'total_cents', 'status']),
+                ->get(['id', 'invoice_number', 'recipient_name', 'total_cents', 'status'])
+                ->mapInto(InvoiceReferenceResource::class),
             'refundIdempotencyKey' => (string) Str::uuid(),
         ]);
     }
@@ -175,7 +180,7 @@ class CreditNoteController extends Controller
         $creditNote->load(['invoice', 'items']);
 
         return Inertia::render('backOffice/Invoicing/CreditNotes/Edit', [
-            'creditNote' => $creditNote,
+            'creditNote' => new CreditNoteResource($creditNote),
             'remainingCreditableCents' => $creditLimit->remainingFor($creditNote->invoice),
         ]);
     }
@@ -314,7 +319,6 @@ class CreditNoteController extends Controller
     public function createReversal(CreditNote $creditNote, CreditNoteBalanceCalculator $balances): Response|RedirectResponse
     {
         Gate::authorize('reverse', $creditNote);
-        $creditNote->load('items');
 
         $available = $balances->availableCents($creditNote);
 
@@ -325,7 +329,7 @@ class CreditNoteController extends Controller
         }
 
         return Inertia::render('backOffice/Invoicing/CreditNotes/CreateReversal', [
-            'creditNote' => $creditNote,
+            'creditNote' => new CreditNoteResource($creditNote),
             'availableCents' => $available,
         ]);
     }

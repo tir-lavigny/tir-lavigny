@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Services\AuditTrailPresenter;
 use App\Domains\Invoicing\Services\InvoicingSettingsService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\UpdateInvoicingSettingsRequest;
+use App\Http\Resources\BackOffice\Invoicing\InvoicingSettingsResource;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -17,10 +18,12 @@ class InvoicingSettingsController extends Controller
     {
         abort_unless(request()->user()?->can('manage invoicing'), 403);
 
+        $current = $settings->current();
+
         return Inertia::render('backOffice/Invoicing/Settings/Edit', [
-            'settings' => $settings->current(),
+            'settings' => $current === null ? null : new InvoicingSettingsResource($current),
             'configured' => $settings->isConfigured(),
-            'auditLogs' => $auditTrail->present($settings->current()),
+            'auditLogs' => $auditTrail->present($current),
         ]);
     }
 
