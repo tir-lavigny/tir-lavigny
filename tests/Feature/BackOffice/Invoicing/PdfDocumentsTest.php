@@ -117,6 +117,25 @@ class PdfDocumentsTest extends TestCase
         $this->assertSame($expectedPages, (new Fpdi)->setSourceFile(StreamReader::createByString($pdf)));
     }
 
+    /**
+     * @param  list<string>  $expectedNumbers
+     */
+    #[TestWith([1, []], 'a single page')]
+    #[TestWith([40, ['1/2', '2/2']], 'two pages')]
+    #[TestWith([60, ['1/3', '2/3', '3/3']], 'three pages')]
+    public function test_numbers_the_pages_of_an_invoice_that_has_several(int $lines, array $expectedNumbers): void
+    {
+        $invoice = $this->issuedInvoice();
+        $invoice->setRelation('items', InvoiceItem::factory()->count($lines)->make([
+            'invoice_id' => $invoice->id,
+            'description' => 'Repas',
+        ]));
+
+        $pdf = app(FinancialDocumentGenerator::class)->invoice($invoice);
+
+        $this->assertSame($expectedNumbers, $this->pageNumbers($pdf));
+    }
+
     public function test_the_invoice_asks_for_the_payment_before_the_due_date(): void
     {
         $invoice = $this->issuedInvoice();
@@ -313,6 +332,18 @@ class PdfDocumentsTest extends TestCase
             '%PDF',
             Storage::disk($reversal->document->disk)->get($reversal->document->path),
         );
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function pageNumbers(string $pdf): array
+    {
+        preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $pdf, $streams);
+        $content = implode("\n", array_map(fn (string $stream): string => (string) @gzuncompress($stream), $streams[1]));
+        preg_match_all('#\((\d+/\d+)\) Tj#', $content, $numbers);
+
+        return $numbers[1];
     }
 
     private function issuedInvoice(): Invoice
