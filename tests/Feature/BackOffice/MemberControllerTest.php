@@ -787,7 +787,7 @@ class MemberControllerTest extends TestCase
             'sync_with_member' => false,
         ]);
         $this->assertDatabaseMissing('invoicing_audit_logs', [
-            'auditable_type' => BillingCustomer::class,
+            'auditable_type' => 'billing_customer',
             'auditable_id' => $campaignMember->billing_customer_id,
         ]);
     }

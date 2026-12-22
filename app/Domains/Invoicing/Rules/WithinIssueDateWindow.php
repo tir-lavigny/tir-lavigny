@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Rules;
+namespace App\Domains\Invoicing\Rules;
 
 use App\Domains\Invoicing\Support\IssueDateWindow;
 use Closure;

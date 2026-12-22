@@ -3,7 +3,7 @@
 namespace App\Http\Requests\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Models\MembershipFeeCampaign;
-use App\Rules\WithinIssueDateWindow;
+use App\Domains\Invoicing\Rules\WithinIssueDateWindow;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 

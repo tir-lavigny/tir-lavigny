@@ -4,9 +4,9 @@ namespace App\Http\Requests\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Rules\WithinIssueDateWindow;
 use App\Domains\Invoicing\Services\CreditNoteCreditLimit;
 use App\Domains\Invoicing\Services\CreditNoteDraftService;
-use App\Rules\WithinIssueDateWindow;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;

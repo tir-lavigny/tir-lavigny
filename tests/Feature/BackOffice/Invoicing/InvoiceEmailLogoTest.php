@@ -3,8 +3,8 @@
 namespace Tests\Feature\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Actions\Reminders\SendInvoiceReminderEmail;
-use App\Mail\InvoiceIssuedMail;
-use App\Mail\InvoiceReminderMail;
+use App\Domains\Invoicing\Mail\InvoiceIssuedMail;
+use App\Domains\Invoicing\Mail\InvoiceReminderMail;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

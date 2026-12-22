@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Domains\Invoicing\Console;
 
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Models\FinancialDocument;
@@ -9,7 +9,7 @@ use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use Illuminate\Console\Command;
 use Throwable;
 
-class InvoicingRetryDocuments extends Command
+class RetryDocumentsCommand extends Command
 {
     protected $signature = 'invoicing:retry-documents {--dry-run : Liste les documents sans les régénérer}';
 

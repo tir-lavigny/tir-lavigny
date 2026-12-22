@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Mail;
+namespace App\Domains\Invoicing\Mail;
 
 use App\Domains\Invoicing\Models\Invoice;
 use Illuminate\Bus\Queueable;
