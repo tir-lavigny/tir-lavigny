@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useListFilters } from '@/composables/useListFilters';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { billingCustomerName } from '@/lib/billingCustomer';
 import { formatDate, formatMoney, hasAnyPermission } from '@/lib/utils';
 import type { BreadcrumbItem, PaginatedPayments, SharedData } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
@@ -102,7 +103,7 @@ const goToPage = (pageNumber: number): void => {
                     <Label for="search">Rechercher</Label>
                     <div class="relative">
                         <Search class="text-muted-foreground absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
-                        <Input id="search" v-model="filters.search" class="pl-8" placeholder="Référence ou notes" />
+                        <Input id="search" v-model="filters.search" class="pl-8" placeholder="Client, référence ou notes" />
                     </div>
                 </div>
                 <div class="grid gap-2 md:w-48">
@@ -152,6 +153,7 @@ const goToPage = (pageNumber: number): void => {
                     <thead class="bg-muted/50">
                         <tr>
                             <th class="px-4 py-3 text-left font-medium">Date</th>
+                            <th class="px-4 py-3 text-left font-medium">Client</th>
                             <th class="px-4 py-3 text-left font-medium">Moyen</th>
                             <th class="px-4 py-3 text-left font-medium">Référence</th>
                             <th class="px-4 py-3 text-right font-medium">Montant</th>
@@ -173,6 +175,9 @@ const goToPage = (pageNumber: number): void => {
                     <tbody>
                         <tr v-for="payment in payments.data" :key="payment.id" class="border-sidebar-border/70 dark:border-sidebar-border border-t">
                             <td class="px-4 py-3">{{ formatDate(payment.payment_date, 'DD.MM.YYYY') }}</td>
+                            <td class="px-4 py-3">
+                                {{ payment.billing_customer ? billingCustomerName(payment.billing_customer) : 'Non identifié' }}
+                            </td>
                             <td class="px-4 py-3">{{ payment.method_label }}</td>
                             <td class="px-4 py-3">{{ payment.reference || '—' }}</td>
                             <td class="px-4 py-3 text-right font-mono">{{ formatMoney(payment.amount) }}</td>
@@ -191,7 +196,7 @@ const goToPage = (pageNumber: number): void => {
                             </td>
                         </tr>
                         <tr v-if="!payments.data?.length">
-                            <td colspan="9" class="text-muted-foreground px-4 py-8 text-center">Aucun paiement enregistré.</td>
+                            <td colspan="10" class="text-muted-foreground px-4 py-8 text-center">Aucun paiement enregistré.</td>
                         </tr>
                     </tbody>
                 </table>

@@ -5,14 +5,17 @@ namespace Tests\Feature\BackOffice\Invoicing;
 use App\Domains\Invoicing\Actions\Payments\AllocatePayment;
 use App\Domains\Invoicing\Actions\Payments\RegisterPayment;
 use App\Domains\Invoicing\Actions\Payments\ReversePaymentAllocation;
+use App\Domains\Invoicing\Data\PaymentData;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\PaymentMethod;
+use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoicePayment;
 use App\Domains\Invoicing\Models\Payment;
 use App\Domains\Invoicing\Services\InvoiceBalanceCalculator;
 use App\Models\User;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -118,6 +121,67 @@ class PaymentControllerTest extends TestCase
         $this->assertSame(0, InvoicePayment::count());
     }
 
+    public function test_a_payment_can_be_assigned_to_a_customer_later(): void
+    {
+        $customer = BillingCustomer::factory()->create(['first_name' => 'Alice', 'last_name' => 'Martin']);
+        $this->post(route('bo.invoicing.payments.store'), $this->paymentData(10000))->assertSessionHasNoErrors();
+        $payment = Payment::sole();
+        $this->assertNull($payment->billing_customer_id);
+
+        $this->put(route('bo.invoicing.payments.update', $payment), [
+            ...$this->paymentData(10000),
+            'billing_customer_id' => $customer->id,
+        ])->assertSessionHasNoErrors();
+
+        $this->get(route('bo.invoicing.payments.show', $payment))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('payment.billing_customer.id', $customer->id)
+                ->where('auditLogs.0.changes', [['label' => 'Client', 'old' => '—', 'new' => 'Alice Martin']])
+            );
+    }
+
+    public function test_rejects_a_payment_for_an_unknown_customer(): void
+    {
+        $this->post(route('bo.invoicing.payments.store'), [...$this->paymentData(10000), 'billing_customer_id' => 999])
+            ->assertSessionHasErrors(['billing_customer_id' => 'Le client de facturation est introuvable.']);
+
+        $this->assertDatabaseCount('payments', 0);
+    }
+
+    public function test_payment_index_searches_by_customer(): void
+    {
+        $customer = BillingCustomer::factory()->create(['first_name' => 'Alice', 'last_name' => 'Martin']);
+        $payment = Payment::factory()->for($customer)->create();
+        Payment::factory()->create();
+
+        $this->get(route('bo.invoicing.payments.index', ['search' => 'Martin']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('payments.data', 1)
+                ->where('payments.data.0.id', $payment->id)
+                ->where('payments.data.0.billing_customer.id', $customer->id)
+            );
+    }
+
+    public function test_a_payment_lists_the_invoices_of_its_customer_first_and_can_pay_the_others(): void
+    {
+        $other = $this->issueInvoice(actor: $this->actor, invoiceOverrides: ['due_date' => '2027-02-01']);
+        $own = $this->issueInvoice(actor: $this->actor, invoiceOverrides: ['due_date' => '2027-02-28']);
+        $payment = Payment::factory()->create(['amount_cents' => 30000, 'billing_customer_id' => $own->billing_customer_id]);
+
+        $this->get(route('bo.invoicing.payments.show', $payment))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('allocatableInvoices.0.id', $own->id)
+                ->where('allocatableInvoices.1.id', $other->id)
+            );
+        $this->post(route('bo.invoicing.payments.allocations.store', $payment), [
+            'invoice_id' => $other->id,
+            'amount' => '150.00',
+            'idempotency_key' => (string) Str::uuid(),
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame(InvoiceStatus::Paid, $other->fresh()->status);
+    }
+
     public function test_reports_a_form_submitted_again_with_other_data(): void
     {
         $data = $this->paymentData(10000);
@@ -142,6 +206,7 @@ class PaymentControllerTest extends TestCase
         $invoice->refresh();
 
         $this->assertSame(1, $payment->allocations()->count());
+        $this->assertSame($invoice->billing_customer_id, $payment->billing_customer_id);
         $this->assertSame(InvoiceStatus::PartiallyPaid, $invoice->status);
         $this->assertSame(5000, app(InvoiceBalanceCalculator::class)->paidCents($invoice));
     }
@@ -188,7 +253,7 @@ class PaymentControllerTest extends TestCase
     public function test_reverses_allocation_from_payment_page(): void
     {
         $invoice = $this->issueInvoice(actor: $this->actor);
-        $payment = app(RegisterPayment::class)->execute($this->actionPaymentData(10000, 'PAY-REVERSE'), $this->actor);
+        $payment = $this->registerPayment(10000);
         $allocation = app(AllocatePayment::class)->execute($payment, $invoice, 10000, $this->actor);
 
         $this->post(route('bo.invoicing.payments.allocations.reverse', $allocation), [
@@ -236,7 +301,7 @@ class PaymentControllerTest extends TestCase
     {
         Carbon::setTestNow('2027-03-01 12:00:00');
         $invoice = $this->issueInvoice(actor: $this->actor);
-        $payment = app(RegisterPayment::class)->execute($this->actionPaymentData(5000, 'PAY-HISTORY'), $this->actor);
+        $payment = $this->registerPayment(5000);
         app(AllocatePayment::class)->execute($payment, $invoice, 5000, $this->actor);
 
         $this->get(route('bo.invoicing.invoices.show', $invoice))
@@ -251,7 +316,7 @@ class PaymentControllerTest extends TestCase
     {
         Carbon::setTestNow('2027-03-01 12:00:00');
         $invoice = $this->issueInvoice(actor: $this->actor);
-        $payment = app(RegisterPayment::class)->execute($this->actionPaymentData(15000, 'PAY-REVERSED'), $this->actor);
+        $payment = $this->registerPayment(15000);
         $allocation = app(AllocatePayment::class)->execute($payment, $invoice, 15000, $this->actor);
         app(ReversePaymentAllocation::class)->execute($allocation, 'Mauvais montant', $this->actor);
 
@@ -313,15 +378,12 @@ class PaymentControllerTest extends TestCase
         ];
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function actionPaymentData(int $amountCents, ?string $key = null): array
+    private function registerPayment(int $amountCents): Payment
     {
-        $data = $this->paymentData($amountCents, $key);
-        $data['amount_cents'] = $amountCents;
-        unset($data['amount']);
-
-        return $data;
+        return app(RegisterPayment::class)->execute(
+            new PaymentData($amountCents, PaymentMethod::BankTransfer, CarbonImmutable::parse('2027-02-20')),
+            (string) Str::uuid(),
+            $this->actor,
+        );
     }
 }

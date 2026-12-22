@@ -146,6 +146,7 @@ return new class extends Migration
         if (! Schema::hasTable('payments')) {
             Schema::create('payments', function (Blueprint $table) {
                 $table->id();
+                $table->foreignId('billing_customer_id')->nullable()->constrained()->restrictOnDelete();
                 $table->bigInteger('amount_cents');
                 $table->char('currency', 3)->default('CHF');
                 $table->string('method');

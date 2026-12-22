@@ -2,13 +2,11 @@
 
 namespace App\Domains\Invoicing\Services;
 
-use App\Domains\Invoicing\Models\BillingCustomer;
+use App\Domains\Invoicing\Contracts\Auditable;
 use App\Domains\Invoicing\Models\InvoicingAuditLog;
-use App\Domains\Invoicing\Models\InvoicingSettings;
-use App\Domains\Invoicing\Models\MembershipFeeType;
-use App\Domains\Invoicing\Models\Payment;
 use App\Support\Money;
 use DateTimeInterface;
+use Illuminate\Database\Eloquent\Model;
 
 class AuditTrailPresenter
 {
@@ -23,7 +21,7 @@ class AuditTrailPresenter
      *     changes: array<int, array{label: string, old: string, new: string}>
      * }>
      */
-    public function present(Payment|InvoicingSettings|MembershipFeeType|BillingCustomer|null $model): array
+    public function present((Auditable&Model)|null $model): array
     {
         if ($model === null) {
             return [];
@@ -51,7 +49,7 @@ class AuditTrailPresenter
     /**
      * @return array<int, array{label: string, old: string, new: string}>
      */
-    private function changes(Payment|InvoicingSettings|MembershipFeeType|BillingCustomer $model, InvoicingAuditLog $log): array
+    private function changes(Auditable&Model $model, InvoicingAuditLog $log): array
     {
         $labels = $model::auditedAttributes();
         $changes = [];
@@ -68,12 +66,18 @@ class AuditTrailPresenter
     }
 
     private function format(
-        Payment|InvoicingSettings|MembershipFeeType|BillingCustomer $model,
+        Auditable&Model $model,
         string $attribute,
         mixed $rawValue,
     ): string {
         if ($rawValue === null || $rawValue === '') {
             return '—';
+        }
+
+        $description = $model::describeAuditedValue($attribute, $rawValue);
+
+        if ($description !== null) {
+            return $description;
         }
 
         if (str_ends_with($attribute, '_cents')) {

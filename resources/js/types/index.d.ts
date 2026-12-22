@@ -307,6 +307,8 @@ export interface MembershipFeeCampaignActivityLog {
 
 export interface Payment {
     id: number;
+    billing_customer_id: number | null;
+    billing_customer?: BillingCustomer | null;
     amount: string;
     method: 'bank_transfer' | 'cash' | 'card' | 'other';
     method_label: string;

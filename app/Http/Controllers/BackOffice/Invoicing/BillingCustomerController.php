@@ -119,8 +119,12 @@ class BillingCustomerController extends Controller
     {
         Gate::authorize('delete', $billingCustomer);
 
-        if ($billingCustomer->invoices()->exists() || $billingCustomer->campaignMembers()->exists()) {
-            return back()->withErrors(['action' => 'Impossible de supprimer ce client car il est lié à des factures.']);
+        $isUsed = $billingCustomer->invoices()->exists()
+            || $billingCustomer->payments()->exists()
+            || $billingCustomer->campaignMembers()->exists();
+
+        if ($isUsed) {
+            return back()->withErrors(['action' => 'Impossible de supprimer ce client car il est lié à des factures ou à des paiements.']);
         }
 
         $billingCustomer->delete();

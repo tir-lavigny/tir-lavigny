@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Contracts\Auditable;
 use App\Domains\Invoicing\Enums\BillingCustomerType;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
@@ -22,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $last_synced_at
  */
 #[UsePolicy(BillingCustomerPolicy::class)]
-class BillingCustomer extends Model
+class BillingCustomer extends Model implements Auditable
 {
     /** @use HasFactory<BillingCustomerFactory> */
     use HasAuditTrail, HasFactory;
@@ -98,6 +99,14 @@ class BillingCustomer extends Model
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    /**
+     * @return HasMany<Payment, $this>
+     */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
     }
 
     /**

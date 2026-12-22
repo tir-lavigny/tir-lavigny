@@ -32,6 +32,7 @@ class PaymentExportService
         return [
             'ID',
             'Date',
+            'Client',
             'Moyen',
             'Référence',
             'Notes',
@@ -51,7 +52,7 @@ class PaymentExportService
      */
     public function rows(Builder $query): iterable
     {
-        foreach ($query->cursor() as $payment) {
+        foreach ($query->lazy() as $payment) {
             $payment = $this->payments->applyAmounts($payment);
             $invoiceNumbers = $payment->allocations
                 ->map(fn ($allocation): string => (string) $allocation->invoice?->invoice_number)
@@ -62,6 +63,7 @@ class PaymentExportService
             yield [
                 $payment->id,
                 $payment->payment_date?->format('d.m.Y') ?? '',
+                $payment->billingCustomer?->displayName() ?? '',
                 $payment->method->label(),
                 $payment->reference ?? '',
                 $payment->notes ?? '',
@@ -84,16 +86,17 @@ class PaymentExportService
         return [
             1 => 8,
             2 => 14,
-            3 => 18,
-            4 => 24,
-            5 => 36,
-            6 => 14,
+            3 => 28,
+            4 => 18,
+            5 => 24,
+            6 => 36,
             7 => 14,
             8 => 14,
-            9 => 12,
-            10 => 22,
-            11 => 32,
-            12 => 18,
+            9 => 14,
+            10 => 12,
+            11 => 22,
+            12 => 32,
+            13 => 18,
         ];
     }
 }

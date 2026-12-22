@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { billingCustomerName } from '@/lib/billingCustomer';
 import { formatDate, formatMoney, hasAnyPermission } from '@/lib/utils';
 import type { AuditLogEntry, BreadcrumbItem, InvoicePaymentAllocation, Payment, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
@@ -161,6 +162,10 @@ const goToEdit = (): void => {
                     <div>
                         <div class="text-muted-foreground">Montant</div>
                         <div class="font-mono text-lg font-semibold">{{ formatMoney(payment.amount) }} CHF</div>
+                    </div>
+                    <div>
+                        <div class="text-muted-foreground">Client</div>
+                        <div>{{ payment.billing_customer ? billingCustomerName(payment.billing_customer) : 'Non identifié' }}</div>
                     </div>
                     <div>
                         <div class="text-muted-foreground">Enregistré par</div>

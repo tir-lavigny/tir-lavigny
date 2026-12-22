@@ -5,6 +5,7 @@ namespace Tests\Feature\Concurrency;
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
 use App\Domains\Invoicing\Actions\Payments\RegisterPayment;
+use App\Domains\Invoicing\Data\PaymentData;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Exceptions\PaymentException;
@@ -13,6 +14,7 @@ use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoicePayment;
 use App\Domains\Invoicing\Models\Payment;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -50,14 +52,11 @@ class PaymentAllocationConcurrencyTest extends TestCase
         ], $actor);
         $invoice = app(IssueInvoice::class)->execute($invoice, $actor);
 
-        $payment = app(RegisterPayment::class)->execute([
-            'amount_cents' => 10000,
-            'method' => PaymentMethod::BankTransfer->value,
-            'payment_date' => '2027-02-20',
-            'reference' => 'CONCURRENT',
-            'notes' => null,
-            'idempotency_key' => (string) Str::uuid(),
-        ], $actor);
+        $payment = app(RegisterPayment::class)->execute(
+            new PaymentData(10000, PaymentMethod::BankTransfer, CarbonImmutable::parse('2027-02-20'), 'CONCURRENT'),
+            (string) Str::uuid(),
+            $actor,
+        );
 
         $script = tempnam(sys_get_temp_dir(), 'payment-allocation-');
         file_put_contents($script, <<<'PHP'
@@ -114,12 +113,16 @@ PHP);
         $invoice = $this->issuedInvoice($actor);
 
         $results = $this->runWhileInvoiceIsLocked($invoice, <<<'PHP'
-app(App\Domains\Invoicing\Actions\Payments\RegisterPayment::class)->execute([
-    'amount_cents' => 10000,
-    'method' => 'bank_transfer',
-    'payment_date' => '2027-02-20',
-    'idempotency_key' => $argv[1],
-], App\Models\User::findOrFail((int) $argv[2]), App\Domains\Invoicing\Models\Invoice::findOrFail((int) $argv[3]));
+app(App\Domains\Invoicing\Actions\Payments\RegisterPayment::class)->execute(
+    new App\Domains\Invoicing\Data\PaymentData(
+        10000,
+        App\Domains\Invoicing\Enums\PaymentMethod::BankTransfer,
+        Carbon\CarbonImmutable::parse('2027-02-20'),
+    ),
+    $argv[1],
+    App\Models\User::findOrFail((int) $argv[2]),
+    App\Domains\Invoicing\Models\Invoice::findOrFail((int) $argv[3]),
+);
 PHP, [
             [(string) Str::uuid(), (string) $actor->id, (string) $invoice->id],
             [(string) Str::uuid(), (string) $actor->id, (string) $invoice->id],

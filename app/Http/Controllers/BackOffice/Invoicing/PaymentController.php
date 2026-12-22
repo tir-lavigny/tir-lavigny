@@ -10,6 +10,7 @@ use App\Domains\Invoicing\Actions\Payments\VoidPayment;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Exceptions\PaymentException;
+use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoicePayment;
 use App\Domains\Invoicing\Models\Payment;
@@ -81,6 +82,7 @@ class PaymentController extends Controller
         abort_unless(request()->user()?->canAny(['create payments', 'manage invoicing']), 403);
 
         return Inertia::render('backOffice/Invoicing/Payments/Create', [
+            'billingCustomers' => $this->billingCustomerOptions(),
             'methods' => $this->methodOptions(),
             'idempotencyKey' => (string) Str::uuid(),
         ]);
@@ -88,18 +90,12 @@ class PaymentController extends Controller
 
     public function store(StorePaymentRequest $request, RegisterPayment $register): RedirectResponse
     {
-        $validated = $request->validated();
-        $data = [
-            'amount_cents' => Money::toCents($validated['amount']) ?? 0,
-            'method' => (string) $validated['method'],
-            'payment_date' => (string) $validated['payment_date'],
-            'reference' => $validated['reference'] ?? null,
-            'notes' => $validated['notes'] ?? null,
-            'idempotency_key' => (string) $validated['idempotency_key'],
-        ];
-
         try {
-            $payment = $register->execute($data, $request->user());
+            $payment = $register->execute(
+                $request->paymentData(),
+                (string) $request->validated('idempotency_key'),
+                $request->user(),
+            );
         } catch (PaymentException $exception) {
             return back()->withErrors(['action' => $exception->getMessage()]);
         }
@@ -114,18 +110,13 @@ class PaymentController extends Controller
         Invoice $invoice,
         RegisterPayment $register,
     ): RedirectResponse {
-        $validated = $request->validated();
-        $data = [
-            'amount_cents' => Money::toCents($validated['amount']) ?? 0,
-            'method' => (string) $validated['method'],
-            'payment_date' => (string) $validated['payment_date'],
-            'reference' => $validated['reference'] ?? null,
-            'notes' => $validated['notes'] ?? null,
-            'idempotency_key' => (string) $validated['idempotency_key'],
-        ];
-
         try {
-            $register->execute($data, $request->user(), $invoice);
+            $register->execute(
+                $request->paymentData(),
+                (string) $request->validated('idempotency_key'),
+                $request->user(),
+                $invoice,
+            );
         } catch (PaymentException $exception) {
             return back()->withErrors(['action' => $exception->getMessage()]);
         }
@@ -138,6 +129,7 @@ class PaymentController extends Controller
     public function show(Payment $payment, PaymentBalanceCalculator $balances, AuditTrailPresenter $auditTrail): Response
     {
         $payment->load([
+            'billingCustomer',
             'creator',
             'voider',
             'allocations.invoice.billingCustomer',
@@ -157,6 +149,7 @@ class PaymentController extends Controller
                 ->orderBy('due_date')
                 ->orderBy('invoice_number')
                 ->get()
+                ->sortBy(fn (Invoice $invoice): bool => $invoice->billing_customer_id !== $payment->billing_customer_id)
                 ->map(function (Invoice $invoice): array {
                     $credited = max(
                         0,
@@ -203,6 +196,7 @@ class PaymentController extends Controller
 
         return Inertia::render('backOffice/Invoicing/Payments/Edit', [
             'payment' => $payment,
+            'billingCustomers' => $this->billingCustomerOptions(),
             'methods' => $this->methodOptions(),
             'hasActiveAllocations' => $balances->allocatedCents($payment) > 0,
         ]);
@@ -213,17 +207,8 @@ class PaymentController extends Controller
         Payment $payment,
         UpdatePayment $update,
     ): RedirectResponse {
-        $validated = $request->validated();
-        $data = [
-            'amount_cents' => Money::toCents($validated['amount']) ?? 0,
-            'method' => (string) $validated['method'],
-            'payment_date' => (string) $validated['payment_date'],
-            'reference' => $validated['reference'] ?? null,
-            'notes' => $validated['notes'] ?? null,
-        ];
-
         try {
-            $update->execute($payment, $data);
+            $update->execute($payment, $request->paymentData());
         } catch (PaymentException $exception) {
             return back()->withErrors(['action' => $exception->getMessage()]);
         }
@@ -282,6 +267,22 @@ class PaymentController extends Controller
         }
 
         return back()->with('success', 'Imputation annulée.');
+    }
+
+    /**
+     * @return array<int, array{id: int, name: string}>
+     */
+    private function billingCustomerOptions(): array
+    {
+        return BillingCustomer::query()
+            ->orderByRaw('COALESCE(last_name, organization_name) asc')
+            ->orderBy('first_name')
+            ->get()
+            ->map(fn (BillingCustomer $customer): array => [
+                'id' => $customer->id,
+                'name' => $customer->displayName(),
+            ])
+            ->all();
     }
 
     /**

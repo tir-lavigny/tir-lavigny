@@ -18,6 +18,7 @@ class PaymentFactory extends Factory
     public function definition(): array
     {
         return [
+            'billing_customer_id' => null,
             'amount_cents' => fake()->numberBetween(100, 50000),
             'currency' => Currency::CHF,
             'method' => PaymentMethod::BankTransfer,

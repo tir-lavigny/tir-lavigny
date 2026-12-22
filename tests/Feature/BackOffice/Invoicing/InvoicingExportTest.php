@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\BackOffice\Invoicing;
 
+use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\MembershipFeeCampaign;
 use App\Domains\Invoicing\Models\MembershipFeeCampaignMember;
 use App\Domains\Invoicing\Models\Payment;
@@ -60,6 +61,7 @@ class InvoicingExportTest extends TestCase
             'amount_cents' => 10000,
             'payment_date' => '2027-02-20',
             'reference' => 'PAY-EXPORT',
+            'billing_customer_id' => BillingCustomer::factory()->create(['first_name' => 'Alice', 'last_name' => 'Martin'])->id,
         ]);
 
         $response = $this->get(route('bo.invoicing.payments.export', ['format' => 'csv']));
@@ -68,6 +70,7 @@ class InvoicingExportTest extends TestCase
         $content = $response->streamedContent();
 
         $this->assertStringContainsString('Référence', $content);
+        $this->assertStringContainsString('Alice Martin', $content);
         $this->assertStringContainsString('PAY-EXPORT', $content);
         $this->assertStringContainsString('100.00', $content);
     }

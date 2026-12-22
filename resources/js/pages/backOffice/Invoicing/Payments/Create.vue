@@ -7,6 +7,7 @@ import type { BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 
 const props = defineProps<{
+    billingCustomers: Array<{ id: number; name: string }>;
     methods: Array<{ value: string; label: string }>;
     idempotencyKey: string;
 }>();
@@ -21,6 +22,7 @@ const localDate = (date: Date): string => {
 };
 
 const form = useForm({
+    billing_customer_id: null as number | null,
     amount: '',
     payment_date: localDate(new Date()),
     method: 'bank_transfer',
@@ -48,10 +50,12 @@ const submit = (): void => {
             <form class="flex flex-col gap-6" @submit.prevent="submit">
                 <PaymentFields
                     v-model:amount="form.amount"
+                    v-model:billing-customer-id="form.billing_customer_id"
                     v-model:method="form.method"
                     v-model:notes="form.notes"
                     v-model:payment-date="form.payment_date"
                     v-model:reference="form.reference"
+                    :billing-customers="billingCustomers"
                     :errors="form.errors"
                     :methods="methods"
                 />

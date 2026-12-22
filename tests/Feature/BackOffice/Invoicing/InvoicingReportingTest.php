@@ -4,11 +4,14 @@ namespace Tests\Feature\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Actions\Payments\AllocatePayment;
 use App\Domains\Invoicing\Actions\Payments\RegisterPayment;
+use App\Domains\Invoicing\Data\PaymentData;
 use App\Domains\Invoicing\Enums\DeliveryStatus;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
+use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Models\InvoiceReminder;
 use App\Models\User;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -38,14 +41,11 @@ class InvoicingReportingTest extends TestCase
         Carbon::setTestNow('2027-03-01 12:00:00');
         $actor = $this->invoicingAdmin();
         $invoice = $this->issueInvoice(actor: $actor);
-        $payment = app(RegisterPayment::class)->execute([
-            'amount_cents' => 5000,
-            'method' => 'bank_transfer',
-            'payment_date' => '2027-03-01',
-            'reference' => 'PAY-DASHBOARD',
-            'notes' => null,
-            'idempotency_key' => (string) Str::uuid(),
-        ], $actor);
+        $payment = app(RegisterPayment::class)->execute(
+            new PaymentData(5000, PaymentMethod::BankTransfer, CarbonImmutable::parse('2027-03-01'), 'PAY-DASHBOARD'),
+            (string) Str::uuid(),
+            $actor,
+        );
         app(AllocatePayment::class)->execute($payment, $invoice, 5000, $actor);
 
         InvoiceReminder::factory()->for($invoice)->create([

@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Contracts\Auditable;
 use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
 use App\Domains\Invoicing\Policies\MembershipFeeTypePolicy;
 use App\MemberStatus;
@@ -20,7 +21,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $is_active
  */
 #[UsePolicy(MembershipFeeTypePolicy::class)]
-class MembershipFeeType extends Model
+class MembershipFeeType extends Model implements Auditable
 {
     /** @use HasFactory<MembershipFeeTypeFactory> */
     use HasAuditTrail, HasFactory, HasMoneyColumns;

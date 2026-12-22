@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Models\Concerns;
 
+use App\Domains\Invoicing\Contracts\Auditable;
 use App\Domains\Invoicing\Models\InvoicingAuditLog;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -11,16 +12,11 @@ use Illuminate\Support\Facades\Auth;
  * Records every change of the audited attributes, in the same transaction as the change itself.
  *
  * @mixin Model
+ *
+ * @phpstan-require-implements Auditable
  */
 trait HasAuditTrail
 {
-    /**
-     * Audited columns and the label shown in the history.
-     *
-     * @return array<string, string>
-     */
-    abstract public static function auditedAttributes(): array;
-
     public static function bootHasAuditTrail(): void
     {
         static::created(fn (self $model) => $model->writeAuditLog('created'));
@@ -36,6 +32,11 @@ trait HasAuditTrail
                 $model->writeAuditLog('updated', $changes);
             }
         });
+    }
+
+    public static function describeAuditedValue(string $attribute, mixed $value): ?string
+    {
+        return null;
     }
 
     /**

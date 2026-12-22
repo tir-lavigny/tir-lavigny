@@ -15,7 +15,7 @@ class PaymentListQuery
     public function filtered(array $filters = []): Builder
     {
         $query = Payment::query()
-            ->with('creator')
+            ->with(['creator', 'billingCustomer'])
             ->withSum(['allocations as allocated_cents' => fn (Builder $query) => $query->whereNull('reversed_at')], 'amount_cents');
 
         $method = $filters['method'] ?? null;
@@ -49,7 +49,11 @@ class PaymentListQuery
         if (is_string($search) && filled($search)) {
             $query->where(function (Builder $query) use ($search): void {
                 $query->where('reference', 'like', "%{$search}%")
-                    ->orWhere('notes', 'like', "%{$search}%");
+                    ->orWhere('notes', 'like', "%{$search}%")
+                    ->orWhereHas('billingCustomer', fn (Builder $query) => $query
+                        ->where('first_name', 'like', "%{$search}%")
+                        ->orWhere('last_name', 'like', "%{$search}%")
+                        ->orWhere('organization_name', 'like', "%{$search}%"));
             });
         }
 

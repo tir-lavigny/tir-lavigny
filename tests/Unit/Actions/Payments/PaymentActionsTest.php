@@ -10,10 +10,12 @@ use App\Domains\Invoicing\Actions\Payments\RegisterPayment;
 use App\Domains\Invoicing\Actions\Payments\ReversePaymentAllocation;
 use App\Domains\Invoicing\Actions\Payments\UpdatePayment;
 use App\Domains\Invoicing\Actions\Payments\VoidPayment;
+use App\Domains\Invoicing\Data\PaymentData;
 use App\Domains\Invoicing\Enums\CustomerAccountEntryType;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Exceptions\PaymentException;
+use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoicePayment;
 use App\Domains\Invoicing\Models\Payment;
@@ -21,6 +23,7 @@ use App\Domains\Invoicing\Services\CustomerAccountLedger;
 use App\Domains\Invoicing\Services\InvoiceBalanceCalculator;
 use App\Domains\Invoicing\Services\PaymentBalanceCalculator;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -45,10 +48,11 @@ class PaymentActionsTest extends TestCase
 
     public function test_registers_an_unallocated_payment_once_per_idempotency_key(): void
     {
-        $data = $this->paymentData(10000, 'PAY-001');
+        $data = $this->paymentData(10000);
+        $key = (string) Str::uuid();
 
-        $payment = app(RegisterPayment::class)->execute($data, $this->actor);
-        $again = app(RegisterPayment::class)->execute($data, $this->actor);
+        $payment = app(RegisterPayment::class)->execute($data, $key, $this->actor);
+        $again = app(RegisterPayment::class)->execute($data, $key, $this->actor);
 
         $this->assertSame($payment->id, $again->id);
         $this->assertSame(PaymentMethod::BankTransfer, $payment->method);
@@ -61,22 +65,24 @@ class PaymentActionsTest extends TestCase
     public function test_registering_the_same_invoice_payment_twice_allocates_it_once(): void
     {
         $invoice = $this->issueInvoice(actor: $this->actor);
-        $data = $this->paymentData(5000, (string) Str::uuid());
+        $data = $this->paymentData(5000);
+        $key = (string) Str::uuid();
 
-        $payment = app(RegisterPayment::class)->execute($data, $this->actor, $invoice);
-        $again = app(RegisterPayment::class)->execute($data, $this->actor, $invoice);
+        $payment = app(RegisterPayment::class)->execute($data, $key, $this->actor, $invoice);
+        $again = app(RegisterPayment::class)->execute($data, $key, $this->actor, $invoice);
 
         $this->assertSame($payment->id, $again->id);
+        $this->assertSame($invoice->billing_customer_id, $payment->billing_customer_id);
         $this->assertSame(5000, (int) $invoice->paymentAllocations()->sum('amount_cents'));
     }
 
     public function test_an_idempotency_key_cannot_be_reused_for_another_amount(): void
     {
         $key = (string) Str::uuid();
-        $payment = app(RegisterPayment::class)->execute($this->paymentData(10000, $key), $this->actor);
+        $payment = app(RegisterPayment::class)->execute($this->paymentData(10000), $key, $this->actor);
 
         try {
-            app(RegisterPayment::class)->execute($this->paymentData(2500, $key), $this->actor);
+            app(RegisterPayment::class)->execute($this->paymentData(2500), $key, $this->actor);
             $this->fail('The second payment should have been refused.');
         } catch (PaymentException $exception) {
             $this->assertSame(
@@ -89,15 +95,36 @@ class PaymentActionsTest extends TestCase
         $this->assertTrue($payment->is(Payment::sole()));
     }
 
+    public function test_an_idempotency_key_cannot_be_reused_for_another_customer(): void
+    {
+        $key = (string) Str::uuid();
+        $customer = BillingCustomer::factory()->create();
+        app(RegisterPayment::class)->execute($this->paymentData(10000, billingCustomerId: $customer->id), $key, $this->actor);
+
+        try {
+            app(RegisterPayment::class)->execute(
+                $this->paymentData(10000, billingCustomerId: BillingCustomer::factory()->create()->id),
+                $key,
+                $this->actor,
+            );
+            $this->fail('The second payment should have been refused.');
+        } catch (PaymentException $exception) {
+            $this->assertSame(PaymentException::idempotencyConflict()->getMessage(), $exception->getMessage());
+        }
+
+        $this->assertSame($customer->id, Payment::sole()->billing_customer_id);
+    }
+
     public function test_an_idempotency_key_cannot_be_reused_for_another_invoice(): void
     {
         $paid = $this->issueInvoice(actor: $this->actor);
         $other = $this->issueInvoice(actor: $this->actor);
-        $data = $this->paymentData(5000, (string) Str::uuid());
-        app(RegisterPayment::class)->execute($data, $this->actor, $paid);
+        $data = $this->paymentData(5000);
+        $key = (string) Str::uuid();
+        app(RegisterPayment::class)->execute($data, $key, $this->actor, $paid);
 
         try {
-            app(RegisterPayment::class)->execute($data, $this->actor, $other);
+            app(RegisterPayment::class)->execute($data, $key, $this->actor, $other);
             $this->fail('The second payment should have been refused.');
         } catch (PaymentException) {
             $this->assertSame(InvoiceStatus::Issued, $other->fresh()->status);
@@ -109,13 +136,14 @@ class PaymentActionsTest extends TestCase
 
     public function test_the_idempotency_key_of_a_voided_payment_cannot_be_reused(): void
     {
-        $data = $this->paymentData(10000, (string) Str::uuid());
-        $payment = app(RegisterPayment::class)->execute($data, $this->actor);
+        $data = $this->paymentData(10000);
+        $key = (string) Str::uuid();
+        $payment = app(RegisterPayment::class)->execute($data, $key, $this->actor);
         app(VoidPayment::class)->execute($payment, 'Erreur', $this->actor);
 
         $this->expectExceptionObject(PaymentException::paymentVoided());
 
-        app(RegisterPayment::class)->execute($data, $this->actor);
+        app(RegisterPayment::class)->execute($data, $key, $this->actor);
     }
 
     public function test_allocating_a_partial_payment_updates_invoice_status_and_ledger(): void
@@ -286,7 +314,7 @@ class PaymentActionsTest extends TestCase
             'action' => 'invoice.payment_allocation_reversed',
         ]);
 
-        app(UpdatePayment::class)->execute($payment, $this->paymentData(12000, $payment->idempotency_key));
+        app(UpdatePayment::class)->execute($payment, $this->paymentData(12000));
         $payment->refresh();
         app(AllocatePayment::class)->execute($payment, $invoice, 12000, $this->actor);
 
@@ -301,17 +329,16 @@ class PaymentActionsTest extends TestCase
         app(AllocatePayment::class)->execute($payment, $invoice, 5000, $this->actor);
 
         try {
-            app(UpdatePayment::class)->execute($payment, $this->paymentData(12000, $payment->idempotency_key));
+            app(UpdatePayment::class)->execute($payment, $this->paymentData(12000));
             $this->fail('Amount update should have been rejected.');
         } catch (PaymentException) {
             $this->assertSame(10000, $payment->fresh()->amount_cents);
         }
 
-        $updated = app(UpdatePayment::class)->execute($payment, [
-            ...$this->paymentData(10000, $payment->idempotency_key),
-            'reference' => 'Corrigé',
-            'notes' => 'Référence corrigée',
-        ]);
+        $updated = app(UpdatePayment::class)->execute(
+            $payment,
+            $this->paymentData(10000, reference: 'Corrigé', notes: 'Référence corrigée'),
+        );
 
         $this->assertSame('Corrigé', $updated->reference);
         $this->assertSame('Référence corrigée', $updated->notes);
@@ -359,22 +386,24 @@ class PaymentActionsTest extends TestCase
     {
         return app(RegisterPayment::class)->execute(
             $this->paymentData($amountCents),
+            (string) Str::uuid(),
             $this->actor,
         );
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function paymentData(int $amountCents, ?string $key = null): array
-    {
-        return [
-            'amount_cents' => $amountCents,
-            'method' => PaymentMethod::BankTransfer->value,
-            'payment_date' => '2027-02-20',
-            'reference' => 'PAY-001',
-            'notes' => null,
-            'idempotency_key' => $key ?? (string) Str::uuid(),
-        ];
+    private function paymentData(
+        int $amountCents,
+        ?string $reference = 'PAY-001',
+        ?string $notes = null,
+        ?int $billingCustomerId = null,
+    ): PaymentData {
+        return new PaymentData(
+            amountCents: $amountCents,
+            method: PaymentMethod::BankTransfer,
+            paymentDate: CarbonImmutable::parse('2027-02-20'),
+            reference: $reference,
+            notes: $notes,
+            billingCustomerId: $billingCustomerId,
+        );
     }
 }

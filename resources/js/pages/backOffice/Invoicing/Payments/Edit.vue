@@ -9,6 +9,7 @@ import { computed } from 'vue';
 
 const props = defineProps<{
     payment: Payment;
+    billingCustomers: Array<{ id: number; name: string }>;
     methods: Array<{ value: string; label: string }>;
     hasActiveAllocations: boolean;
 }>();
@@ -20,6 +21,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const form = useForm({
+    billing_customer_id: props.payment.billing_customer_id,
     amount: props.payment.amount,
     payment_date: props.payment.payment_date.slice(0, 10),
     method: props.payment.method,
@@ -49,11 +51,13 @@ const submit = (): void => {
             <form class="flex flex-col gap-6" @submit.prevent="submit">
                 <PaymentFields
                     v-model:amount="form.amount"
+                    v-model:billing-customer-id="form.billing_customer_id"
                     v-model:method="form.method"
                     v-model:notes="form.notes"
                     v-model:payment-date="form.payment_date"
                     v-model:reference="form.reference"
                     :amount-disabled="hasActiveAllocations"
+                    :billing-customers="billingCustomers"
                     :amount-hint="hasActiveAllocations ? 'Retirez d’abord les imputations actives pour modifier le montant.' : null"
                     :errors="form.errors"
                     :methods="methods"

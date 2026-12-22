@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useListFilters } from '@/composables/useListFilters';
 import AppLayout from '@/layouts/AppLayout.vue';
+import { billingCustomerName } from '@/lib/billingCustomer';
 import { hasPermissionTo } from '@/lib/utils';
 import type { BillingCustomer, BreadcrumbItem, PaginatedBillingCustomers, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
@@ -65,14 +66,6 @@ const deleteCustomer = (customer: BillingCustomer) => {
     router.delete(route('bo.invoicing.billing-customers.destroy', customer.id), {
         preserveScroll: true,
     });
-};
-
-const displayName = (customer: BillingCustomer): string => {
-    if (customer.type === 'organization') {
-        return customer.organization_name || '—';
-    }
-
-    return `${customer.first_name ?? ''} ${customer.last_name ?? ''}`.trim() || '—';
 };
 
 const typeLabel = (value: string): string => props.types.find((type) => type.value === value)?.label ?? value;
@@ -151,7 +144,7 @@ const goToPage = (pageNumber: number) => {
                             class="border-sidebar-border/70 dark:border-sidebar-border border-t"
                         >
                             <td class="px-4 py-3">
-                                <div class="font-medium">{{ displayName(customer) }}</div>
+                                <div class="font-medium">{{ billingCustomerName(customer) }}</div>
                                 <div class="text-muted-foreground">{{ customer.postal_code }} {{ customer.city }}</div>
                             </td>
                             <td class="px-4 py-3">{{ typeLabel(customer.type) }}</td>

@@ -2,8 +2,8 @@
 
 namespace App\Domains\Invoicing\Actions\Payments;
 
+use App\Domains\Invoicing\Data\PaymentData;
 use App\Domains\Invoicing\Enums\Currency;
-use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Exceptions\PaymentException;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\Payment;
@@ -23,19 +23,12 @@ class RegisterPayment
      * Submitting the same idempotency key twice returns the payment registered the first time, provided it
      * still is what was submitted. Otherwise nothing would be saved while the user is told it was.
      *
-     * @param  array{
-     *     amount_cents: int,
-     *     method: string,
-     *     payment_date: string,
-     *     reference?: string|null,
-     *     notes?: string|null,
-     *     idempotency_key: string
-     * }  $data
+     * A payment registered from an invoice belongs to the customer of that invoice.
      */
-    public function execute(array $data, User $actor, ?Invoice $allocateTo = null): Payment
+    public function execute(PaymentData $data, string $idempotencyKey, User $actor, ?Invoice $allocateTo = null): Payment
     {
-        return DB::transaction(function () use ($data, $actor, $allocateTo): Payment {
-            if ($data['amount_cents'] <= 0) {
+        return DB::transaction(function () use ($data, $idempotencyKey, $actor, $allocateTo): Payment {
+            if ($data->amountCents <= 0) {
                 throw PaymentException::invalidAmount();
             }
 
@@ -43,15 +36,17 @@ class RegisterPayment
                 Invoice::query()->lockForUpdate()->findOrFail($allocateTo->id);
             }
 
+            $customerId = $allocateTo === null ? $data->billingCustomerId : $allocateTo->billing_customer_id;
             $payment = Payment::query()->firstOrCreate(
-                ['idempotency_key' => $data['idempotency_key']],
+                ['idempotency_key' => $idempotencyKey],
                 [
-                    'amount_cents' => $data['amount_cents'],
+                    'billing_customer_id' => $customerId,
+                    'amount_cents' => $data->amountCents,
                     'currency' => Currency::CHF,
-                    'method' => PaymentMethod::from((string) $data['method']),
-                    'payment_date' => $data['payment_date'],
-                    'reference' => $data['reference'] ?? null,
-                    'notes' => $data['notes'] ?? null,
+                    'method' => $data->method,
+                    'payment_date' => $data->paymentDate,
+                    'reference' => $data->reference,
+                    'notes' => $data->notes,
                     'created_by' => $actor->id,
                     'voided_at' => null,
                     'voided_by' => null,
@@ -60,7 +55,7 @@ class RegisterPayment
             );
 
             if (! $payment->wasRecentlyCreated) {
-                $this->assertSameSubmission($payment, $data, $allocateTo);
+                $this->assertSameSubmission($payment, $data, $customerId, $allocateTo);
             } elseif ($allocateTo !== null) {
                 $this->allocatePayment->execute($payment, $allocateTo, $payment->amount_cents, $actor);
             }
@@ -69,20 +64,18 @@ class RegisterPayment
         });
     }
 
-    /**
-     * @param  array<string, mixed>  $data
-     */
-    private function assertSameSubmission(Payment $payment, array $data, ?Invoice $allocateTo): void
+    private function assertSameSubmission(Payment $payment, PaymentData $data, ?int $customerId, ?Invoice $allocateTo): void
     {
         if ($payment->isVoided()) {
             throw PaymentException::paymentVoided();
         }
 
-        $isSamePayment = $payment->amount_cents === $data['amount_cents']
-            && $payment->method === PaymentMethod::from((string) $data['method'])
-            && $payment->payment_date?->isSameDay($data['payment_date'])
-            && $payment->reference === ($data['reference'] ?? null)
-            && $payment->notes === ($data['notes'] ?? null);
+        $isSamePayment = $payment->amount_cents === $data->amountCents
+            && $payment->billing_customer_id === $customerId
+            && $payment->method === $data->method
+            && $payment->payment_date?->isSameDay($data->paymentDate)
+            && $payment->reference === $data->reference
+            && $payment->notes === $data->notes;
 
         $isSameAllocation = $allocateTo === null
             || $payment->allocations()->whereNull('reversed_at')->where('invoice_id', $allocateTo->id)->exists();

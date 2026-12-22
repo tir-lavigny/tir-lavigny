@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Contracts\Auditable;
 use App\Domains\Invoicing\Enums\EnvelopeWindow;
 use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
 use App\Models\User;
@@ -14,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property EnvelopeWindow $envelope_window
  * @property string|null $reply_to_email
  */
-class InvoicingSettings extends Model
+class InvoicingSettings extends Model implements Auditable
 {
     /** @use HasFactory<InvoicingSettingsFactory> */
     use HasAuditTrail, HasFactory;

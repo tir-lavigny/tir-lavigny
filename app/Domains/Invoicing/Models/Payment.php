@@ -2,6 +2,7 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Invoicing\Contracts\Auditable;
 use App\Domains\Invoicing\Enums\Currency;
 use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
@@ -21,19 +22,22 @@ use Illuminate\Support\Carbon;
 /**
  * @property string $amount
  * @property int $amount_cents
+ * @property int|null $billing_customer_id
  * @property Currency $currency
  * @property PaymentMethod $method
  * @property Carbon|null $payment_date
  * @property Carbon|null $voided_at
+ * @property BillingCustomer|null $billingCustomer
  * @property User|null $creator
  * @property User|null $voider
  */
-class Payment extends Model
+class Payment extends Model implements Auditable
 {
     /** @use HasFactory<PaymentFactory> */
     use HasAuditTrail, HasFactory, HasMoneyColumns, LogsActivity;
 
     protected $fillable = [
+        'billing_customer_id',
         'amount',
         'amount_cents',
         'currency',
@@ -58,6 +62,7 @@ class Payment extends Model
     public static function auditedAttributes(): array
     {
         return [
+            'billing_customer_id' => 'Client',
             'amount_cents' => 'Montant',
             'method' => 'Moyen de paiement',
             'payment_date' => 'Date du paiement',
@@ -65,6 +70,15 @@ class Payment extends Model
             'notes' => 'Notes',
             'void_reason' => 'Motif d’annulation',
         ];
+    }
+
+    public static function describeAuditedValue(string $attribute, mixed $value): ?string
+    {
+        if ($attribute !== 'billing_customer_id') {
+            return null;
+        }
+
+        return BillingCustomer::query()->whereKey($value)->first()?->displayName() ?? 'Client supprimé';
     }
 
     protected function casts(): array
@@ -127,6 +141,14 @@ class Payment extends Model
         }
 
         $query->whereIn('payments.id', $subquery);
+    }
+
+    /**
+     * @return BelongsTo<BillingCustomer, $this>
+     */
+    public function billingCustomer(): BelongsTo
+    {
+        return $this->belongsTo(BillingCustomer::class);
     }
 
     /**
