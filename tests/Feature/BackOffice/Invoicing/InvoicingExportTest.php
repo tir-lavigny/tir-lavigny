@@ -3,9 +3,9 @@
 namespace Tests\Feature\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Models\BillingCustomer;
-use App\Domains\Invoicing\Models\MembershipFeeCampaign;
-use App\Domains\Invoicing\Models\MembershipFeeCampaignMember;
 use App\Domains\Invoicing\Models\Payment;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

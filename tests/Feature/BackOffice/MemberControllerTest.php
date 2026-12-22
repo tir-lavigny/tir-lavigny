@@ -4,7 +4,7 @@ namespace Tests\Feature\BackOffice;
 
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
-use App\Domains\Invoicing\Models\MembershipFeeCampaignMember;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use App\Mail\MemberDavSyncFailed;
 use App\Models\Member;
 use App\Models\MemberRegistration;

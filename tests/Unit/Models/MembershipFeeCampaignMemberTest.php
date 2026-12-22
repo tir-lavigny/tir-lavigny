@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Models;
 
-use App\Domains\Invoicing\Enums\CampaignMemberStatus;
-use App\Domains\Invoicing\Models\MembershipFeeCampaign;
-use App\Domains\Invoicing\Models\MembershipFeeCampaignMember;
+use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

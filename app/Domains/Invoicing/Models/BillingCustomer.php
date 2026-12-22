@@ -110,14 +110,6 @@ class BillingCustomer extends Model implements Auditable
     }
 
     /**
-     * @return HasMany<MembershipFeeCampaignMember, $this>
-     */
-    public function campaignMembers(): HasMany
-    {
-        return $this->hasMany(MembershipFeeCampaignMember::class);
-    }
-
-    /**
      * @return HasMany<CreditNote, $this>
      */
     public function creditNotes(): HasMany

@@ -3,11 +3,11 @@
 namespace Tests\Feature\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Enums\CreditNoteStatus;
-use App\Domains\Invoicing\Enums\MembershipFeeCampaignStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\Invoice;
-use App\Domains\Invoicing\Models\MembershipFeeCampaign;
+use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

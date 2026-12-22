@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Casts\EncryptedMemberData;
 use App\Domains\Invoicing\Models\BillingCustomer;
-use App\Domains\Invoicing\Models\MembershipFeeCampaignMember;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use App\Events\MemberProfileUpdated;
 use App\LogsActivity;
 use App\MemberStatus;

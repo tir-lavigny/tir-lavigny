@@ -9,8 +9,6 @@ use App\Domains\Invoicing\Models\CreditNote;
 use App\Domains\Invoicing\Models\CreditNoteReversal;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoicingSettings;
-use App\Domains\Invoicing\Models\MembershipFeeCampaign;
-use App\Domains\Invoicing\Models\MembershipFeeType;
 use App\Domains\Invoicing\Models\Payment;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
 use App\Domains\Invoicing\Services\PdfFinancialDocumentGenerator;
@@ -33,8 +31,6 @@ class InvoicingServiceProvider extends ServiceProvider
         'payment' => Payment::class,
         'billing_customer' => BillingCustomer::class,
         'invoicing_settings' => InvoicingSettings::class,
-        'membership_fee_campaign' => MembershipFeeCampaign::class,
-        'membership_fee_type' => MembershipFeeType::class,
     ];
 
     public function register(): void

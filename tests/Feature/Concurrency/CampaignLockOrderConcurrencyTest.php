@@ -4,12 +4,12 @@ namespace Tests\Feature\Concurrency;
 
 use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
 use App\Domains\Invoicing\Data\InvoiceData;
-use App\Domains\Invoicing\Enums\CampaignMemberStatus;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
-use App\Domains\Invoicing\Enums\MembershipFeeCampaignStatus;
 use App\Domains\Invoicing\Models\Invoice;
-use App\Domains\Invoicing\Models\MembershipFeeCampaign;
-use App\Domains\Invoicing\Models\MembershipFeeCampaignMember;
+use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
+use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Facades\DB;
@@ -60,9 +60,9 @@ class CampaignLockOrderConcurrencyTest extends TestCase
         $output = $this->runWhileCampaignIsLocked(
             $campaign,
             <<<PHP
-            \$member = App\Domains\Invoicing\Models\MembershipFeeCampaignMember::findOrFail((int) \$argv[1]);
+            \$member = App\Domains\MembershipFees\Models\MembershipFeeCampaignMember::findOrFail((int) \$argv[1]);
             \$actor = App\Models\User::findOrFail((int) \$argv[2]);
-            app(App\Domains\Invoicing\Actions\MembershipFees\\{$action}::class)->execute({$arguments});
+            app(App\Domains\MembershipFees\Actions\\{$action}::class)->execute({$arguments});
             PHP,
             [(string) $member->id, (string) $actor->id],
             fn () => $campaign->members()->lockForUpdate()->get(),

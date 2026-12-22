@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Actions\Customers\CreateBillingCustomer;
+use App\Domains\Invoicing\Actions\Customers\DeleteBillingCustomer;
 use App\Domains\Invoicing\Actions\Customers\SyncMemberBillingCustomer;
 use App\Domains\Invoicing\Actions\Customers\UpdateBillingCustomer;
 use App\Domains\Invoicing\Enums\BillingCustomerType;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
+use App\Domains\Invoicing\Exceptions\BillingCustomerInUse;
 use App\Domains\Invoicing\Exceptions\CannotInvoiceAnonymizedMember;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Services\AuditTrailPresenter;
@@ -115,19 +117,15 @@ class BillingCustomerController extends Controller
             ->with('success', 'Client de facturation mis à jour.');
     }
 
-    public function destroy(BillingCustomer $billingCustomer): RedirectResponse
+    public function destroy(BillingCustomer $billingCustomer, DeleteBillingCustomer $delete): RedirectResponse
     {
         Gate::authorize('delete', $billingCustomer);
 
-        $isUsed = $billingCustomer->invoices()->exists()
-            || $billingCustomer->payments()->exists()
-            || $billingCustomer->campaignMembers()->exists();
-
-        if ($isUsed) {
-            return back()->withErrors(['action' => 'Impossible de supprimer ce client car il est lié à des factures ou à des paiements.']);
+        try {
+            $delete->execute($billingCustomer);
+        } catch (BillingCustomerInUse $exception) {
+            return back()->withErrors(['action' => $exception->getMessage()]);
         }
-
-        $billingCustomer->delete();
 
         return $this->redirectToPreviousList('bo.invoicing.billing-customers.index')
             ->with('success', 'Client de facturation supprimé.');

@@ -8,7 +8,7 @@ use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
-use App\Domains\Invoicing\Models\MembershipFeeCampaign;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Models\Member;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;

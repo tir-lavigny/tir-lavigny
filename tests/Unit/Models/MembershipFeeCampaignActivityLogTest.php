@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Models;
 
-use App\Domains\Invoicing\Models\MembershipFeeCampaignActivityLog;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaignActivityLog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;

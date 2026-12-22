@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Services;
 
-use App\Domains\Invoicing\Exceptions\MembershipFeeException;
-use App\Domains\Invoicing\Models\MembershipFeeType;
-use App\Domains\Invoicing\Services\MembershipFeeResolver;
+use App\Domains\MembershipFees\Exceptions\MembershipFeeException;
+use App\Domains\MembershipFees\Models\MembershipFeeType;
+use App\Domains\MembershipFees\Services\MembershipFeeResolver;
 use App\MemberStatus;
 use App\Models\Member;
 use Illuminate\Foundation\Testing\RefreshDatabase;

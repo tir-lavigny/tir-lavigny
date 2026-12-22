@@ -7,6 +7,7 @@ use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\Payment;
+use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use App\Models\Member;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -428,6 +429,17 @@ class BillingCustomerControllerTest extends TestCase
 
         $response->assertSessionHasErrors('action');
         $this->assertModelExists($billingCustomer);
+    }
+
+    public function test_does_not_delete_a_billing_customer_of_a_membership_fee_campaign(): void
+    {
+        $this->actingAsAdmin();
+        $campaignMember = MembershipFeeCampaignMember::factory()->create();
+
+        $response = $this->delete(route('bo.invoicing.billing-customers.destroy', $campaignMember->billingCustomer));
+
+        $response->assertSessionHasErrors('action');
+        $this->assertModelExists($campaignMember->billingCustomer);
     }
 
     public function test_does_not_delete_a_billing_customer_with_payments(): void

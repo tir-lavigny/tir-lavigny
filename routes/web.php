@@ -14,12 +14,12 @@ use App\Http\Controllers\BackOffice\Invoicing\InvoiceReminderController as BackO
 use App\Http\Controllers\BackOffice\Invoicing\InvoicingDashboardController as BackOfficeInvoicingDashboardController;
 use App\Http\Controllers\BackOffice\Invoicing\InvoicingExportController as BackOfficeInvoicingExportController;
 use App\Http\Controllers\BackOffice\Invoicing\InvoicingSettingsController as BackOfficeInvoicingSettingsController;
-use App\Http\Controllers\BackOffice\Invoicing\MembershipFeeCampaignController as BackOfficeMembershipFeeCampaignController;
-use App\Http\Controllers\BackOffice\Invoicing\MembershipFeeTypeController as BackOfficeMembershipFeeTypeController;
 use App\Http\Controllers\BackOffice\Invoicing\PaymentController as BackOfficePaymentController;
 use App\Http\Controllers\BackOffice\MemberController;
 use App\Http\Controllers\BackOffice\MemberExportController;
 use App\Http\Controllers\BackOffice\MemberRegistrationController as BackOfficeMemberRegistrationController;
+use App\Http\Controllers\BackOffice\MembershipFees\MembershipFeeCampaignController as BackOfficeMembershipFeeCampaignController;
+use App\Http\Controllers\BackOffice\MembershipFees\MembershipFeeTypeController as BackOfficeMembershipFeeTypeController;
 use App\Http\Controllers\BackOffice\PostController as BackOfficePostController;
 use App\Http\Controllers\BackOffice\Register;
 use App\Http\Controllers\BackOffice\Stock\StockCountController;
@@ -392,7 +392,7 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
             Route::get('membership-fee-campaigns/{membershipFeeCampaign}/edit', [BackOfficeMembershipFeeCampaignController::class, 'edit'])
                 ->whereNumber('membershipFeeCampaign')
                 ->name('membership-fee-campaigns.edit');
-            Route::get('membership-fee-campaigns/{membershipFeeCampaign}/export', [BackOfficeInvoicingExportController::class, 'membershipFeeCampaign'])
+            Route::get('membership-fee-campaigns/{membershipFeeCampaign}/export', [BackOfficeMembershipFeeCampaignController::class, 'export'])
                 ->whereNumber('membershipFeeCampaign')
                 ->name('membership-fee-campaigns.export');
             Route::put('membership-fee-campaigns/{membershipFeeCampaign}', [BackOfficeMembershipFeeCampaignController::class, 'update'])
