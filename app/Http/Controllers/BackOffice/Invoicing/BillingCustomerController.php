@@ -67,7 +67,7 @@ class BillingCustomerController extends Controller
             'members' => $request->user()->can('create', BillingCustomer::class)
                 ? Member::query()
                     ->whereNull('anonymized_at')
-                    ->whereDoesntHave('billingCustomer')
+                    ->whereNotIn('id', BillingCustomer::query()->whereNotNull('member_id')->select('member_id'))
                     ->orderByName()
                     ->get(['id', 'first_name', 'last_name', 'email'])
                 : [],

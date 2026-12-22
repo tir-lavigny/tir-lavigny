@@ -62,6 +62,7 @@ return new class extends Migration
                 $table->timestamps();
                 $table->boolean('sync_with_member')->default(true);
                 $table->timestamp('last_synced_at')->nullable();
+                $table->timestamp('closed_at')->nullable();
 
                 $table->index(['last_name', 'first_name']);
                 $table->index('organization_name');

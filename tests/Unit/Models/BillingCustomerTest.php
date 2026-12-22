@@ -25,13 +25,12 @@ class BillingCustomerTest extends TestCase
         $this->assertSame(InvoiceDeliveryMethod::Postal, $billingCustomer->preferred_invoice_delivery);
     }
 
-    public function test_belongs_to_member_and_exposes_member_billing_customer(): void
+    public function test_belongs_to_member(): void
     {
         $member = Member::factory()->create();
         $billingCustomer = BillingCustomer::factory()->forMember($member)->create();
 
         $this->assertTrue($billingCustomer->member->is($member));
-        $this->assertTrue($member->billingCustomer->is($billingCustomer));
     }
 
     public function test_has_many_invoices(): void

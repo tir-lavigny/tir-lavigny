@@ -3,8 +3,6 @@
 namespace App\Models;
 
 use App\Casts\EncryptedMemberData;
-use App\Domains\Invoicing\Models\BillingCustomer;
-use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use App\Events\MemberProfileUpdated;
 use App\LogsActivity;
 use App\MemberStatus;
@@ -124,22 +122,6 @@ class Member extends Model
     public function registration(): HasOne
     {
         return $this->hasOne(MemberRegistration::class);
-    }
-
-    /**
-     * @return HasOne<BillingCustomer, $this>
-     */
-    public function billingCustomer(): HasOne
-    {
-        return $this->hasOne(BillingCustomer::class);
-    }
-
-    /**
-     * @return HasMany<MembershipFeeCampaignMember, $this>
-     */
-    public function membershipFeeCampaignMembers(): HasMany
-    {
-        return $this->hasMany(MembershipFeeCampaignMember::class);
     }
 
     public function isAnonymized(): bool

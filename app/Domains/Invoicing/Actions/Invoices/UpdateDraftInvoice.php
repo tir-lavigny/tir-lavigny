@@ -5,7 +5,6 @@ namespace App\Domains\Invoicing\Actions\Invoices;
 use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Exceptions\InvoiceNotDraft;
-use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
 use App\Domains\Invoicing\Services\InvoiceDraftService;
@@ -32,7 +31,7 @@ class UpdateDraftInvoice
                 throw InvoiceNotDraft::managedBySource($locked);
             }
 
-            $billingCustomer = BillingCustomer::query()->whereKey($data->billingCustomerId)->firstOrFail();
+            $billingCustomer = $this->draftService->openBillingCustomer($data->billingCustomerId);
             $prepared = $this->draftService->prepareItems($data->lines);
 
             $locked->update([

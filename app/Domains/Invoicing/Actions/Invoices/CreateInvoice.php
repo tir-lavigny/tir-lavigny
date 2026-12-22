@@ -7,7 +7,6 @@ use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Enums\Currency;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\Invoicing\Enums\InvoiceType;
-use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Services\InvoiceActivityLogger;
 use App\Domains\Invoicing\Services\InvoiceDraftService;
@@ -28,7 +27,7 @@ class CreateInvoice
         $this->settings->assertConfigured();
 
         return DB::transaction(function () use ($data, $actor, $source): Invoice {
-            $billingCustomer = BillingCustomer::query()->whereKey($data->billingCustomerId)->firstOrFail();
+            $billingCustomer = $this->draftService->openBillingCustomer($data->billingCustomerId);
             $prepared = $this->draftService->prepareItems($data->lines);
 
             $invoice = Invoice::create([

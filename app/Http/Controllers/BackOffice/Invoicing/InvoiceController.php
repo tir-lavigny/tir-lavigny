@@ -267,6 +267,7 @@ class InvoiceController extends Controller
     private function billingCustomerOptions(): array
     {
         return BillingCustomer::query()
+            ->open()
             ->orderByRaw('COALESCE(last_name, organization_name) asc')
             ->orderBy('first_name')
             ->get()

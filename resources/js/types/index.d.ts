@@ -131,6 +131,7 @@ export interface BillingCustomer {
     preferred_invoice_delivery: 'email' | 'postal';
     sync_with_member: boolean;
     last_synced_at: string | null;
+    closed_at: string | null;
     member?: {
         id: number;
         first_name: string;

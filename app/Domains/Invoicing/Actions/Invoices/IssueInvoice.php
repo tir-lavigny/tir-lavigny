@@ -78,6 +78,11 @@ class IssueInvoice
             }
 
             $billingCustomer = $locked->billingCustomer()->firstOrFail();
+
+            if ($billingCustomer->isClosed()) {
+                throw InvoiceNotIssuable::for($locked, 'le client de facturation est clôturé.');
+            }
+
             $snapshot = $this->draftService->recipientSnapshot($billingCustomer);
 
             if ($locked->delivery_method === InvoiceDeliveryMethod::Email && blank($snapshot['recipient_email'])) {

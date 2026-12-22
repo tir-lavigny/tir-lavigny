@@ -280,7 +280,7 @@ class PaymentController extends Controller
             ->get()
             ->map(fn (BillingCustomer $customer): array => [
                 'id' => $customer->id,
-                'name' => $customer->displayName(),
+                'name' => $customer->displayName().($customer->isClosed() ? ' (clôturé)' : ''),
             ])
             ->all();
     }

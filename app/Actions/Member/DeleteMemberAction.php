@@ -2,37 +2,44 @@
 
 namespace App\Actions\Member;
 
-use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Models\ActivityLog;
 use App\Models\Member;
 use App\Models\MemberRegistration;
+use App\Models\User;
 use App\Models\Voucher;
+use App\Services\MemberDataOwnerInterface;
 use App\Services\MemberSyncService;
+use Illuminate\Container\Attributes\Tag;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class DeleteMemberAction
 {
+    /**
+     * @param  iterable<MemberDataOwnerInterface>  $dataOwners
+     */
     public function __construct(
         private readonly MemberSyncService $sync,
+        #[Tag(MemberDataOwnerInterface::class)]
+        private readonly iterable $dataOwners,
     ) {}
 
     /** @return array{anonymized: bool, dav_success: bool, dav_error: string|null} */
-    public function execute(Member $member): array
+    public function execute(Member $member, User $actor): array
     {
         $hasVouchers = $member->vouchers()->withTrashed()->exists();
         $hasTickets = $member->tickets()->withTrashed()->exists();
-        $hasCampaigns = $member->membershipFeeCampaignMembers()->exists();
-        $hasInvoices = $member->billingCustomer?->invoices()->exists() ?? false;
-        $anonymized = $hasVouchers || $hasTickets || $hasCampaigns || $hasInvoices;
+        $anonymized = $hasVouchers || $hasTickets || $this->isKeptByADataOwner($member);
         $registrationId = $member->registration?->id;
 
-        DB::transaction(function () use ($member, $anonymized, $registrationId, $hasInvoices, $hasCampaigns): void {
+        DB::transaction(function () use ($member, $anonymized, $registrationId, $actor): void {
             if ($registrationId !== null) {
                 MemberRegistration::whereKey($registrationId)->delete();
             }
 
-            $this->cleanBillingCustomer($member->billingCustomer, $hasInvoices, $hasCampaigns);
+            foreach ($this->dataOwners as $dataOwner) {
+                $dataOwner->eraseMemberData($member, $actor);
+            }
 
             if ($anonymized) {
                 $this->anonymize($member);
@@ -52,41 +59,15 @@ class DeleteMemberAction
         ];
     }
 
-    /**
-     * Invoices are accounting records: the billing profile they refer to is kept as is. Without any
-     * invoice, its personal data is erased, or the whole profile when no campaign refers to it.
-     */
-    private function cleanBillingCustomer(?BillingCustomer $billingCustomer, bool $hasInvoices, bool $hasCampaigns): void
+    private function isKeptByADataOwner(Member $member): bool
     {
-        if ($billingCustomer === null) {
-            return;
+        foreach ($this->dataOwners as $dataOwner) {
+            if ($dataOwner->mustKeepMember($member)) {
+                return true;
+            }
         }
 
-        if ($hasInvoices) {
-            $billingCustomer->update(['sync_with_member' => false]);
-
-            return;
-        }
-
-        if (! $hasCampaigns) {
-            $billingCustomer->delete();
-
-            return;
-        }
-
-        $billingCustomer->update([
-            'first_name' => '[Deleted]',
-            'last_name' => '',
-            'organization_name' => null,
-            'address' => '',
-            'postal_code' => '',
-            'city' => '',
-            'country' => '',
-            'email' => null,
-            'phone' => null,
-            'sync_with_member' => false,
-        ]);
-        $billingCustomer->purgeAuditLogs();
+        return false;
     }
 
     private function anonymize(Member $member): void

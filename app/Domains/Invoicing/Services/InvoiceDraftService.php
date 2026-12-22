@@ -3,6 +3,7 @@
 namespace App\Domains\Invoicing\Services;
 
 use App\Domains\Invoicing\Data\InvoiceLineData;
+use App\Domains\Invoicing\Exceptions\BillingCustomerClosed;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoiceItem;
@@ -12,6 +13,17 @@ class InvoiceDraftService
     public function __construct(
         private readonly InvoiceTotals $totals,
     ) {}
+
+    public function openBillingCustomer(int $id): BillingCustomer
+    {
+        $billingCustomer = BillingCustomer::query()->whereKey($id)->firstOrFail();
+
+        if ($billingCustomer->isClosed()) {
+            throw BillingCustomerClosed::cannotInvoice($billingCustomer);
+        }
+
+        return $billingCustomer;
+    }
 
     /**
      * @param  array<int, InvoiceLineData>  $lines

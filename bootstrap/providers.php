@@ -10,6 +10,7 @@ return [
     AppServiceProvider::class,
     FortifyServiceProvider::class,
     TelescopeServiceProvider::class,
-    InvoicingServiceProvider::class,
+    // Before invoicing: on a member deletion, the campaign lines go before the billing customer they refer to.
     MembershipFeesServiceProvider::class,
+    InvoicingServiceProvider::class,
 ];

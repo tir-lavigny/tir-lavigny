@@ -10,6 +10,7 @@ use App\Domains\Invoicing\Policies\BillingCustomerPolicy;
 use App\Models\Member;
 use Database\Factories\Domains\Invoicing\Models\BillingCustomerFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property InvoiceDeliveryMethod $preferred_invoice_delivery
  * @property bool $sync_with_member
  * @property Carbon|null $last_synced_at
+ * @property Carbon|null $closed_at
  */
 #[UsePolicy(BillingCustomerPolicy::class)]
 class BillingCustomer extends Model implements Auditable
@@ -43,6 +45,7 @@ class BillingCustomer extends Model implements Auditable
         'preferred_invoice_delivery',
         'sync_with_member',
         'last_synced_at',
+        'closed_at',
     ];
 
     /**
@@ -63,6 +66,7 @@ class BillingCustomer extends Model implements Auditable
             'phone' => 'Téléphone',
             'preferred_invoice_delivery' => 'Mode d’envoi préféré',
             'sync_with_member' => 'Synchronisation avec le membre',
+            'closed_at' => 'Clôturé le',
         ];
     }
 
@@ -82,6 +86,7 @@ class BillingCustomer extends Model implements Auditable
             'preferred_invoice_delivery' => InvoiceDeliveryMethod::class,
             'sync_with_member' => 'boolean',
             'last_synced_at' => 'datetime',
+            'closed_at' => 'datetime',
         ];
     }
 
@@ -115,6 +120,28 @@ class BillingCustomer extends Model implements Auditable
     public function creditNotes(): HasMany
     {
         return $this->hasMany(CreditNote::class);
+    }
+
+    /**
+     * @param  Builder<BillingCustomer>  $query
+     */
+    public function scopeOpen(Builder $query): void
+    {
+        $query->whereNull('closed_at');
+    }
+
+    public function isClosed(): bool
+    {
+        return $this->closed_at !== null;
+    }
+
+    /**
+     * A closed customer cannot be invoiced any more. Their existing invoices can still be paid,
+     * credited and reminded.
+     */
+    public function close(): void
+    {
+        $this->update(['closed_at' => now(), 'sync_with_member' => false]);
     }
 
     public function displayName(): string

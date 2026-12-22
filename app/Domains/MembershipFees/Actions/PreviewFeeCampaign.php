@@ -3,6 +3,7 @@
 namespace App\Domains\MembershipFees\Actions;
 
 use App\Domains\Invoicing\Actions\Customers\SyncMemberBillingCustomer;
+use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
 use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
 use App\Domains\MembershipFees\Exceptions\MembershipFeeException;
@@ -32,7 +33,6 @@ class PreviewFeeCampaign
             }
 
             $members = Member::query()
-                ->with('billingCustomer')
                 ->whereNull('anonymized_at')
                 ->orderByName()
                 ->get();
@@ -50,6 +50,11 @@ class PreviewFeeCampaign
                 ->get()
                 ->keyBy('member_id');
 
+            $billingCustomers = BillingCustomer::query()
+                ->whereIn('member_id', $members->modelKeys())
+                ->get()
+                ->keyBy('member_id');
+
             $added = 0;
 
             foreach ($members as $member) {
@@ -58,7 +63,7 @@ class PreviewFeeCampaign
                 }
 
                 $feeType = $this->resolver->resolve($member);
-                $billingCustomer = $member->billingCustomer ?? $this->syncBillingCustomer->execute($member);
+                $billingCustomer = $billingCustomers->get($member->id) ?? $this->syncBillingCustomer->execute($member);
 
                 MembershipFeeCampaignMember::create([
                     'membership_fee_campaign_id' => $locked->id,

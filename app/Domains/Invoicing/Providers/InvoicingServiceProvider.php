@@ -11,8 +11,10 @@ use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Models\InvoicingSettings;
 use App\Domains\Invoicing\Models\Payment;
 use App\Domains\Invoicing\Services\FinancialDocumentGenerator;
+use App\Domains\Invoicing\Services\InvoicingMemberData;
 use App\Domains\Invoicing\Services\PdfFinancialDocumentGenerator;
 use App\Events\MemberProfileUpdated;
+use App\Services\MemberDataOwnerInterface;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
@@ -36,6 +38,7 @@ class InvoicingServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(FinancialDocumentGenerator::class, PdfFinancialDocumentGenerator::class);
+        $this->app->tag(InvoicingMemberData::class, MemberDataOwnerInterface::class);
     }
 
     public function boot(): void

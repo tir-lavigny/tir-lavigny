@@ -57,9 +57,14 @@ const syncMember = () => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="m-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <H1>Modifier le client de facturation</H1>
-            <Button v-if="billingCustomer.member_id" variant="outline" @click="syncMember">
+            <Button v-if="billingCustomer.member_id && !billingCustomer.closed_at" variant="outline" @click="syncMember">
                 <RefreshCw class="mr-2 h-4 w-4" /> Synchroniser avec le membre
             </Button>
+        </div>
+
+        <div v-if="billingCustomer.closed_at" class="border-sidebar-border/70 dark:border-sidebar-border mx-4 mb-4 rounded-xl border p-4 text-sm">
+            Client clôturé le {{ formatDate(billingCustomer.closed_at, 'DD.MM.YYYY') }}, après la suppression du membre. Il ne peut plus être facturé.
+            Ses factures existantes peuvent encore être payées, créditées ou rappelées.
         </div>
 
         <div v-if="billingCustomer.member" class="border-sidebar-border/70 dark:border-sidebar-border mx-4 mb-4 rounded-xl border p-4">

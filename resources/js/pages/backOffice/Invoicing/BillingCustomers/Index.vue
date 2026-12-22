@@ -3,6 +3,7 @@ import AppAlertDialog from '@/components/AppAlertDialog.vue';
 import AppPagination from '@/components/AppPagination.vue';
 import AppTooltipIconButton from '@/components/AppTooltipIconButton.vue';
 import { H1 } from '@/components/typography/headings';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -144,7 +145,10 @@ const goToPage = (pageNumber: number) => {
                             class="border-sidebar-border/70 dark:border-sidebar-border border-t"
                         >
                             <td class="px-4 py-3">
-                                <div class="font-medium">{{ billingCustomerName(customer) }}</div>
+                                <div class="flex items-center gap-2 font-medium">
+                                    {{ billingCustomerName(customer) }}
+                                    <Badge v-if="customer.closed_at" variant="outline">Clôturé</Badge>
+                                </div>
                                 <div class="text-muted-foreground">{{ customer.postal_code }} {{ customer.city }}</div>
                             </td>
                             <td class="px-4 py-3">{{ typeLabel(customer.type) }}</td>
@@ -165,7 +169,7 @@ const goToPage = (pageNumber: number) => {
                                     </AppTooltipIconButton>
                                     <AppAlertDialog
                                         title="Supprimer ce client ?"
-                                        description="Le client sera supprimé définitivement. Les clients liés à des factures ne peuvent pas être supprimés."
+                                        description="Le client sera supprimé définitivement. Les clients liés à des factures ou à des paiements ne peuvent pas être supprimés."
                                         cancel-text="Annuler"
                                     >
                                         <template #trigger>
