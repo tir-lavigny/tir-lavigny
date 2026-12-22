@@ -165,6 +165,31 @@
         padding-top: 2mm;
     }
 
+    .lines.compact { margin-top: 2mm; }
+    .lines.compact th,
+    .lines.compact td {
+        padding: 0.7mm 1.2mm;
+        line-height: 1.1;
+    }
+    .lines.compact tr { page-break-inside: avoid; }
+
+    .totals.compact { margin-top: 2mm; }
+    .totals.compact td {
+        padding: 0.6mm 0;
+        line-height: 1.1;
+    }
+    .totals.compact .grand td { padding-top: 1mm; }
+
+    {{-- The totals, the payment request and the QR-bill always share a page. --}}
+    .closing { page-break-inside: avoid; }
+    .payment-request { margin-top: 2mm; }
+
+    {{--
+        Keeps the bottom of the last page free for the QR-bill: 105mm, plus 6mm for the text above its
+        separation line, minus the 16mm bottom margin of the page.
+    --}}
+    .qr-bill-space { height: 95mm; }
+
     .reference {
         margin-top: 7mm;
         padding: 3.5mm 4mm;

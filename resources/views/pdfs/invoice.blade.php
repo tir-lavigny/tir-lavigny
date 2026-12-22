@@ -60,8 +60,7 @@
         </div>
     </div>
 
-    <h2>Détail de la facture</h2>
-    <table class="lines">
+    <table class="lines compact">
         <thead>
             <tr>
                 <th>Description</th>
@@ -82,29 +81,32 @@
         </tbody>
     </table>
 
-    <table class="totals">
-        <tr>
-            <td>Sous-total</td>
-            <td class="right">{{ number_format($invoice->subtotal_cents / 100, 2, '.', ' ') }}</td>
-        </tr>
-        <tr class="grand">
-            <td>Total</td>
-            <td class="right">{{ number_format($invoice->total_cents / 100, 2, '.', ' ') }} {{ $invoice->currency->value }}</td>
-        </tr>
-    </table>
+    <div class="closing">
+        <table class="totals compact">
+            <tr>
+                <td>Sous-total</td>
+                <td class="right">{{ number_format($invoice->subtotal_cents / 100, 2, '.', ' ') }}</td>
+            </tr>
+            @if ($invoice->total_cents !== $invoice->subtotal_cents)
+                <tr>
+                    <td>Rabais</td>
+                    <td class="right">{{ number_format(($invoice->total_cents - $invoice->subtotal_cents) / 100, 2, '.', ' ') }}</td>
+                </tr>
+            @endif
+            <tr class="grand">
+                <td>Total</td>
+                <td class="right">{{ number_format($invoice->total_cents / 100, 2, '.', ' ') }} {{ $invoice->currency->value }}</td>
+            </tr>
+        </table>
 
-    @if ($invoice->requiresPayment())
-    <div class="reference">
-        <div class="eyebrow">Référence de paiement</div>
-        <div class="reference-value">{{ $invoice->payment_reference }}</div>
-        <div class="small muted" style="margin-top: 1.5mm;">Le QR-bill se trouve sur la page suivante.</div>
+        @if ($invoice->requiresPayment())
+            <div class="payment-request">
+                Prière de payer le montant total jusqu’au {{ $invoice->due_date?->format('d.m.Y') }} en utilisant la référence de paiement ci-dessous.
+            </div>
+            <div class="qr-bill-space"></div>
+        @else
+            <div class="note">Aucun paiement n’est requis pour cette facture.</div>
+        @endif
     </div>
-
-    <div class="note">
-        Prière de payer le montant total jusqu’au {{ $invoice->due_date?->format('d.m.Y') }} en utilisant la référence de paiement ci-dessus.
-    </div>
-    @else
-    <div class="note">Aucun paiement n’est requis pour cette facture.</div>
-    @endif
 </body>
 </html>

@@ -65,26 +65,23 @@
         La facture originale et ses conditions de paiement restent inchangées.
     </p>
 
-    <table class="totals">
-        <tr>
-            <td>Montant original</td>
-            <td class="right">{{ number_format($invoice->total_cents / 100, 2, '.', ' ') }} {{ $invoice->currency->value }}</td>
-        </tr>
-        <tr class="grand">
-            <td>Solde à payer</td>
-            <td class="right">{{ number_format($reminder->outstanding_amount_cents / 100, 2, '.', ' ') }} {{ $invoice->currency->value }}</td>
-        </tr>
-    </table>
+    <div class="closing">
+        <table class="totals compact">
+            <tr>
+                <td>Montant original</td>
+                <td class="right">{{ number_format($invoice->total_cents / 100, 2, '.', ' ') }} {{ $invoice->currency->value }}</td>
+            </tr>
+            <tr class="grand">
+                <td>Solde à payer</td>
+                <td class="right">{{ number_format($reminder->outstanding_amount_cents / 100, 2, '.', ' ') }} {{ $invoice->currency->value }}</td>
+            </tr>
+        </table>
 
-    <div class="reference">
-        <div class="eyebrow">Référence de paiement</div>
-        <div class="reference-value">{{ $invoice->payment_reference }}</div>
-        <div class="small muted" style="margin-top: 1.5mm;">Le QR-bill se trouve sur la page suivante.</div>
-    </div>
-
-    <div class="note">
-        Merci de régler le solde indiqué en utilisant la référence de paiement ci-dessus.
-        Aucun frais de rappel n’est ajouté à cette facture.
+        <div class="payment-request">
+            Merci de régler le solde indiqué en utilisant la référence de paiement ci-dessous.
+            Aucun frais de rappel n’est ajouté à cette facture.
+        </div>
+        <div class="qr-bill-space"></div>
     </div>
 </body>
 </html>

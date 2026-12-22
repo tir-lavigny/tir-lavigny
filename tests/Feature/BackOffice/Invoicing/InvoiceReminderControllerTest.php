@@ -244,7 +244,7 @@ class InvoiceReminderControllerTest extends TestCase
         $this->assertStringStartsWith('%PDF', $pdf);
 
         $reader = new Fpdi;
-        $this->assertSame(2, $reader->setSourceFile(StreamReader::createByString($pdf)));
+        $this->assertSame(1, $reader->setSourceFile(StreamReader::createByString($pdf)));
 
         $reminder = InvoiceReminder::sole();
         $this->assertSame(InvoiceDeliveryMethod::Postal, $reminder->channel);

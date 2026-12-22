@@ -48,7 +48,7 @@ class InvoicePostalDeliveryTest extends TestCase
         $this->assertStringStartsWith('%PDF', $pdf);
 
         $reader = new Fpdi;
-        $this->assertSame(4, $reader->setSourceFile(StreamReader::createByString($pdf)));
+        $this->assertSame(2, $reader->setSourceFile(StreamReader::createByString($pdf)));
 
         $deliveries = InvoiceDelivery::query()->orderBy('id')->get();
         $this->assertCount(2, $deliveries);
