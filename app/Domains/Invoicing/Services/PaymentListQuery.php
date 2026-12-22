@@ -4,10 +4,13 @@ namespace App\Domains\Invoicing\Services;
 
 use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Models\Payment;
+use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Database\Eloquent\Builder;
 
 class PaymentListQuery
 {
+    use SearchesAccentInsensitively;
+
     /**
      * @param  array{search?: string|null, method?: string|null, status?: string|null, allocation_status?: string|null, year?: int|null}  $filters
      * @return Builder<Payment>
@@ -50,10 +53,9 @@ class PaymentListQuery
             $query->where(function (Builder $query) use ($search): void {
                 $query->where('reference', 'like', "%{$search}%")
                     ->orWhere('notes', 'like', "%{$search}%")
-                    ->orWhereHas('billingCustomer', fn (Builder $query) => $query
-                        ->where('first_name', 'like', "%{$search}%")
-                        ->orWhere('last_name', 'like', "%{$search}%")
-                        ->orWhere('organization_name', 'like', "%{$search}%"));
+                    ->orWhereHas('billingCustomer', function (Builder $query) use ($search): void {
+                        $this->whereEveryWordAccentInsensitiveLike($query, ['first_name', 'last_name', 'organization_name'], $search);
+                    });
             });
         }
 

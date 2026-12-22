@@ -50,11 +50,11 @@ class BillingCustomerController extends Controller
             $query->where('preferred_invoice_delivery', $delivery);
         }
 
-        $this->whereAccentInsensitiveLike($query, ['first_name', 'last_name', 'organization_name', 'email'], $search);
+        $this->whereEveryWordAccentInsensitiveLike($query, ['first_name', 'last_name', 'organization_name', 'email'], $search);
 
         return Inertia::render('backOffice/Invoicing/BillingCustomers/Index', [
             'billingCustomers' => $this->paginateWithinRange(
-                $query->orderByRaw('COALESCE(last_name, organization_name) asc')->orderBy('first_name'),
+                $query->orderByDisplayName(),
                 20,
             )->withQueryString(),
             'filters' => [

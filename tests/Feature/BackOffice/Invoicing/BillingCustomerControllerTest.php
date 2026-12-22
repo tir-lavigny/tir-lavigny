@@ -77,6 +77,37 @@ class BillingCustomerControllerTest extends TestCase
         );
     }
 
+    public function test_index_finds_a_customer_by_their_full_name(): void
+    {
+        $this->actingAsAdmin();
+        $zoe = BillingCustomer::factory()->create(['first_name' => 'Zoé', 'last_name' => 'Martin']);
+        BillingCustomer::factory()->create(['first_name' => 'Zoé', 'last_name' => 'Durand']);
+        BillingCustomer::factory()->create(['first_name' => 'Bob', 'last_name' => 'Martin']);
+
+        $response = $this->get(route('bo.invoicing.billing-customers.index', ['search' => 'zoe martin']));
+
+        $response->assertInertia(fn (Assert $page) => $page
+            ->has('billingCustomers.data', 1)
+            ->where('billingCustomers.data.0.id', $zoe->id)
+        );
+    }
+
+    public function test_index_is_sorted_by_displayed_name(): void
+    {
+        $this->actingAsAdmin();
+        $zoe = BillingCustomer::factory()->create(['first_name' => 'Zoé', 'last_name' => 'Abt']);
+        $club = BillingCustomer::factory()->organization()->create(['organization_name' => 'Club de tir']);
+        $alice = BillingCustomer::factory()->create(['first_name' => 'Alice', 'last_name' => 'Zurcher']);
+
+        $response = $this->get(route('bo.invoicing.billing-customers.index'));
+
+        $response->assertInertia(fn (Assert $page) => $page
+            ->where('billingCustomers.data.0.id', $alice->id)
+            ->where('billingCustomers.data.1.id', $club->id)
+            ->where('billingCustomers.data.2.id', $zoe->id)
+        );
+    }
+
     public function test_create_page_is_rendered(): void
     {
         $this->actingAsAdmin();

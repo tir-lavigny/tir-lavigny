@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\BackOffice\MembershipFees;
 
-use App\Domains\MembershipFees\Services\MembershipFeeCampaignExportService;
-use App\Http\Requests\BackOffice\MembershipFees\ExportCampaignMembersRequest;
-use App\Support\SpreadsheetExporter;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
+use App\Domains\Invoicing\Enums\InvoiceStatus;
+use App\Domains\Invoicing\Exceptions\InvoicingSettingsMissing;
+use App\Domains\Invoicing\Services\InvoicingSettingsService;
 use App\Domains\MembershipFees\Actions\CreateFeeCampaign;
 use App\Domains\MembershipFees\Actions\DeleteFeeCampaign;
 use App\Domains\MembershipFees\Actions\ExcludeCampaignMember;
@@ -22,21 +22,20 @@ use App\Domains\MembershipFees\Actions\UpdateFeeCampaign;
 use App\Domains\MembershipFees\Actions\ValidateCampaign;
 use App\Domains\MembershipFees\Actions\ValidateCampaignMember;
 use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
-use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
-use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
-use App\Domains\Invoicing\Exceptions\InvoicingSettingsMissing;
 use App\Domains\MembershipFees\Exceptions\MembershipFeeException;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
-use App\Domains\Invoicing\Services\InvoicingSettingsService;
+use App\Domains\MembershipFees\Services\MembershipFeeCampaignExportService;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BackOffice\MembershipFees\ExportCampaignMembersRequest;
 use App\Http\Requests\BackOffice\MembershipFees\StoreMembershipFeeCampaignRequest;
 use App\Http\Requests\BackOffice\MembershipFees\UpdateCampaignMemberDeliveryRequest;
 use App\Http\Requests\BackOffice\MembershipFees\UpdateCampaignMemberDiscountRequest;
 use App\Http\Requests\BackOffice\MembershipFees\UpdateMembershipFeeCampaignRequest;
 use App\Models\Member;
 use App\Support\Money;
+use App\Support\SpreadsheetExporter;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
@@ -46,6 +45,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class MembershipFeeCampaignController extends Controller
 {
@@ -122,10 +122,10 @@ class MembershipFeeCampaignController extends Controller
             ->when(in_array($memberStatus, array_column(CampaignMemberStatus::cases(), 'value'), true), fn (Builder $query) => $query->where('status', $memberStatus))
             ->when(filled($search), function (Builder $query) use ($search): void {
                 $memberQuery = Member::query();
-                $this->whereAccentInsensitiveLike($memberQuery, ['first_name', 'last_name', 'email'], $search);
+                $this->whereEveryWordAccentInsensitiveLike($memberQuery, ['first_name', 'last_name', 'email'], $search);
                 $query->whereIn('member_id', $memberQuery->select('id'));
             })
-            ->orderBy('member_id');
+            ->orderByMemberName();
 
         return Inertia::render('backOffice/Invoicing/MembershipFeeCampaigns/Show', [
             'campaign' => $membershipFeeCampaign->load('creator'),

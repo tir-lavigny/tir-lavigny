@@ -25,8 +25,7 @@ trait SearchesAccentInsensitively
             return;
         }
 
-        $connection = $query->getConnection();
-        $driver = $connection instanceof Connection ? $connection->getDriverName() : null;
+        $driver = $this->driverName($query);
         $term = $driver === 'sqlite' ? Str::lower(Str::ascii($search)) : $search;
 
         $this->registerSqliteUnaccent($query);
@@ -39,6 +38,22 @@ trait SearchesAccentInsensitively
     }
 
     /**
+     * Every word must be found in one of the columns, so that a full name matches the first and last
+     * name columns, in any order.
+     *
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
+     * @param  array<int, string>  $columns
+     */
+    protected function whereEveryWordAccentInsensitiveLike(Builder $query, array $columns, ?string $search): void
+    {
+        foreach (Str::of((string) $search)->squish()->explode(' ') as $word) {
+            $this->whereAccentInsensitiveLike($query, $columns, $word);
+        }
+    }
+
+    /**
      * @template TModel of Model
      *
      * @param  Builder<TModel>  $query
@@ -46,14 +61,25 @@ trait SearchesAccentInsensitively
      */
     protected function orderByAccentInsensitive(Builder $query, array $columns): void
     {
-        $connection = $query->getConnection();
-        $driver = $connection instanceof Connection ? $connection->getDriverName() : null;
+        $driver = $this->driverName($query);
 
         $this->registerSqliteUnaccent($query);
 
         foreach ($columns as $column) {
             $query->orderBy(new Expression($this->accentInsensitiveExpression($column, $driver)));
         }
+    }
+
+    /**
+     * @template TModel of Model
+     *
+     * @param  Builder<TModel>  $query
+     */
+    private function driverName(Builder $query): ?string
+    {
+        $connection = $query->getConnection();
+
+        return $connection instanceof Connection ? $connection->getDriverName() : null;
     }
 
     /**

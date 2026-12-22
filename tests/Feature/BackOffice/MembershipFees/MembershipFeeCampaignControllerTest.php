@@ -2,13 +2,13 @@
 
 namespace Tests\Feature\BackOffice\MembershipFees;
 
-use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
-use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
 use App\Domains\Invoicing\Events\InvoiceIssued;
-use App\Domains\MembershipFees\Jobs\IssueCampaignInvoicesJob;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
+use App\Domains\MembershipFees\Enums\MembershipFeeCampaignStatus;
+use App\Domains\MembershipFees\Jobs\IssueCampaignInvoicesJob;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaignMember;
 use App\Domains\MembershipFees\Models\MembershipFeeType as MembershipFeeTypeModel;
@@ -211,6 +211,40 @@ class MembershipFeeCampaignControllerTest extends TestCase
                 ->where('members.data.0.member.first_name', 'Élodie')
                 ->has('members.data', 1)
             );
+    }
+
+    public function test_campaign_members_are_found_by_full_name(): void
+    {
+        $this->actingAsAdmin();
+        $campaign = $this->campaign();
+        $zoe = $this->member('Zoé', 'Martin');
+        MembershipFeeCampaignMember::factory()->for($campaign, 'campaign')->for($zoe)->create();
+        MembershipFeeCampaignMember::factory()->for($campaign, 'campaign')->for($this->member('Bob', 'Martin'))->create();
+
+        $this->get(route('bo.invoicing.membership-fee-campaigns.show', [$campaign, 'search' => 'zoe martin']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('members.data', 1)
+                ->where('members.data.0.member_id', $zoe->id)
+            );
+    }
+
+    public function test_campaign_members_are_sorted_by_displayed_name_in_the_list_and_the_export(): void
+    {
+        $this->actingAsAdmin();
+        $campaign = $this->campaign();
+        MembershipFeeCampaignMember::factory()->for($campaign, 'campaign')->for($this->member('Zoé', 'Abt'))->create();
+        MembershipFeeCampaignMember::factory()->for($campaign, 'campaign')->for($this->member('Élodie', 'Rochat'))->create();
+        MembershipFeeCampaignMember::factory()->for($campaign, 'campaign')->for($this->member('Bob', 'Zurcher'))->create();
+
+        $this->get(route('bo.invoicing.membership-fee-campaigns.show', $campaign))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('members.data.0.member.first_name', 'Bob')
+                ->where('members.data.1.member.first_name', 'Élodie')
+                ->where('members.data.2.member.first_name', 'Zoé')
+            );
+
+        $export = $this->get(route('bo.invoicing.membership-fee-campaigns.export', [$campaign, 'format' => 'csv']))->streamedContent();
+        $this->assertMatchesRegularExpression('/Bob Zurcher.*Élodie Rochat.*Zoé Abt/s', $export);
     }
 
     public function test_requires_a_reason_for_full_exemption_and_updates_discount(): void

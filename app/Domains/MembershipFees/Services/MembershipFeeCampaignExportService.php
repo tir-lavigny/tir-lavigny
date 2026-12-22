@@ -32,10 +32,10 @@ class MembershipFeeCampaignExportService
             )
             ->when(is_string($search) && filled($search), function (Builder $query) use ($search): void {
                 $memberQuery = Member::query();
-                $this->whereAccentInsensitiveLike($memberQuery, ['first_name', 'last_name', 'email'], $search);
+                $this->whereEveryWordAccentInsensitiveLike($memberQuery, ['first_name', 'last_name', 'email'], $search);
                 $query->whereIn('member_id', $memberQuery->select('id'));
             })
-            ->orderBy('member_id');
+            ->orderByMemberName();
     }
 
     /**

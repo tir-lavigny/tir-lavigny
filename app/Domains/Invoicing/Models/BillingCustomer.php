@@ -8,6 +8,7 @@ use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Models\Concerns\HasAuditTrail;
 use App\Domains\Invoicing\Policies\BillingCustomerPolicy;
 use App\Models\Member;
+use App\Traits\SearchesAccentInsensitively;
 use Database\Factories\Domains\Invoicing\Models\BillingCustomerFactory;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,7 +29,7 @@ use Illuminate\Support\Carbon;
 class BillingCustomer extends Model implements Auditable
 {
     /** @use HasFactory<BillingCustomerFactory> */
-    use HasAuditTrail, HasFactory;
+    use HasAuditTrail, HasFactory, SearchesAccentInsensitively;
 
     protected $fillable = [
         'member_id',
@@ -128,6 +129,26 @@ class BillingCustomer extends Model implements Auditable
     public function scopeOpen(Builder $query): void
     {
         $query->whereNull('closed_at');
+    }
+
+    /**
+     * Sorts by the name shown on screen, see displayName().
+     *
+     * @param  Builder<BillingCustomer>  $query
+     */
+    public function scopeOrderByDisplayName(Builder $query): void
+    {
+        $driver = $this->driverName($query);
+        $firstName = $this->accentInsensitiveExpression('first_name', $driver);
+        $lastName = $this->accentInsensitiveExpression('last_name', $driver);
+        $organizationName = $this->accentInsensitiveExpression('organization_name', $driver);
+
+        $this->registerSqliteUnaccent($query);
+
+        $query
+            ->orderByRaw("CASE WHEN type = ? THEN {$organizationName} ELSE {$firstName} END", [BillingCustomerType::Organization->value])
+            ->orderByRaw("CASE WHEN type = ? THEN NULL ELSE {$lastName} END", [BillingCustomerType::Organization->value])
+            ->orderBy('id');
     }
 
     public function isClosed(): bool

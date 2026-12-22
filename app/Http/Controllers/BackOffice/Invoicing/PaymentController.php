@@ -275,8 +275,7 @@ class PaymentController extends Controller
     private function billingCustomerOptions(): array
     {
         return BillingCustomer::query()
-            ->orderByRaw('COALESCE(last_name, organization_name) asc')
-            ->orderBy('first_name')
+            ->orderByDisplayName()
             ->get()
             ->map(fn (BillingCustomer $customer): array => [
                 'id' => $customer->id,

@@ -148,6 +148,32 @@ class PaymentControllerTest extends TestCase
         $this->assertDatabaseCount('payments', 0);
     }
 
+    public function test_customers_of_a_payment_are_sorted_by_displayed_name(): void
+    {
+        BillingCustomer::factory()->create(['first_name' => 'Zoé', 'last_name' => 'Abt']);
+        BillingCustomer::factory()->create(['first_name' => 'Alice', 'last_name' => 'Zurcher']);
+
+        $this->get(route('bo.invoicing.payments.create'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('billingCustomers.0.name', 'Alice Zurcher')
+                ->where('billingCustomers.1.name', 'Zoé Abt')
+            );
+    }
+
+    public function test_payment_index_finds_a_customer_by_their_full_name(): void
+    {
+        $zoe = BillingCustomer::factory()->create(['first_name' => 'Zoé', 'last_name' => 'Martin']);
+        $payment = Payment::factory()->for($zoe)->create();
+        $bob = BillingCustomer::factory()->create(['first_name' => 'Bob', 'last_name' => 'Martin']);
+        Payment::factory()->for($bob)->create();
+
+        $this->get(route('bo.invoicing.payments.index', ['search' => 'zoe martin']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('payments.data', 1)
+                ->where('payments.data.0.id', $payment->id)
+            );
+    }
+
     public function test_payment_index_searches_by_customer(): void
     {
         $customer = BillingCustomer::factory()->create(['first_name' => 'Alice', 'last_name' => 'Martin']);

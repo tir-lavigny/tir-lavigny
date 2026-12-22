@@ -56,6 +56,19 @@ class InvoiceControllerTest extends TestCase
             );
     }
 
+    public function test_customers_to_invoice_are_sorted_by_displayed_name(): void
+    {
+        $this->actingAsAdmin();
+        BillingCustomer::factory()->create(['first_name' => 'Zoé', 'last_name' => 'Abt']);
+        BillingCustomer::factory()->create(['first_name' => 'Alice', 'last_name' => 'Zurcher']);
+
+        $this->get(route('bo.invoicing.invoices.create'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('billingCustomers.0.name', 'Alice Zurcher')
+                ->where('billingCustomers.1.name', 'Zoé Abt')
+            );
+    }
+
     public function test_creates_a_draft_invoice(): void
     {
         $this->actingAsAdmin();

@@ -2,14 +2,16 @@
 
 namespace App\Domains\MembershipFees\Models;
 
+use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\MembershipFees\Enums\CampaignMemberStatus;
-use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Models\Member;
 use App\Models\User;
+use App\Traits\SearchesAccentInsensitively;
 use Database\Factories\Domains\MembershipFees\Models\MembershipFeeCampaignMemberFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -34,7 +36,7 @@ use Illuminate\Support\Carbon;
 class MembershipFeeCampaignMember extends Model
 {
     /** @use HasFactory<MembershipFeeCampaignMemberFactory> */
-    use HasFactory, HasMoneyColumns;
+    use HasFactory, HasMoneyColumns, SearchesAccentInsensitively;
 
     protected $fillable = [
         'membership_fee_campaign_id',
@@ -88,6 +90,29 @@ class MembershipFeeCampaignMember extends Model
     protected function finalAmount(): Attribute
     {
         return $this->moneyAttribute('final_amount');
+    }
+
+    /**
+     * Same order as Member::scopeOrderByName(), archived members included.
+     *
+     * @param  Builder<MembershipFeeCampaignMember>  $query
+     */
+    public function scopeOrderByMemberName(Builder $query): void
+    {
+        $driver = $this->driverName($query);
+
+        $this->registerSqliteUnaccent($query);
+
+        foreach (['first_name', 'last_name'] as $column) {
+            $query->orderBy(
+                Member::query()
+                    ->withTrashed()
+                    ->selectRaw($this->accentInsensitiveExpression($column, $driver))
+                    ->whereColumn('members.id', $this->qualifyColumn('member_id')),
+            );
+        }
+
+        $query->orderBy($this->qualifyColumn('id'));
     }
 
     /**

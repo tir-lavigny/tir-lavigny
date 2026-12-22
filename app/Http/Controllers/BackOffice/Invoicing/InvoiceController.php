@@ -268,8 +268,7 @@ class InvoiceController extends Controller
     {
         return BillingCustomer::query()
             ->open()
-            ->orderByRaw('COALESCE(last_name, organization_name) asc')
-            ->orderBy('first_name')
+            ->orderByDisplayName()
             ->get()
             ->map(fn (BillingCustomer $customer): array => [
                 'id' => $customer->id,
