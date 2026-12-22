@@ -151,6 +151,19 @@ class BillingCustomer extends Model implements Auditable
             ->orderBy('id');
     }
 
+    /**
+     * Members that can be invoiced but do not have a billing customer yet.
+     *
+     * @return Builder<Member>
+     */
+    public static function membersWithoutBillingCustomer(): Builder
+    {
+        return Member::query()
+            ->whereNull('anonymized_at')
+            ->whereNotIn('id', self::query()->whereNotNull('member_id')->select('member_id'))
+            ->orderByName();
+    }
+
     public function isClosed(): bool
     {
         return $this->closed_at !== null;
@@ -163,6 +176,14 @@ class BillingCustomer extends Model implements Auditable
     public function close(): void
     {
         $this->update(['closed_at' => now(), 'sync_with_member' => false]);
+    }
+
+    /**
+     * The preferred delivery method, or the post for a customer without email.
+     */
+    public function usualDeliveryMethod(): InvoiceDeliveryMethod
+    {
+        return filled($this->email) ? $this->preferred_invoice_delivery : InvoiceDeliveryMethod::Postal;
     }
 
     public function displayName(): string

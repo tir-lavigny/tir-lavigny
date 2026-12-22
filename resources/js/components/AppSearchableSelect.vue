@@ -1,17 +1,8 @@
-<script lang="ts">
-export interface SearchableOption {
-    value: string;
-    label: string;
-    /** Shown after the label and searched with it, an email for instance. */
-    detail?: string | null;
-}
-</script>
-
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
 import { Command, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { normalizeSearch } from '@/lib/guide-search';
+import { matchingOptions, type SearchableOption } from '@/lib/searchable-options';
 import { cn } from '@/lib/utils';
 import { Check, ChevronsUpDown } from '@lucide/vue';
 import { computed, ref } from 'vue';
@@ -37,17 +28,6 @@ const open = ref(false);
 
 const selected = computed(() => props.options.find((option) => option.value === model.value));
 
-/** Every word typed must be in the option, in any order and whatever the accents. */
-const matchingOptions = (search: string): SearchableOption[] => {
-    const words = normalizeSearch(search).split(/\s+/).filter(Boolean);
-
-    return props.options.filter((option) => {
-        const text = normalizeSearch(`${option.label} ${option.detail ?? ''}`);
-
-        return words.every((word) => text.includes(word));
-    });
-};
-
 const select = (option: SearchableOption): void => {
     model.value = option.value;
     open.value = false;
@@ -70,7 +50,12 @@ const select = (option: SearchableOption): void => {
                 <CommandInput :placeholder="searchPlaceholder" :aria-label="searchPlaceholder" />
                 <CommandList>
                     <CommandGroup>
-                        <CommandItem v-for="option in matchingOptions(search)" :key="option.value" :value="option.value" @select="select(option)">
+                        <CommandItem
+                            v-for="option in matchingOptions(options, search)"
+                            :key="option.value"
+                            :value="option.value"
+                            @select="select(option)"
+                        >
                             <Check :class="option.value === model ? 'opacity-100' : 'opacity-0'" />
                             <span class="min-w-0 break-words">
                                 {{ option.label }}
@@ -78,7 +63,7 @@ const select = (option: SearchableOption): void => {
                             </span>
                         </CommandItem>
                     </CommandGroup>
-                    <p v-if="matchingOptions(search).length === 0" class="py-6 text-center text-sm">{{ emptyMessage }}</p>
+                    <p v-if="matchingOptions(options, search).length === 0" class="py-6 text-center text-sm">{{ emptyMessage }}</p>
                 </CommandList>
             </Command>
         </PopoverContent>

@@ -128,7 +128,7 @@ const goToPage = (pageNumber: number): void => {
                     <Label for="search">Rechercher</Label>
                     <div class="relative">
                         <Search class="text-muted-foreground absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
-                        <Input id="search" v-model="filters.search" class="pl-8" placeholder="Numéro ou client" />
+                        <Input id="search" v-model="filters.search" class="pl-8" placeholder="Numéro, client ou objet" />
                     </div>
                 </div>
                 <div class="grid gap-2 md:w-36">

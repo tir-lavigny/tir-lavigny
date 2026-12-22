@@ -148,6 +148,18 @@ class PdfDocumentsTest extends TestCase
         );
     }
 
+    public function test_prints_the_subject_next_to_the_number_when_there_is_one(): void
+    {
+        $invoice = $this->issuedInvoice();
+        $page = fn (): string => strip_tags(view('pdfs.invoice', ['invoice' => $invoice, 'envelopeWindow' => 'left'])->render());
+
+        $this->assertMatchesRegularExpression('/Facture2027-0001\s*Émise/u', $page());
+
+        $invoice->subject = 'Voyage à Berne & Thoune';
+
+        $this->assertStringContainsString('Facture2027-0001 · Voyage à Berne &amp; Thoune', $page());
+    }
+
     public function test_the_discounts_explain_the_difference_between_the_subtotal_and_the_total(): void
     {
         $invoice = $this->issuedInvoice();

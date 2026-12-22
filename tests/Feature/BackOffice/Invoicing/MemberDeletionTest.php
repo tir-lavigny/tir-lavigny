@@ -154,8 +154,8 @@ class MemberDeletionTest extends TestCase
                 ->has('billingCustomers', 1)
                 ->where('billingCustomers.0.id', $open->id)
             );
-        $this->post(route('bo.invoicing.invoices.store'), $this->invoiceInput($customer))
-            ->assertSessionHasErrors(['billing_customer_id' => 'Le client de facturation est introuvable ou clôturé.']);
+        $this->post(route('bo.invoicing.invoices.store'), [...$this->invoiceInput($customer), 'billing_customer_ids' => [$customer->id]])
+            ->assertSessionHasErrors(['billing_customer_ids.0' => 'Un des clients sélectionnés est introuvable ou clôturé.']);
 
         $this->assertDatabaseCount('invoices', 0);
     }

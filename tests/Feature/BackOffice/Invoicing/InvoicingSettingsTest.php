@@ -150,7 +150,7 @@ class InvoicingSettingsTest extends TestCase
             ->assertSessionHasErrors('settings');
 
         $this->actingAs($this->admin())
-            ->post(route('bo.invoicing.invoices.store'), $this->invoiceData($customer->id))
+            ->post(route('bo.invoicing.invoices.store'), [...$this->invoiceData($customer->id), 'billing_customer_ids' => [$customer->id]])
             ->assertRedirect(route('bo.invoicing.settings.edit'))
             ->assertSessionHasErrors('settings');
 

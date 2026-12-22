@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import InputError from '@/components/InputError.vue';
+import AppSearchableMultiSelect from '@/components/AppSearchableMultiSelect.vue';
 import AppSearchableSelect from '@/components/AppSearchableSelect.vue';
 import AppTooltipIconButton from '@/components/AppTooltipIconButton.vue';
 import { Button } from '@/components/ui/button';
@@ -21,9 +22,13 @@ export interface InvoiceLineForm {
     metadata: any;
 }
 
-interface InvoiceFormDefaults {
-    billing_customer_id: number | string;
+export interface InvoiceFormDefaults {
+    /** The customer of an existing draft. */
+    billing_customer_id?: number | string;
+    /** The customers and members to invoice, one draft each: `customer:1`, `member:2`. */
+    recipients?: string[];
     type: string;
+    subject: string;
     delivery_method: string;
     issue_date: string;
     due_date: string;
@@ -43,6 +48,8 @@ interface InvoiceTotalsPreview {
 const props = defineProps<{
     formDefaults: InvoiceFormDefaults;
     billingCustomers: Array<{ id: number; name: string; email: string | null; preferred_invoice_delivery: string }>;
+    /** Members without billing customer: it is created with their invoice. */
+    members?: Array<{ id: number; name: string; email: string | null }>;
     deliveryMethods: Array<{ value: string; label: string }>;
     itemTypes: Array<{ value: string; label: string; description: string }>;
     invoiceTypes: Array<{ value: string; label: string }>;
@@ -52,6 +59,7 @@ const props = defineProps<{
 }>();
 
 const NO_TOTAL = '–';
+const PREFERRED_DELIVERY = 'preferred';
 
 const blankLine = (): InvoiceLineForm => ({
     type: 'product',
@@ -69,25 +77,60 @@ const form = useForm<any>({
     items: initialItems,
 });
 
+const acceptsSeveralRecipients = props.formDefaults.recipients !== undefined;
+
 const customerOptions = computed(() =>
     props.billingCustomers.map((customer) => ({ value: String(customer.id), label: customer.name, detail: customer.email })),
 );
-const selectedCustomer = computed(() => props.billingCustomers.find((customer) => String(customer.id) === String(form.billing_customer_id)));
-const customerHasEmail = computed(() => Boolean(selectedCustomer.value?.email));
-const availableDeliveryMethods = computed(() => props.deliveryMethods.filter((method) => method.value !== 'email' || customerHasEmail.value));
 
-watch(
-    () => form.billing_customer_id,
-    () => {
-        const customer = selectedCustomer.value;
-
-        if (!customer) {
-            return;
-        }
-
-        form.delivery_method = customer.email ? customer.preferred_invoice_delivery : 'postal';
-    },
+const recipientOptions = computed(() =>
+    [
+        ...props.billingCustomers.map((customer) => ({
+            value: `customer:${customer.id}`,
+            label: customer.name,
+            detail: customer.email,
+            email: customer.email,
+            delivery: customer.preferred_invoice_delivery,
+        })),
+        ...(props.members ?? []).map((member) => ({
+            value: `member:${member.id}`,
+            label: member.name,
+            detail: [member.email, 'nouveau client'].filter(Boolean).join(' · '),
+            email: member.email,
+            delivery: 'email',
+        })),
+    ].sort((a, b) => a.label.localeCompare(b.label, 'fr')),
 );
+
+const selectedRecipients = computed(() => {
+    const selected: string[] = acceptsSeveralRecipients ? form.recipients : [`customer:${form.billing_customer_id}`];
+
+    return recipientOptions.value.filter((option) => selected.includes(option.value));
+});
+const recipientsWithoutEmail = computed(() => selectedRecipients.value.filter((recipient) => !recipient.email));
+const availableDeliveryMethods = computed(() => [
+    ...(selectedRecipients.value.length > 1 ? [{ value: PREFERRED_DELIVERY, label: 'Selon la préférence de chaque client' }] : []),
+    ...props.deliveryMethods.filter(
+        (method) => method.value !== 'email' || (selectedRecipients.value.length > 0 && recipientsWithoutEmail.value.length === 0),
+    ),
+]);
+
+watch(selectedRecipients, (recipients, previous) => {
+    if (recipients.length === 1 && recipients[0].value !== (previous.length === 1 ? previous[0].value : null)) {
+        form.delivery_method = recipients[0].email ? recipients[0].delivery : 'postal';
+    }
+
+    if (recipients.length > 1 && (previous.length < 2 || (form.delivery_method === 'email' && recipientsWithoutEmail.value.length > 0))) {
+        form.delivery_method = PREFERRED_DELIVERY;
+    }
+});
+
+const recipientsError = computed(
+    () =>
+        form.errors.recipients ??
+        Object.entries(form.errors).find(([key]) => key.startsWith('billing_customer_ids') || key.startsWith('member_ids'))?.[1],
+);
+const submitText = computed(() => (selectedRecipients.value.length > 1 ? `Créer ${selectedRecipients.value.length} brouillons` : props.submitLabel));
 
 const { totals, fetchPreview, schedulePreview } = useTotalsPreview<InvoiceTotalsPreview>(
     () => props.previewUrl,
@@ -111,7 +154,7 @@ watch(
 );
 
 onMounted(() => {
-    if (selectedCustomer.value && !selectedCustomer.value.email) {
+    if (recipientsWithoutEmail.value.length > 0) {
         form.delivery_method = 'postal';
     }
 
@@ -126,7 +169,19 @@ const removeLine = (index: number | string) => {
     form.items.splice(Number(index), 1);
 };
 
+const recipientIds = (prefix: string): number[] =>
+    form.recipients.filter((recipient: string) => recipient.startsWith(prefix)).map((recipient: string) => Number(recipient.slice(prefix.length)));
+
 const handleSubmit = () => {
+    if (acceptsSeveralRecipients) {
+        form.transform((data: any) => ({
+            ...data,
+            billing_customer_ids: recipientIds('customer:'),
+            member_ids: recipientIds('member:'),
+            delivery_method: data.delivery_method === PREFERRED_DELIVERY ? null : data.delivery_method,
+        }));
+    }
+
     props.onSubmit(form);
 };
 
@@ -138,7 +193,23 @@ const isPositiveDiscount = (item: InvoiceLineForm): boolean => item.type === 'di
 <template>
     <form class="flex flex-col gap-6" @submit.prevent="handleSubmit">
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div class="grid gap-2 md:col-span-2">
+            <div v-if="acceptsSeveralRecipients" class="grid gap-2 md:col-span-2">
+                <Label for="recipients">Clients à facturer</Label>
+                <AppSearchableMultiSelect
+                    id="recipients"
+                    v-model="form.recipients"
+                    :options="recipientOptions"
+                    placeholder="Sélectionner un ou plusieurs clients"
+                    search-placeholder="Rechercher un client…"
+                    empty-message="Aucun client trouvé."
+                />
+                <p v-if="selectedRecipients.length > 1" class="text-muted-foreground text-xs">
+                    Un brouillon identique est créé pour chaque client. Chacun peut ensuite être modifié séparément.
+                </p>
+                <InputError :message="recipientsError" />
+            </div>
+
+            <div v-else class="grid gap-2 md:col-span-2">
                 <Label for="billing_customer_id">Client de facturation</Label>
                 <AppSearchableSelect
                     id="billing_customer_id"
@@ -151,7 +222,14 @@ const isPositiveDiscount = (item: InvoiceLineForm): boolean => item.type === 'di
                 <InputError :message="form.errors.billing_customer_id" />
             </div>
 
-            <div class="grid gap-2">
+            <div class="grid gap-2 md:col-span-2">
+                <Label for="subject">Objet (facultatif)</Label>
+                <Input id="subject" v-model="form.subject" type="text" maxlength="60" placeholder="Voyage 2026" />
+                <p class="text-muted-foreground text-xs">Imprimé à côté du numéro de facture. Il permet de retrouver ces factures dans la liste.</p>
+                <InputError :message="form.errors.subject" />
+            </div>
+
+            <div class="grid content-start gap-2">
                 <div class="flex items-center gap-1">
                     <Label for="type">Type de facture</Label>
                     <Tooltip>
@@ -172,7 +250,7 @@ const isPositiveDiscount = (item: InvoiceLineForm): boolean => item.type === 'di
                 <InputError :message="form.errors.type" />
             </div>
 
-            <div class="grid gap-2">
+            <div class="grid content-start gap-2">
                 <div class="flex items-center gap-1">
                     <Label for="delivery_method">Mode d'envoi</Label>
                     <Tooltip>
@@ -192,8 +270,9 @@ const isPositiveDiscount = (item: InvoiceLineForm): boolean => item.type === 'di
                         }}</SelectItem>
                     </SelectContent>
                 </Select>
-                <p v-if="selectedCustomer && !customerHasEmail" class="text-muted-foreground text-xs">
-                    Ce client n'a pas d'adresse email. Envoi postal uniquement.
+                <p v-if="recipientsWithoutEmail.length > 0" class="text-muted-foreground text-xs">
+                    <template v-if="selectedRecipients.length === 1">Ce client n'a pas d'adresse email. Envoi postal uniquement.</template>
+                    <template v-else>Sans adresse email, envoi postal : {{ recipientsWithoutEmail.map(({ label }) => label).join(', ') }}.</template>
                 </p>
                 <InputError :message="form.errors.delivery_method" />
             </div>
@@ -314,7 +393,7 @@ const isPositiveDiscount = (item: InvoiceLineForm): boolean => item.type === 'di
         </div>
 
         <div class="flex justify-end">
-            <Button type="submit" :disabled="form.processing">{{ submitLabel }}</Button>
+            <Button type="submit" :disabled="form.processing">{{ submitText }}</Button>
         </div>
     </form>
 </template>

@@ -20,6 +20,7 @@ class InvoiceResource extends PageResource
             'id' => $invoice->id,
             'invoice_number' => $invoice->invoice_number,
             'type' => $invoice->type,
+            'subject' => $invoice->subject,
             'status' => $invoice->status,
             'billing_customer_id' => $invoice->billing_customer_id,
             'recipient_name' => $invoice->recipient_name,

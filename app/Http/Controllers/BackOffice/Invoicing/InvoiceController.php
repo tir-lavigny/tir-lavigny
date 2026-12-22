@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Actions\Invoices\CancelInvoice;
-use App\Domains\Invoicing\Actions\Invoices\CreateInvoice;
+use App\Domains\Invoicing\Actions\Invoices\CreateInvoices;
 use App\Domains\Invoicing\Actions\Invoices\DeleteDraftInvoice;
 use App\Domains\Invoicing\Actions\Invoices\IssueInvoice;
+use App\Domains\Invoicing\Actions\Invoices\IssueInvoices;
 use App\Domains\Invoicing\Actions\Invoices\UpdateDraftInvoice;
 use App\Domains\Invoicing\Contracts\InvoiceSource;
 use App\Domains\Invoicing\Data\InvoiceData;
 use App\Domains\Invoicing\Data\InvoiceLineData;
+use App\Domains\Invoicing\Data\InvoiceTemplateData;
 use App\Domains\Invoicing\Enums\FinancialDocumentStatus;
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Enums\InvoiceItemType;
@@ -19,8 +21,10 @@ use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Exceptions\InvoiceNotCancellable;
 use App\Domains\Invoicing\Exceptions\InvoiceNotIssuable;
 use App\Domains\Invoicing\Exceptions\InvoicingSettingsMissing;
+use App\Domains\Invoicing\Exceptions\RecipientsNotInvoiceable;
 use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Models\InvoiceItem;
 use App\Domains\Invoicing\Services\InvoiceBalanceCalculator;
 use App\Domains\Invoicing\Services\InvoiceDraftService;
 use App\Domains\Invoicing\Services\InvoiceListQuery;
@@ -28,16 +32,19 @@ use App\Domains\Invoicing\Services\InvoicingSettingsService;
 use App\Http\Controllers\BackOffice\Invoicing\Concerns\DownloadsFinancialDocuments;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Invoicing\CancelInvoiceRequest;
+use App\Http\Requests\BackOffice\Invoicing\IssueInvoicesRequest;
 use App\Http\Requests\BackOffice\Invoicing\PreviewInvoiceRequest;
 use App\Http\Requests\BackOffice\Invoicing\StoreInvoiceRequest;
 use App\Http\Requests\BackOffice\Invoicing\UpdateInvoiceRequest;
 use App\Http\Resources\BackOffice\Invoicing\InvoiceResource;
+use App\Http\Resources\BackOffice\MemberReferenceResource;
 use App\Support\Money;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -94,7 +101,10 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function create(InvoicingSettingsService $settings): Response|RedirectResponse
+    /**
+     * Opened with the id of an invoice to duplicate, the form starts with its content.
+     */
+    public function create(Request $request, InvoicingSettingsService $settings): Response|RedirectResponse
     {
         Gate::authorize('create', Invoice::class);
 
@@ -104,6 +114,10 @@ class InvoiceController extends Controller
         }
 
         return Inertia::render('backOffice/Invoicing/Invoices/Create', [
+            'template' => $request->filled('duplicate')
+                ? $this->template(Invoice::query()->with('items')->findOrFail($request->integer('duplicate')))
+                : null,
+            'members' => $request->user()->can('create', BillingCustomer::class) ? $this->membersWithoutBillingCustomer() : [],
             'billingCustomers' => $this->billingCustomerOptions(),
             'deliveryMethods' => $this->deliveryOptions(),
             'itemTypes' => $this->itemTypeOptions(),
@@ -111,18 +125,36 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function store(StoreInvoiceRequest $request, CreateInvoice $create): RedirectResponse
+    public function store(StoreInvoiceRequest $request, CreateInvoices $create): RedirectResponse
     {
+        $template = InvoiceTemplateData::fromArray($request->validated());
+
         try {
-            $invoice = $create->execute(InvoiceData::fromArray($request->validated()), $request->user());
+            $invoices = $create->execute(
+                $template,
+                array_map(intval(...), $request->validated('billing_customer_ids', [])),
+                array_map(intval(...), $request->validated('member_ids', [])),
+                $request->user(),
+            );
         } catch (InvoicingSettingsMissing $exception) {
             return to_route('bo.invoicing.settings.edit')
                 ->withErrors(['settings' => $exception->getMessage()]);
+        } catch (RecipientsNotInvoiceable $exception) {
+            return back()->withErrors(['recipients' => $exception->getMessage()]);
+        }
+
+        if ($invoices->count() === 1) {
+            return redirect()
+                ->route('bo.invoicing.invoices.show', $invoices->first())
+                ->with('success', 'Facture brouillon créée.');
         }
 
         return redirect()
-            ->route('bo.invoicing.invoices.show', $invoice)
-            ->with('success', 'Facture brouillon créée.');
+            ->route('bo.invoicing.invoices.index', array_filter([
+                'status' => InvoiceStatus::Draft->value,
+                'search' => $template->subject,
+            ]))
+            ->with('success', "{$invoices->count()} factures brouillon créées.");
     }
 
     public function show(Invoice $invoice, InvoiceBalanceCalculator $balances): Response
@@ -225,6 +257,31 @@ class InvoiceController extends Controller
             ->with('success', 'Facture émise.');
     }
 
+    public function issueSelection(IssueInvoicesRequest $request, IssueInvoices $issue): RedirectResponse
+    {
+        try {
+            $result = $issue->execute(array_map(intval(...), $request->validated('invoice_ids')), $request->user());
+        } catch (InvoicingSettingsMissing $exception) {
+            return back()->withErrors(['action' => $exception->getMessage()]);
+        }
+
+        if ($result['issued'] === 0) {
+            return back()->withErrors(['action' => implode(' ', $result['errors'])]);
+        }
+
+        $warnings = $result['errors'];
+
+        if ($result['without_document'] > 0) {
+            $warnings[] = "{$result['without_document']} PDF n’ont pas pu être archivés. Réessayez l’archivage depuis la fiche.";
+        }
+
+        $message = "{$result['issued']} facture(s) émise(s).";
+
+        return $warnings === []
+            ? back()->with('success', $message)
+            : back()->with('warning', $message.' '.implode(' ', $warnings));
+    }
+
     public function cancel(
         CancelInvoiceRequest $request,
         Invoice $invoice,
@@ -259,6 +316,40 @@ class InvoiceController extends Controller
             'total_cents' => $prepared['total_cents'],
             'total' => Money::fromCents($prepared['total_cents']),
         ]);
+    }
+
+    /**
+     * The content of an invoice, without what belongs to its customer or its source.
+     *
+     * @return array{type: string, subject: string|null, items: array<int, array<string, mixed>>}
+     */
+    private function template(Invoice $invoice): array
+    {
+        Gate::authorize('view', $invoice);
+
+        return [
+            'type' => $invoice->type->value,
+            'subject' => $invoice->subject,
+            'items' => $invoice->items->map(fn (InvoiceItem $item): array => [
+                'type' => $item->type->value,
+                'description' => $item->description,
+                'quantity' => (string) $item->quantity,
+                'unit_price' => $item->unit_price,
+                'product_id' => $item->product_id,
+                'metadata' => null,
+            ])->all(),
+        ];
+    }
+
+    /**
+     * @return Collection<int, MemberReferenceResource>
+     */
+    private function membersWithoutBillingCustomer(): Collection
+    {
+        return BillingCustomer::membersWithoutBillingCustomer()
+            ->get(['id', 'first_name', 'last_name', 'email'])
+            ->toBase()
+            ->mapInto(MemberReferenceResource::class);
     }
 
     /**
