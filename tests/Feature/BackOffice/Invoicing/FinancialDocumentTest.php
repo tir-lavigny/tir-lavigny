@@ -174,43 +174,6 @@ class FinancialDocumentTest extends TestCase
         Exceptions::assertReportedCount(1);
     }
 
-    public function test_regenerate_command_replaces_archived_pdf(): void
-    {
-        $invoice = Invoice::factory()->create();
-        $document = FinancialDocument::create([
-            'documentable_type' => $invoice->getMorphClass(),
-            'documentable_id' => $invoice->id,
-            'status' => FinancialDocumentStatus::Stored,
-            'disk' => 'local',
-            'path' => 'invoices/2027/2027-0001.pdf',
-            'sha256' => hash('sha256', 'old'),
-            'generated_at' => now(),
-            'archived_at' => now(),
-        ]);
-
-        $this->artisan('invoicing:regenerate-documents')
-            ->assertFailed();
-
-        $this->artisan('invoicing:regenerate-documents', ['--force' => true])
-            ->assertSuccessful();
-
-        $this->assertSame(FinancialDocumentStatus::Stored, $document->fresh()->status);
-    }
-
-    public function test_regenerate_command_never_replaces_archived_pdfs_in_production(): void
-    {
-        $document = $this->issuedInvoice()->document;
-        Storage::disk($document->disk)->put($document->path, 'as issued');
-        $this->app->detectEnvironment(fn (): string => 'production');
-
-        $this->artisan('invoicing:regenerate-documents', ['--force' => true])
-            ->expectsOutputToContain('réservée aux environnements de test')
-            ->assertFailed();
-
-        $this->assertSame('as issued', Storage::disk($document->disk)->get($document->path));
-        $this->assertSame($document->sha256, $document->fresh()->sha256);
-    }
-
     public function test_an_archived_document_cannot_be_retried(): void
     {
         $document = $this->issuedInvoice()->document;

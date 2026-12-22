@@ -119,14 +119,6 @@ class FinancialDocumentArchiver
             throw FinancialDocumentAlreadyArchived::for($document);
         }
 
-        return $this->regenerate($document, $generator);
-    }
-
-    /**
-     * Replaces the PDF even when it is archived: only for test environments, see invoicing:regenerate-documents.
-     */
-    public function regenerate(FinancialDocument $document, FinancialDocumentGenerator $generator): FinancialDocument
-    {
         $documentable = $document->documentable()->firstOrFail();
 
         $pdf = match (true) {
