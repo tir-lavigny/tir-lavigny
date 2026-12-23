@@ -5,9 +5,21 @@ use App\Http\Controllers\BackOffice\DavController;
 use App\Http\Controllers\BackOffice\EventChainController as BackOfficeEventChainController;
 use App\Http\Controllers\BackOffice\EventController as BackOfficeEventController;
 use App\Http\Controllers\BackOffice\EventExportController;
+use App\Http\Controllers\BackOffice\Invoicing\BillingCustomerController as BackOfficeBillingCustomerController;
+use App\Http\Controllers\BackOffice\Invoicing\CreditNoteController as BackOfficeCreditNoteController;
+use App\Http\Controllers\BackOffice\Invoicing\FinancialDocumentController as BackOfficeFinancialDocumentController;
+use App\Http\Controllers\BackOffice\Invoicing\InvoiceController as BackOfficeInvoiceController;
+use App\Http\Controllers\BackOffice\Invoicing\InvoiceDeliveryController as BackOfficeInvoiceDeliveryController;
+use App\Http\Controllers\BackOffice\Invoicing\InvoiceReminderController as BackOfficeInvoiceReminderController;
+use App\Http\Controllers\BackOffice\Invoicing\InvoicingDashboardController as BackOfficeInvoicingDashboardController;
+use App\Http\Controllers\BackOffice\Invoicing\InvoicingExportController as BackOfficeInvoicingExportController;
+use App\Http\Controllers\BackOffice\Invoicing\InvoicingSettingsController as BackOfficeInvoicingSettingsController;
+use App\Http\Controllers\BackOffice\Invoicing\PaymentController as BackOfficePaymentController;
 use App\Http\Controllers\BackOffice\MemberController;
 use App\Http\Controllers\BackOffice\MemberExportController;
 use App\Http\Controllers\BackOffice\MemberRegistrationController as BackOfficeMemberRegistrationController;
+use App\Http\Controllers\BackOffice\MembershipFees\MembershipFeeCampaignController as BackOfficeMembershipFeeCampaignController;
+use App\Http\Controllers\BackOffice\MembershipFees\MembershipFeeTypeController as BackOfficeMembershipFeeTypeController;
 use App\Http\Controllers\BackOffice\PostController as BackOfficePostController;
 use App\Http\Controllers\BackOffice\Register;
 use App\Http\Controllers\BackOffice\Stock\StockCountController;
@@ -325,6 +337,266 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
             ->name('bo.register.trash.restore');
         Route::delete('trash/{type}/{id}', [Register\TrashController::class, 'forceDelete'])
             ->name('bo.register.trash.force-delete');
+    });
+
+    Route::prefix('invoicing')->name('bo.invoicing.')->group(function () {
+        Route::middleware('permission:manage invoicing')->group(function () {
+            Route::get('settings', [BackOfficeInvoicingSettingsController::class, 'edit'])
+                ->name('settings.edit');
+            Route::put('settings', [BackOfficeInvoicingSettingsController::class, 'update'])
+                ->name('settings.update');
+        });
+
+        Route::middleware('permission:view invoices|manage invoicing')->group(function () {
+            Route::get('dashboard', [BackOfficeInvoicingDashboardController::class, 'index'])
+                ->name('dashboard');
+            Route::get('reminders/overdue', [BackOfficeInvoiceReminderController::class, 'index'])
+                ->name('reminders.overdue.index');
+        });
+
+        Route::middleware('permission:manage invoice reminders|manage invoicing')->group(function () {
+            Route::post('invoices/{invoice}/reminders/email', [BackOfficeInvoiceReminderController::class, 'sendEmail'])
+                ->whereNumber('invoice')
+                ->name('invoices.reminders.email');
+            Route::post('invoices/{invoice}/reminders/print', [BackOfficeInvoiceReminderController::class, 'print'])
+                ->whereNumber('invoice')
+                ->name('invoices.reminders.print');
+        });
+
+        Route::middleware('permission:view invoices|manage invoicing|manage membership fees')->group(function () {
+            Route::get('membership-fee-types', [BackOfficeMembershipFeeTypeController::class, 'index'])
+                ->name('membership-fee-types.index');
+            Route::get('membership-fee-campaigns', [BackOfficeMembershipFeeCampaignController::class, 'index'])
+                ->name('membership-fee-campaigns.index');
+            Route::get('membership-fee-campaigns/{membershipFeeCampaign}', [BackOfficeMembershipFeeCampaignController::class, 'show'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.show');
+        });
+
+        Route::middleware('permission:manage membership fees|manage invoicing')->group(function () {
+            Route::get('membership-fee-types/create', [BackOfficeMembershipFeeTypeController::class, 'create'])
+                ->name('membership-fee-types.create');
+            Route::post('membership-fee-types', [BackOfficeMembershipFeeTypeController::class, 'store'])
+                ->name('membership-fee-types.store');
+            Route::get('membership-fee-types/{membershipFeeType}/edit', [BackOfficeMembershipFeeTypeController::class, 'edit'])
+                ->whereNumber('membershipFeeType')
+                ->name('membership-fee-types.edit');
+            Route::put('membership-fee-types/{membershipFeeType}', [BackOfficeMembershipFeeTypeController::class, 'update'])
+                ->whereNumber('membershipFeeType')
+                ->name('membership-fee-types.update');
+
+            Route::get('membership-fee-campaigns/create', [BackOfficeMembershipFeeCampaignController::class, 'create'])
+                ->name('membership-fee-campaigns.create');
+            Route::post('membership-fee-campaigns', [BackOfficeMembershipFeeCampaignController::class, 'store'])
+                ->name('membership-fee-campaigns.store');
+            Route::get('membership-fee-campaigns/{membershipFeeCampaign}/edit', [BackOfficeMembershipFeeCampaignController::class, 'edit'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.edit');
+            Route::get('membership-fee-campaigns/{membershipFeeCampaign}/export', [BackOfficeMembershipFeeCampaignController::class, 'export'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.export');
+            Route::put('membership-fee-campaigns/{membershipFeeCampaign}', [BackOfficeMembershipFeeCampaignController::class, 'update'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.update');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/preview', [BackOfficeMembershipFeeCampaignController::class, 'preview'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.preview');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/refresh-base-amounts', [BackOfficeMembershipFeeCampaignController::class, 'refreshBaseAmounts'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.refresh-base-amounts');
+            Route::delete('membership-fee-campaigns/{membershipFeeCampaign}', [BackOfficeMembershipFeeCampaignController::class, 'destroy'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.destroy');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/validate', [BackOfficeMembershipFeeCampaignController::class, 'validateCampaign'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.validate');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/invoices/generate', [BackOfficeMembershipFeeCampaignController::class, 'generateInvoices'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.invoices.generate');
+            Route::put('membership-fee-campaigns/{membershipFeeCampaign}/members/{campaignMember}/discount', [BackOfficeMembershipFeeCampaignController::class, 'updateDiscount'])
+                ->whereNumber('membershipFeeCampaign')
+                ->whereNumber('campaignMember')
+                ->name('membership-fee-campaigns.members.discount');
+            Route::put('membership-fee-campaigns/{membershipFeeCampaign}/members/{campaignMember}/delivery', [BackOfficeMembershipFeeCampaignController::class, 'updateDelivery'])
+                ->whereNumber('membershipFeeCampaign')
+                ->whereNumber('campaignMember')
+                ->name('membership-fee-campaigns.members.delivery');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/members/{campaignMember}/validate', [BackOfficeMembershipFeeCampaignController::class, 'validateMember'])
+                ->whereNumber('membershipFeeCampaign')
+                ->whereNumber('campaignMember')
+                ->name('membership-fee-campaigns.members.validate');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/members/{campaignMember}/exclude', [BackOfficeMembershipFeeCampaignController::class, 'excludeMember'])
+                ->whereNumber('membershipFeeCampaign')
+                ->whereNumber('campaignMember')
+                ->name('membership-fee-campaigns.members.exclude');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/members/{campaignMember}/include', [BackOfficeMembershipFeeCampaignController::class, 'includeMember'])
+                ->whereNumber('membershipFeeCampaign')
+                ->whereNumber('campaignMember')
+                ->name('membership-fee-campaigns.members.include');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/members/{campaignMember}/reinvoice', [BackOfficeMembershipFeeCampaignController::class, 'reinvoiceMember'])
+                ->whereNumber('membershipFeeCampaign')
+                ->whereNumber('campaignMember')
+                ->name('membership-fee-campaigns.members.reinvoice');
+            Route::post('membership-fee-campaigns/{membershipFeeCampaign}/reopen', [BackOfficeMembershipFeeCampaignController::class, 'reopen'])
+                ->whereNumber('membershipFeeCampaign')
+                ->name('membership-fee-campaigns.reopen');
+        });
+
+        Route::post('membership-fee-campaigns/{membershipFeeCampaign}/invoices/issue', [BackOfficeMembershipFeeCampaignController::class, 'issueInvoices'])
+            ->whereNumber('membershipFeeCampaign')
+            ->middleware('permission:issue invoices|manage invoicing')
+            ->name('membership-fee-campaigns.invoices.issue');
+
+        Route::middleware('permission:view invoices|manage invoicing')->group(function () {
+            Route::get('billing-customers', [BackOfficeBillingCustomerController::class, 'index'])
+                ->name('billing-customers.index');
+        });
+
+        Route::middleware('permission:manage invoicing')->group(function () {
+            Route::get('billing-customers/create', [BackOfficeBillingCustomerController::class, 'create'])
+                ->name('billing-customers.create');
+            Route::post('billing-customers', [BackOfficeBillingCustomerController::class, 'store'])
+                ->name('billing-customers.store');
+            Route::post('billing-customers/sync-member', [BackOfficeBillingCustomerController::class, 'syncMember'])
+                ->name('billing-customers.sync-member');
+            Route::get('billing-customers/{billingCustomer}/edit', [BackOfficeBillingCustomerController::class, 'edit'])
+                ->name('billing-customers.edit');
+            Route::put('billing-customers/{billingCustomer}', [BackOfficeBillingCustomerController::class, 'update'])
+                ->name('billing-customers.update');
+            Route::delete('billing-customers/{billingCustomer}', [BackOfficeBillingCustomerController::class, 'destroy'])
+                ->name('billing-customers.destroy');
+            Route::post('billing-customers/{billingCustomer}/sync-member', [BackOfficeBillingCustomerController::class, 'syncExisting'])
+                ->name('billing-customers.sync');
+        });
+
+        Route::middleware('permission:view invoices|manage invoicing')->group(function () {
+            Route::get('invoices', [BackOfficeInvoiceController::class, 'index'])->name('invoices.index');
+            Route::get('invoices/export', [BackOfficeInvoicingExportController::class, 'invoices'])
+                ->name('invoices.export');
+        });
+
+        Route::middleware('permission:create invoices|manage invoicing')->group(function () {
+            Route::get('invoices/create', [BackOfficeInvoiceController::class, 'create'])->name('invoices.create');
+            Route::post('invoices', [BackOfficeInvoiceController::class, 'store'])->name('invoices.store');
+            Route::post('invoices/preview', [BackOfficeInvoiceController::class, 'preview'])->name('invoices.preview');
+            Route::get('invoices/{invoice}/edit', [BackOfficeInvoiceController::class, 'edit'])->name('invoices.edit');
+            Route::put('invoices/{invoice}', [BackOfficeInvoiceController::class, 'update'])->name('invoices.update');
+            Route::delete('invoices/{invoice}', [BackOfficeInvoiceController::class, 'destroy'])->name('invoices.destroy');
+        });
+
+        Route::middleware('permission:view invoices|manage invoicing')->group(function () {
+            Route::get('invoices/{invoice}', [BackOfficeInvoiceController::class, 'show'])->name('invoices.show');
+            Route::get('invoices/{invoice}/pdf', [BackOfficeInvoiceController::class, 'downloadPdf'])->name('invoices.pdf');
+        });
+
+        Route::post('invoices/issue', [BackOfficeInvoiceController::class, 'issueSelection'])
+            ->middleware('permission:issue invoices|manage invoicing')
+            ->name('invoices.issue-selection');
+
+        Route::post('invoices/{invoice}/issue', [BackOfficeInvoiceController::class, 'issue'])
+            ->middleware('permission:issue invoices|manage invoicing')
+            ->name('invoices.issue');
+
+        Route::post('invoices/{invoice}/cancel', [BackOfficeInvoiceController::class, 'cancel'])
+            ->middleware('permission:cancel invoices|manage invoicing')
+            ->name('invoices.cancel');
+
+        Route::middleware('permission:view invoices|send invoices|manage invoicing')->group(function () {
+            Route::get('deliveries/email', [BackOfficeInvoiceDeliveryController::class, 'emailQueue'])
+                ->name('deliveries.email.index');
+            Route::get('deliveries/postal', [BackOfficeInvoiceDeliveryController::class, 'postalQueue'])
+                ->name('deliveries.postal.index');
+        });
+
+        Route::middleware('permission:view payments|manage invoicing')->group(function () {
+            Route::get('payments', [BackOfficePaymentController::class, 'index'])->name('payments.index');
+            Route::get('payments/export', [BackOfficeInvoicingExportController::class, 'payments'])
+                ->name('payments.export');
+            Route::get('payments/{payment}', [BackOfficePaymentController::class, 'show'])
+                ->whereNumber('payment')
+                ->name('payments.show');
+        });
+
+        Route::middleware('permission:create payments|manage invoicing')->group(function () {
+            Route::get('payments/create', [BackOfficePaymentController::class, 'create'])->name('payments.create');
+            Route::post('payments', [BackOfficePaymentController::class, 'store'])->name('payments.store');
+            Route::get('payments/{payment}/edit', [BackOfficePaymentController::class, 'edit'])
+                ->whereNumber('payment')
+                ->name('payments.edit');
+            Route::put('payments/{payment}', [BackOfficePaymentController::class, 'update'])
+                ->whereNumber('payment')
+                ->name('payments.update');
+            Route::post('payments/{payment}/void', [BackOfficePaymentController::class, 'void'])
+                ->whereNumber('payment')
+                ->name('payments.void');
+            Route::post('payments/{payment}/allocations', [BackOfficePaymentController::class, 'allocate'])
+                ->whereNumber('payment')
+                ->name('payments.allocations.store');
+            Route::post('invoice-payments/{invoicePayment}/reverse', [BackOfficePaymentController::class, 'reverseAllocation'])
+                ->whereNumber('invoicePayment')
+                ->name('payments.allocations.reverse');
+            Route::post('invoices/{invoice}/payments', [BackOfficePaymentController::class, 'storeForInvoice'])
+                ->name('invoices.payments.store');
+        });
+
+        Route::middleware('permission:send invoices|manage invoicing')->group(function () {
+            Route::post('deliveries/email', [BackOfficeInvoiceDeliveryController::class, 'sendBulkEmail'])
+                ->name('deliveries.email.send');
+            Route::post('deliveries/postal/print', [BackOfficeInvoiceDeliveryController::class, 'printPostal'])
+                ->name('deliveries.postal.print');
+            Route::post('invoices/{invoice}/email', [BackOfficeInvoiceDeliveryController::class, 'sendEmail'])
+                ->name('invoices.email');
+            Route::post('invoices/{invoice}/print', [BackOfficeInvoiceDeliveryController::class, 'printInvoice'])
+                ->name('invoices.print');
+            Route::put('invoices/{invoice}/delivery-method', [BackOfficeInvoiceDeliveryController::class, 'updateDeliveryMethod'])
+                ->name('invoices.delivery-method');
+        });
+
+        Route::middleware('permission:view invoices|manage invoicing')->group(function () {
+            Route::get('credit-notes', [BackOfficeCreditNoteController::class, 'index'])->name('credit-notes.index');
+        });
+
+        Route::middleware('permission:create invoices|manage invoicing')->group(function () {
+            Route::get('credit-notes/create', [BackOfficeCreditNoteController::class, 'create'])->name('credit-notes.create');
+            Route::post('credit-notes/preview', [BackOfficeCreditNoteController::class, 'preview'])->name('credit-notes.preview');
+            Route::post('credit-notes', [BackOfficeCreditNoteController::class, 'store'])->name('credit-notes.store');
+            Route::get('credit-notes/{creditNote}/edit', [BackOfficeCreditNoteController::class, 'edit'])->name('credit-notes.edit');
+            Route::put('credit-notes/{creditNote}', [BackOfficeCreditNoteController::class, 'update'])->name('credit-notes.update');
+            Route::delete('credit-notes/{creditNote}', [BackOfficeCreditNoteController::class, 'destroy'])->name('credit-notes.destroy');
+        });
+
+        Route::middleware('permission:view invoices|manage invoicing')->group(function () {
+            Route::get('credit-notes/{creditNote}', [BackOfficeCreditNoteController::class, 'show'])->name('credit-notes.show');
+            Route::get('credit-notes/{creditNote}/pdf', [BackOfficeCreditNoteController::class, 'downloadPdf'])->name('credit-notes.pdf');
+            Route::get('credit-note-reversals/{creditNoteReversal}/pdf', [BackOfficeCreditNoteController::class, 'downloadReversalPdf'])->name('credit-note-reversals.pdf');
+        });
+
+        Route::post('credit-notes/{creditNote}/issue', [BackOfficeCreditNoteController::class, 'issue'])
+            ->middleware('permission:issue invoices|manage invoicing')
+            ->name('credit-notes.issue');
+
+        Route::middleware('permission:manage invoicing')->group(function () {
+            Route::post('credit-notes/{creditNote}/apply', [BackOfficeCreditNoteController::class, 'apply'])
+                ->name('credit-notes.apply');
+            Route::post('credit-note-applications/{creditNoteApplication}/reverse', [BackOfficeCreditNoteController::class, 'reverseApplication'])
+                ->name('credit-note-applications.reverse');
+            Route::post('credit-notes/{creditNote}/refund', [BackOfficeCreditNoteController::class, 'refund'])
+                ->name('credit-notes.refund');
+            Route::post('credit-note-refunds/{creditNoteRefund}/reverse', [BackOfficeCreditNoteController::class, 'reverseRefund'])
+                ->whereNumber('creditNoteRefund')
+                ->name('credit-note-refunds.reverse');
+            Route::get('credit-notes/{creditNote}/reversals/create', [BackOfficeCreditNoteController::class, 'createReversal'])
+                ->name('credit-notes.reversals.create');
+            Route::post('credit-notes/{creditNote}/reversals', [BackOfficeCreditNoteController::class, 'storeReversal'])
+                ->name('credit-notes.reversals.store');
+            Route::post('credit-note-reversals/{creditNoteReversal}/issue', [BackOfficeCreditNoteController::class, 'issueReversal'])
+                ->name('credit-note-reversals.issue');
+            Route::delete('credit-note-reversals/{creditNoteReversal}', [BackOfficeCreditNoteController::class, 'destroyReversal'])
+                ->whereNumber('creditNoteReversal')
+                ->name('credit-note-reversals.destroy');
+            Route::post('financial-documents/{financialDocument}/retry', [BackOfficeFinancialDocumentController::class, 'retry'])
+                ->name('financial-documents.retry');
+        });
     });
 
     // ── Stock Management ──
