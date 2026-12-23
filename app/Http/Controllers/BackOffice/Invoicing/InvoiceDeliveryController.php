@@ -175,7 +175,7 @@ class InvoiceDeliveryController extends Controller
 
         if (filled($search)) {
             $query->where(function (Builder $query) use ($search): void {
-                $this->whereAccentInsensitiveLike($query, ['recipient_name'], $search);
+                $this->whereAccentInsensitiveLike($query, ['recipient_name', 'subject'], $search);
                 $query->orWhere('invoice_number', 'like', "%{$search}%");
             });
         }

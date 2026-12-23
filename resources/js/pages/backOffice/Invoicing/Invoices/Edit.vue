@@ -22,6 +22,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 const formDefaults = {
     billing_customer_id: String(props.invoice.billing_customer_id),
     type: props.invoice.type,
+    subject: props.invoice.subject ?? '',
     delivery_method: props.invoice.delivery_method,
     issue_date: props.invoice.issue_date ?? '',
     due_date: props.invoice.due_date ?? '',

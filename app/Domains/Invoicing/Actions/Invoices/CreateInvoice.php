@@ -35,6 +35,7 @@ class CreateInvoice
                 'source_type' => $source?->getMorphClass(),
                 'source_id' => $source?->getKey(),
                 'type' => $data->type ?? InvoiceType::OneOff,
+                'subject' => $data->subject,
                 'status' => InvoiceStatus::Draft,
                 'delivery_method' => $data->deliveryMethod,
                 'issue_date' => $data->issueDate,

@@ -37,6 +37,7 @@ class UpdateDraftInvoice
             $locked->update([
                 'billing_customer_id' => $billingCustomer->id,
                 'type' => $data->type ?? $locked->type,
+                'subject' => $data->subject,
                 'delivery_method' => $data->deliveryMethod,
                 'issue_date' => $data->issueDate,
                 'due_date' => $data->dueDate,

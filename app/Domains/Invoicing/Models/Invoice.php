@@ -34,6 +34,7 @@ use LogicException;
  * @property int|null $source_id
  * @property InvoiceStatus $status
  * @property InvoiceType $type
+ * @property string|null $subject What the invoice is about, printed next to its number
  * @property InvoiceDeliveryMethod $delivery_method
  * @property Currency $currency
  * @property Carbon|null $issue_date
@@ -54,6 +55,7 @@ class Invoice extends Model implements IssuableDocument
         'source_type',
         'source_id',
         'type',
+        'subject',
         'status',
         'invoice_number',
         'recipient_name',

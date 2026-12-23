@@ -4,9 +4,9 @@ namespace App\Http\Requests\BackOffice\Invoicing;
 
 use App\Domains\Invoicing\Enums\InvoiceDeliveryMethod;
 use App\Domains\Invoicing\Enums\InvoiceType;
+use App\Domains\Invoicing\Models\BillingCustomer;
 use App\Domains\Invoicing\Models\Invoice;
 use App\Domains\Invoicing\Rules\WithinIssueDateWindow;
-use App\Http\Requests\BackOffice\Invoicing\Concerns\ValidatesInvoiceDelivery;
 use App\Http\Requests\BackOffice\Invoicing\Concerns\ValidatesInvoiceLines;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -14,7 +14,6 @@ use Illuminate\Validation\Validator;
 
 class StoreInvoiceRequest extends FormRequest
 {
-    use ValidatesInvoiceDelivery;
     use ValidatesInvoiceLines;
 
     public function authorize(): bool
@@ -28,9 +27,13 @@ class StoreInvoiceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'billing_customer_id' => ['required', 'integer', Rule::exists('billing_customers', 'id')->whereNull('closed_at')],
+            'billing_customer_ids' => ['required_without:member_ids', 'array', 'max:100'],
+            'billing_customer_ids.*' => ['required', 'integer', 'distinct', Rule::exists('billing_customers', 'id')->whereNull('closed_at')],
+            'member_ids' => ['array', 'max:100', Rule::prohibitedIf(! $this->user()->can('create', BillingCustomer::class))],
+            'member_ids.*' => ['required', 'integer', 'distinct', Rule::exists('members', 'id')->whereNull('anonymized_at')],
             'type' => ['sometimes', 'required', Rule::enum(InvoiceType::class)],
-            'delivery_method' => ['required', Rule::enum(InvoiceDeliveryMethod::class)],
+            'subject' => ['nullable', 'string', 'max:60'],
+            'delivery_method' => ['present', 'nullable', Rule::enum(InvoiceDeliveryMethod::class)],
             'issue_date' => ['nullable', 'date', new WithinIssueDateWindow],
             'due_date' => ['required', 'date', Rule::when($this->filled('issue_date'), ['after_or_equal:issue_date'])],
             ...$this->invoiceLineRules(),
@@ -45,7 +48,6 @@ class StoreInvoiceRequest extends FormRequest
         return [
             function (Validator $validator): void {
                 $this->validateInvoiceTotals($validator);
-                $this->validateInvoiceDelivery($validator);
             },
         ];
     }
@@ -56,8 +58,12 @@ class StoreInvoiceRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'billing_customer_id.required' => 'Le client de facturation est obligatoire.',
-            'billing_customer_id.exists' => 'Le client de facturation est introuvable ou clôturé.',
+            'billing_customer_ids.required_without' => 'Sélectionnez au moins un client à facturer.',
+            'billing_customer_ids.max' => 'Vous ne pouvez pas facturer plus de 100 clients à la fois.',
+            'billing_customer_ids.*.exists' => 'Un des clients sélectionnés est introuvable ou clôturé.',
+            'member_ids.max' => 'Vous ne pouvez pas facturer plus de 100 membres à la fois.',
+            'member_ids.prohibited' => 'Vous ne pouvez pas créer de client de facturation pour un membre.',
+            'member_ids.*.exists' => 'Un des membres sélectionnés est introuvable ou anonymisé.',
             'due_date.required' => "L'échéance est obligatoire.",
             'due_date.after_or_equal' => "L'échéance ne peut pas être antérieure à la date d'émission.",
             'items.required' => 'La facture doit contenir au moins une ligne.',

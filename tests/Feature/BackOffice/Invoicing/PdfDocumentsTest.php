@@ -25,7 +25,9 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\TestWith;
 use setasign\Fpdi\Fpdi;
+use setasign\Fpdi\PdfParser\StreamReader;
 use Tests\Support\TravelsToInvoicingYear;
 use Tests\TestCase;
 
@@ -77,7 +79,7 @@ class PdfDocumentsTest extends TestCase
         $this->assertStringNotContainsString('Times', $pdf);
     }
 
-    public function test_generates_and_archives_an_invoice_pdf_with_qr_bill_page(): void
+    public function test_generates_and_archives_an_invoice_pdf_with_the_qr_bill_on_the_same_page(): void
     {
         $invoice = $this->issuedInvoice();
         $generator = app(FinancialDocumentGenerator::class);
@@ -96,7 +98,88 @@ class PdfDocumentsTest extends TestCase
         $pdfReader = new Fpdi;
         $pageCount = $pdfReader->setSourceFile(Storage::disk($document->disk)->path($document->path));
 
-        $this->assertSame(2, $pageCount);
+        $this->assertSame(1, $pageCount);
+    }
+
+    #[TestWith([8, 1], 'the lines leave room for the QR-bill')]
+    #[TestWith([9, 2], 'the totals move to the next page with the QR-bill')]
+    #[TestWith([40, 2], 'the lines continue on the page of the QR-bill')]
+    public function test_the_qr_bill_never_covers_the_invoice_nor_takes_a_page_of_its_own(int $lines, int $expectedPages): void
+    {
+        $invoice = $this->issuedInvoice();
+        $invoice->setRelation('items', InvoiceItem::factory()->count($lines)->make([
+            'invoice_id' => $invoice->id,
+            'description' => 'Repas',
+        ]));
+
+        $pdf = app(FinancialDocumentGenerator::class)->invoice($invoice);
+
+        $this->assertSame($expectedPages, (new Fpdi)->setSourceFile(StreamReader::createByString($pdf)));
+    }
+
+    /**
+     * @param  list<string>  $expectedNumbers
+     */
+    #[TestWith([1, []], 'a single page')]
+    #[TestWith([40, ['1/2', '2/2']], 'two pages')]
+    #[TestWith([60, ['1/3', '2/3', '3/3']], 'three pages')]
+    public function test_numbers_the_pages_of_an_invoice_that_has_several(int $lines, array $expectedNumbers): void
+    {
+        $invoice = $this->issuedInvoice();
+        $invoice->setRelation('items', InvoiceItem::factory()->count($lines)->make([
+            'invoice_id' => $invoice->id,
+            'description' => 'Repas',
+        ]));
+
+        $pdf = app(FinancialDocumentGenerator::class)->invoice($invoice);
+
+        $this->assertSame($expectedNumbers, $this->pageNumbers($pdf));
+    }
+
+    public function test_the_invoice_asks_for_the_payment_before_the_due_date(): void
+    {
+        $invoice = $this->issuedInvoice();
+
+        $html = view('pdfs.invoice', ['invoice' => $invoice, 'envelopeWindow' => 'left'])->render();
+
+        $this->assertMatchesRegularExpression(
+            '#<div class="payment-request">\s*Prière de payer le montant total jusqu’au 14\.02\.2027 en utilisant la référence de paiement ci-dessous\.\s*</div>#u',
+            $html,
+        );
+    }
+
+    public function test_prints_the_subject_next_to_the_number_when_there_is_one(): void
+    {
+        $invoice = $this->issuedInvoice();
+        $page = fn (): string => strip_tags(view('pdfs.invoice', ['invoice' => $invoice, 'envelopeWindow' => 'left'])->render());
+
+        $this->assertMatchesRegularExpression('/Facture2027-0001\s*Émise/u', $page());
+
+        $invoice->subject = 'Voyage à Berne & Thoune';
+
+        $this->assertStringContainsString('Facture2027-0001 · Voyage à Berne &amp; Thoune', $page());
+    }
+
+    public function test_the_discounts_explain_the_difference_between_the_subtotal_and_the_total(): void
+    {
+        $invoice = $this->issuedInvoice();
+        $invoice->total_cents = 11000;
+
+        $html = view('pdfs.invoice', ['invoice' => $invoice, 'envelopeWindow' => 'left'])->render();
+
+        $this->assertMatchesRegularExpression(
+            '#Sous-total</td>\s*<td class="right">150\.00</td>.*Rabais</td>\s*<td class="right">-40\.00</td>.*Total</td>\s*<td class="right">110\.00 CHF</td>#s',
+            $html,
+        );
+    }
+
+    public function test_an_invoice_without_discount_has_no_discount_total(): void
+    {
+        $invoice = $this->issuedInvoice();
+
+        $html = view('pdfs.invoice', ['invoice' => $invoice, 'envelopeWindow' => 'left'])->render();
+
+        $this->assertStringNotContainsString('Rabais', $html);
     }
 
     public function test_documents_of_a_creditor_without_street_go_from_the_name_to_the_city(): void
@@ -261,6 +344,18 @@ class PdfDocumentsTest extends TestCase
             '%PDF',
             Storage::disk($reversal->document->disk)->get($reversal->document->path),
         );
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function pageNumbers(string $pdf): array
+    {
+        preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $pdf, $streams);
+        $content = implode("\n", array_map(fn (string $stream): string => (string) @gzuncompress($stream), $streams[1]));
+        preg_match_all('#\((\d+/\d+)\) Tj#', $content, $numbers);
+
+        return $numbers[1];
     }
 
     private function issuedInvoice(): Invoice

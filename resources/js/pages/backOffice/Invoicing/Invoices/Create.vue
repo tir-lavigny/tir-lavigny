@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import InvoiceForm from '@/components/back-office/Invoicing/InvoiceForm.vue';
+import InvoiceForm, { type InvoiceLineForm } from '@/components/back-office/Invoicing/InvoiceForm.vue';
 import { H1 } from '@/components/typography/headings';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/vue3';
 
-defineProps<{
+const props = defineProps<{
+    template: { type: string; subject: string | null; items: InvoiceLineForm[] } | null;
+    members: Array<{ id: number; name: string; email: string | null }>;
     billingCustomers: Array<{ id: number; name: string; email: string | null; preferred_invoice_delivery: string }>;
     deliveryMethods: Array<{ value: string; label: string }>;
     itemTypes: Array<{ value: string; label: string; description: string }>;
@@ -26,12 +28,13 @@ const dueDate = new Date();
 dueDate.setDate(dueDate.getDate() + 30);
 
 const formDefaults = {
-    billing_customer_id: '',
-    type: 'one_off',
+    recipients: [],
+    type: props.template?.type ?? 'one_off',
+    subject: props.template?.subject ?? '',
     delivery_method: 'email',
     issue_date: localDate(today),
     due_date: localDate(dueDate),
-    items: [],
+    items: props.template?.items ?? [],
 };
 
 const submit = (form: any) => {
@@ -49,6 +52,7 @@ const submit = (form: any) => {
             <InvoiceForm
                 :form-defaults="formDefaults"
                 :billing-customers="billingCustomers"
+                :members="members"
                 :delivery-methods="deliveryMethods"
                 :item-types="itemTypes"
                 :invoice-types="invoiceTypes"

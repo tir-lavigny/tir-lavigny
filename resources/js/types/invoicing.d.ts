@@ -112,6 +112,7 @@ export interface Invoice {
     id: number;
     invoice_number: string | null;
     type: 'membership_fee' | 'one_off';
+    subject: string | null;
     status: 'draft' | 'issued' | 'partially_paid' | 'paid' | 'cancelled';
     billing_customer_id: number;
     recipient_name: string;

@@ -17,7 +17,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { formatDate, formatMoney, hasAnyPermission, hasPermissionTo } from '@/lib/utils';
 import type { BreadcrumbItem, Invoice, SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
-import { ArrowLeftRight, BellRing, CheckCircle2, Download, Mail, Pencil, Printer, RefreshCw, Trash2, Wallet, XCircle } from '@lucide/vue';
+import { ArrowLeftRight, BellRing, CheckCircle2, Copy, Download, Mail, Pencil, Printer, RefreshCw, Trash2, Wallet, XCircle } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 
 const props = defineProps<{
@@ -226,11 +226,15 @@ const submitPayment = (): void => {
                 <div class="text-muted-foreground flex items-center gap-2 text-sm">
                     <Badge variant="secondary">{{ statusLabel }}</Badge>
                     <span>{{ invoice.recipient_name }}</span>
+                    <span v-if="invoice.subject">· {{ invoice.subject }}</span>
                 </div>
             </div>
             <div class="flex flex-wrap gap-2">
                 <Button v-if="invoice.status === 'draft' && !source && canCreate" as-child variant="outline">
                     <Link :href="route('bo.invoicing.invoices.edit', invoice.id)"> <Pencil class="mr-2 h-4 w-4" /> Modifier </Link>
+                </Button>
+                <Button v-if="canCreate" as-child variant="outline">
+                    <Link :href="route('bo.invoicing.invoices.create', { duplicate: invoice.id })"> <Copy class="mr-2 h-4 w-4" /> Dupliquer </Link>
                 </Button>
                 <Tooltip v-if="['issued', 'partially_paid', 'paid'].includes(invoice.status) && canCreate">
                     <TooltipTrigger as-child>

@@ -29,6 +29,7 @@ class UpdateInvoiceRequest extends FormRequest
         return [
             'billing_customer_id' => ['required', 'integer', Rule::exists('billing_customers', 'id')->whereNull('closed_at')],
             'type' => ['sometimes', 'required', Rule::enum(InvoiceType::class)],
+            'subject' => ['nullable', 'string', 'max:60'],
             'delivery_method' => ['required', Rule::enum(InvoiceDeliveryMethod::class)],
             'issue_date' => ['nullable', 'date', new WithinIssueDateWindow],
             'due_date' => ['required', 'date', Rule::when($this->filled('issue_date'), ['after_or_equal:issue_date'])],

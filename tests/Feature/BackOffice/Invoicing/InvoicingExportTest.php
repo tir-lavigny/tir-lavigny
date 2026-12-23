@@ -40,7 +40,7 @@ class InvoicingExportTest extends TestCase
 
     public function test_invoice_csv_export_contains_balance_columns_and_rows(): void
     {
-        $invoice = $this->issueInvoice();
+        $invoice = $this->issueInvoice(invoiceOverrides: ['subject' => 'Voyage 2027']);
 
         $response = $this->get(route('bo.invoicing.invoices.export', ['format' => 'csv']));
 
@@ -49,6 +49,7 @@ class InvoicingExportTest extends TestCase
 
         $this->assertStringContainsString('Numéro', $content);
         $this->assertStringContainsString('Reste CHF', $content);
+        $this->assertStringContainsString('Voyage 2027', $content);
         $this->assertStringContainsString($invoice->invoice_number, $content);
         $this->assertStringContainsString('Alice Martin', $content);
     }

@@ -67,10 +67,7 @@ class BillingCustomerController extends Controller
             'types' => $this->typeOptions(),
             'deliveryMethods' => $this->deliveryOptions(),
             'members' => $request->user()->can('create', BillingCustomer::class)
-                ? Member::query()
-                    ->whereNull('anonymized_at')
-                    ->whereNotIn('id', BillingCustomer::query()->whereNotNull('member_id')->select('member_id'))
-                    ->orderByName()
+                ? BillingCustomer::membersWithoutBillingCustomer()
                     ->get(['id', 'first_name', 'last_name', 'email'])
                     ->mapInto(MemberReferenceResource::class)
                 : [],
