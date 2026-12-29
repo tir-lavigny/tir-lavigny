@@ -138,13 +138,13 @@ class CreateTicketActionTest extends TestCase
         $location = StockLocation::factory()->create();
 
         $spy = Mockery::mock(TicketService::class);
-        $spy->shouldReceive('create')->andReturnUsing(function ($r, $d, $c) use ($day) {
+        $spy->shouldReceive('create')->andReturnUsing(function ($r, $d, $c) use ($day, $location) {
             Ticket::create([
                 'total' => 5.00,
                 'payment_method' => 'cash',
                 'operating_day_id' => $day->id,
                 'sold_at' => now()->toDateTimeString(),
-                'stock_location_id' => 1,
+                'stock_location_id' => $location->id,
             ]);
             throw new \Exception('failure');
         });
