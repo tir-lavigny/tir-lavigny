@@ -265,14 +265,14 @@ class KnownBugsTest extends TestCase
         $response->assertRedirect()->assertSessionHasErrors(['to_location_id' => 'Choisissez un autre emplacement que celui de départ.']);
     }
 
-    public function test_b20_loss_just_after_midnight_is_missing_from_the_day(): void
+    public function test_b20_loss_just_after_midnight_belongs_to_the_day(): void
     {
         $this->travelTo(Carbon::parse('2026-06-15 00:30:00', 'Europe/Zurich'));
         $this->recordLoss()->assertCreated();
 
         $losses = $this->pos('GET', route('api.stock.losses.index', [$this->location, $this->day]))->json('data');
 
-        $this->assertKnownBug(correct: 1, today: 0, actual: count($losses));
+        $this->assertCount(1, $losses);
     }
 
     public function test_b21_refunded_voucher_is_shown_as_unused_but_not_deleted_as_such(): void
