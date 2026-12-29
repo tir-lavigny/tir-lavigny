@@ -127,21 +127,21 @@ class KnownBugsTest extends TestCase
         $this->assertSame($discount, $rows[0]['Réduction']);
     }
 
-    public function test_b08_attaching_the_same_child_twice_is_a_server_error(): void
+    public function test_b08_attaching_the_same_child_twice_shows_a_message(): void
     {
         $body = ['child_product_id' => Product::factory()->create()->id, 'quantity' => 1];
         $this->office('POST', route('bo.register.products.attach-child', $this->beer), $body);
 
         $response = $this->office('POST', route('bo.register.products.attach-child', $this->beer), $body);
 
-        $this->assertKnownBug(correct: 302, today: 500, actual: $response->getStatusCode());
+        $response->assertRedirect()->assertSessionHasErrors(['child_product_id' => 'Ce sous-produit est déjà ajouté.']);
     }
 
-    public function test_b08b_product_can_be_its_own_child(): void
+    public function test_b08b_product_cannot_be_its_own_child(): void
     {
         $this->office('POST', route('bo.register.products.attach-child', $this->beer), ['child_product_id' => $this->beer->id, 'quantity' => 1]);
 
-        $this->assertKnownBug(correct: 0, today: 1, actual: $this->beer->childProducts()->count());
+        $this->assertSame(0, $this->beer->childProducts()->count());
     }
 
     public function test_b10_refund_after_a_compaction_restores_the_stock(): void
