@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\BackOffice\Register;
 
 use App\Domains\Register\Actions\Seasons\UpdateSeason;
+use App\Domains\Register\Actions\Vouchers\GenerateBaseVouchers;
+use App\Domains\Register\Exceptions\BaseVoucherProductMissing;
+use App\Domains\Register\Exceptions\SeasonNotDeletable;
 use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\BaseVoucherPackage;
 use App\Domains\Register\Services\SeasonCashLedger;
-use App\Domains\Register\Services\SeasonVoucherService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreSeasonRequest;
 use App\Http\Requests\BackOffice\Register\UpdateSeasonRequest;
@@ -21,7 +24,6 @@ use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class SeasonController extends Controller implements HasMiddleware
 {
@@ -101,47 +103,44 @@ class SeasonController extends Controller implements HasMiddleware
             $season->delete();
 
             return $this->redirectToPreviousList('bo.register.seasons.index')->with('success', 'Saison supprimée.');
+        } catch (SeasonNotDeletable $e) {
+            Log::warning('Season deletion blocked', [
+                'season_id' => $season->id,
+                'reason' => $e->getMessage(),
+            ]);
+
+            return back()->with('error', $e->getMessage());
         } catch (\Exception $e) {
-            if ($e instanceof HttpExceptionInterface) {
-                Log::warning('Season deletion blocked', [
-                    'season_id' => $season->id,
-                    'reason' => $e->getMessage(),
-                ]);
+            report($e);
 
-                return back()->with('error', $e->getMessage());
-            } else {
-                report($e);
-
-                Log::error('Season deletion failed', [
-                    'season_id' => $season->id,
-                    'exception' => $e,
-                ]);
-            }
+            Log::error('Season deletion failed', [
+                'season_id' => $season->id,
+                'exception' => $e,
+            ]);
 
             return back()->with('error', 'Impossible de supprimer la saison. Veuillez réessayer plus tard.');
         }
     }
 
-    public function previewBaseVouchers(Season $season, SeasonVoucherService $service): JsonResponse
+    public function previewBaseVouchers(Season $season, BaseVoucherPackage $package): JsonResponse
     {
-        $basePackage = $service->getBasePackage();
-        $products = $service->resolveProducts($basePackage);
-        $plan = $service->computePlan($season, $basePackage, $products);
-        $totalMembers = Member::active()->count();
+        try {
+            $plan = $package->plan($season, $package->products());
+        } catch (BaseVoucherProductMissing $e) {
+            abort(422, $e->getMessage());
+        }
 
         return response()->json([
             'plan' => $plan,
-            'total_members' => $totalMembers,
+            'total_members' => Member::active()->count(),
         ]);
     }
 
-    public function generateBaseVouchers(Season $season, SeasonVoucherService $service): RedirectResponse
+    public function generateBaseVouchers(Season $season, GenerateBaseVouchers $generate): RedirectResponse
     {
-        $basePackage = $service->getBasePackage();
-
         try {
-            $service->generateBaseVouchers($season, $basePackage);
-        } catch (HttpExceptionInterface $e) {
+            $generate->execute($season);
+        } catch (BaseVoucherProductMissing $e) {
             Log::warning('Base vouchers generation blocked', [
                 'season_id' => $season->id,
                 'reason' => $e->getMessage(),

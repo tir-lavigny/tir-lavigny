@@ -9,6 +9,7 @@ use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Models\TicketItem;
 use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Services\SeasonReport;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
@@ -31,6 +32,7 @@ class ReportExportControllerTest extends TestCase
     {
         parent::setUp();
         $this->controller = new ReportExportController(
+            new SeasonReport,
             new StockReport(new StockLevels),
         );
     }

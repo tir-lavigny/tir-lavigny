@@ -4,9 +4,10 @@ namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Vouchers\GenerateBaseVouchers;
 use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\BaseVoucherPackage;
 use App\Domains\Register\Services\SeasonCashLedger;
-use App\Domains\Register\Services\SeasonVoucherService;
 use App\Http\Controllers\BackOffice\Register\SeasonController;
 use App\Models\Member;
 use Carbon\Carbon;
@@ -91,7 +92,7 @@ class SeasonControllerTest extends TestCase
         $season = Season::factory()->create();
         Member::factory()->count(2)->create();
 
-        $response = $this->controller->previewBaseVouchers($season, app(SeasonVoucherService::class));
+        $response = $this->controller->previewBaseVouchers($season, app(BaseVoucherPackage::class));
 
         $this->assertInstanceOf(JsonResponse::class, $response);
     }
@@ -102,7 +103,7 @@ class SeasonControllerTest extends TestCase
         $season = Season::factory()->create();
         Member::factory()->count(2)->create();
 
-        $response = $this->controller->generateBaseVouchers($season, app(SeasonVoucherService::class));
+        $response = $this->controller->generateBaseVouchers($season, app(GenerateBaseVouchers::class));
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
     }
@@ -112,14 +113,14 @@ class SeasonControllerTest extends TestCase
         $season = Season::factory()->create();
 
         $this->expectException(HttpException::class);
-        $this->controller->previewBaseVouchers($season, app(SeasonVoucherService::class));
+        $this->controller->previewBaseVouchers($season, app(BaseVoucherPackage::class));
     }
 
     public function test_generate_base_vouchers_returns_the_reason_when_product_missing(): void
     {
         $season = Season::factory()->create();
 
-        $this->controller->generateBaseVouchers($season, app(SeasonVoucherService::class));
+        $this->controller->generateBaseVouchers($season, app(GenerateBaseVouchers::class));
 
         $this->assertStringStartsWith('Produit introuvable', session('error'));
         $this->assertDatabaseCount('vouchers', 0);
