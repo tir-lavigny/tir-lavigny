@@ -1,0 +1,136 @@
+<?php
+
+namespace Tests\Feature\RegisterStock;
+
+use App\Actions\Ticket\RefundTicketAction;
+use App\Enums\StockMovementType;
+use App\Models\OperatingDay;
+use App\Models\Product;
+use App\Models\Season;
+use App\Models\StockCount;
+use App\Models\StockLocation;
+use App\Models\StockMovement;
+use App\Models\StockTransfer;
+use App\Models\Ticket;
+use App\Models\User;
+use App\Services\StockReportService;
+use App\Services\StockService;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Attributes\TestWith;
+use Tests\TestCase;
+
+/**
+ * Production rows hold these class names as plain text. They must stay readable, and stay the stored names, wherever
+ * the classes move.
+ */
+class LegacyRowsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private Season $season;
+
+    private StockLocation $location;
+
+    private Product $product;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->season = Season::factory()->create(['start_date' => now()->startOfYear(), 'end_date' => now()->endOfYear()]);
+        $this->location = StockLocation::factory()->create(['active' => true]);
+        $this->product = Product::factory()->create(['is_stockable' => true]);
+    }
+
+    public function test_refund_of_a_ticket_sold_before_the_deployment_restores_the_stock(): void
+    {
+        $ticket = $this->createTicket();
+        $this->insertStoredMovement('App\Models\Ticket', $ticket->id);
+
+        app(RefundTicketAction::class)->execute($ticket);
+
+        $this->assertSame(0, app(StockService::class)->getStockForProduct($this->product, $this->location));
+    }
+
+    #[TestWith(['App\Models\Ticket', 'Ticket #7'])]
+    #[TestWith(['App\Models\StockCount', ''])]
+    #[TestWith(['App\Models\StockTransfer', ''])]
+    public function test_stock_export_still_names_the_ticket_of_an_old_movement(string $storedName, string $label): void
+    {
+        $this->insertStoredMovement($storedName, 7);
+
+        $rows = iterator_to_array(app(StockReportService::class)->getStockMovementsReportRows($this->season), false);
+
+        $this->assertSame($label, $rows[0]['Référence']);
+    }
+
+    #[TestWith(['App\Models\Ticket'])]
+    #[TestWith(['App\Models\StockCount'])]
+    #[TestWith(['App\Models\StockTransfer'])]
+    public function test_movements_keep_their_stored_names(string $storedName): void
+    {
+        $origin = $this->createOrigin($storedName);
+
+        $movement = app(StockService::class)->addMovement($this->product, $this->location, -1, StockMovementType::Sale, $origin);
+
+        $this->assertSame($storedName, DB::table('stock_movements')->where('id', $movement->id)->value('reference_type'));
+        $this->assertTrue($origin->is(StockMovement::findOrFail($movement->id)->reference));
+    }
+
+    public function test_activity_log_keeps_its_stored_names(): void
+    {
+        $ticket = $this->createTicket();
+        app(StockService::class)->addMovement($this->product, $this->location, 1, StockMovementType::Purchase);
+
+        $this->assertDatabaseHas('activity_logs', ['model' => 'App\Models\Ticket', 'model_id' => $ticket->id]);
+
+        foreach (['OperatingDay', 'Product', 'Season', 'StockLocation', 'StockMovement'] as $model) {
+            $this->assertDatabaseHas('activity_logs', ['model' => "App\Models\\{$model}"]);
+        }
+    }
+
+    public function test_dashboard_hides_old_and_new_activity_of_stock_movements(): void
+    {
+        $this->seed(RolesAndPermissionsSeeder::class);
+        $user = User::factory()->create();
+        $user->assignRole('admin');
+        $this->actingAs($user);
+        DB::table('activity_logs')->delete();
+        DB::table('activity_logs')->insert(array_map(fn (string $model): array => [
+            'model' => $model, 'model_id' => 1, 'action' => 'created', 'changes' => '{}',
+            'user_id' => $user->id, 'created_at' => now(), 'updated_at' => now(),
+        ], ['App\Models\StockMovement', 'App\Models\Season']));
+        app(StockService::class)->addMovement($this->product, $this->location, 1, StockMovementType::Purchase);
+
+        $page = $this->get(route('dashboard'))->assertOk()->viewData('page');
+
+        $this->assertSame(['App\Models\Season'], collect($page['props']['activities'])->pluck('model')->all());
+    }
+
+    private function createTicket(): Ticket
+    {
+        $day = OperatingDay::factory()->create(['season_id' => $this->season->id, 'date' => today()]);
+
+        return Ticket::factory()->cash()->create(['operating_day_id' => $day->id, 'stock_location_id' => $this->location->id]);
+    }
+
+    private function createOrigin(string $storedName): Model
+    {
+        return match ($storedName) {
+            'App\Models\Ticket' => $this->createTicket(),
+            'App\Models\StockCount' => StockCount::factory()->create(),
+            default => StockTransfer::factory()->create(),
+        };
+    }
+
+    private function insertStoredMovement(string $referenceType, int $referenceId): void
+    {
+        DB::table('stock_movements')->insert([
+            'stock_location_id' => $this->location->id, 'product_id' => $this->product->id, 'season_id' => $this->season->id,
+            'quantity' => -2, 'type' => 'sale', 'reference_type' => $referenceType, 'reference_id' => $referenceId,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
+}

@@ -1,0 +1,686 @@
+[
+    {
+        "body": {
+            "amount": 10,
+            "direction": "out",
+            "occurred_at": "2026-06-15",
+            "remark": "Achat"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "amount_cents": -1000,
+                            "occurred_at": "2026-06-15 00:00:00",
+                            "remark": "Achat",
+                            "updated_at": "2026-06-15 11:43:00"
+                        },
+                        "created_at": "2026-06-15 11:43:00",
+                        "id": 115,
+                        "model": "App\\Models\\CashMovement",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:43:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "cash_movements": {
+                "updated": {
+                    "2": {
+                        "amount_cents": {
+                            "from": -2035,
+                            "to": -1000
+                        },
+                        "occurred_at": {
+                            "from": "2026-06-13",
+                            "to": "2026-06-15"
+                        },
+                        "remark": {
+                            "from": null,
+                            "to": "Achat"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 08:00:00",
+                            "to": "2026-06-15 11:43:00"
+                        }
+                    }
+                }
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "closing_balance_cents": {
+                            "from": 13315,
+                            "to": 15350
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:24:00",
+                            "to": "2026-06-15 11:43:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "PUT bo.register.seasons.cash-movements.update [1,2]",
+        "response": {
+            "flash": {
+                "success": "Mouvement de caisse mis à jour."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "amount": 5,
+            "direction": "in",
+            "occurred_at": "2026-06-15"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "amount_cents": 500,
+                            "created_at": "2026-06-15 11:44:00",
+                            "id": 3,
+                            "occurred_at": "2026-06-15 00:00:00",
+                            "remark": null,
+                            "season_id": 1,
+                            "updated_at": "2026-06-15 11:44:00"
+                        },
+                        "created_at": "2026-06-15 11:44:00",
+                        "id": 116,
+                        "model": "App\\Models\\CashMovement",
+                        "model_id": "3",
+                        "updated_at": "2026-06-15 11:44:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "cash_movements": {
+                "inserted": [
+                    {
+                        "amount_cents": 500,
+                        "created_at": "2026-06-15 11:44:00",
+                        "id": 3,
+                        "occurred_at": "2026-06-15",
+                        "remark": null,
+                        "season_id": 1,
+                        "updated_at": "2026-06-15 11:44:00"
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "updated_at": {
+                            "from": "2026-06-15 11:43:00",
+                            "to": "2026-06-15 11:44:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.seasons.cash-movements.store [1]",
+        "response": {
+            "flash": {
+                "success": "Mouvement de caisse enregistré."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-15 11:45:00",
+                        "id": 117,
+                        "model": "App\\Models\\CashMovement",
+                        "model_id": "3",
+                        "updated_at": "2026-06-15 11:45:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "cash_movements": {
+                "deleted": [
+                    3
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "updated_at": {
+                            "from": "2026-06-15 11:44:00",
+                            "to": "2026-06-15 11:45:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.seasons.cash-movements.destroy [1,3]",
+        "response": {
+            "flash": {
+                "success": "Mouvement de caisse supprimé."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "initial_balance": 120.5,
+            "name": "Saison 2026"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "initial_balance_cents": 12050,
+                            "updated_at": "2026-06-15 11:46:00"
+                        },
+                        "created_at": "2026-06-15 11:46:00",
+                        "id": 118,
+                        "model": "App\\Models\\Season",
+                        "model_id": "1",
+                        "updated_at": "2026-06-15 11:46:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "closing_balance_cents": {
+                            "from": 15350,
+                            "to": 17400
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:45:00",
+                            "to": "2026-06-15 11:46:00"
+                        }
+                    }
+                }
+            },
+            "seasons": {
+                "updated": {
+                    "1": {
+                        "initial_balance_cents": {
+                            "from": 10000,
+                            "to": 12050
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:33:00",
+                            "to": "2026-06-15 11:46:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "PUT bo.register.seasons.update [1]",
+        "response": {
+            "flash": {
+                "success": "Saison mise à jour."
+            },
+            "location": "{site}/back-office/register/seasons",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "reason": "Impossible de supprimer cette saison car elle contient des journées.",
+                    "season_id": 1
+                },
+                "level": "warning",
+                "message": "Season deletion blocked"
+            }
+        ],
+        "request": "DELETE bo.register.seasons.destroy [1]",
+        "response": {
+            "flash": {
+                "error": "Impossible de supprimer cette saison car elle contient des journées."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-15 11:48:00",
+                        "id": 119,
+                        "model": "App\\Models\\Season",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:48:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "seasons": {
+                "updated": {
+                    "2": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:48:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:34:00",
+                            "to": "2026-06-15 11:48:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.seasons.destroy [2]",
+        "response": {
+            "flash": {
+                "success": "Saison supprimée."
+            },
+            "location": "{site}/back-office/register/seasons",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "reason": "Impossible de supprimer ce bon car il a été utilisé.",
+                    "voucher_id": 1
+                },
+                "level": "warning",
+                "message": "Voucher deletion blocked"
+            }
+        ],
+        "request": "DELETE bo.register.vouchers.destroy [1]",
+        "response": {
+            "flash": {
+                "error": "Impossible de supprimer ce bon car il a été utilisé."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "discount_percent": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "reason": "Impossible de modifier ce bon car il a été utilisé.",
+                    "voucher_id": 1
+                },
+                "level": "warning",
+                "message": "Voucher update blocked"
+            }
+        ],
+        "request": "PUT bo.register.vouchers.update [1]",
+        "response": {
+            "flash": {
+                "error": "Impossible de modifier ce bon car il a été utilisé."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-15 11:51:00",
+                        "id": 120,
+                        "model": "App\\Models\\Product",
+                        "model_id": "7",
+                        "updated_at": "2026-06-15 11:51:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "updated": {
+                    "7": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:51:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:13:00",
+                            "to": "2026-06-15 11:51:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.products.destroy [7]",
+        "response": {
+            "flash": {
+                "success": "Produit supprimé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.trash.restore [\"voucher\",14]",
+        "response": {
+            "json": {
+                "item": {
+                    "deleted_at": "2026-06-14T07:44:00.000000Z",
+                    "id": 14,
+                    "name": "Bon #14",
+                    "type": "voucher"
+                },
+                "will_restore": []
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": {
+            "confirm": true
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "deleted_at": null,
+                            "updated_at": "2026-06-15 11:53:00"
+                        },
+                        "created_at": "2026-06-15 11:53:00",
+                        "id": 121,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "14",
+                        "updated_at": "2026-06-15 11:53:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "updated": {
+                    "14": {
+                        "deleted_at": {
+                            "from": "2026-06-14 07:44:00",
+                            "to": null
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:44:00",
+                            "to": "2026-06-15 11:53:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.trash.restore [\"voucher\",14]",
+        "response": {
+            "flash": {
+                "success": "Élément restauré avec succès."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.trash.restore [\"ticket\",5]",
+        "response": {
+            "json": {
+                "message": "Les tickets ne peuvent pas être restaurés."
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.trash.restore [\"season\",2]",
+        "response": {
+            "json": {
+                "item": {
+                    "deleted_at": "2026-06-15T11:48:00.000000Z",
+                    "id": 2,
+                    "name": "Saison 2027",
+                    "type": "season"
+                },
+                "will_restore": []
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.trash.force-delete [\"category\",4]",
+        "response": {
+            "flash": {
+                "error": "Impossible de supprimer définitivement car cet élément contient : 1 produit(s) supprimé(s). Supprimez-les d'abord."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "confirm": true
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "deleted_at": null,
+                            "updated_at": "2026-06-15 11:57:00"
+                        },
+                        "created_at": "2026-06-15 11:57:00",
+                        "id": 122,
+                        "model": "App\\Models\\Category",
+                        "model_id": "4",
+                        "updated_at": "2026-06-15 11:57:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "categories": {
+                "updated": {
+                    "4": {
+                        "deleted_at": {
+                            "from": "2026-06-14 07:24:00",
+                            "to": null
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:24:00",
+                            "to": "2026-06-15 11:57:00"
+                        }
+                    }
+                }
+            },
+            "products": {
+                "updated": {
+                    "11": {
+                        "deleted_at": {
+                            "from": "2026-06-14 07:24:00",
+                            "to": null
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:24:00",
+                            "to": "2026-06-15 11:57:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.trash.restore [\"category\",4]",
+        "response": {
+            "flash": {
+                "success": "Élément restauré avec succès."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-15 11:58:00",
+                        "id": 123,
+                        "model": "App\\Models\\Product",
+                        "model_id": "10",
+                        "updated_at": "2026-06-15 11:58:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "deleted": [
+                    10
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.trash.force-delete [\"product\",10]",
+        "response": {
+            "flash": {
+                "success": "Élément supprimé définitivement."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.trash.force-delete [\"ticket\",5]",
+        "response": {
+            "flash": {
+                "error": "Impossible de supprimer définitivement car cet élément contient : 1 article(s) supprimé(s). Supprimez-les d'abord."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-15 12:00:00",
+                        "id": 124,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "14",
+                        "updated_at": "2026-06-15 12:00:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "updated": {
+                    "14": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-15 12:00:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:53:00",
+                            "to": "2026-06-15 12:00:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.vouchers.destroy [14]",
+        "response": {
+            "flash": {
+                "success": "Bon supprimé."
+            },
+            "location": "{site}/back-office/register/vouchers",
+            "status": 302,
+            "validation": []
+        }
+    }
+]
