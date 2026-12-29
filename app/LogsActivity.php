@@ -20,6 +20,11 @@ trait LogsActivity
         });
     }
 
+    protected function getActivityModel(): string
+    {
+        return $this->getMorphClass();
+    }
+
     protected function getActivityKey(): mixed
     {
         return $this->getKey();
@@ -29,7 +34,7 @@ trait LogsActivity
     protected function writeActivity(string $action, array $changes = []): void
     {
         ActivityLog::create([
-            'model' => static::class,
+            'model' => $this->getActivityModel(),
             'model_id' => $this->getActivityKey(),
             'action' => $action,
             'changes' => json_encode($changes),

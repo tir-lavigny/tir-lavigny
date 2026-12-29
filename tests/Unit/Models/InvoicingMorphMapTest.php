@@ -10,7 +10,6 @@ use App\Domains\Invoicing\Models\InvoicingSettings;
 use App\Domains\Invoicing\Models\Payment;
 use App\Domains\MembershipFees\Models\MembershipFeeCampaign;
 use App\Domains\MembershipFees\Models\MembershipFeeType;
-use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -37,10 +36,8 @@ class InvoicingMorphMapTest extends TestCase
         $this->assertSame($name, (new $model)->getMorphClass());
     }
 
-    #[TestWith([User::class])]
-    #[TestWith([Product::class])]
-    public function test_other_models_keep_their_class_name(string $model): void
+    public function test_other_models_keep_their_class_name(): void
     {
-        $this->assertSame($model, (new $model)->getMorphClass());
+        $this->assertSame(User::class, (new User)->getMorphClass());
     }
 }

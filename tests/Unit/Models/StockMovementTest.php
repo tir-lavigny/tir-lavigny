@@ -2,12 +2,11 @@
 
 namespace Tests\Unit\Models;
 
-use App\Enums\StockMovementType;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\Ticket;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -29,25 +28,18 @@ class StockMovementTest extends TestCase
         $this->assertInstanceOf(Product::class, $movement->product);
     }
 
-    public function test_stock_movement_belongs_to_season(): void
-    {
-        $movement = StockMovement::factory()->create();
-
-        $this->assertInstanceOf(Season::class, $movement->season);
-    }
-
     public function test_stock_movement_can_have_null_season(): void
     {
         $movement = StockMovement::factory()->withoutSeason()->create();
 
-        $this->assertNull($movement->season);
+        $this->assertNull($movement->season_id);
     }
 
     public function test_stock_movement_has_polymorphic_reference(): void
     {
         $ticket = Ticket::factory()->create();
         $movement = StockMovement::factory()->create([
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
 

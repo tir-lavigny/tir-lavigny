@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\BackOffice\Stock;
 
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;

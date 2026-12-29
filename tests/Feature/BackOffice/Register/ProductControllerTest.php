@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Models\Category;
-use App\Models\Product;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -137,7 +137,7 @@ class ProductControllerTest extends TestCase
         ]);
 
         $response->assertRedirect();
-        $response->assertSessionHas('error');
+        $response->assertSessionHas('error', 'Le produit Correction est protégé.');
         $this->assertFalse($product->fresh()->is_stockable);
     }
 
@@ -154,7 +154,7 @@ class ProductControllerTest extends TestCase
         ]);
 
         $response->assertRedirect();
-        $response->assertSessionHas('error');
+        $response->assertSessionHas('error', 'Le produit Correction est protégé.');
         $this->assertDatabaseHas('products', ['id' => $product->id, 'unit_price_cents' => 0]);
     }
 
@@ -171,7 +171,7 @@ class ProductControllerTest extends TestCase
         ]);
 
         $response->assertRedirect();
-        $response->assertSessionHas('error');
+        $response->assertSessionHas('error', 'Le produit Correction est protégé.');
         $this->assertDatabaseHas('products', ['id' => $product->id, 'name' => 'Correction']);
     }
 
@@ -199,7 +199,7 @@ class ProductControllerTest extends TestCase
         $response = $this->delete(route('bo.register.products.destroy', $product));
 
         $response->assertRedirect();
-        $response->assertSessionHas('error');
+        $response->assertSessionHas('error', 'Le produit Correction est protégé.');
         $this->assertDatabaseHas('products', ['id' => $product->id, 'deleted_at' => null]);
     }
 

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\API\Register;
 
+use App\Domains\Register\Models\OperatingDay;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\MemberResource;
 use App\MemberStatus;
 use App\Models\Member;
-use App\Models\OperatingDay;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 

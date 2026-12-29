@@ -2,7 +2,7 @@
 
 namespace App\Http\Resources;
 
-use App\Models\Ticket;
+use App\Domains\Register\Models\Ticket;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

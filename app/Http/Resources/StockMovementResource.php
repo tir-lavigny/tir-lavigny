@@ -2,7 +2,7 @@
 
 namespace App\Http\Resources;
 
-use App\Models\StockMovement;
+use App\Domains\Stock\Models\StockMovement;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

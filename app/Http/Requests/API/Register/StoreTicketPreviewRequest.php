@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\API\Register;
 
-use App\Services\TicketValidationService;
+use App\Domains\Register\Services\TicketValidationService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;

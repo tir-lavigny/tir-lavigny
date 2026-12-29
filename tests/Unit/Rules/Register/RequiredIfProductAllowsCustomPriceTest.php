@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Rules\Register;
 
-use App\Rules\Register\RequiredIfProductAllowsCustomPrice;
+use App\Domains\Register\Rules\RequiredIfProductAllowsCustomPrice;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;

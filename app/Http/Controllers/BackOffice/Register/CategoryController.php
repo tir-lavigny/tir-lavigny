@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Exceptions\CorrectionProductProtected;
+use App\Domains\Catalog\Models\Category;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreCategoryRequest;
 use App\Http\Requests\BackOffice\Register\UpdateCategoryRequest;
-use App\Models\Category;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
@@ -16,7 +17,6 @@ use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class CategoryController extends Controller implements HasMiddleware
 {
@@ -77,7 +77,7 @@ class CategoryController extends Controller implements HasMiddleware
     {
         try {
             $category->delete();
-        } catch (HttpExceptionInterface $e) {
+        } catch (CorrectionProductProtected $e) {
             Log::warning('Category deletion blocked', [
                 'category_id' => $category->id,
                 'reason' => $e->getMessage(),

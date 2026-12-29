@@ -2,21 +2,22 @@
 
 namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Services\SeasonReport;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockSnapshot;
+use App\Domains\Stock\Models\StockSnapshotLine;
+use App\Domains\Stock\Services\StockLevels;
+use App\Domains\Stock\Services\StockReport;
 use App\Http\Controllers\BackOffice\Register\ReportExportController;
-use App\Models\Category;
 use App\Models\Member;
-use App\Models\OperatingDay;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\StockSnapshot;
-use App\Models\StockSnapshotLine;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
-use App\Services\StockReportService;
-use App\Services\StockService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -31,7 +32,8 @@ class ReportExportControllerTest extends TestCase
     {
         parent::setUp();
         $this->controller = new ReportExportController(
-            new StockReportService(new StockService),
+            new SeasonReport,
+            new StockReport(new StockLevels),
         );
     }
 
@@ -705,7 +707,7 @@ class ReportExportControllerTest extends TestCase
             'season_id' => $season->id,
             'quantity' => -5,
             'type' => 'sale',
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
             'created_at' => Carbon::parse('2026-02-01 10:00:00'),
         ]);

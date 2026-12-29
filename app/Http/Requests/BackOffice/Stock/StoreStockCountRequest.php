@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\BackOffice\Stock;
 
-use App\Enums\StockCountType;
+use App\Domains\Stock\Enums\StockCountType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 

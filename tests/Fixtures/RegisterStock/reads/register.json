@@ -1,0 +1,2928 @@
+{
+    "bo.register.operating-days.create": {
+        "component": "backOffice/Register/OperatingDays/Create",
+        "props": {
+            "seasons": [
+                {
+                    "end_balance": 82.95,
+                    "id": 1,
+                    "initial_balance": null,
+                    "name": "Saison 2026"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.register.operating-days.index": {
+        "component": "backOffice/Register/OperatingDays/Index",
+        "props": {
+            "filters": {
+                "season_id": null
+            },
+            "operatingDays": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "cash_remark": "Compté deux fois",
+                        "closed_at": null,
+                        "closing_balance": 203.45,
+                        "created_at": "2026-06-15T11:08:00.000000Z",
+                        "date": "2026-06-15T00:00:00.000000Z",
+                        "id": 2,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "started_at": "2026-06-15T11:08:00.000000Z",
+                        "total_cash": "39.45",
+                        "total_twint": "0.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    },
+                    {
+                        "cash_remark": "Rien à signaler",
+                        "closed_at": "2026-06-15T11:04:00.000000Z",
+                        "closing_balance": 174.0,
+                        "created_at": "2026-06-14T07:55:00.000000Z",
+                        "date": "2026-06-14T00:00:00.000000Z",
+                        "id": 1,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "started_at": "2026-06-14T07:55:00.000000Z",
+                        "total_cash": "3.50",
+                        "total_twint": "0.00",
+                        "updated_at": "2026-06-15T11:46:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/operating-days?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/operating-days?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/operating-days?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/operating-days",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 2,
+                "total": 2
+            }
+        },
+        "status": 200
+    },
+    "bo.register.operating-days.index {\"season_id\":2}": {
+        "component": "backOffice/Register/OperatingDays/Index",
+        "props": {
+            "filters": {
+                "season_id": "2"
+            },
+            "operatingDays": {
+                "current_page": 1,
+                "data": [],
+                "first_page_url": "{site}/back-office/register/operating-days?season_id=2&page=1",
+                "from": null,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/operating-days?season_id=2&page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/operating-days?season_id=2&page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/operating-days",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": null,
+                "total": 0
+            }
+        },
+        "status": 200
+    },
+    "bo.register.operating-days.show [1]": {
+        "component": "backOffice/Register/OperatingDays/Show",
+        "props": {
+            "cashMovements": [
+                {
+                    "amount": "50.00",
+                    "created_at": "2026-06-14T07:59:00.000000Z",
+                    "id": 1,
+                    "occurred_at": "2026-06-14T00:00:00.000000Z",
+                    "remark": "Fond de caisse",
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:59:00.000000Z"
+                }
+            ],
+            "correctionProduct": {
+                "allows_custom_price": true,
+                "category_id": 2,
+                "created_at": "2026-06-14T07:12:00.000000Z",
+                "deleted_at": null,
+                "id": 6,
+                "is_stockable": false,
+                "name": "Correction",
+                "picture": null,
+                "unit_price": "0.00",
+                "updated_at": "2026-06-14T07:12:00.000000Z"
+            },
+            "laterClosedDaysCount": 0,
+            "openingBalance": 120.5,
+            "operatingDay": {
+                "cash_remark": "Rien à signaler",
+                "closed_at": "2026-06-15T11:04:00.000000Z",
+                "closing_balance": 174.0,
+                "created_at": "2026-06-14T07:55:00.000000Z",
+                "date": "2026-06-14T00:00:00.000000Z",
+                "id": 1,
+                "season": {
+                    "created_at": "2026-06-14T07:33:00.000000Z",
+                    "deleted_at": null,
+                    "end_balance": 203.45,
+                    "end_date": "2026-12-31T00:00:00.000000Z",
+                    "id": 1,
+                    "initial_balance": "120.50",
+                    "name": "Saison 2026",
+                    "start_date": "2026-01-01T00:00:00.000000Z",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                "season_id": 1,
+                "started_at": "2026-06-14T07:55:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-14T07:57:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day_id": 1,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-14T07:56:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-14T07:57:00.000000Z",
+                                "deleted_at": null,
+                                "id": 1,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 1,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-14T07:57:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-14T07:57:00.000000Z",
+                                "deleted_at": null,
+                                "id": 2,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:08:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 2,
+                                    "is_stockable": true,
+                                    "name": "Sirop",
+                                    "picture": null,
+                                    "unit_price": "2.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 2,
+                                "quantity": 1,
+                                "subtotal": "2.00",
+                                "ticket_id": 1,
+                                "unit_price": "2.00",
+                                "updated_at": "2026-06-14T07:57:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "8.00",
+                        "updated_at": "2026-06-14T07:57:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:58:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "operating_day_id": 1,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-14T07:57:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-14T07:58:00.000000Z",
+                                "deleted_at": null,
+                                "id": 3,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 3,
+                                    "created_at": "2026-06-14T07:09:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 3,
+                                    "is_stockable": false,
+                                    "name": "Tir du jeudi",
+                                    "picture": null,
+                                    "unit_price": "20.00",
+                                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                                },
+                                "product_id": 3,
+                                "quantity": 1,
+                                "subtotal": "0.00",
+                                "ticket_id": 2,
+                                "unit_price": "20.00",
+                                "updated_at": "2026-06-14T07:58:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:36:00.000000Z",
+                                    "deleted_at": null,
+                                    "discount_fixed": null,
+                                    "discount_percent": "100.00",
+                                    "id": 1,
+                                    "member_id": 1,
+                                    "product_id": 3,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                                },
+                                "voucher_id": 1
+                            }
+                        ],
+                        "total": "0.00",
+                        "updated_at": "2026-06-14T07:58:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:24:00.000000Z",
+                        "deleted_at": null,
+                        "id": 6,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day_id": 1,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:24:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:24:00.000000Z",
+                                "deleted_at": null,
+                                "id": 11,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 2,
+                                    "created_at": "2026-06-14T07:12:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 6,
+                                    "is_stockable": false,
+                                    "name": "Correction",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                                },
+                                "product_id": 6,
+                                "quantity": 1,
+                                "subtotal": "-4.50",
+                                "ticket_id": 6,
+                                "unit_price": "-4.50",
+                                "updated_at": "2026-06-15T11:24:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "-4.50",
+                        "updated_at": "2026-06-15T11:24:00.000000Z"
+                    }
+                ],
+                "total_cash": "3.50",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.operating-days.show [2]": {
+        "component": "backOffice/Register/OperatingDays/Show",
+        "props": {
+            "cashMovements": [
+                {
+                    "amount": "-10.00",
+                    "created_at": "2026-06-14T08:00:00.000000Z",
+                    "id": 2,
+                    "occurred_at": "2026-06-15T00:00:00.000000Z",
+                    "remark": "Achat",
+                    "season_id": 1,
+                    "updated_at": "2026-06-15T11:43:00.000000Z"
+                }
+            ],
+            "correctionProduct": {
+                "allows_custom_price": true,
+                "category_id": 2,
+                "created_at": "2026-06-14T07:12:00.000000Z",
+                "deleted_at": null,
+                "id": 6,
+                "is_stockable": false,
+                "name": "Correction",
+                "picture": null,
+                "unit_price": "0.00",
+                "updated_at": "2026-06-14T07:12:00.000000Z"
+            },
+            "laterClosedDaysCount": 0,
+            "openingBalance": 174.0,
+            "operatingDay": {
+                "cash_remark": "Compté deux fois",
+                "closed_at": null,
+                "closing_balance": 203.45,
+                "created_at": "2026-06-15T11:08:00.000000Z",
+                "date": "2026-06-15T00:00:00.000000Z",
+                "id": 2,
+                "season": {
+                    "created_at": "2026-06-14T07:33:00.000000Z",
+                    "deleted_at": null,
+                    "end_balance": 203.45,
+                    "end_date": "2026-12-31T00:00:00.000000Z",
+                    "id": 1,
+                    "initial_balance": "120.50",
+                    "name": "Saison 2026",
+                    "start_date": "2026-01-01T00:00:00.000000Z",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                "season_id": 1,
+                "started_at": "2026-06-15T11:08:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:10:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 4,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.80",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:38:00.000000Z",
+                                    "deleted_at": null,
+                                    "discount_fixed": "1.20",
+                                    "discount_percent": null,
+                                    "id": 11,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:38:00.000000Z"
+                                },
+                                "voucher_id": 11
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 5,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.50",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:39:00.000000Z",
+                                    "deleted_at": null,
+                                    "discount_fixed": null,
+                                    "discount_percent": "50.00",
+                                    "id": 12,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:39:00.000000Z"
+                                },
+                                "voucher_id": 12
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 6,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "3.00",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 7,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:14:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 8,
+                                    "is_stockable": false,
+                                    "name": "Pack apéro",
+                                    "picture": null,
+                                    "unit_price": "9.90",
+                                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                                },
+                                "product_id": 8,
+                                "quantity": 2,
+                                "subtotal": "19.80",
+                                "ticket_id": 3,
+                                "unit_price": "9.90",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 8,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:13:00.000000Z",
+                                    "deleted_at": "2026-06-15T11:51:00.000000Z",
+                                    "id": 7,
+                                    "is_stockable": false,
+                                    "name": "Don",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-15T11:51:00.000000Z"
+                                },
+                                "product_id": 7,
+                                "quantity": 1,
+                                "subtotal": "7.35",
+                                "ticket_id": 3,
+                                "unit_price": "7.35",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "33.45",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:46:00.000000Z",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14T07:46:00.000000Z"
+                        },
+                        "stock_location_id": 2,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:12:00.000000Z",
+                                "deleted_at": "2026-06-15T11:20:00.000000Z",
+                                "id": 9,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "3.00",
+                                "ticket_id": 4,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:20:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:13:00.000000Z",
+                                "deleted_at": "2026-06-15T11:18:00.000000Z",
+                                "id": 10,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:08:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 2,
+                                    "is_stockable": true,
+                                    "name": "Sirop",
+                                    "picture": null,
+                                    "unit_price": "2.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 2,
+                                "quantity": 4,
+                                "subtotal": "8.00",
+                                "ticket_id": 5,
+                                "unit_price": "2.00",
+                                "updated_at": "2026-06-15T11:18:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:39:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:38:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:46:00.000000Z",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14T07:46:00.000000Z"
+                        },
+                        "stock_location_id": 2,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:39:00.000000Z",
+                                "deleted_at": null,
+                                "id": 12,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 7,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:39:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "6.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "total_cash": "39.45",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:39:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.seasons.create": {
+        "component": "backOffice/Register/Seasons/Create",
+        "props": [],
+        "status": 200
+    },
+    "bo.register.seasons.edit [1]": {
+        "component": "backOffice/Register/Seasons/Edit",
+        "props": {
+            "closedDaysCount": 1,
+            "season": {
+                "created_at": "2026-06-14T07:33:00.000000Z",
+                "deleted_at": null,
+                "end_balance": 203.45,
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "initial_balance": "120.50",
+                "name": "Saison 2026",
+                "start_date": "2026-01-01T00:00:00.000000Z",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.seasons.index": {
+        "component": "backOffice/Register/Seasons/Index",
+        "props": {
+            "filters": {
+                "search": null
+            },
+            "seasons": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-14T07:33:00.000000Z",
+                        "deleted_at": null,
+                        "end_balance": 203.45,
+                        "end_date": "2026-12-31T00:00:00.000000Z",
+                        "id": 1,
+                        "initial_balance": "120.50",
+                        "name": "Saison 2026",
+                        "start_date": "2026-01-01T00:00:00.000000Z",
+                        "updated_at": "2026-06-15T11:46:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/seasons?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/seasons?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/seasons?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/seasons",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            }
+        },
+        "status": 200
+    },
+    "bo.register.seasons.preview-base-vouchers [1]": {
+        "json": {
+            "plan": [],
+            "total_members": 2
+        },
+        "status": 200
+    },
+    "bo.register.seasons.show [1]": {
+        "component": "backOffice/Register/Seasons/Show",
+        "props": {
+            "balanceSummary": {
+                "end_balance": 203.45,
+                "initial_balance": 120.5,
+                "last_day_balance": 203.45,
+                "movements_total": 40.0,
+                "post_last_day_movements": 0.0,
+                "sales_total": 42.95
+            },
+            "season": {
+                "cash_movements": [
+                    {
+                        "amount": "-10.00",
+                        "created_at": "2026-06-14T08:00:00.000000Z",
+                        "id": 2,
+                        "occurred_at": "2026-06-15T00:00:00.000000Z",
+                        "remark": "Achat",
+                        "season_id": 1,
+                        "updated_at": "2026-06-15T11:43:00.000000Z"
+                    },
+                    {
+                        "amount": "50.00",
+                        "created_at": "2026-06-14T07:59:00.000000Z",
+                        "id": 1,
+                        "occurred_at": "2026-06-14T00:00:00.000000Z",
+                        "remark": "Fond de caisse",
+                        "season_id": 1,
+                        "updated_at": "2026-06-14T07:59:00.000000Z"
+                    }
+                ],
+                "created_at": "2026-06-14T07:33:00.000000Z",
+                "deleted_at": null,
+                "end_balance": 203.45,
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "initial_balance": "120.50",
+                "name": "Saison 2026",
+                "operating_days": [
+                    {
+                        "cash_remark": "Rien à signaler",
+                        "closed_at": "2026-06-15T11:04:00.000000Z",
+                        "closing_balance": 174.0,
+                        "created_at": "2026-06-14T07:55:00.000000Z",
+                        "date": "2026-06-14T00:00:00.000000Z",
+                        "id": 1,
+                        "season_id": 1,
+                        "started_at": "2026-06-14T07:55:00.000000Z",
+                        "total_cash": "3.50",
+                        "total_twint": "0.00",
+                        "updated_at": "2026-06-15T11:46:00.000000Z"
+                    },
+                    {
+                        "cash_remark": "Compté deux fois",
+                        "closed_at": null,
+                        "closing_balance": 203.45,
+                        "created_at": "2026-06-15T11:08:00.000000Z",
+                        "date": "2026-06-15T00:00:00.000000Z",
+                        "id": 2,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "started_at": "2026-06-15T11:08:00.000000Z",
+                        "total_cash": "39.45",
+                        "total_twint": "0.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "start_date": "2026-01-01T00:00:00.000000Z",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.tickets.show [3]": {
+        "flash": [],
+        "location": "{site}/back-office/register/operating-days/2?ticket=3",
+        "status": 302,
+        "validation": []
+    },
+    "bo.register.tickets.show [5]": {
+        "exception": "ModelNotFoundException: No query results for model [App\\Domains\\Register\\Models\\Ticket] 5",
+        "status": 404
+    },
+    "bo.register.trash.index": {
+        "component": "backOffice/Register/Trash/Index",
+        "props": {
+            "allMembers": [
+                {
+                    "avs_masked": null,
+                    "first_name": "Anna",
+                    "id": 1,
+                    "last_name": "Exemple"
+                },
+                {
+                    "avs_masked": null,
+                    "first_name": "Bruno",
+                    "id": 2,
+                    "last_name": "Modèle"
+                },
+                {
+                    "avs_masked": null,
+                    "first_name": "Carla",
+                    "id": 3,
+                    "last_name": "Essai"
+                }
+            ],
+            "categories": {
+                "current_page": 1,
+                "data": [],
+                "first_page_url": "{site}/back-office/register/trash?categories_page=1",
+                "from": null,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?categories_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?categories_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": null,
+                "total": 0
+            },
+            "memberFilter": 0,
+            "products": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "allows_custom_price": true,
+                        "category": {
+                            "created_at": "2026-06-14T07:01:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_restricted": false,
+                            "name": "Boissons",
+                            "updated_at": "2026-06-14T07:01:00.000000Z"
+                        },
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:51:00.000000Z",
+                        "id": 7,
+                        "is_stockable": false,
+                        "name": "Don",
+                        "picture": null,
+                        "unit_price": "0.00",
+                        "updated_at": "2026-06-15T11:51:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/trash?products_page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?products_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?products_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            },
+            "seasons": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-14T07:34:00.000000Z",
+                        "deleted_at": "2026-06-15T11:48:00.000000Z",
+                        "end_balance": 0.0,
+                        "end_date": "2027-12-31T00:00:00.000000Z",
+                        "id": 2,
+                        "initial_balance": "0.00",
+                        "name": "Saison 2027",
+                        "start_date": "2027-01-01T00:00:00.000000Z",
+                        "updated_at": "2026-06-15T11:48:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/trash?seasons_page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?seasons_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?seasons_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            },
+            "tickets": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day": {
+                            "cash_remark": "Compté deux fois",
+                            "closed_at": null,
+                            "closing_balance": 203.45,
+                            "created_at": "2026-06-15T11:08:00.000000Z",
+                            "date": "2026-06-15T00:00:00.000000Z",
+                            "id": 2,
+                            "season": {
+                                "created_at": "2026-06-14T07:33:00.000000Z",
+                                "deleted_at": null,
+                                "end_balance": 203.45,
+                                "end_date": "2026-12-31T00:00:00.000000Z",
+                                "id": 1,
+                                "initial_balance": "120.50",
+                                "name": "Saison 2026",
+                                "start_date": "2026-01-01T00:00:00.000000Z",
+                                "updated_at": "2026-06-15T11:46:00.000000Z"
+                            },
+                            "season_id": 1,
+                            "started_at": "2026-06-15T11:08:00.000000Z",
+                            "total_cash": "39.45",
+                            "total_twint": "0.00",
+                            "updated_at": "2026-06-15T11:39:00.000000Z"
+                        },
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "stock_location_id": 2,
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day": {
+                            "cash_remark": "Compté deux fois",
+                            "closed_at": null,
+                            "closing_balance": 203.45,
+                            "created_at": "2026-06-15T11:08:00.000000Z",
+                            "date": "2026-06-15T00:00:00.000000Z",
+                            "id": 2,
+                            "season": {
+                                "created_at": "2026-06-14T07:33:00.000000Z",
+                                "deleted_at": null,
+                                "end_balance": 203.45,
+                                "end_date": "2026-12-31T00:00:00.000000Z",
+                                "id": 1,
+                                "initial_balance": "120.50",
+                                "name": "Saison 2026",
+                                "start_date": "2026-01-01T00:00:00.000000Z",
+                                "updated_at": "2026-06-15T11:46:00.000000Z"
+                            },
+                            "season_id": 1,
+                            "started_at": "2026-06-15T11:08:00.000000Z",
+                            "total_cash": "39.45",
+                            "total_twint": "0.00",
+                            "updated_at": "2026-06-15T11:39:00.000000Z"
+                        },
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "stock_location_id": 1,
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/trash?tickets_page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?tickets_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?tickets_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 2,
+                "total": 2
+            },
+            "vouchers": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-14T07:41:00.000000Z",
+                        "deleted_at": "2026-06-15T12:00:00.000000Z",
+                        "discount_fixed": null,
+                        "discount_percent": "20.00",
+                        "id": 14,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "updated_at": "2026-06-15T12:00:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/trash?vouchers_page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?vouchers_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?vouchers_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            }
+        },
+        "status": 200
+    },
+    "bo.register.trash.index {\"member_id\":1}": {
+        "component": "backOffice/Register/Trash/Index",
+        "props": {
+            "allMembers": [
+                {
+                    "avs_masked": null,
+                    "first_name": "Anna",
+                    "id": 1,
+                    "last_name": "Exemple"
+                },
+                {
+                    "avs_masked": null,
+                    "first_name": "Bruno",
+                    "id": 2,
+                    "last_name": "Modèle"
+                },
+                {
+                    "avs_masked": null,
+                    "first_name": "Carla",
+                    "id": 3,
+                    "last_name": "Essai"
+                }
+            ],
+            "categories": {
+                "current_page": 1,
+                "data": [],
+                "first_page_url": "{site}/back-office/register/trash?categories_page=1",
+                "from": null,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?categories_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?categories_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": null,
+                "total": 0
+            },
+            "memberFilter": 1,
+            "products": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "allows_custom_price": true,
+                        "category": {
+                            "created_at": "2026-06-14T07:01:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_restricted": false,
+                            "name": "Boissons",
+                            "updated_at": "2026-06-14T07:01:00.000000Z"
+                        },
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:51:00.000000Z",
+                        "id": 7,
+                        "is_stockable": false,
+                        "name": "Don",
+                        "picture": null,
+                        "unit_price": "0.00",
+                        "updated_at": "2026-06-15T11:51:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/trash?products_page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?products_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?products_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            },
+            "seasons": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-14T07:34:00.000000Z",
+                        "deleted_at": "2026-06-15T11:48:00.000000Z",
+                        "end_balance": 0.0,
+                        "end_date": "2027-12-31T00:00:00.000000Z",
+                        "id": 2,
+                        "initial_balance": "0.00",
+                        "name": "Saison 2027",
+                        "start_date": "2027-01-01T00:00:00.000000Z",
+                        "updated_at": "2026-06-15T11:48:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/trash?seasons_page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?seasons_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?seasons_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            },
+            "tickets": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day": {
+                            "cash_remark": "Compté deux fois",
+                            "closed_at": null,
+                            "closing_balance": 203.45,
+                            "created_at": "2026-06-15T11:08:00.000000Z",
+                            "date": "2026-06-15T00:00:00.000000Z",
+                            "id": 2,
+                            "season": {
+                                "created_at": "2026-06-14T07:33:00.000000Z",
+                                "deleted_at": null,
+                                "end_balance": 203.45,
+                                "end_date": "2026-12-31T00:00:00.000000Z",
+                                "id": 1,
+                                "initial_balance": "120.50",
+                                "name": "Saison 2026",
+                                "start_date": "2026-01-01T00:00:00.000000Z",
+                                "updated_at": "2026-06-15T11:46:00.000000Z"
+                            },
+                            "season_id": 1,
+                            "started_at": "2026-06-15T11:08:00.000000Z",
+                            "total_cash": "39.45",
+                            "total_twint": "0.00",
+                            "updated_at": "2026-06-15T11:39:00.000000Z"
+                        },
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "stock_location_id": 2,
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member": null,
+                        "member_id": null,
+                        "operating_day": {
+                            "cash_remark": "Compté deux fois",
+                            "closed_at": null,
+                            "closing_balance": 203.45,
+                            "created_at": "2026-06-15T11:08:00.000000Z",
+                            "date": "2026-06-15T00:00:00.000000Z",
+                            "id": 2,
+                            "season": {
+                                "created_at": "2026-06-14T07:33:00.000000Z",
+                                "deleted_at": null,
+                                "end_balance": 203.45,
+                                "end_date": "2026-12-31T00:00:00.000000Z",
+                                "id": 1,
+                                "initial_balance": "120.50",
+                                "name": "Saison 2026",
+                                "start_date": "2026-01-01T00:00:00.000000Z",
+                                "updated_at": "2026-06-15T11:46:00.000000Z"
+                            },
+                            "season_id": 1,
+                            "started_at": "2026-06-15T11:08:00.000000Z",
+                            "total_cash": "39.45",
+                            "total_twint": "0.00",
+                            "updated_at": "2026-06-15T11:39:00.000000Z"
+                        },
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "stock_location_id": 1,
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/trash?tickets_page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?tickets_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?tickets_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 2,
+                "total": 2
+            },
+            "vouchers": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-14T07:41:00.000000Z",
+                        "deleted_at": "2026-06-15T12:00:00.000000Z",
+                        "discount_fixed": null,
+                        "discount_percent": "20.00",
+                        "id": 14,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "updated_at": "2026-06-15T12:00:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/trash?vouchers_page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/trash?vouchers_page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/trash?vouchers_page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/trash",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            }
+        },
+        "status": 200
+    },
+    "bo.register.vouchers.create": {
+        "component": "backOffice/Register/Vouchers/Create",
+        "props": {
+            "members": [
+                {
+                    "anonymized_at": null,
+                    "avs_masked": null,
+                    "canton": "VD",
+                    "city": "Lavigny",
+                    "country": "Suisse",
+                    "created_at": "2026-06-14T07:00:00.000000Z",
+                    "dav_sync_error": null,
+                    "dav_synced_at": null,
+                    "dav_uid": null,
+                    "deleted_at": null,
+                    "email": "anna@example.test",
+                    "first_name": "Anna",
+                    "id": 1,
+                    "is_swiss_citizen": false,
+                    "last_name": "Exemple",
+                    "npa": "1175",
+                    "status": "active",
+                    "street": "Rue du Test 1",
+                    "tel": "021 000 00 00",
+                    "updated_at": "2026-06-14T07:00:00.000000Z"
+                },
+                {
+                    "anonymized_at": null,
+                    "avs_masked": null,
+                    "canton": "VD",
+                    "city": "Lavigny",
+                    "country": "Suisse",
+                    "created_at": "2026-06-14T07:00:00.000000Z",
+                    "dav_sync_error": null,
+                    "dav_synced_at": null,
+                    "dav_uid": null,
+                    "deleted_at": null,
+                    "email": "bruno@example.test",
+                    "first_name": "Bruno",
+                    "id": 2,
+                    "is_swiss_citizen": false,
+                    "last_name": "Modèle",
+                    "npa": "1175",
+                    "status": "active",
+                    "street": "Rue du Test 1",
+                    "tel": "021 000 00 00",
+                    "updated_at": "2026-06-14T07:00:00.000000Z"
+                }
+            ],
+            "products": [
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:11:00.000000Z",
+                    "deleted_at": null,
+                    "id": 5,
+                    "is_stockable": false,
+                    "name": "Challenge \"La Gouille\"",
+                    "picture": null,
+                    "unit_price": "25.00",
+                    "updated_at": "2026-06-14T07:11:00.000000Z"
+                },
+                {
+                    "allows_custom_price": true,
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:12:00.000000Z",
+                    "deleted_at": null,
+                    "id": 6,
+                    "is_stockable": false,
+                    "name": "Correction",
+                    "picture": null,
+                    "unit_price": "0.00",
+                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:15:00.000000Z",
+                    "deleted_at": null,
+                    "id": 9,
+                    "is_stockable": false,
+                    "name": "Licence",
+                    "picture": null,
+                    "unit_price": "80.00",
+                    "updated_at": "2026-06-14T07:15:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:10:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_stockable": false,
+                    "name": "Ouverture",
+                    "picture": null,
+                    "unit_price": "15.00",
+                    "updated_at": "2026-06-14T07:10:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:14:00.000000Z",
+                    "deleted_at": null,
+                    "id": 8,
+                    "is_stockable": false,
+                    "name": "Pack apéro",
+                    "picture": null,
+                    "unit_price": "9.90",
+                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 4,
+                    "created_at": "2026-06-14T07:17:00.000000Z",
+                    "deleted_at": null,
+                    "id": 11,
+                    "is_stockable": false,
+                    "name": "Produit retiré",
+                    "picture": null,
+                    "unit_price": "1.00",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:09:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_stockable": false,
+                    "name": "Tir du jeudi",
+                    "picture": null,
+                    "unit_price": "20.00",
+                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                }
+            ],
+            "seasons": [
+                {
+                    "created_at": "2026-06-14T07:33:00.000000Z",
+                    "deleted_at": null,
+                    "end_balance": 203.45,
+                    "end_date": "2026-12-31T00:00:00.000000Z",
+                    "id": 1,
+                    "initial_balance": "120.50",
+                    "name": "Saison 2026",
+                    "start_date": "2026-01-01T00:00:00.000000Z",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.register.vouchers.edit [13]": {
+        "component": "backOffice/Register/Vouchers/Edit",
+        "props": {
+            "members": [
+                {
+                    "anonymized_at": null,
+                    "avs_masked": null,
+                    "canton": "VD",
+                    "city": "Lavigny",
+                    "country": "Suisse",
+                    "created_at": "2026-06-14T07:00:00.000000Z",
+                    "dav_sync_error": null,
+                    "dav_synced_at": null,
+                    "dav_uid": null,
+                    "deleted_at": null,
+                    "email": "anna@example.test",
+                    "first_name": "Anna",
+                    "id": 1,
+                    "is_swiss_citizen": false,
+                    "last_name": "Exemple",
+                    "npa": "1175",
+                    "status": "active",
+                    "street": "Rue du Test 1",
+                    "tel": "021 000 00 00",
+                    "updated_at": "2026-06-14T07:00:00.000000Z"
+                },
+                {
+                    "anonymized_at": null,
+                    "avs_masked": null,
+                    "canton": "VD",
+                    "city": "Lavigny",
+                    "country": "Suisse",
+                    "created_at": "2026-06-14T07:00:00.000000Z",
+                    "dav_sync_error": null,
+                    "dav_synced_at": null,
+                    "dav_uid": null,
+                    "deleted_at": null,
+                    "email": "bruno@example.test",
+                    "first_name": "Bruno",
+                    "id": 2,
+                    "is_swiss_citizen": false,
+                    "last_name": "Modèle",
+                    "npa": "1175",
+                    "status": "active",
+                    "street": "Rue du Test 1",
+                    "tel": "021 000 00 00",
+                    "updated_at": "2026-06-14T07:00:00.000000Z"
+                }
+            ],
+            "products": [
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:11:00.000000Z",
+                    "deleted_at": null,
+                    "id": 5,
+                    "is_stockable": false,
+                    "name": "Challenge \"La Gouille\"",
+                    "picture": null,
+                    "unit_price": "25.00",
+                    "updated_at": "2026-06-14T07:11:00.000000Z"
+                },
+                {
+                    "allows_custom_price": true,
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:12:00.000000Z",
+                    "deleted_at": null,
+                    "id": 6,
+                    "is_stockable": false,
+                    "name": "Correction",
+                    "picture": null,
+                    "unit_price": "0.00",
+                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:15:00.000000Z",
+                    "deleted_at": null,
+                    "id": 9,
+                    "is_stockable": false,
+                    "name": "Licence",
+                    "picture": null,
+                    "unit_price": "80.00",
+                    "updated_at": "2026-06-14T07:15:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:10:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_stockable": false,
+                    "name": "Ouverture",
+                    "picture": null,
+                    "unit_price": "15.00",
+                    "updated_at": "2026-06-14T07:10:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:14:00.000000Z",
+                    "deleted_at": null,
+                    "id": 8,
+                    "is_stockable": false,
+                    "name": "Pack apéro",
+                    "picture": null,
+                    "unit_price": "9.90",
+                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 4,
+                    "created_at": "2026-06-14T07:17:00.000000Z",
+                    "deleted_at": null,
+                    "id": 11,
+                    "is_stockable": false,
+                    "name": "Produit retiré",
+                    "picture": null,
+                    "unit_price": "1.00",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:09:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_stockable": false,
+                    "name": "Tir du jeudi",
+                    "picture": null,
+                    "unit_price": "20.00",
+                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                }
+            ],
+            "seasons": [
+                {
+                    "created_at": "2026-06-14T07:33:00.000000Z",
+                    "deleted_at": null,
+                    "end_balance": 203.45,
+                    "end_date": "2026-12-31T00:00:00.000000Z",
+                    "id": 1,
+                    "initial_balance": "120.50",
+                    "name": "Saison 2026",
+                    "start_date": "2026-01-01T00:00:00.000000Z",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                }
+            ],
+            "voucher": {
+                "created_at": "2026-06-14T07:40:00.000000Z",
+                "deleted_at": null,
+                "discount_fixed": null,
+                "discount_percent": "15.00",
+                "id": 13,
+                "member": {
+                    "anonymized_at": null,
+                    "avs_masked": null,
+                    "canton": "VD",
+                    "city": "Lavigny",
+                    "country": "Suisse",
+                    "created_at": "2026-06-14T07:00:00.000000Z",
+                    "dav_sync_error": null,
+                    "dav_synced_at": null,
+                    "dav_uid": null,
+                    "deleted_at": null,
+                    "email": "anna@example.test",
+                    "first_name": "Anna",
+                    "id": 1,
+                    "is_swiss_citizen": false,
+                    "last_name": "Exemple",
+                    "npa": "1175",
+                    "status": "active",
+                    "street": "Rue du Test 1",
+                    "tel": "021 000 00 00",
+                    "updated_at": "2026-06-14T07:00:00.000000Z"
+                },
+                "member_id": 1,
+                "product": {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                "product_id": 1,
+                "season": {
+                    "created_at": "2026-06-14T07:33:00.000000Z",
+                    "deleted_at": null,
+                    "end_balance": 203.45,
+                    "end_date": "2026-12-31T00:00:00.000000Z",
+                    "id": 1,
+                    "initial_balance": "120.50",
+                    "name": "Saison 2026",
+                    "start_date": "2026-01-01T00:00:00.000000Z",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                "season_id": 1,
+                "updated_at": "2026-06-14T07:43:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.vouchers.index": {
+        "component": "backOffice/Register/Vouchers/Index",
+        "props": {
+            "vouchers": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-14T07:40:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "15.00",
+                        "id": 13,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:43:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:39:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "50.00",
+                        "id": 12,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 5,
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.50",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher_id": 12
+                            }
+                        ],
+                        "updated_at": "2026-06-14T07:39:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:38:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": "1.20",
+                        "discount_percent": null,
+                        "id": 11,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 4,
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.80",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher_id": 11
+                            }
+                        ],
+                        "updated_at": "2026-06-14T07:38:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 10,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "bruno@example.test",
+                            "first_name": "Bruno",
+                            "id": 2,
+                            "is_swiss_citizen": false,
+                            "last_name": "Modèle",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 2,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 5,
+                            "is_stockable": false,
+                            "name": "Challenge \"La Gouille\"",
+                            "picture": null,
+                            "unit_price": "25.00",
+                            "updated_at": "2026-06-14T07:11:00.000000Z"
+                        },
+                        "product_id": 5,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 9,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "bruno@example.test",
+                            "first_name": "Bruno",
+                            "id": 2,
+                            "is_swiss_citizen": false,
+                            "last_name": "Modèle",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 2,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:10:00.000000Z",
+                            "deleted_at": null,
+                            "id": 4,
+                            "is_stockable": false,
+                            "name": "Ouverture",
+                            "picture": null,
+                            "unit_price": "15.00",
+                            "updated_at": "2026-06-14T07:10:00.000000Z"
+                        },
+                        "product_id": 4,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 8,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "bruno@example.test",
+                            "first_name": "Bruno",
+                            "id": 2,
+                            "is_swiss_citizen": false,
+                            "last_name": "Modèle",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 2,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:09:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_stockable": false,
+                            "name": "Tir du jeudi",
+                            "picture": null,
+                            "unit_price": "20.00",
+                            "updated_at": "2026-06-14T07:09:00.000000Z"
+                        },
+                        "product_id": 3,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 7,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "bruno@example.test",
+                            "first_name": "Bruno",
+                            "id": 2,
+                            "is_swiss_citizen": false,
+                            "last_name": "Modèle",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 2,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:09:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_stockable": false,
+                            "name": "Tir du jeudi",
+                            "picture": null,
+                            "unit_price": "20.00",
+                            "updated_at": "2026-06-14T07:09:00.000000Z"
+                        },
+                        "product_id": 3,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 6,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "bruno@example.test",
+                            "first_name": "Bruno",
+                            "id": 2,
+                            "is_swiss_citizen": false,
+                            "last_name": "Modèle",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 2,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:09:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_stockable": false,
+                            "name": "Tir du jeudi",
+                            "picture": null,
+                            "unit_price": "20.00",
+                            "updated_at": "2026-06-14T07:09:00.000000Z"
+                        },
+                        "product_id": 3,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 5,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 5,
+                            "is_stockable": false,
+                            "name": "Challenge \"La Gouille\"",
+                            "picture": null,
+                            "unit_price": "25.00",
+                            "updated_at": "2026-06-14T07:11:00.000000Z"
+                        },
+                        "product_id": 5,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 4,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:10:00.000000Z",
+                            "deleted_at": null,
+                            "id": 4,
+                            "is_stockable": false,
+                            "name": "Ouverture",
+                            "picture": null,
+                            "unit_price": "15.00",
+                            "updated_at": "2026-06-14T07:10:00.000000Z"
+                        },
+                        "product_id": 4,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 3,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:09:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_stockable": false,
+                            "name": "Tir du jeudi",
+                            "picture": null,
+                            "unit_price": "20.00",
+                            "updated_at": "2026-06-14T07:09:00.000000Z"
+                        },
+                        "product_id": 3,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 2,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:09:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_stockable": false,
+                            "name": "Tir du jeudi",
+                            "picture": null,
+                            "unit_price": "20.00",
+                            "updated_at": "2026-06-14T07:09:00.000000Z"
+                        },
+                        "product_id": 3,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:36:00.000000Z",
+                        "deleted_at": null,
+                        "discount_fixed": null,
+                        "discount_percent": "100.00",
+                        "id": 1,
+                        "member": {
+                            "anonymized_at": null,
+                            "avs_masked": null,
+                            "canton": "VD",
+                            "city": "Lavigny",
+                            "country": "Suisse",
+                            "created_at": "2026-06-14T07:00:00.000000Z",
+                            "dav_sync_error": null,
+                            "dav_synced_at": null,
+                            "dav_uid": null,
+                            "deleted_at": null,
+                            "email": "anna@example.test",
+                            "first_name": "Anna",
+                            "id": 1,
+                            "is_swiss_citizen": false,
+                            "last_name": "Exemple",
+                            "npa": "1175",
+                            "status": "active",
+                            "street": "Rue du Test 1",
+                            "tel": "021 000 00 00",
+                            "updated_at": "2026-06-14T07:00:00.000000Z"
+                        },
+                        "member_id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14T07:09:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_stockable": false,
+                            "name": "Tir du jeudi",
+                            "picture": null,
+                            "unit_price": "20.00",
+                            "updated_at": "2026-06-14T07:09:00.000000Z"
+                        },
+                        "product_id": 3,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 203.45,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "120.50",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-15T11:46:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-14T07:58:00.000000Z",
+                                "deleted_at": null,
+                                "id": 3,
+                                "product_id": 3,
+                                "quantity": 1,
+                                "subtotal": "0.00",
+                                "ticket_id": 2,
+                                "unit_price": "20.00",
+                                "updated_at": "2026-06-14T07:58:00.000000Z",
+                                "voucher_id": 1
+                            }
+                        ],
+                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/vouchers?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/vouchers?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/vouchers?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/vouchers",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 13,
+                "total": 13
+            }
+        },
+        "status": 200
+    }
+}

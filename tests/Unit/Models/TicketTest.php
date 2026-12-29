@@ -2,13 +2,13 @@
 
 namespace Tests\Unit\Models;
 
-use App\Enums\StockMovementType;
-use App\Models\Product;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Services\StockService;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Services\StockLedger;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;
@@ -102,7 +102,7 @@ class TicketTest extends TestCase
     {
         $ticket = Ticket::factory()->create();
         StockMovement::factory()->count(2)->create([
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
 
@@ -111,14 +111,14 @@ class TicketTest extends TestCase
 
     public function test_stock_movements_survive_ticket_soft_deletion(): void
     {
-        $stockService = new StockService;
+        $stockLedger = new StockLedger;
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
         $ticket = Ticket::factory()->create([
             'stock_location_id' => $location->id,
         ]);
 
-        $stockService->addMovement(
+        $stockLedger->record(
             product: $product,
             location: $location,
             quantity: -3,
@@ -132,7 +132,7 @@ class TicketTest extends TestCase
 
         $this->assertDatabaseCount('stock_movements', 1);
         $this->assertDatabaseHas('stock_movements', [
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
     }
