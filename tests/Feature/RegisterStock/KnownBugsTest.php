@@ -247,24 +247,22 @@ class KnownBugsTest extends TestCase
         $this->assertSame([15, 15], [$this->stockOnHand(), $inList]);
     }
 
-    #[TestWith(['location'], 'inactive location')]
-    #[TestWith(['product'], 'product without stock')]
-    public function test_b19_refused_loss_is_a_server_error(string $refused): void
+    #[TestWith(['stock_location_id', 'Cet emplacement n\'existe pas ou est désactivé.'], 'inactive location')]
+    #[TestWith(['product_id', 'Ce produit n\'existe pas ou n\'est pas suivi en stock.'], 'product without stock')]
+    public function test_b19_refused_loss_shows_a_message(string $field, string $message): void
     {
-        $refused === 'location' ? $this->location->update(['active' => false]) : $this->beer->update(['is_stockable' => false]);
+        $field === 'product_id' ? $this->beer->update(['is_stockable' => false]) : $this->location->update(['active' => false]);
 
-        $response = $this->recordLoss();
-
-        $this->assertKnownBug(correct: 422, today: 500, actual: $response->getStatusCode());
+        $this->recordLoss()->assertUnprocessable()->assertJsonPath("errors.{$field}", [$message]);
     }
 
-    public function test_b19c_transfer_to_the_same_location_is_a_server_error(): void
+    public function test_b19c_transfer_to_the_same_location_shows_a_message(): void
     {
         $response = $this->office('POST', route('bo.stock.transfers.store', $this->location), [
             'to_location_id' => $this->location->id, 'items' => [['product_id' => $this->beer->id, 'quantity' => 1]],
         ]);
 
-        $this->assertKnownBug(correct: 302, today: 500, actual: $response->getStatusCode());
+        $response->assertRedirect()->assertSessionHasErrors(['to_location_id' => 'Choisissez un autre emplacement que celui de départ.']);
     }
 
     public function test_b20_loss_just_after_midnight_is_missing_from_the_day(): void
