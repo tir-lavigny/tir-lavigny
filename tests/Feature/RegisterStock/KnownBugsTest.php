@@ -11,7 +11,6 @@ use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Models\Voucher;
-use App\Domains\Register\Services\TicketCalculator;
 use App\Domains\Stock\Actions\CompactStockHistory;
 use App\Domains\Stock\Actions\CompleteStockCount;
 use App\Domains\Stock\Actions\CreateStockCount;
@@ -299,10 +298,10 @@ class KnownBugsTest extends TestCase
     /** @param array<string, mixed> $item */
     private function sell(int $quantity = 2, array $item = []): Ticket
     {
-        return app(CreateTicket::class)->execute([
+        return app(CreateTicket::class)->execute($this->day, [
             'payment_method' => 'cash', 'sold_at' => now()->toDateTimeString(), 'stock_location_id' => $this->location->id,
             'items' => [['product_id' => $this->beer->id, 'quantity' => $quantity] + $item],
-        ], $this->day, app(TicketCalculator::class));
+        ]);
     }
 
     private function recordLoss(): TestResponse

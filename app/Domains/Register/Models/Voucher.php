@@ -3,6 +3,7 @@
 namespace App\Domains\Register\Models;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Exceptions\VoucherAlreadyUsed;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Models\Member;
@@ -89,13 +90,13 @@ class Voucher extends Model
     {
         static::updating(function (Voucher $voucher) {
             if ($voucher->isUsed()) {
-                abort(422, 'Impossible de modifier ce bon car il a été utilisé.');
+                throw VoucherAlreadyUsed::cannotUpdate();
             }
         });
 
         static::deleting(function (Voucher $voucher) {
             if ($voucher->isUsed()) {
-                abort(422, 'Impossible de supprimer ce bon car il a été utilisé.');
+                throw VoucherAlreadyUsed::cannotDelete();
             }
         });
     }

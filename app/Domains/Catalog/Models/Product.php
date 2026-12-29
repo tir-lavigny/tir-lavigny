@@ -2,6 +2,7 @@
 
 namespace App\Domains\Catalog\Models;
 
+use App\Domains\Catalog\Exceptions\CorrectionProductProtected;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use Database\Factories\Domains\Catalog\Models\ProductFactory;
@@ -94,13 +95,13 @@ class Product extends Model
     {
         static::updating(function (Product $product) {
             if ($product->getOriginal('name') === 'Correction' && $product->isDirty(['name', 'category_id', 'unit_price_cents', 'allows_custom_price', 'is_stockable'])) {
-                abort(422, 'Le produit Correction est protégé.');
+                throw CorrectionProductProtected::product();
             }
         });
 
         static::deleting(function (Product $product) {
             if ($product->isCorrection()) {
-                abort(422, 'Le produit Correction est protégé.');
+                throw CorrectionProductProtected::product();
             }
         });
     }

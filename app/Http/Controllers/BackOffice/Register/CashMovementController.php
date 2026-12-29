@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Actions\CashMovements\CreateCashMovement;
+use App\Domains\Register\Actions\CashMovements\DeleteCashMovement;
+use App\Domains\Register\Actions\CashMovements\UpdateCashMovement;
 use App\Domains\Register\Models\CashMovement;
 use App\Domains\Register\Models\Season;
 use App\Http\Controllers\Controller;
@@ -11,7 +14,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class CashMovementController extends Controller implements HasMiddleware
@@ -23,46 +25,33 @@ class CashMovementController extends Controller implements HasMiddleware
         ];
     }
 
-    public function store(Request $request, Season $season): RedirectResponse
+    public function store(Request $request, Season $season, CreateCashMovement $create): RedirectResponse
     {
-        $validated = $this->validateMovement($request, $season);
-
-        DB::transaction(function () use ($season, $validated) {
-            $season->cashMovements()->create($this->payload($validated));
-            $season->recalculateClosingBalances();
-        });
+        $create->execute($season, $this->validateMovement($request, $season));
 
         return back()->with('success', 'Mouvement de caisse enregistré.');
     }
 
-    public function update(Request $request, Season $season, CashMovement $cashMovement): RedirectResponse
+    public function update(Request $request, Season $season, CashMovement $cashMovement, UpdateCashMovement $update): RedirectResponse
     {
         abort_unless($cashMovement->season_id === $season->id, 404);
 
-        $validated = $this->validateMovement($request, $season);
-
-        DB::transaction(function () use ($season, $cashMovement, $validated) {
-            $cashMovement->update($this->payload($validated));
-            $season->recalculateClosingBalances();
-        });
+        $update->execute($cashMovement, $this->validateMovement($request, $season));
 
         return back()->with('success', 'Mouvement de caisse mis à jour.');
     }
 
-    public function destroy(Season $season, CashMovement $cashMovement): RedirectResponse
+    public function destroy(Season $season, CashMovement $cashMovement, DeleteCashMovement $delete): RedirectResponse
     {
         abort_unless($cashMovement->season_id === $season->id, 404);
 
-        DB::transaction(function () use ($season, $cashMovement) {
-            $cashMovement->delete();
-            $season->recalculateClosingBalances();
-        });
+        $delete->execute($cashMovement);
 
         return back()->with('success', 'Mouvement de caisse supprimé.');
     }
 
     /**
-     * @return array{direction: string, amount: int|float|string, occurred_at: string, remark: string|null}
+     * @return array{amount_cents: int, occurred_at: string, remark: string|null}
      */
     private function validateMovement(Request $request, Season $season): array
     {
@@ -79,20 +68,6 @@ class CashMovementController extends Controller implements HasMiddleware
             'remark' => ['nullable', 'string', 'max:255'],
         ]);
 
-        return [
-            'direction' => $validated['direction'],
-            'amount' => $validated['amount'],
-            'occurred_at' => $validated['occurred_at'],
-            'remark' => $validated['remark'] ?? null,
-        ];
-    }
-
-    /**
-     * @param  array{direction: string, amount: int|float|string, occurred_at: string, remark: string|null}  $validated
-     * @return array{amount_cents: int, occurred_at: string, remark: string|null}
-     */
-    private function payload(array $validated): array
-    {
         $amountCents = abs((int) Money::toCents($validated['amount']));
 
         return [
