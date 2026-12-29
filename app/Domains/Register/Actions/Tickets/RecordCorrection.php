@@ -40,6 +40,8 @@ class RecordCorrection
         }
 
         $ticket = DB::transaction(function () use ($day, $amount, $product, $location): Ticket {
+            $day->refreshForUpdate();
+
             $ticket = $this->ticketRecorder->record($day, [
                 'payment_method' => 'cash',
                 'sold_at' => now('Europe/Zurich')->toDateTimeString(),

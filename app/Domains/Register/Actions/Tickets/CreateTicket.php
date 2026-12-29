@@ -7,6 +7,7 @@ use App\Domains\Register\Exceptions\OperatingDayPast;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Services\TicketRecorder;
+use Illuminate\Support\Facades\DB;
 
 class CreateTicket
 {
@@ -19,14 +20,18 @@ class CreateTicket
      */
     public function execute(OperatingDay $day, array $data): Ticket
     {
-        if (! $day->isOpen()) {
-            throw OperatingDayNotOpen::for($day);
-        }
+        return DB::transaction(function () use ($day, $data): Ticket {
+            $day->refreshForUpdate();
 
-        if ($day->date->toDateString() < now('Europe/Zurich')->toDateString()) {
-            throw OperatingDayPast::for($day);
-        }
+            if (! $day->isOpen()) {
+                throw OperatingDayNotOpen::for($day);
+            }
 
-        return $this->ticketRecorder->record($day, $data);
+            if ($day->date->toDateString() < now('Europe/Zurich')->toDateString()) {
+                throw OperatingDayPast::for($day);
+            }
+
+            return $this->ticketRecorder->record($day, $data);
+        });
     }
 }
