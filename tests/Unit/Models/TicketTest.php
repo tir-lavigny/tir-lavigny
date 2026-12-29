@@ -8,7 +8,7 @@ use App\Domains\Register\Models\TicketItem;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLedger;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;
@@ -111,14 +111,14 @@ class TicketTest extends TestCase
 
     public function test_stock_movements_survive_ticket_soft_deletion(): void
     {
-        $stockService = new StockService;
+        $stockLedger = new StockLedger;
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
         $ticket = Ticket::factory()->create([
             'stock_location_id' => $location->id,
         ]);
 
-        $stockService->addMovement(
+        $stockLedger->record(
             product: $product,
             location: $location,
             quantity: -3,

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\BackOffice\Register;
 
 use App\Domains\Register\Models\Season;
-use App\Domains\Stock\Services\StockReportService;
+use App\Domains\Stock\Services\StockReport;
 use App\Http\Controllers\Controller;
 use App\Support\Money;
 use Illuminate\Http\Request;
@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ReportExportController extends Controller implements HasMiddleware
 {
     public function __construct(
-        private readonly StockReportService $stockReportService,
+        private readonly StockReport $stockReport,
     ) {}
 
     public static function middleware(): array
@@ -60,8 +60,8 @@ class ReportExportController extends Controller implements HasMiddleware
         return match ($detail) {
             'tickets' => $this->ticketRows($season),
             'items' => $this->itemRows($season),
-            'stock' => $this->stockReportService->getStockReportRows($season),
-            'stock-movements' => $this->stockReportService->getStockMovementsReportRows($season),
+            'stock' => $this->stockReport->levelRows($season->start_date, $season->end_date),
+            'stock-movements' => $this->stockReport->movementRows($season->start_date, $season->end_date),
             default => $this->balanceRows($season),
         };
     }

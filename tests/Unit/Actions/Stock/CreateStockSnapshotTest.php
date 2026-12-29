@@ -8,7 +8,8 @@ use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -19,13 +20,16 @@ class CreateStockSnapshotTest extends TestCase
 
     private CreateStockSnapshot $action;
 
-    private StockService $stockService;
+    private StockLedger $stockLedger;
+
+    private StockLevels $stockLevels;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->stockService = new StockService;
-        $this->action = new CreateStockSnapshot($this->stockService);
+        $this->stockLedger = new StockLedger;
+        $this->stockLevels = new StockLevels;
+        $this->action = new CreateStockSnapshot($this->stockLevels);
     }
 
     public function test_creates_snapshot(): void
@@ -46,13 +50,13 @@ class CreateStockSnapshotTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 100,
             type: StockMovementType::Purchase,
         );
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: -20,
@@ -72,7 +76,7 @@ class CreateStockSnapshotTest extends TestCase
         $beer = Product::factory()->create(['is_stockable' => true, 'name' => 'Beer']);
         $coffee = Product::factory()->create(['is_stockable' => true, 'name' => 'Coffee']);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $beer,
             location: $location,
             quantity: 50,
@@ -95,7 +99,7 @@ class CreateStockSnapshotTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: -10,
@@ -113,7 +117,7 @@ class CreateStockSnapshotTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 100,
@@ -132,7 +136,7 @@ class CreateStockSnapshotTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 100,
@@ -143,20 +147,20 @@ class CreateStockSnapshotTest extends TestCase
 
         Carbon::setTestNow(Carbon::now()->addSecond());
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: -10,
             type: StockMovementType::Sale,
         );
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 20,
             type: StockMovementType::Transfer,
         );
 
-        $currentStock = $this->stockService->getStockForProduct($product, $location);
+        $currentStock = $this->stockLevels->forProduct($product, $location);
         $this->assertEquals(110, $currentStock);
 
         Carbon::setTestNow();
@@ -167,7 +171,7 @@ class CreateStockSnapshotTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 100,
@@ -178,7 +182,7 @@ class CreateStockSnapshotTest extends TestCase
 
         Carbon::setTestNow(Carbon::now()->addSecond());
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: -20,
@@ -192,14 +196,14 @@ class CreateStockSnapshotTest extends TestCase
 
         Carbon::setTestNow(Carbon::now()->addSecond());
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 10,
             type: StockMovementType::Transfer,
         );
 
-        $currentStock = $this->stockService->getStockForProduct($product, $location);
+        $currentStock = $this->stockLevels->forProduct($product, $location);
         $this->assertEquals(90, $currentStock);
 
         Carbon::setTestNow();
@@ -210,25 +214,25 @@ class CreateStockSnapshotTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 100,
             type: StockMovementType::Purchase,
         );
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: -20,
             type: StockMovementType::Sale,
         );
 
-        $stockBefore = $this->stockService->getStockForProduct($product, $location);
+        $stockBefore = $this->stockLevels->forProduct($product, $location);
         $this->assertEquals(80, $stockBefore);
 
         $this->action->execute($location);
 
-        $stockAfter = $this->stockService->getStockForProduct($product, $location);
+        $stockAfter = $this->stockLevels->forProduct($product, $location);
         $this->assertEquals(80, $stockAfter);
     }
 
@@ -237,7 +241,7 @@ class CreateStockSnapshotTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 50,
@@ -279,13 +283,13 @@ class CreateStockSnapshotTest extends TestCase
         $locationB = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $locationA,
             quantity: 100,
             type: StockMovementType::Purchase,
         );
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $locationB,
             quantity: 50,
@@ -307,14 +311,14 @@ class CreateStockSnapshotTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 75,
             type: StockMovementType::Purchase,
         );
 
-        $stock = $this->stockService->getStockForProduct($product, $location);
+        $stock = $this->stockLevels->forProduct($product, $location);
         $this->assertEquals(75, $stock);
     }
 }

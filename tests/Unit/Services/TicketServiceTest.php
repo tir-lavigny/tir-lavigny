@@ -9,9 +9,10 @@ use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Services\TicketCalculator;
 use App\Domains\Register\Services\TicketService;
+use App\Domains\Register\Services\TicketStock;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLedger;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -24,13 +25,13 @@ class TicketServiceTest extends TestCase
 
     private TicketCalculator $calculator;
 
-    private StockService $stockService;
+    private StockLedger $stockLedger;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->stockService = new StockService;
-        $this->service = new TicketService($this->stockService);
+        $this->stockLedger = new StockLedger;
+        $this->service = new TicketService(new TicketStock($this->stockLedger));
         $this->calculator = $this->app->make(TicketCalculator::class);
     }
 

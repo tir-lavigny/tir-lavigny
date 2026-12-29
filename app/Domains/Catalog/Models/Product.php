@@ -2,11 +2,6 @@
 
 namespace App\Domains\Catalog\Models;
 
-use App\Domains\Register\Models\TicketItem;
-use App\Domains\Register\Models\Voucher;
-use App\Domains\Stock\Models\StockCountLine;
-use App\Domains\Stock\Models\StockMovement;
-use App\Domains\Stock\Models\StockTransferLine;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use Database\Factories\Domains\Catalog\Models\ProductFactory;
@@ -80,46 +75,6 @@ class Product extends Model
         return $this->belongsToMany(Product::class, 'product_product', 'child_product_id', 'product_id')
             ->using(ProductProduct::class)
             ->withPivot('quantity');
-    }
-
-    /**
-     * @return HasMany<TicketItem, $this>
-     */
-    public function ticketItems(): HasMany
-    {
-        return $this->hasMany(TicketItem::class);
-    }
-
-    /**
-     * @return HasMany<Voucher, $this>
-     */
-    public function vouchers(): HasMany
-    {
-        return $this->hasMany(Voucher::class);
-    }
-
-    /**
-     * @return HasMany<StockMovement, $this>
-     */
-    public function stockMovements(): HasMany
-    {
-        return $this->hasMany(StockMovement::class);
-    }
-
-    /**
-     * @return HasMany<StockCountLine, $this>
-     */
-    public function stockCountLines(): HasMany
-    {
-        return $this->hasMany(StockCountLine::class);
-    }
-
-    /**
-     * @return HasMany<StockTransferLine, $this>
-     */
-    public function stockTransferLines(): HasMany
-    {
-        return $this->hasMany(StockTransferLine::class);
     }
 
     /**

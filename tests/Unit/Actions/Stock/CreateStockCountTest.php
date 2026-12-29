@@ -9,7 +9,8 @@ use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockCountLine;
 use App\Domains\Stock\Models\StockLocation;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;
@@ -23,7 +24,7 @@ class CreateStockCountTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->action = new CreateStockCount(new StockService);
+        $this->action = new CreateStockCount(new StockLevels);
     }
 
     public function test_creates_a_stock_count(): void
@@ -33,7 +34,7 @@ class CreateStockCountTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $count = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             type: StockCountType::Initial,
             products: collect([$product]),
@@ -56,7 +57,7 @@ class CreateStockCountTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $count = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             type: StockCountType::Initial,
             products: collect([$product]),
@@ -74,24 +75,24 @@ class CreateStockCountTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $stockService = new StockService;
-        $stockService->addMovement(
+        $stockLedger = new StockLedger;
+        $stockLedger->record(
             product: $product,
             location: $location,
             quantity: 25,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
-        $stockService->addMovement(
+        $stockLedger->record(
             product: $product,
             location: $location,
             quantity: -5,
             type: StockMovementType::Sale,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $count = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             type: StockCountType::Adjustment,
             products: collect([$product]),
@@ -111,7 +112,7 @@ class CreateStockCountTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $count = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             type: StockCountType::Initial,
             products: collect([$product]),
@@ -132,7 +133,7 @@ class CreateStockCountTest extends TestCase
         $nonStockable = Product::factory()->create(['is_stockable' => false]);
 
         $count = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             type: StockCountType::Initial,
             products: collect([$stockable, $nonStockable]),
@@ -156,7 +157,7 @@ class CreateStockCountTest extends TestCase
         $product = Product::factory()->create();
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             type: StockCountType::Initial,
             products: collect([$product]),
@@ -170,7 +171,7 @@ class CreateStockCountTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             type: StockCountType::Initial,
             products: collect([$product]),

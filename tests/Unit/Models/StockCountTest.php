@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Models;
 
-use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockCountLine;
@@ -15,13 +14,6 @@ use Tests\TestCase;
 class StockCountTest extends TestCase
 {
     use RefreshDatabase;
-
-    public function test_stock_count_belongs_to_season(): void
-    {
-        $count = StockCount::factory()->create();
-
-        $this->assertInstanceOf(Season::class, $count->season);
-    }
 
     public function test_stock_count_belongs_to_stock_location(): void
     {

@@ -19,8 +19,9 @@ use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockLocation;
-use App\Domains\Stock\Services\StockReportService;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
+use App\Domains\Stock\Services\StockReport;
 use App\Http\Controllers\BackOffice\Register\ReportExportController;
 use App\Models\Member;
 use App\Models\User;
@@ -62,7 +63,7 @@ class KnownBugsTest extends TestCase
         $this->location = StockLocation::factory()->create(['active' => true]);
         $category = Category::factory()->create(['is_restricted' => false]);
         $this->beer = Product::factory()->create(['is_stockable' => true, 'unit_price_cents' => 500, 'allows_custom_price' => false, 'category_id' => $category->id]);
-        app(StockService::class)->addMovement($this->beer, $this->location, 20, StockMovementType::Initial);
+        app(StockLedger::class)->record($this->beer, $this->location, 20, StockMovementType::Initial);
     }
 
     public function test_b02_open_day_is_sent_to_the_pos_without_its_ticket_lines(): void
@@ -159,10 +160,10 @@ class KnownBugsTest extends TestCase
     {
         $this->sell();
         $this->compact();
-        $report = app(StockReportService::class);
+        $report = app(StockReport::class);
 
-        $stock = iterator_to_array($report->getStockReportRows($this->season), false);
-        $movements = iterator_to_array($report->getStockMovementsReportRows($this->season), false);
+        $stock = iterator_to_array($report->levelRows($this->season->start_date, $this->season->end_date), false);
+        $movements = iterator_to_array($report->movementRows($this->season->start_date, $this->season->end_date), false);
 
         $this->assertKnownBug(correct: [2, 18, 2], today: [0, 0, 0], actual: [$stock[0]['Ventes'], $stock[0]['Variation saison'], count($movements)]);
     }
@@ -207,7 +208,7 @@ class KnownBugsTest extends TestCase
         $this->beer->delete();
 
         try {
-            $result = count(iterator_to_array(app(StockReportService::class)->getStockMovementsReportRows($this->season), false));
+            $result = count(iterator_to_array(app(StockReport::class)->movementRows($this->season->start_date, $this->season->end_date), false));
         } catch (\ErrorException $exception) {
             $result = $exception->getMessage();
         }
@@ -243,7 +244,7 @@ class KnownBugsTest extends TestCase
         $this->compact();
         $this->beer->update(['is_stockable' => true]);
 
-        $inList = app(StockService::class)->getStockForLocation($this->location)->firstWhere('product_id', $this->beer->id)['quantity'];
+        $inList = app(StockLevels::class)->forLocation($this->location)->firstWhere('product_id', $this->beer->id)['quantity'];
 
         $this->assertKnownBug(correct: [15, 15], today: [20, 0], actual: [$this->stockOnHand(), $inList]);
     }
@@ -314,7 +315,7 @@ class KnownBugsTest extends TestCase
 
     private function startCount(): StockCount
     {
-        return app(CreateStockCount::class)->execute($this->season, $this->location, StockCountType::Adjustment, collect([$this->beer]));
+        return app(CreateStockCount::class)->execute($this->season->id, $this->location, StockCountType::Adjustment, collect([$this->beer]));
     }
 
     private function compact(): void
@@ -324,7 +325,7 @@ class KnownBugsTest extends TestCase
 
     private function stockOnHand(): int
     {
-        return app(StockService::class)->getStockForProduct($this->beer, $this->location);
+        return app(StockLevels::class)->forProduct($this->beer, $this->location);
     }
 
     /** @param array<string, mixed> $attributes */

@@ -9,6 +9,7 @@ use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Services\TicketCalculator;
 use App\Domains\Register\Services\TicketService;
+use App\Domains\Register\Services\TicketStock;
 use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockCount;
@@ -16,7 +17,7 @@ use App\Domains\Stock\Models\StockCountLine;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockTransfer;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLedger;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -28,7 +29,7 @@ class SeasonInventoryLifecycleTest extends TestCase
 {
     use RefreshDatabase;
 
-    private StockService $stockService;
+    private StockLedger $stockLedger;
 
     private TicketService $ticketService;
 
@@ -52,8 +53,8 @@ class SeasonInventoryLifecycleTest extends TestCase
     {
         parent::setUp();
 
-        $this->stockService = new StockService;
-        $this->ticketService = new TicketService($this->stockService);
+        $this->stockLedger = new StockLedger;
+        $this->ticketService = new TicketService(new TicketStock($this->stockLedger));
         $this->calculator = $this->app->make(TicketCalculator::class);
 
         $this->season = Season::factory()->create([
@@ -127,12 +128,12 @@ class SeasonInventoryLifecycleTest extends TestCase
     private function seedStockAt(StockLocation $location, array $items): void
     {
         foreach ($items as [$product, $quantity]) {
-            $this->stockService->addMovement(
+            $this->stockLedger->record(
                 product: $product,
                 location: $location,
                 quantity: $quantity,
                 type: StockMovementType::Transfer,
-                season: $this->season,
+                seasonId: $this->season->id,
             );
         }
     }
@@ -160,13 +161,13 @@ class SeasonInventoryLifecycleTest extends TestCase
         foreach ($lines as [$product, $expected, $counted]) {
             $diff = $counted - $expected;
             if ($diff !== 0) {
-                $this->stockService->addMovement(
+                $this->stockLedger->record(
                     product: $product,
                     location: $location,
                     quantity: $diff,
                     type: StockMovementType::Adjustment,
                     reference: $count,
-                    season: $this->season,
+                    seasonId: $this->season->id,
                 );
             }
         }
@@ -218,10 +219,10 @@ class SeasonInventoryLifecycleTest extends TestCase
             'quantity' => 10,
         ]);
 
-        $this->stockService->addMovement(product: $this->beer, location: $this->warehouse, quantity: -20, type: StockMovementType::Transfer, reference: $transfer, season: $this->season);
-        $this->stockService->addMovement(product: $this->coffee, location: $this->warehouse, quantity: -10, type: StockMovementType::Transfer, reference: $transfer, season: $this->season);
-        $this->stockService->addMovement(product: $this->beer, location: $this->bar, quantity: 20, type: StockMovementType::Transfer, reference: $transfer, season: $this->season);
-        $this->stockService->addMovement(product: $this->coffee, location: $this->bar, quantity: 10, type: StockMovementType::Transfer, reference: $transfer, season: $this->season);
+        $this->stockLedger->record(product: $this->beer, location: $this->warehouse, quantity: -20, type: StockMovementType::Transfer, reference: $transfer, seasonId: $this->season->id);
+        $this->stockLedger->record(product: $this->coffee, location: $this->warehouse, quantity: -10, type: StockMovementType::Transfer, reference: $transfer, seasonId: $this->season->id);
+        $this->stockLedger->record(product: $this->beer, location: $this->bar, quantity: 20, type: StockMovementType::Transfer, reference: $transfer, seasonId: $this->season->id);
+        $this->stockLedger->record(product: $this->coffee, location: $this->bar, quantity: 10, type: StockMovementType::Transfer, reference: $transfer, seasonId: $this->season->id);
 
         $this->assertEquals(80, $this->currentStock($this->beer, $this->warehouse));
         $this->assertEquals(40, $this->currentStock($this->coffee, $this->warehouse));
@@ -367,12 +368,12 @@ class SeasonInventoryLifecycleTest extends TestCase
         $this->assertEquals(-1, $ticket2Movements->where('product_id', $this->coffee->id)->first()->quantity);
 
         // ─── Step 7: Register stock loss at Bar ─────────────────────────
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $this->beer,
             location: $this->bar,
             quantity: -2,
             type: StockMovementType::Loss,
-            season: $this->season,
+            seasonId: $this->season->id,
             reason: 'Broken bottles',
         );
 

@@ -25,13 +25,6 @@ class StockArchivedMovementTest extends TestCase
         $this->assertNotNull($archived->product);
     }
 
-    public function test_archived_movement_belongs_to_season(): void
-    {
-        $archived = StockArchivedMovement::factory()->create();
-
-        $this->assertNotNull($archived->season);
-    }
-
     public function test_archived_movement_preserves_original_timestamps(): void
     {
         $archived = StockArchivedMovement::factory()->create();

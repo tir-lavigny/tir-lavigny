@@ -33,28 +33,16 @@ class DomainBoundariesTest extends TestCase
         );
     }
 
-    /** @param array<int, string> $exceptions */
-    #[TestWith([self::STOCK, ['Domains/Catalog/Models/Product.php']])]
-    #[TestWith([self::REGISTER, ['Domains/Catalog/Models/Product.php']])]
-    public function test_the_catalog_does_not_know_about_stock_and_register(string $domain, array $exceptions): void
+    #[TestWith([self::STOCK])]
+    #[TestWith([self::REGISTER])]
+    public function test_the_catalog_does_not_know_about_stock_and_register(string $domain): void
     {
-        $this->assertNoReference($domain, fn (string $path): bool => str_starts_with($path, 'Domains/Catalog/'), $exceptions);
+        $this->assertNoReference($domain, fn (string $path): bool => str_starts_with($path, 'Domains/Catalog/'));
     }
 
     public function test_the_stock_does_not_know_about_the_register(): void
     {
-        $this->assertNoReference(self::REGISTER, fn (string $path): bool => str_starts_with($path, 'Domains/Stock/'), [
-            'Domains/Stock/Actions/CreateStockCount.php',
-            'Domains/Stock/Actions/CreateStockTransfer.php',
-            'Domains/Stock/Actions/RecordStockLoss.php',
-            'Domains/Stock/Models/StockArchivedMovement.php',
-            'Domains/Stock/Models/StockCount.php',
-            'Domains/Stock/Models/StockLocation.php',
-            'Domains/Stock/Models/StockMovement.php',
-            'Domains/Stock/Models/StockTransfer.php',
-            'Domains/Stock/Services/StockReportService.php',
-            'Domains/Stock/Services/StockService.php',
-        ]);
+        $this->assertNoReference(self::REGISTER, fn (string $path): bool => str_starts_with($path, 'Domains/Stock/'));
     }
 
     /** @param array<int, string> $exceptions */

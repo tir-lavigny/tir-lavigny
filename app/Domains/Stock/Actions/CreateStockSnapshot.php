@@ -5,20 +5,20 @@ namespace App\Domains\Stock\Actions;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockSnapshot;
 use App\Domains\Stock\Models\StockSnapshotLine;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class CreateStockSnapshot
 {
     public function __construct(
-        private readonly StockService $stockService,
+        private readonly StockLevels $stockLevels,
     ) {}
 
     public function execute(StockLocation $location): StockSnapshot
     {
         $snapshot = DB::transaction(function () use ($location) {
-            $stock = $this->stockService->getStockForLocation($location);
+            $stock = $this->stockLevels->forLocation($location);
 
             $snapshot = StockSnapshot::create([
                 'stock_location_id' => $location->id,

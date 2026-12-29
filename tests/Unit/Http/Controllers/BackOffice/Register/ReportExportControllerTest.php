@@ -13,8 +13,8 @@ use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
 use App\Domains\Stock\Models\StockSnapshotLine;
-use App\Domains\Stock\Services\StockReportService;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLevels;
+use App\Domains\Stock\Services\StockReport;
 use App\Http\Controllers\BackOffice\Register\ReportExportController;
 use App\Models\Member;
 use Carbon\Carbon;
@@ -31,7 +31,7 @@ class ReportExportControllerTest extends TestCase
     {
         parent::setUp();
         $this->controller = new ReportExportController(
-            new StockReportService(new StockService),
+            new StockReport(new StockLevels),
         );
     }
 

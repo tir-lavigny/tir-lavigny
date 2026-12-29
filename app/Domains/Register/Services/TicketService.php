@@ -4,7 +4,6 @@ namespace App\Domains\Register\Services;
 
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Ticket;
-use App\Domains\Stock\Services\StockService;
 use App\Traits\ConvertsLocalDatetimes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -14,7 +13,7 @@ class TicketService
     use ConvertsLocalDatetimes;
 
     public function __construct(
-        private readonly StockService $stockService,
+        private readonly TicketStock $ticketStock,
     ) {}
 
     /**
@@ -41,7 +40,7 @@ class TicketService
                 $ticket->ticketItems()->create($itemData);
             }
 
-            $this->stockService->deductForTicket($ticket);
+            $this->ticketStock->deduct($ticket);
 
             $day->recalculateTotals();
 
@@ -72,7 +71,7 @@ class TicketService
         $memberId = $ticket->member_id;
 
         DB::transaction(function () use ($ticket, $day) {
-            $this->stockService->reverseForTicket($ticket);
+            $this->ticketStock->restore($ticket);
 
             $ticket->delete();
 

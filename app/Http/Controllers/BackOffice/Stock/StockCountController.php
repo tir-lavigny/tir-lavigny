@@ -55,7 +55,7 @@ class StockCountController extends Controller implements HasMiddleware
         $products = Product::where('is_stockable', true)->get();
 
         $action->execute(
-            season: $season,
+            seasonId: $season?->id,
             location: $location,
             type: $request->enum('type', StockCountType::class),
             products: $products,

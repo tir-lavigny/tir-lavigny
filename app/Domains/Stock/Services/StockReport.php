@@ -3,34 +3,35 @@
 namespace App\Domains\Stock\Services;
 
 use App\Domains\Catalog\Models\Product;
-use App\Domains\Register\Models\Season;
-use App\Domains\Register\Models\Ticket;
+use App\Domains\Stock\Contracts\StockMovementSource;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\DB;
 
-class StockReportService
+class StockReport
 {
     public function __construct(
-        private readonly StockService $stockService,
+        private readonly StockLevels $stockLevels,
     ) {}
 
     /**
      * @return iterable<array<string, int|string>>
      */
-    public function getStockReportRows(Season $season): iterable
+    public function levelRows(CarbonInterface $firstDay, CarbonInterface $lastDay): iterable
     {
         $locations = StockLocation::where('active', true)->orderBy('name')->get();
         $stockableProducts = Product::where('is_stockable', true)->orderBy('name')->get();
 
         $currentStock = $this->getCurrentStock($locations);
-        $seasonActivity = $this->getSeasonActivity($season);
+        $activities = $this->getActivities($firstDay, $lastDay);
 
         foreach ($locations as $location) {
             foreach ($stockableProducts as $product) {
-                $activity = $seasonActivity[$location->id][$product->id] ?? [];
+                $activity = $activities[$location->id][$product->id] ?? [];
 
                 yield [
                     'Lieu' => $location->name,
@@ -52,11 +53,11 @@ class StockReportService
     /**
      * @return iterable<array<string, int|string>>
      */
-    public function getStockMovementsReportRows(Season $season): iterable
+    public function movementRows(CarbonInterface $firstDay, CarbonInterface $lastDay): iterable
     {
         $movements = StockMovement::with(['stockLocation', 'product'])
-            ->where('created_at', '>=', $season->start_date->startOfDay())
-            ->where('created_at', '<=', $season->end_date->endOfDay())
+            ->where('created_at', '>=', $firstDay->copy()->startOfDay())
+            ->where('created_at', '<=', $lastDay->copy()->endOfDay())
             ->orderBy('created_at')
             ->get();
 
@@ -85,7 +86,7 @@ class StockReportService
         $result = [];
 
         foreach ($locations as $location) {
-            $stocks = $this->stockService->getStockForLocation($location);
+            $stocks = $this->stockLevels->forLocation($location);
             foreach ($stocks as $stock) {
                 $result[$location->id][$stock['product_id']] = $stock['quantity'];
             }
@@ -97,11 +98,11 @@ class StockReportService
     /**
      * @return array<int, array<int, array<string, int>>>
      */
-    private function getSeasonActivity(Season $season): array
+    private function getActivities(CarbonInterface $firstDay, CarbonInterface $lastDay): array
     {
         $rows = DB::table('stock_movements')
-            ->where('created_at', '>=', $season->start_date->startOfDay())
-            ->where('created_at', '<=', $season->end_date->endOfDay())
+            ->where('created_at', '>=', $firstDay->copy()->startOfDay())
+            ->where('created_at', '<=', $lastDay->copy()->endOfDay())
             ->select(
                 'stock_location_id',
                 'product_id',
@@ -155,9 +156,10 @@ class StockReportService
             return '';
         }
 
-        return match ($movement->reference_type) {
-            (new Ticket)->getMorphClass() => "Ticket #{$movement->reference_id}",
-            default => '',
-        };
+        $source = Relation::getMorphedModel($movement->reference_type);
+
+        return $source !== null && is_subclass_of($source, StockMovementSource::class)
+            ? $source::stockMovementLabel($movement->reference_id)
+            : '';
     }
 }

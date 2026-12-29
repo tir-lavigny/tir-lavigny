@@ -18,8 +18,9 @@ use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
 use App\Domains\Stock\Models\StockTransfer;
-use App\Domains\Stock\Services\StockReportService;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
+use App\Domains\Stock\Services\StockReport;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Database\Eloquent\Model;
@@ -57,7 +58,7 @@ class LegacyRowsTest extends TestCase
 
         app(RefundTicket::class)->execute($ticket);
 
-        $this->assertSame(0, app(StockService::class)->getStockForProduct($this->product, $this->location));
+        $this->assertSame(0, app(StockLevels::class)->forProduct($this->product, $this->location));
     }
 
     #[TestWith(['App\Models\Ticket', 'Ticket #7'])]
@@ -67,7 +68,7 @@ class LegacyRowsTest extends TestCase
     {
         $this->insertStoredMovement($storedName, 7);
 
-        $rows = iterator_to_array(app(StockReportService::class)->getStockMovementsReportRows($this->season), false);
+        $rows = iterator_to_array(app(StockReport::class)->movementRows($this->season->start_date, $this->season->end_date), false);
 
         $this->assertSame($label, $rows[0]['Référence']);
     }
@@ -79,7 +80,7 @@ class LegacyRowsTest extends TestCase
     {
         $origin = $this->createOrigin($storedName);
 
-        $movement = app(StockService::class)->addMovement($this->product, $this->location, -1, StockMovementType::Sale, $origin);
+        $movement = app(StockLedger::class)->record($this->product, $this->location, -1, StockMovementType::Sale, $origin);
 
         $this->assertSame($storedName, DB::table('stock_movements')->where('id', $movement->id)->value('reference_type'));
         $this->assertTrue($origin->is(StockMovement::findOrFail($movement->id)->reference));
@@ -118,7 +119,7 @@ class LegacyRowsTest extends TestCase
             'model' => $model, 'model_id' => 1, 'action' => 'created', 'changes' => '{}',
             'user_id' => $user->id, 'created_at' => now(), 'updated_at' => now(),
         ], ['App\Models\StockMovement', 'App\Models\Season']));
-        app(StockService::class)->addMovement($this->product, $this->location, 1, StockMovementType::Purchase);
+        app(StockLedger::class)->record($this->product, $this->location, 1, StockMovementType::Purchase);
 
         $page = $this->get(route('dashboard'))->assertOk()->viewData('page');
 
