@@ -2,13 +2,13 @@
 
 namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use App\Http\Controllers\BackOffice\Register\TrashController;
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use ReflectionClass;
 use Symfony\Component\HttpKernel\Exception\HttpException;

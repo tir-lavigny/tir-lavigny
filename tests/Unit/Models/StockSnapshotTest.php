@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\StockSnapshot;
-use App\Models\StockSnapshotLine;
+use App\Domains\Stock\Models\StockSnapshot;
+use App\Domains\Stock\Models\StockSnapshotLine;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;

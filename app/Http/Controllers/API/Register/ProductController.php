@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\API\Register;
 
+use App\Domains\Catalog\Models\Product;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ProductResource;
-use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 
 class ProductController extends Controller

@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Exceptions\CorrectionProductProtected;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreProductRequest;
 use App\Http\Requests\BackOffice\Register\UpdateProductRequest;
-use App\Models\Category;
-use App\Models\Product;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
@@ -17,7 +18,6 @@ use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class ProductController extends Controller implements HasMiddleware
 {
@@ -88,7 +88,7 @@ class ProductController extends Controller implements HasMiddleware
     {
         try {
             $product->update($request->validated());
-        } catch (HttpExceptionInterface $e) {
+        } catch (CorrectionProductProtected $e) {
             Log::warning('Product update blocked', [
                 'product_id' => $product->id,
                 'reason' => $e->getMessage(),
@@ -104,7 +104,7 @@ class ProductController extends Controller implements HasMiddleware
     {
         try {
             $product->delete();
-        } catch (HttpExceptionInterface $e) {
+        } catch (CorrectionProductProtected $e) {
             Log::warning('Product deletion blocked', [
                 'product_id' => $product->id,
                 'reason' => $e->getMessage(),

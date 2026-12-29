@@ -2,15 +2,15 @@
 
 namespace Tests\Unit\Services;
 
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Services\TicketValidationService;
 use App\Models\Member;
-use App\Models\OperatingDay;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
-use App\Services\TicketValidationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

@@ -2,19 +2,26 @@
 
 namespace Tests\Feature\RegisterStock;
 
-use App\Actions\Ticket\RefundTicketAction;
-use App\Enums\StockMovementType;
-use App\Models\OperatingDay;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\StockCount;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\StockTransfer;
-use App\Models\Ticket;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\PriceList;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Invoicing\Models\Payment;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\CashMovement;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockCount;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockSnapshot;
+use App\Domains\Stock\Models\StockTransfer;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
+use App\Domains\Stock\Services\StockReport;
 use App\Models\User;
-use App\Services\StockReportService;
-use App\Services\StockService;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -49,9 +56,9 @@ class LegacyRowsTest extends TestCase
         $ticket = $this->createTicket();
         $this->insertStoredMovement('App\Models\Ticket', $ticket->id);
 
-        app(RefundTicketAction::class)->execute($ticket);
+        app(RefundTicket::class)->execute($ticket);
 
-        $this->assertSame(0, app(StockService::class)->getStockForProduct($this->product, $this->location));
+        $this->assertSame(0, app(StockLevels::class)->forProduct($this->product, $this->location));
     }
 
     #[TestWith(['App\Models\Ticket', 'Ticket #7'])]
@@ -61,7 +68,7 @@ class LegacyRowsTest extends TestCase
     {
         $this->insertStoredMovement($storedName, 7);
 
-        $rows = iterator_to_array(app(StockReportService::class)->getStockMovementsReportRows($this->season), false);
+        $rows = iterator_to_array(app(StockReport::class)->movementRows($this->season->start_date, $this->season->end_date), false);
 
         $this->assertSame($label, $rows[0]['Référence']);
     }
@@ -73,22 +80,32 @@ class LegacyRowsTest extends TestCase
     {
         $origin = $this->createOrigin($storedName);
 
-        $movement = app(StockService::class)->addMovement($this->product, $this->location, -1, StockMovementType::Sale, $origin);
+        $movement = app(StockLedger::class)->record($this->product, $this->location, -1, StockMovementType::Sale, $origin);
 
         $this->assertSame($storedName, DB::table('stock_movements')->where('id', $movement->id)->value('reference_type'));
         $this->assertTrue($origin->is(StockMovement::findOrFail($movement->id)->reference));
     }
 
-    public function test_activity_log_keeps_its_stored_names(): void
+    /** @param class-string<Model> $model */
+    #[TestWith([CashMovement::class, 'App\Models\CashMovement'])]
+    #[TestWith([Category::class, 'App\Models\Category'])]
+    #[TestWith([OperatingDay::class, 'App\Models\OperatingDay'])]
+    #[TestWith([PriceList::class, 'App\Models\PriceList'])]
+    #[TestWith([Product::class, 'App\Models\Product'])]
+    #[TestWith([Season::class, 'App\Models\Season'])]
+    #[TestWith([StockCount::class, 'App\Models\StockCount'])]
+    #[TestWith([StockLocation::class, 'App\Models\StockLocation'])]
+    #[TestWith([StockMovement::class, 'App\Models\StockMovement'])]
+    #[TestWith([StockSnapshot::class, 'App\Models\StockSnapshot'])]
+    #[TestWith([StockTransfer::class, 'App\Models\StockTransfer'])]
+    #[TestWith([Ticket::class, 'App\Models\Ticket'])]
+    #[TestWith([Voucher::class, 'App\Models\Voucher'])]
+    #[TestWith([Payment::class, 'App\Domains\Invoicing\Models\Payment'])]
+    public function test_activity_log_keeps_its_stored_names(string $model, string $storedName): void
     {
-        $ticket = $this->createTicket();
-        app(StockService::class)->addMovement($this->product, $this->location, 1, StockMovementType::Purchase);
+        $id = $model::factory()->create()->getKey();
 
-        $this->assertDatabaseHas('activity_logs', ['model' => 'App\Models\Ticket', 'model_id' => $ticket->id]);
-
-        foreach (['OperatingDay', 'Product', 'Season', 'StockLocation', 'StockMovement'] as $model) {
-            $this->assertDatabaseHas('activity_logs', ['model' => "App\Models\\{$model}"]);
-        }
+        $this->assertDatabaseHas('activity_logs', ['model' => $storedName, 'model_id' => $id, 'action' => 'created']);
     }
 
     public function test_dashboard_hides_old_and_new_activity_of_stock_movements(): void
@@ -102,7 +119,7 @@ class LegacyRowsTest extends TestCase
             'model' => $model, 'model_id' => 1, 'action' => 'created', 'changes' => '{}',
             'user_id' => $user->id, 'created_at' => now(), 'updated_at' => now(),
         ], ['App\Models\StockMovement', 'App\Models\Season']));
-        app(StockService::class)->addMovement($this->product, $this->location, 1, StockMovementType::Purchase);
+        app(StockLedger::class)->record($this->product, $this->location, 1, StockMovementType::Purchase);
 
         $page = $this->get(route('dashboard'))->assertOk()->viewData('page');
 
