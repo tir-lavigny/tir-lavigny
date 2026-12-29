@@ -3,9 +3,9 @@
 namespace Tests\Unit\Actions\Stock;
 
 use App\Actions\Stock\CreateStockCountAction;
+use App\Domains\Catalog\Models\Product;
 use App\Enums\StockCountType;
 use App\Enums\StockMovementType;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockCountLine;
 use App\Models\StockLocation;

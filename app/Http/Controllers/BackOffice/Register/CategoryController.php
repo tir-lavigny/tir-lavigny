@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Models\Category;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreCategoryRequest;
 use App\Http\Requests\BackOffice\Register\UpdateCategoryRequest;
-use App\Models\Category;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;

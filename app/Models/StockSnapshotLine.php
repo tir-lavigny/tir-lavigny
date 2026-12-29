@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domains\Catalog\Models\Product;
 use Database\Factories\StockSnapshotLineFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

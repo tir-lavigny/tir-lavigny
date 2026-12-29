@@ -2,10 +2,10 @@
 
 namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
 use App\Http\Controllers\BackOffice\Register\SeasonController;
-use App\Models\Category;
 use App\Models\Member;
-use App\Models\Product;
 use App\Models\Season;
 use App\Services\SeasonVoucherService;
 use Carbon\Carbon;

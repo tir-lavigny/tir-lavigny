@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Models\Category;
-use App\Models\Product;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

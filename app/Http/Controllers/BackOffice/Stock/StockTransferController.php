@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\BackOffice\Stock;
 
 use App\Actions\Stock\CreateStockTransferAction;
+use App\Domains\Catalog\Models\Product;
 use App\Exceptions\StockTransferInsufficientStock;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Stock\StoreStockTransferRequest;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockLocation;
 use App\Models\StockTransfer;

@@ -3,9 +3,9 @@
 namespace Tests\Unit\Actions\Stock;
 
 use App\Actions\Stock\CreateStockTransferAction;
+use App\Domains\Catalog\Models\Product;
 use App\Enums\StockMovementType;
 use App\Exceptions\StockTransferInsufficientStock;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockLocation;
 use App\Models\StockMovement;

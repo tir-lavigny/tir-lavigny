@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\BackOffice\Register;
 
 use App\Actions\Ticket\CreateTicketAction;
+use App\Domains\Catalog\Models\Product;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreOperatingDayRequest;
 use App\Http\Requests\BackOffice\Register\UpdateOperatingDayRequest;
 use App\Models\OperatingDay;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockLocation;
 use App\Services\TicketCalculator;

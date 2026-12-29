@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domains\Catalog\Models\Product;
 use App\Models\Concerns\HasMoneyColumns;
 use Database\Factories\TicketItemFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;

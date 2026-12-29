@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Catalog\Models;
 
 use App\LogsActivity;
-use Database\Factories\CategoryFactory;
+use Database\Factories\Domains\Catalog\Models\CategoryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;

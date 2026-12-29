@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services;
+namespace App\Domains\Catalog\Services;
 
-use App\Models\PriceList;
-use App\Models\PriceListItem;
-use App\Models\Product;
+use App\Domains\Catalog\Models\PriceList;
+use App\Domains\Catalog\Models\PriceListItem;
+use App\Domains\Catalog\Models\Product;
 use App\Support\Money;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;

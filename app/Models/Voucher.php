@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domains\Catalog\Models\Product;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use Database\Factories\VoucherFactory;

@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Models\Category;
-use App\Models\PriceList;
-use App\Models\Product;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\PriceList;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Catalog\Services\PriceListService;
 use App\Models\User;
-use App\Services\PriceListService;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;

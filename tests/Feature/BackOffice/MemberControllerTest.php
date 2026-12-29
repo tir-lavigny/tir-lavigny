@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\BackOffice;
 
+use App\Domains\Catalog\Models\Product;
 use App\Mail\MemberDavSyncFailed;
 use App\Models\Member;
 use App\Models\MemberRegistration;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\Ticket;
 use App\Models\TicketItem;

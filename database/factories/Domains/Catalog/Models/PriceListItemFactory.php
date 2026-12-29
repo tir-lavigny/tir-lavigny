@@ -1,10 +1,10 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Domains\Catalog\Models;
 
-use App\Models\PriceList;
-use App\Models\PriceListItem;
-use App\Models\Product;
+use App\Domains\Catalog\Models\PriceList;
+use App\Domains\Catalog\Models\PriceListItem;
+use App\Domains\Catalog\Models\Product;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class PriceListItemFactory extends Factory
 {
+    protected $model = PriceListItem::class;
+
     public function definition(): array
     {
         return [

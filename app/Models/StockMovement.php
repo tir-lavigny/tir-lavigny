@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Domains\Catalog\Models\Product;
 use App\Enums\StockMovementType;
 use App\LogsActivity;
 use Database\Factories\StockMovementFactory;

@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Models\Voucher;
 use App\Support\Money;
 

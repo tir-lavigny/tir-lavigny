@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Catalog\Models;
 
 use App\Models\Concerns\HasMoneyColumns;
-use Database\Factories\PriceListItemFactory;
+use Database\Factories\Domains\Catalog\Models\PriceListItemFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

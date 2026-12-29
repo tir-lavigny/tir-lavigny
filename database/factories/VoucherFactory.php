@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Domains\Catalog\Models\Product;
 use App\Models\Member;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\Voucher;
 use Illuminate\Database\Eloquent\Factories\Factory;

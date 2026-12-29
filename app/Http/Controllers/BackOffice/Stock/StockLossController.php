@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\BackOffice\Stock;
 
 use App\Actions\Stock\RecordStockLossAction;
+use App\Domains\Catalog\Models\Product;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Stock\StoreStockLossRequest;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockLocation;
 use App\Models\StockMovement;

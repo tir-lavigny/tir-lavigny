@@ -2,7 +2,7 @@
 
 namespace App\Exceptions;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use RuntimeException;
 
 class StockTransferInsufficientStock extends RuntimeException

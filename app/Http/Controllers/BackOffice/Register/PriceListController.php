@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Models\PriceList;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Catalog\Services\PriceListService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StorePriceListRequest;
 use App\Http\Requests\BackOffice\Register\UpdatePriceListRequest;
-use App\Models\PriceList;
-use App\Models\Product;
-use App\Services\PriceListService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;

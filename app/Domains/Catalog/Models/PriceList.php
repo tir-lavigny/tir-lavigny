@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Catalog\Models;
 
 use App\LogsActivity;
-use Database\Factories\PriceListFactory;
+use Database\Factories\Domains\Catalog\Models\PriceListFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;

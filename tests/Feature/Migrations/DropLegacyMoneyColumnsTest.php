@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Migrations;
 
+use App\Domains\Catalog\Models\Product;
 use App\Models\OperatingDay;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\Ticket;
 use Illuminate\Database\Migrations\Migration;

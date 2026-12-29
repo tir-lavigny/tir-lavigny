@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreProductRequest;
 use App\Http\Requests\BackOffice\Register\UpdateProductRequest;
-use App\Models\Category;
-use App\Models\Product;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;

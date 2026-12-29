@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\BackOffice\Stock;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Models\Season;
 use App\Models\StockLocation;
 use App\Models\StockMovement;

@@ -2,10 +2,10 @@
 
 namespace App\Domains\Invoicing\Models;
 
+use App\Domains\Catalog\Models\Product;
 use App\Domains\Invoicing\Enums\InvoiceItemType;
 use App\Domains\Invoicing\Enums\InvoiceStatus;
 use App\Models\Concerns\HasMoneyColumns;
-use App\Models\Product;
 use Database\Factories\Domains\Invoicing\Models\InvoiceItemFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

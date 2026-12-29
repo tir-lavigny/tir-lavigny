@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Domains\Catalog\Models\Product;
 use App\Enums\StockMovementType;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockLocation;
 use App\Models\StockMovement;

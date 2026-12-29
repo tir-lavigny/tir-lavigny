@@ -3,8 +3,8 @@
 namespace Tests\Unit\Actions\Stock;
 
 use App\Actions\Stock\CreateStockSnapshotAction;
+use App\Domains\Catalog\Models\Product;
 use App\Enums\StockMovementType;
-use App\Models\Product;
 use App\Models\StockLocation;
 use App\Models\StockMovement;
 use App\Models\StockSnapshot;

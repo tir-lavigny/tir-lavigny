@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Models\StockCount;
 use App\Models\StockCountLine;
 use Illuminate\Database\Eloquent\Factories\Factory;

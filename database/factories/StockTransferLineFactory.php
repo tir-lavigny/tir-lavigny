@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Models\StockTransfer;
 use App\Models\StockTransferLine;
 use Illuminate\Database\Eloquent\Factories\Factory;

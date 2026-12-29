@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Domains\Catalog\Models\Product;
 use App\Domains\Invoicing\Enums\InvoiceItemType;
 use App\Domains\Invoicing\Enums\PaymentMethod;
 use App\Domains\Invoicing\Models\CreditNoteRefund;
@@ -10,7 +11,6 @@ use App\Domains\Invoicing\Models\InvoiceActivityLog;
 use App\Domains\Invoicing\Models\InvoiceItem;
 use App\Domains\Invoicing\Models\InvoicePayment;
 use App\Domains\Invoicing\Models\Payment;
-use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

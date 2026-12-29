@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\API\Register;
 
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

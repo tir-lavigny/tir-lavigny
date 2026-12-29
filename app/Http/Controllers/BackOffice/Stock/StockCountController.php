@@ -4,11 +4,11 @@ namespace App\Http\Controllers\BackOffice\Stock;
 
 use App\Actions\Stock\CompleteStockCountAction;
 use App\Actions\Stock\CreateStockCountAction;
+use App\Domains\Catalog\Models\Product;
 use App\Enums\StockCountType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Stock\CompleteStockCountRequest;
 use App\Http\Requests\BackOffice\Stock\StoreStockCountRequest;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockCount;
 use App\Models\StockLocation;

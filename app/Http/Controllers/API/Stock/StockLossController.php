@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\API\Stock;
 
 use App\Actions\Stock\RecordStockLossAction;
+use App\Domains\Catalog\Models\Product;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Stock\StoreStockLossRequest;
 use App\Http\Resources\StockMovementResource;
 use App\Models\OperatingDay;
-use App\Models\Product;
 use App\Models\StockLocation;
 use App\Models\StockMovement;
 use Illuminate\Http\JsonResponse;

@@ -4,11 +4,11 @@ namespace Tests\Unit\Http\Controllers\API\Register;
 
 use App\Actions\Ticket\CreateTicketAction;
 use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
 use App\Http\Controllers\API\Register\TicketController;
 use App\Http\Requests\API\Register\StoreTicketRequest;
-use App\Models\Category;
 use App\Models\OperatingDay;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockLocation;
 use App\Models\Ticket;

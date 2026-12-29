@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Services;
 
+use App\Domains\Catalog\Models\Product;
 use App\Enums\StockMovementType;
-use App\Models\Product;
 use App\Models\StockLocation;
 use App\Models\StockSnapshot;
 use App\Models\StockSnapshotLine;

@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Models\Ticket;
 use App\Models\TicketItem;
 use App\Models\Voucher;

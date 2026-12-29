@@ -2,8 +2,8 @@
 
 namespace App\Actions\Stock;
 
+use App\Domains\Catalog\Models\Product;
 use App\Enums\StockCountType;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockCount;
 use App\Models\StockCountLine;

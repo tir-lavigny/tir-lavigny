@@ -3,13 +3,13 @@
 namespace Tests\Feature\RegisterStock;
 
 use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\PriceList;
+use App\Domains\Catalog\Models\Product;
 use App\Domains\Invoicing\Models\Payment;
 use App\Enums\StockMovementType;
 use App\Models\CashMovement;
-use App\Models\Category;
 use App\Models\OperatingDay;
-use App\Models\PriceList;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockCount;
 use App\Models\StockLocation;

@@ -1,10 +1,15 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Catalog\Models;
 
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
-use Database\Factories\ProductFactory;
+use App\Models\StockCountLine;
+use App\Models\StockMovement;
+use App\Models\StockTransferLine;
+use App\Models\TicketItem;
+use App\Models\Voucher;
+use Database\Factories\Domains\Catalog\Models\ProductFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

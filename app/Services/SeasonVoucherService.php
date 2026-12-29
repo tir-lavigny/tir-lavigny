@@ -2,9 +2,9 @@
 
 namespace App\Services;
 
+use App\Domains\Catalog\Models\Product;
 use App\MemberStatus;
 use App\Models\Member;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\Voucher;
 use Illuminate\Support\Collection;

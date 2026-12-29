@@ -3,9 +3,9 @@
 namespace Tests\Unit\Actions\Ticket;
 
 use App\Actions\Ticket\CreateTicketAction;
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
 use App\Models\OperatingDay;
-use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockLocation;
 use App\Models\Ticket;
