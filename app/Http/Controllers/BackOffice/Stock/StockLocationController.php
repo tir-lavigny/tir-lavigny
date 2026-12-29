@@ -8,7 +8,7 @@ use App\Domains\Stock\Actions\UpdateStockLocation;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLevels;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Stock\StoreStockLocationRequest;
 use App\Http\Requests\BackOffice\Stock\UpdateStockLocationRequest;
@@ -51,9 +51,9 @@ class StockLocationController extends Controller implements HasMiddleware
         return redirect()->route('bo.stock.locations.show', $location)->with('success', 'Emplacement créé.');
     }
 
-    public function show(StockLocation $stockLocation, StockService $stockService): Response
+    public function show(StockLocation $stockLocation, StockLevels $stockLevels): Response
     {
-        $stock = $stockService->getStockForLocation($stockLocation);
+        $stock = $stockLevels->forLocation($stockLocation);
 
         $movements = StockMovement::where('stock_location_id', $stockLocation->id)
             ->with('product')

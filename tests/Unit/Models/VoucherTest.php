@@ -3,11 +3,11 @@
 namespace Tests\Unit\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
+use App\Domains\Register\Exceptions\VoucherAlreadyUsed;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 class VoucherTest extends TestCase
@@ -73,7 +73,7 @@ class VoucherTest extends TestCase
 
         $voucher->discount_percent = 20.00;
 
-        $this->expectException(HttpException::class);
+        $this->expectException(VoucherAlreadyUsed::class);
         $voucher->save();
     }
 
@@ -85,7 +85,7 @@ class VoucherTest extends TestCase
             'voucher_id' => $voucher->id,
         ]);
 
-        $this->expectException(HttpException::class);
+        $this->expectException(VoucherAlreadyUsed::class);
         $voucher->delete();
     }
 

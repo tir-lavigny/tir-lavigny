@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\BackOffice\Stock;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\CreateStockTransfer;
 use App\Domains\Stock\Exceptions\StockTransferInsufficientStock;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockTransfer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Stock\StoreStockTransferRequest;
-use App\Models\Season;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -62,7 +62,7 @@ class StockTransferController extends Controller implements HasMiddleware
 
         try {
             $action->execute(
-                season: $season,
+                seasonId: $season?->id,
                 fromLocation: $fromLocation,
                 toLocation: $toLocation,
                 items: $items,

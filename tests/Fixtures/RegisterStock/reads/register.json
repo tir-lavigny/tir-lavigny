@@ -971,7 +971,7 @@
         "validation": []
     },
     "bo.register.tickets.show [5]": {
-        "exception": "ModelNotFoundException: No query results for model [App\\Models\\Ticket] 5",
+        "exception": "ModelNotFoundException: No query results for model [App\\Domains\\Register\\Models\\Ticket] 5",
         "status": 404
     },
     "bo.register.trash.index": {

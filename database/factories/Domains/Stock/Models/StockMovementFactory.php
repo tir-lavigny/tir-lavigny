@@ -3,10 +3,10 @@
 namespace Database\Factories\Domains\Stock\Models;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
-use App\Models\Season;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

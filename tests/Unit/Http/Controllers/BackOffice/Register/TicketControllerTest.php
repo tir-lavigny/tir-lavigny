@@ -2,11 +2,11 @@
 
 namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
-use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
 use App\Http\Controllers\BackOffice\Register\TicketController;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,13 +16,13 @@ class TicketControllerTest extends TestCase
 
     private TicketController $controller;
 
-    private RefundTicketAction $refundTicketAction;
+    private RefundTicket $refundTicketAction;
 
     protected function setUp(): void
     {
         parent::setUp();
         $this->controller = new TicketController;
-        $this->refundTicketAction = $this->app->make(RefundTicketAction::class);
+        $this->refundTicketAction = $this->app->make(RefundTicket::class);
     }
 
     public function test_refund_soft_deletes_ticket(): void

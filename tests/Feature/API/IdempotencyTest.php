@@ -4,14 +4,14 @@ namespace Tests\Feature\API;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Mail\OperatingDayClosed;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
 use App\Domains\Stock\Models\StockLocation;
 use App\Http\Middleware\EnsureIdempotentRequest;
-use App\Mail\OperatingDayClosed;
 use App\Models\IdempotencyKey;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -280,7 +280,7 @@ class IdempotencyTest extends TestCase
             route('api.register.tickets.refund', $ticket),
             [],
             $this->authHeaders((string) Str::uuid()),
-        )->assertStatus(422);
+        )->assertStatus(422)->assertJsonPath('message', 'Ticket is already refunded.');
     }
 
     public function test_closing_day_with_same_key_replays_and_sends_single_email(): void

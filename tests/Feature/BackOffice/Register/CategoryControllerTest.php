@@ -126,7 +126,7 @@ class CategoryControllerTest extends TestCase
         $response = $this->delete(route('bo.register.categories.destroy', $category));
 
         $response->assertRedirect();
-        $response->assertSessionHas('error');
+        $response->assertSessionHas('error', 'La catégorie contient le produit Correction protégé.');
         $this->assertDatabaseHas('categories', ['id' => $category->id, 'deleted_at' => null]);
     }
 

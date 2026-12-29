@@ -4,10 +4,10 @@ namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Voucher;
 use App\Http\Controllers\BackOffice\Register\VoucherController;
 use App\Models\Member;
-use App\Models\Season;
-use App\Models\Voucher;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Response;
 use Tests\TestCase;

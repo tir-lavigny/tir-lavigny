@@ -3,7 +3,6 @@
 namespace App\Domains\Stock\Models;
 
 use App\LogsActivity;
-use App\Models\Season;
 use Database\Factories\Domains\Stock\Models\StockTransferFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -40,14 +39,6 @@ class StockTransfer extends Model
     public function toLocation(): BelongsTo
     {
         return $this->belongsTo(StockLocation::class, 'to_location_id');
-    }
-
-    /**
-     * @return BelongsTo<Season, $this>
-     */
-    public function season(): BelongsTo
-    {
-        return $this->belongsTo(Season::class);
     }
 
     /**

@@ -2,9 +2,16 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Actions\PriceLists\ApplyPriceList;
+use App\Domains\Catalog\Actions\PriceLists\CreatePriceList;
+use App\Domains\Catalog\Actions\PriceLists\DeletePriceList;
+use App\Domains\Catalog\Actions\PriceLists\DuplicatePriceList;
+use App\Domains\Catalog\Actions\PriceLists\SyncPriceListPrices;
+use App\Domains\Catalog\Actions\PriceLists\SyncPriceListProducts;
+use App\Domains\Catalog\Actions\PriceLists\UpdatePriceList;
 use App\Domains\Catalog\Models\PriceList;
 use App\Domains\Catalog\Models\Product;
-use App\Domains\Catalog\Services\PriceListService;
+use App\Domains\Catalog\Services\PriceListComparison;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StorePriceListRequest;
 use App\Http\Requests\BackOffice\Register\UpdatePriceListRequest;
@@ -24,7 +31,7 @@ class PriceListController extends Controller implements HasMiddleware
         ];
     }
 
-    public function index(PriceListService $service): Response
+    public function index(PriceListComparison $comparison): Response
     {
         $allProductIds = Product::query()->pluck('id')->map(fn ($id): int => (int) $id)->all();
 
@@ -40,7 +47,7 @@ class PriceListController extends Controller implements HasMiddleware
                 'is_active' => $priceList->is_active,
                 'last_applied_at' => $priceList->last_applied_at,
                 'items_count' => $priceList->getAttribute('items_count'),
-                'drift' => $service->drift($priceList, $allProductIds),
+                'drift' => $comparison->drift($priceList, $allProductIds),
             ]);
 
         return Inertia::render('backOffice/Register/PriceLists/Index', [
@@ -55,9 +62,9 @@ class PriceListController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function store(StorePriceListRequest $request, PriceListService $service): RedirectResponse
+    public function store(StorePriceListRequest $request, CreatePriceList $create): RedirectResponse
     {
-        $service->create($request->validated());
+        $create->execute($request->validated());
 
         return redirect()->route('bo.register.price-lists.index')->with('success', 'Liste de prix créée.');
     }
@@ -72,57 +79,57 @@ class PriceListController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function update(UpdatePriceListRequest $request, PriceList $priceList, PriceListService $service): RedirectResponse
+    public function update(UpdatePriceListRequest $request, PriceList $priceList, UpdatePriceList $update): RedirectResponse
     {
-        $service->update($priceList, $request->validated());
+        $update->execute($priceList, $request->validated());
 
         return redirect()->route('bo.register.price-lists.index')->with('success', 'Liste de prix mise à jour.');
     }
 
-    public function destroy(PriceList $priceList, PriceListService $service): RedirectResponse
+    public function destroy(PriceList $priceList, DeletePriceList $delete): RedirectResponse
     {
-        $service->delete($priceList);
+        $delete->execute($priceList);
 
         return redirect()->route('bo.register.price-lists.index')->with('success', 'Liste de prix supprimée.');
     }
 
-    public function preview(PriceList $priceList, PriceListService $service): JsonResponse
+    public function preview(PriceList $priceList, PriceListComparison $comparison): JsonResponse
     {
-        return response()->json($service->preview($priceList));
+        return response()->json($comparison->preview($priceList));
     }
 
-    public function applyPreview(PriceList $priceList, PriceListService $service): Response
+    public function applyPreview(PriceList $priceList, PriceListComparison $comparison): Response
     {
         return Inertia::render('backOffice/Register/PriceLists/Apply', [
             'priceList' => $priceList,
-            'preview' => $service->preview($priceList),
+            'preview' => $comparison->preview($priceList),
         ]);
     }
 
-    public function apply(PriceList $priceList, PriceListService $service): RedirectResponse
+    public function apply(PriceList $priceList, ApplyPriceList $apply): RedirectResponse
     {
-        $result = $service->apply($priceList);
+        $result = $apply->execute($priceList);
 
         return back()->with('success', "Prix appliqués : {$result['updated']} produit(s) mis à jour, {$result['skipped']} ignoré(s).");
     }
 
-    public function syncFromCatalog(PriceList $priceList, PriceListService $service): RedirectResponse
+    public function syncFromCatalog(PriceList $priceList, SyncPriceListProducts $sync): RedirectResponse
     {
-        $result = $service->updateFromCatalog($priceList);
+        $result = $sync->execute($priceList);
 
         return back()->with('success', "Liste synchronisée : {$result['added']} produit(s) ajouté(s), {$result['removed']} retiré(s).");
     }
 
-    public function syncPrices(PriceList $priceList, PriceListService $service): RedirectResponse
+    public function syncPrices(PriceList $priceList, SyncPriceListPrices $sync): RedirectResponse
     {
-        $result = $service->syncPrices($priceList);
+        $result = $sync->execute($priceList);
 
         return back()->with('success', "Prix de la liste synchronisés : {$result['updated']} prix mis à jour, {$result['skipped']} ignoré(s).");
     }
 
-    public function duplicate(PriceList $priceList, PriceListService $service): RedirectResponse
+    public function duplicate(PriceList $priceList, DuplicatePriceList $duplicate): RedirectResponse
     {
-        $copy = $service->duplicate($priceList);
+        $copy = $duplicate->execute($priceList);
 
         return redirect()->route('bo.register.price-lists.edit', $copy)->with('success', 'Liste de prix dupliquée.');
     }

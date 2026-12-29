@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\API\Stock;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Stock\Actions\RecordStockLoss;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Stock\StoreStockLossRequest;
 use App\Http\Resources\StockMovementResource;
-use App\Models\OperatingDay;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -53,11 +53,10 @@ class StockLossController extends Controller implements HasMiddleware
             return response()->json(['data' => []], 400);
         }
 
-        $season = $operatingDay->season;
         $product = Product::findOrFail((int) $request->validated('product_id'));
 
         $stockLoss = $action->execute(
-            season: $season,
+            seasonId: $operatingDay->season_id,
             location: $stockLocation,
             product: $product,
             quantity: $request->validated('quantity'),

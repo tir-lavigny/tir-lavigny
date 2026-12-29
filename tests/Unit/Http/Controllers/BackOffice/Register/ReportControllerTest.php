@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
 use App\Http\Controllers\BackOffice\Register\ReportController;
-use App\Models\OperatingDay;
-use App\Models\Season;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;

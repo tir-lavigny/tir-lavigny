@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\BackOffice\Register;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Exceptions\VoucherAlreadyUsed;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Voucher;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreVoucherRequest;
 use App\Http\Requests\BackOffice\Register\UpdateVoucherRequest;
 use App\Models\Member;
-use App\Models\Season;
-use App\Models\Voucher;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use Illuminate\Http\RedirectResponse;
@@ -17,7 +18,6 @@ use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class VoucherController extends Controller implements HasMiddleware
 {
@@ -83,7 +83,7 @@ class VoucherController extends Controller implements HasMiddleware
     {
         try {
             $voucher->update($request->validated());
-        } catch (HttpExceptionInterface $e) {
+        } catch (VoucherAlreadyUsed $e) {
             Log::warning('Voucher update blocked', [
                 'voucher_id' => $voucher->id,
                 'reason' => $e->getMessage(),
@@ -99,7 +99,7 @@ class VoucherController extends Controller implements HasMiddleware
     {
         try {
             $voucher->delete();
-        } catch (HttpExceptionInterface $e) {
+        } catch (VoucherAlreadyUsed $e) {
             Log::warning('Voucher deletion blocked', [
                 'voucher_id' => $voucher->id,
                 'reason' => $e->getMessage(),

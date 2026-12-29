@@ -2,11 +2,11 @@
 
 namespace App\Domains\Register\Providers;
 
-use App\Models\CashMovement;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\Voucher;
+use App\Domains\Register\Models\CashMovement;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\Voucher;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
 

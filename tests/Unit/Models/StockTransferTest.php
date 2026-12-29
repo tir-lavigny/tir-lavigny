@@ -6,7 +6,6 @@ use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockTransfer;
 use App\Domains\Stock\Models\StockTransferLine;
-use App\Models\Season;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -28,18 +27,11 @@ class StockTransferTest extends TestCase
         $this->assertInstanceOf(StockLocation::class, $transfer->toLocation);
     }
 
-    public function test_stock_transfer_belongs_to_season(): void
-    {
-        $transfer = StockTransfer::factory()->create();
-
-        $this->assertInstanceOf(Season::class, $transfer->season);
-    }
-
     public function test_stock_transfer_can_have_null_season(): void
     {
         $transfer = StockTransfer::factory()->withoutSeason()->create();
 
-        $this->assertNull($transfer->season);
+        $this->assertNull($transfer->season_id);
     }
 
     public function test_stock_transfer_has_many_stock_transfer_lines(): void

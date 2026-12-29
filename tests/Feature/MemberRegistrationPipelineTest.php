@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Mail\MemberDavSyncFailed;
 use App\Mail\MemberRegistrationCompleted;
 use App\Mail\MemberRegistrationEmailVerification;
@@ -12,7 +13,6 @@ use App\MemberRegistrationStatus;
 use App\MemberStatus;
 use App\Models\Member;
 use App\Models\MemberRegistration;
-use App\Models\Season;
 use App\Models\User;
 use App\Services\DavServiceInterface;
 use App\Services\MemberRegistrationPipelineService;

@@ -2133,13 +2133,13 @@
     },
     "api.register.tickets.show [5] (admin)": {
         "json": {
-            "message": "No query results for model [App\\Models\\Ticket] 5"
+            "message": "No query results for model [App\\Domains\\Register\\Models\\Ticket] 5"
         },
         "status": 404
     },
     "api.register.tickets.show [5] (caisse)": {
         "json": {
-            "message": "No query results for model [App\\Models\\Ticket] 5"
+            "message": "No query results for model [App\\Domains\\Register\\Models\\Ticket] 5"
         },
         "status": 404
     },

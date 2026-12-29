@@ -3,14 +3,15 @@
 namespace Tests\Unit\Actions\Stock;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\CreateStockTransfer;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Exceptions\StockTransferInsufficientStock;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockTransfer;
-use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
 use LogicException;
@@ -22,13 +23,16 @@ class CreateStockTransferTest extends TestCase
 
     private CreateStockTransfer $action;
 
-    private StockService $stockService;
+    private StockLedger $stockLedger;
+
+    private StockLevels $stockLevels;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->stockService = new StockService;
-        $this->action = new CreateStockTransfer($this->stockService);
+        $this->stockLedger = new StockLedger;
+        $this->stockLevels = new StockLevels;
+        $this->action = new CreateStockTransfer($this->stockLedger, $this->stockLevels);
     }
 
     public function test_creates_transfer(): void
@@ -40,16 +44,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $transfer = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 10]]),
@@ -81,16 +85,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $transfer = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 10]]),
@@ -110,16 +114,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 10]]),
@@ -140,16 +144,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 10]]),
@@ -170,16 +174,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $transfer = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 10]]),
@@ -201,16 +205,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 10]]),
@@ -235,16 +239,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 2,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 5]]),
@@ -261,7 +265,7 @@ class CreateStockTransferTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 5]]),
@@ -275,24 +279,24 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 10,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $transfer = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 10]]),
         );
 
         $this->assertNotNull($transfer->id);
-        $this->assertEquals(0, $this->stockService->getStockForProduct($product, $from));
-        $this->assertEquals(10, $this->stockService->getStockForProduct($product, $to));
+        $this->assertEquals(0, $this->stockLevels->forProduct($product, $from));
+        $this->assertEquals(10, $this->stockLevels->forProduct($product, $to));
     }
 
     public function test_exact_available_stock_leaves_source_at_zero(): void
@@ -302,22 +306,22 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 7,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 7]]),
         );
 
-        $this->assertEquals(0, $this->stockService->getStockForProduct($product, $from));
+        $this->assertEquals(0, $this->stockLevels->forProduct($product, $from));
     }
 
     public function test_insufficient_positive_stock_is_rejected(): void
@@ -329,16 +333,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 10,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 11]]),
@@ -355,7 +359,7 @@ class CreateStockTransferTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 1]]),
@@ -371,16 +375,16 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: -3,
             type: StockMovementType::Sale,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 1]]),
@@ -395,27 +399,27 @@ class CreateStockTransferTest extends TestCase
         $beer = Product::factory()->create(['is_stockable' => true]);
         $coffee = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $beer,
             location: $from,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $coffee,
             location: $from,
             quantity: 5,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $movementsBefore = StockMovement::count();
 
         try {
             $this->action->execute(
-                season: $season,
+                seasonId: $season->id,
                 fromLocation: $from,
                 toLocation: $to,
                 items: collect([
@@ -440,31 +444,31 @@ class CreateStockTransferTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 5,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: -3,
             type: StockMovementType::Sale,
-            season: $season,
+            seasonId: $season->id,
         );
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: -5,
             type: StockMovementType::Loss,
-            season: $season,
+            seasonId: $season->id,
         );
 
-        $this->assertEquals(-3, $this->stockService->getStockForProduct($product, $location));
+        $this->assertEquals(-3, $this->stockLevels->forProduct($product, $location));
     }
 
     public function test_adjustment_resolving_negative_stock_allows_transfers_again(): void
@@ -474,19 +478,19 @@ class CreateStockTransferTest extends TestCase
         $to = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: -3,
             type: StockMovementType::Sale,
-            season: $season,
+            seasonId: $season->id,
         );
 
-        $this->assertEquals(-3, $this->stockService->getStockForProduct($product, $from));
+        $this->assertEquals(-3, $this->stockLevels->forProduct($product, $from));
 
         try {
             $this->action->execute(
-                season: $season,
+                seasonId: $season->id,
                 fromLocation: $from,
                 toLocation: $to,
                 items: collect([['product_id' => $product->id, 'quantity' => 1]]),
@@ -498,26 +502,26 @@ class CreateStockTransferTest extends TestCase
             $this->assertEquals(1, $e->requested);
         }
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $from,
             quantity: 5,
             type: StockMovementType::Adjustment,
-            season: $season,
+            seasonId: $season->id,
         );
 
-        $this->assertEquals(2, $this->stockService->getStockForProduct($product, $from));
+        $this->assertEquals(2, $this->stockLevels->forProduct($product, $from));
 
         $transfer = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 2]]),
         );
 
         $this->assertNotNull($transfer->id);
-        $this->assertEquals(0, $this->stockService->getStockForProduct($product, $from));
-        $this->assertEquals(2, $this->stockService->getStockForProduct($product, $to));
+        $this->assertEquals(0, $this->stockLevels->forProduct($product, $from));
+        $this->assertEquals(2, $this->stockLevels->forProduct($product, $to));
     }
 
     public function test_source_and_destination_cannot_be_the_same(): void
@@ -530,7 +534,7 @@ class CreateStockTransferTest extends TestCase
         $product = Product::factory()->create();
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $location,
             toLocation: $location,
             items: collect([['product_id' => $product->id, 'quantity' => 5]]),
@@ -548,7 +552,7 @@ class CreateStockTransferTest extends TestCase
         $product = Product::factory()->create();
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 5]]),
@@ -566,7 +570,7 @@ class CreateStockTransferTest extends TestCase
         $product = Product::factory()->create();
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 5]]),
@@ -584,7 +588,7 @@ class CreateStockTransferTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => false]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 5]]),
@@ -599,19 +603,19 @@ class CreateStockTransferTest extends TestCase
         $validProduct = Product::factory()->create(['is_stockable' => true]);
         $nonStockableProduct = Product::factory()->create(['is_stockable' => false]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $validProduct,
             location: $from,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $movementsBefore = StockMovement::count();
 
         try {
             $this->action->execute(
-                season: $season,
+                seasonId: $season->id,
                 fromLocation: $from,
                 toLocation: $to,
                 items: collect([
@@ -636,24 +640,24 @@ class CreateStockTransferTest extends TestCase
         $beer = Product::factory()->create(['is_stockable' => true]);
         $coffee = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $beer,
             location: $from,
             quantity: 30,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $coffee,
             location: $from,
             quantity: 15,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $transfer = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([
@@ -666,10 +670,10 @@ class CreateStockTransferTest extends TestCase
         $this->assertDatabaseCount('stock_transfer_lines', 2);
         $this->assertDatabaseCount('stock_movements', 6);
 
-        $this->assertEquals(10, $this->stockService->getStockForProduct($beer, $from));
-        $this->assertEquals(20, $this->stockService->getStockForProduct($beer, $to));
-        $this->assertEquals(5, $this->stockService->getStockForProduct($coffee, $from));
-        $this->assertEquals(10, $this->stockService->getStockForProduct($coffee, $to));
+        $this->assertEquals(10, $this->stockLevels->forProduct($beer, $from));
+        $this->assertEquals(20, $this->stockLevels->forProduct($beer, $to));
+        $this->assertEquals(5, $this->stockLevels->forProduct($coffee, $from));
+        $this->assertEquals(10, $this->stockLevels->forProduct($coffee, $to));
     }
 
     public function test_duplicate_products_are_rejected(): void
@@ -683,7 +687,7 @@ class CreateStockTransferTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([
@@ -704,7 +708,7 @@ class CreateStockTransferTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             fromLocation: $from,
             toLocation: $to,
             items: collect([['product_id' => $product->id, 'quantity' => 0]]),

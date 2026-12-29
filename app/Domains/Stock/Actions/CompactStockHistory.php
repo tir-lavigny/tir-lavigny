@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 class CompactStockHistory
 {
     public function __construct(
-        private readonly CreateStockSnapshot $createSnapshotAction,
+        private readonly CreateStockSnapshot $createSnapshot,
     ) {}
 
     /**
@@ -40,7 +40,7 @@ class CompactStockHistory
                 ->lockForUpdate()
                 ->get();
 
-            $snapshot = $this->createSnapshotAction->execute($location);
+            $snapshot = $this->createSnapshot->execute($location);
 
             // Use the snapshot's persisted created_at as the cutoff.
             // Movements at or before this timestamp are represented in the

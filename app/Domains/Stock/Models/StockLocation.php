@@ -3,7 +3,6 @@
 namespace App\Domains\Stock\Models;
 
 use App\LogsActivity;
-use App\Models\Ticket;
 use Database\Factories\Domains\Stock\Models\StockLocationFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -54,14 +53,6 @@ class StockLocation extends Model
     public function toTransfers(): HasMany
     {
         return $this->hasMany(StockTransfer::class, 'to_location_id');
-    }
-
-    /**
-     * @return HasMany<Ticket, $this>
-     */
-    public function tickets(): HasMany
-    {
-        return $this->hasMany(Ticket::class);
     }
 
     /**

@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Actions\Seasons\UpdateSeason;
+use App\Domains\Register\Actions\Vouchers\GenerateBaseVouchers;
+use App\Domains\Register\Exceptions\BaseVoucherProductMissing;
+use App\Domains\Register\Exceptions\SeasonNotDeletable;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\BaseVoucherPackage;
+use App\Domains\Register\Services\SeasonCashLedger;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreSeasonRequest;
 use App\Http\Requests\BackOffice\Register\UpdateSeasonRequest;
 use App\Models\Member;
-use App\Models\Season;
-use App\Services\SeasonVoucherService;
-use App\Support\Money;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
@@ -17,11 +21,9 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class SeasonController extends Controller implements HasMiddleware
 {
@@ -63,7 +65,7 @@ class SeasonController extends Controller implements HasMiddleware
         return redirect()->route('bo.register.seasons.index')->with('success', 'Saison créée.');
     }
 
-    public function show(Season $season): Response
+    public function show(Season $season, SeasonCashLedger $cashLedger): Response
     {
         $season->load([
             'operatingDays' => function ($query) {
@@ -76,7 +78,7 @@ class SeasonController extends Controller implements HasMiddleware
 
         return Inertia::render('backOffice/Register/Seasons/Show', [
             'season' => $season,
-            'balanceSummary' => $season->balanceSummary(),
+            'balanceSummary' => $cashLedger->summary($season),
         ]);
     }
 
@@ -88,19 +90,9 @@ class SeasonController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function update(UpdateSeasonRequest $request, Season $season): RedirectResponse
+    public function update(UpdateSeasonRequest $request, Season $season, UpdateSeason $update): RedirectResponse
     {
-        $data = $request->validated();
-        $initialBalanceChanged = array_key_exists('initial_balance', $data)
-            && Money::toCents($data['initial_balance']) !== $season->initial_balance_cents;
-
-        DB::transaction(function () use ($season, $data, $initialBalanceChanged) {
-            $season->update($data);
-
-            if ($initialBalanceChanged) {
-                $season->recalculateClosingBalances();
-            }
-        });
+        $update->execute($season, $request->validated());
 
         return redirect()->route('bo.register.seasons.index')->with('success', 'Saison mise à jour.');
     }
@@ -111,47 +103,44 @@ class SeasonController extends Controller implements HasMiddleware
             $season->delete();
 
             return $this->redirectToPreviousList('bo.register.seasons.index')->with('success', 'Saison supprimée.');
+        } catch (SeasonNotDeletable $e) {
+            Log::warning('Season deletion blocked', [
+                'season_id' => $season->id,
+                'reason' => $e->getMessage(),
+            ]);
+
+            return back()->with('error', $e->getMessage());
         } catch (\Exception $e) {
-            if ($e instanceof HttpExceptionInterface) {
-                Log::warning('Season deletion blocked', [
-                    'season_id' => $season->id,
-                    'reason' => $e->getMessage(),
-                ]);
+            report($e);
 
-                return back()->with('error', $e->getMessage());
-            } else {
-                report($e);
-
-                Log::error('Season deletion failed', [
-                    'season_id' => $season->id,
-                    'exception' => $e,
-                ]);
-            }
+            Log::error('Season deletion failed', [
+                'season_id' => $season->id,
+                'exception' => $e,
+            ]);
 
             return back()->with('error', 'Impossible de supprimer la saison. Veuillez réessayer plus tard.');
         }
     }
 
-    public function previewBaseVouchers(Season $season, SeasonVoucherService $service): JsonResponse
+    public function previewBaseVouchers(Season $season, BaseVoucherPackage $package): JsonResponse
     {
-        $basePackage = $service->getBasePackage();
-        $products = $service->resolveProducts($basePackage);
-        $plan = $service->computePlan($season, $basePackage, $products);
-        $totalMembers = Member::active()->count();
+        try {
+            $plan = $package->plan($season, $package->products());
+        } catch (BaseVoucherProductMissing $e) {
+            abort(422, $e->getMessage());
+        }
 
         return response()->json([
             'plan' => $plan,
-            'total_members' => $totalMembers,
+            'total_members' => Member::active()->count(),
         ]);
     }
 
-    public function generateBaseVouchers(Season $season, SeasonVoucherService $service): RedirectResponse
+    public function generateBaseVouchers(Season $season, GenerateBaseVouchers $generate): RedirectResponse
     {
-        $basePackage = $service->getBasePackage();
-
         try {
-            $service->generateBaseVouchers($season, $basePackage);
-        } catch (HttpExceptionInterface $e) {
+            $generate->execute($season);
+        } catch (BaseVoucherProductMissing $e) {
             Log::warning('Base vouchers generation blocked', [
                 'season_id' => $season->id,
                 'reason' => $e->getMessage(),

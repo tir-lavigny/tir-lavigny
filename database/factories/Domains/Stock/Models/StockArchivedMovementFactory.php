@@ -3,9 +3,9 @@
 namespace Database\Factories\Domains\Stock\Models;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Models\StockArchivedMovement;
 use App\Domains\Stock\Models\StockLocation;
-use App\Models\Season;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

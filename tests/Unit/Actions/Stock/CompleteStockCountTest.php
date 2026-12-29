@@ -3,6 +3,7 @@
 namespace Tests\Unit\Actions\Stock;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\CompleteStockCount;
 use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Enums\StockMovementType;
@@ -10,8 +11,7 @@ use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockCountLine;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
-use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
+use App\Domains\Stock\Services\StockLedger;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;
@@ -22,13 +22,13 @@ class CompleteStockCountTest extends TestCase
 
     private CompleteStockCount $action;
 
-    private StockService $stockService;
+    private StockLedger $stockLedger;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->stockService = new StockService;
-        $this->action = new CompleteStockCount($this->stockService);
+        $this->stockLedger = new StockLedger;
+        $this->action = new CompleteStockCount($this->stockLedger);
     }
 
     private function createOpenCount(StockLocation $location, Season $season): StockCount
@@ -212,12 +212,12 @@ class CompleteStockCountTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockService->addMovement(
+        $this->stockLedger->record(
             product: $product,
             location: $location,
             quantity: 20,
             type: StockMovementType::Purchase,
-            season: $season,
+            seasonId: $season->id,
         );
 
         $count = $this->createOpenCount($location, $season);

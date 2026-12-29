@@ -8,8 +8,8 @@ use App\Domains\Stock\Exceptions\StockTransferInsufficientStock;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockTransfer;
 use App\Domains\Stock\Models\StockTransferLine;
-use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -18,14 +18,15 @@ use LogicException;
 class CreateStockTransfer
 {
     public function __construct(
-        private readonly StockService $stockService,
+        private readonly StockLedger $stockLedger,
+        private readonly StockLevels $stockLevels,
     ) {}
 
     /**
      * @param  Collection<int, array{product_id: int, quantity: int}>  $items
      */
     public function execute(
-        ?Season $season,
+        ?int $seasonId,
         StockLocation $fromLocation,
         StockLocation $toLocation,
         Collection $items,
@@ -67,7 +68,7 @@ class CreateStockTransfer
                 throw new LogicException("Product #{$item['product_id']} is not stockable.");
             }
 
-            $currentStock = $this->stockService->getStockForProduct($product, $fromLocation);
+            $currentStock = $this->stockLevels->forProduct($product, $fromLocation);
 
             if ($currentStock - $item['quantity'] < 0) {
                 throw new StockTransferInsufficientStock(
@@ -78,11 +79,11 @@ class CreateStockTransfer
             }
         }
 
-        $transfer = DB::transaction(function () use ($season, $fromLocation, $toLocation, $items, $reason, $products) {
+        $transfer = DB::transaction(function () use ($seasonId, $fromLocation, $toLocation, $items, $reason, $products) {
             $transfer = StockTransfer::create([
                 'from_location_id' => $fromLocation->id,
                 'to_location_id' => $toLocation->id,
-                'season_id' => $season?->id,
+                'season_id' => $seasonId,
                 'reason' => $reason,
             ]);
 
@@ -95,23 +96,23 @@ class CreateStockTransfer
                     'quantity' => $item['quantity'],
                 ]);
 
-                $this->stockService->addMovement(
+                $this->stockLedger->record(
                     product: $product,
                     location: $fromLocation,
                     quantity: -$item['quantity'],
                     type: StockMovementType::Transfer,
                     reference: $transfer,
-                    season: $season,
+                    seasonId: $seasonId,
                     reason: $reason,
                 );
 
-                $this->stockService->addMovement(
+                $this->stockLedger->record(
                     product: $product,
                     location: $toLocation,
                     quantity: $item['quantity'],
                     type: StockMovementType::Transfer,
                     reference: $transfer,
-                    season: $season,
+                    seasonId: $seasonId,
                     reason: $reason,
                 );
             }
@@ -121,7 +122,7 @@ class CreateStockTransfer
 
         Log::info('Stock transfer created', [
             'stock_transfer_id' => $transfer->id,
-            'season_id' => $season?->id,
+            'season_id' => $seasonId,
             'from_location_id' => $fromLocation->id,
             'to_location_id' => $toLocation->id,
             'line_count' => $items->count(),

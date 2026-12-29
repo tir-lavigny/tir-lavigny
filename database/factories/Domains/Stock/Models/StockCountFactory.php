@@ -2,10 +2,10 @@
 
 namespace Database\Factories\Domains\Stock\Models;
 
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockLocation;
-use App\Models\Season;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

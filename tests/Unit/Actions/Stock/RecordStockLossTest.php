@@ -3,11 +3,12 @@
 namespace Tests\Unit\Actions\Stock;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\RecordStockLoss;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
-use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;
@@ -18,13 +19,16 @@ class RecordStockLossTest extends TestCase
 
     private RecordStockLoss $action;
 
-    private StockService $stockService;
+    private StockLedger $stockLedger;
+
+    private StockLevels $stockLevels;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->stockService = new StockService;
-        $this->action = new RecordStockLoss($this->stockService);
+        $this->stockLedger = new StockLedger;
+        $this->stockLevels = new StockLevels;
+        $this->action = new RecordStockLoss($this->stockLedger);
     }
 
     public function test_creates_negative_movement(): void
@@ -34,7 +38,7 @@ class RecordStockLossTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $movement = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             product: $product,
             quantity: 3,
@@ -56,7 +60,7 @@ class RecordStockLossTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $movement = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             product: $product,
             quantity: 2,
@@ -72,7 +76,7 @@ class RecordStockLossTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $movement = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             product: $product,
             quantity: 2,
@@ -92,7 +96,7 @@ class RecordStockLossTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => false]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             product: $product,
             quantity: 2,
@@ -109,7 +113,7 @@ class RecordStockLossTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             product: $product,
             quantity: 2,
@@ -126,7 +130,7 @@ class RecordStockLossTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             product: $product,
             quantity: 0,
@@ -140,13 +144,13 @@ class RecordStockLossTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             product: $product,
             quantity: 3,
         );
 
-        $stock = $this->stockService->getStockForProduct($product, $location);
+        $stock = $this->stockLevels->forProduct($product, $location);
         $this->assertEquals(-3, $stock);
     }
 
@@ -157,7 +161,7 @@ class RecordStockLossTest extends TestCase
         $product = Product::factory()->create(['is_stockable' => true]);
 
         $movement = $this->action->execute(
-            season: $season,
+            seasonId: $season->id,
             location: $location,
             product: $product,
             quantity: 2,

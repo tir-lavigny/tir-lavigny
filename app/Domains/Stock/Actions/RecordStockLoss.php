@@ -6,8 +6,7 @@ use App\Domains\Catalog\Models\Product;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
-use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
+use App\Domains\Stock\Services\StockLedger;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use LogicException;
@@ -15,11 +14,11 @@ use LogicException;
 class RecordStockLoss
 {
     public function __construct(
-        private readonly StockService $stockService,
+        private readonly StockLedger $stockLedger,
     ) {}
 
     public function execute(
-        ?Season $season,
+        ?int $seasonId,
         StockLocation $location,
         Product $product,
         int $quantity,
@@ -37,20 +36,20 @@ class RecordStockLoss
             throw new LogicException('Stock loss quantity must be greater than zero.');
         }
 
-        $movement = DB::transaction(function () use ($season, $location, $product, $quantity, $reason) {
-            return $this->stockService->addMovement(
+        $movement = DB::transaction(function () use ($seasonId, $location, $product, $quantity, $reason) {
+            return $this->stockLedger->record(
                 product: $product,
                 location: $location,
                 quantity: -$quantity,
                 type: StockMovementType::Loss,
-                season: $season,
+                seasonId: $seasonId,
                 reason: $reason,
             );
         });
 
         Log::info('Stock loss recorded', [
             'stock_movement_id' => $movement->id,
-            'season_id' => $season?->id,
+            'season_id' => $seasonId,
             'stock_location_id' => $location->id,
             'product_id' => $product->id,
             'quantity' => $quantity,

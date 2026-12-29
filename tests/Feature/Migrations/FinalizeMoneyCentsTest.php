@@ -3,7 +3,7 @@
 namespace Tests\Feature\Migrations;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\Ticket;
+use App\Domains\Register\Models\Ticket;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
