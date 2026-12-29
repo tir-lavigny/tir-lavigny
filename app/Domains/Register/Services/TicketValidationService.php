@@ -13,7 +13,7 @@ class TicketValidationService
      * Validate ticket items against business rules.
      */
     /** @param array<int, array<string, mixed>>  $items */
-    public function validateItems(array $items, int $operatingDayId, ?int $memberId, Validator $validator): void
+    public function validateItems(array $items, ?int $operatingDayId, ?int $memberId, Validator $validator): void
     {
         $usedVoucherIds = [];
 
@@ -94,7 +94,7 @@ class TicketValidationService
         );
     }
 
-    private function validateVoucherRules(int $voucherId, ?int $productId, int $operatingDayId, ?int $memberId, string $errorKey, Validator $validator): void
+    private function validateVoucherRules(int $voucherId, ?int $productId, ?int $operatingDayId, ?int $memberId, string $errorKey, Validator $validator): void
     {
         $day = OperatingDay::find($operatingDayId);
 

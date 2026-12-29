@@ -92,17 +92,17 @@ class KnownBugsTest extends TestCase
         $response->assertRedirect()->assertSessionHasErrors(['date']);
     }
 
-    #[TestWith(['api.register.tickets.store', ['operating_day_id' => null]], 'ticket without day')]
-    #[TestWith(['api.register.tickets.store', ['items' => 'x']], 'ticket with invalid items')]
-    #[TestWith(['api.register.tickets.preview', ['operating_day_id' => null]], 'preview without day')]
-    public function test_b05_incomplete_ticket_is_a_server_error(string $route, array $invalid): void
+    #[TestWith(['api.register.tickets.store', ['operating_day_id' => null], 422], 'ticket without day')]
+    #[TestWith(['api.register.tickets.store', ['items' => 'x'], 422], 'ticket with invalid items')]
+    #[TestWith(['api.register.tickets.preview', ['operating_day_id' => null], 404], 'preview without day')]
+    public function test_b05_incomplete_ticket_is_refused(string $route, array $invalid, int $status): void
     {
         $response = $this->pos('POST', route($route), $invalid + [
             'payment_method' => 'cash', 'operating_day_id' => $this->day->id, 'sold_at' => now()->toIso8601String(),
             'stock_location_id' => $this->location->id, 'items' => [['product_id' => $this->beer->id, 'quantity' => 1]],
         ]);
 
-        $this->assertKnownBug(correct: 422, today: 500, actual: $response->getStatusCode());
+        $response->assertStatus($status);
     }
 
     public function test_b06_custom_price_is_accepted_on_a_fixed_price_product(): void

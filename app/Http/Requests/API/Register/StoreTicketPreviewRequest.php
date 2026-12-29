@@ -34,6 +34,10 @@ class StoreTicketPreviewRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function ($validator) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+
             app(TicketValidationService::class)->validateItems(
                 $this->input('items', []),
                 $this->input('operating_day_id'),
