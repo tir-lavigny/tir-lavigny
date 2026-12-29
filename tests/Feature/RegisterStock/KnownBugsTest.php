@@ -33,8 +33,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 /**
- * Confirmed bugs of Register and Stock, numbered as in the refactoring plan. Moving code must not
- * change them by accident. The commit that fixes a bug replaces assertKnownBug() with an assertion of the correct value.
+ * Bugs of Register and Stock found and fixed during the refactoring, numbered as in its plan.
  */
 class KnownBugsTest extends TestCase
 {
@@ -275,7 +274,7 @@ class KnownBugsTest extends TestCase
         $this->assertCount(1, $losses);
     }
 
-    public function test_b21_refunded_voucher_is_shown_as_unused_but_not_deleted_as_such(): void
+    public function test_b21_refunded_voucher_is_deleted_as_an_unused_one(): void
     {
         $voucher = $this->createVoucher(['discount_percent' => 100]);
         app(RefundTicket::class)->execute($this->sell(1, ['voucher_ids' => [$voucher->id]]));
@@ -283,13 +282,7 @@ class KnownBugsTest extends TestCase
 
         $deleted = app(DeleteUnusedMemberVouchersAction::class)->execute($voucher->member);
 
-        $this->assertKnownBug(correct: 1, today: 0, actual: $deleted);
-    }
-
-    private function assertKnownBug(mixed $correct, mixed $today, mixed $actual): void
-    {
-        $this->assertNotSame($correct, $actual, 'This known bug is fixed: assert the correct value instead.');
-        $this->assertSame($today, $actual, 'This known bug changed without being fixed.');
+        $this->assertSame(1, $deleted);
     }
 
     /** @param array<string, mixed> $item */

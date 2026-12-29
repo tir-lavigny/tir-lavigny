@@ -12,7 +12,7 @@ class DeleteUnusedMemberVouchersAction
     {
         return DB::transaction(function () use ($member): int {
             $vouchers = $member->vouchers()
-                ->whereDoesntHave('ticketItems', fn ($query) => $query->withTrashed())
+                ->whereDoesntHave('ticketItems')
                 ->get();
 
             $vouchers->each(fn (Voucher $voucher) => $voucher->delete());
