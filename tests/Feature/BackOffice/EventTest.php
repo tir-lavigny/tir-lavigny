@@ -45,7 +45,7 @@ class EventTest extends TestCase
             'end_datetime' => $this->toUtc($data['end_datetime']),
         ]);
         $this->assertDatabaseHas('event_contents', [
-            'event_id' => 1,
+            'event_id' => Event::sole()->id,
             'body' => $data['body'],
         ]);
     }

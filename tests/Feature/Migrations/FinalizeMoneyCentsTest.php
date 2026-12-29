@@ -25,10 +25,15 @@ class FinalizeMoneyCentsTest extends TestCase
 
     /**
      * The final safety pass reads the legacy decimal columns, which are already
-     * dropped by the phase-2 migration, so they are re-added for the test.
+     * dropped by the phase-2 migration, so they are re-added for the test. It also
+     * runs before the cents columns become required.
      */
     private function addLegacyColumns(): void
     {
+        $tightenMigration = require database_path('migrations/2026_11_23_100001_tighten_money_cents_columns.php');
+        assert($tightenMigration instanceof Migration && method_exists($tightenMigration, 'down'));
+        $tightenMigration->down();
+
         Schema::table('products', function (Blueprint $table) {
             $table->decimal('unit_price', 10, 2)->nullable();
         });
