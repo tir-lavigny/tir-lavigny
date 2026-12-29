@@ -3,11 +3,11 @@
 namespace Tests\Feature\BackOffice\Stock;
 
 use App\Domains\Catalog\Models\Product;
-use App\Enums\StockCountType;
-use App\Models\Season;
-use App\Models\StockCount;
-use App\Models\StockCountLine;
-use App\Models\StockLocation;
+use App\Domains\Register\Models\Season;
+use App\Domains\Stock\Enums\StockCountType;
+use App\Domains\Stock\Models\StockCount;
+use App\Domains\Stock\Models\StockCountLine;
+use App\Domains\Stock\Models\StockLocation;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;

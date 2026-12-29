@@ -2,8 +2,8 @@
 
 namespace App\Actions\Member;
 
+use App\Domains\Register\Models\Voucher;
 use App\Models\Member;
-use App\Models\Voucher;
 use Illuminate\Support\Facades\DB;
 
 class DeleteUnusedMemberVouchersAction

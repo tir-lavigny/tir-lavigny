@@ -4,13 +4,13 @@ namespace Tests\Unit\Http\Controllers\API\Register;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use App\Http\Controllers\API\Register\MemberController;
 use App\Models\Member;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;

@@ -3,10 +3,11 @@
 namespace Tests\Unit\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Enums\StockMovementType;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Services\StockService;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -62,29 +63,30 @@ class ProductTest extends TestCase
     {
         $product = Product::factory()->create(['is_stockable' => true]);
         $location = StockLocation::factory()->create();
-        $stockService = new StockService;
+        $stockLedger = new StockLedger;
+        $stockLevels = new StockLevels;
 
-        $stockService->addMovement(
+        $stockLedger->record(
             product: $product,
             location: $location,
             quantity: 50,
             type: StockMovementType::Purchase,
         );
-        $stockService->addMovement(
+        $stockLedger->record(
             product: $product,
             location: $location,
             quantity: -10,
             type: StockMovementType::Sale,
         );
 
-        $this->assertEquals(40, $stockService->getStockForProduct($product, $location));
+        $this->assertEquals(40, $stockLevels->forProduct($product, $location));
 
         $movementCount = StockMovement::where('product_id', $product->id)->count();
         $this->assertEquals(2, $movementCount);
 
         $product->update(['is_stockable' => false]);
 
-        $this->assertEquals(40, $stockService->getStockForProduct($product, $location));
+        $this->assertEquals(40, $stockLevels->forProduct($product, $location));
         $this->assertEquals($movementCount, StockMovement::where('product_id', $product->id)->count());
     }
 }

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\API\Stock;
 
+use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\StockLocationResource;
-use App\Models\StockLocation;
 use Illuminate\Http\JsonResponse;
 
 class StockLocationController extends Controller

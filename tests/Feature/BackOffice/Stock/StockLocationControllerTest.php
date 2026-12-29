@@ -3,10 +3,10 @@
 namespace Tests\Feature\BackOffice\Stock;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\Season;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\StockSnapshot;
+use App\Domains\Register\Models\Season;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockSnapshot;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

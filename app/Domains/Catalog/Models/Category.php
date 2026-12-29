@@ -2,6 +2,7 @@
 
 namespace App\Domains\Catalog\Models;
 
+use App\Domains\Catalog\Exceptions\CorrectionProductProtected;
 use App\LogsActivity;
 use Database\Factories\Domains\Catalog\Models\CategoryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -35,7 +36,7 @@ class Category extends Model
     {
         static::deleting(function (Category $category) {
             if ($category->products()->where('name', 'Correction')->exists()) {
-                abort(422, 'La catégorie contient le produit Correction protégé.');
+                throw CorrectionProductProtected::category();
             }
         });
 

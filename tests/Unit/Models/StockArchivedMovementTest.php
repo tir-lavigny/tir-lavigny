@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\StockArchivedMovement;
+use App\Domains\Stock\Models\StockArchivedMovement;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;
@@ -23,13 +23,6 @@ class StockArchivedMovementTest extends TestCase
         $archived = StockArchivedMovement::factory()->create();
 
         $this->assertNotNull($archived->product);
-    }
-
-    public function test_archived_movement_belongs_to_season(): void
-    {
-        $archived = StockArchivedMovement::factory()->create();
-
-        $this->assertNotNull($archived->season);
     }
 
     public function test_archived_movement_preserves_original_timestamps(): void

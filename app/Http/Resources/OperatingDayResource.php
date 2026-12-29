@@ -2,7 +2,7 @@
 
 namespace App\Http\Resources;
 
-use App\Models\OperatingDay;
+use App\Domains\Register\Models\OperatingDay;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

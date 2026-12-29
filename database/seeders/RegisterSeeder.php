@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
-use App\Models\StockLocation;
+use App\Domains\Stock\Models\StockLocation;
 use Illuminate\Database\Seeder;
 
 class RegisterSeeder extends Seeder

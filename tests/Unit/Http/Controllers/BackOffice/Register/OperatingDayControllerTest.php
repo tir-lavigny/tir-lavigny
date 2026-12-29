@@ -2,10 +2,11 @@
 
 namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Services\SeasonCashLedger;
 use App\Http\Controllers\BackOffice\Register\OperatingDayController;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Inertia\Response;
@@ -51,7 +52,7 @@ class OperatingDayControllerTest extends TestCase
         $season = Season::factory()->create();
         $day = OperatingDay::factory()->create(['season_id' => $season->id]);
 
-        $response = $this->controller->show($day);
+        $response = $this->controller->show($day, app(SeasonCashLedger::class));
 
         $this->assertInstanceOf(Response::class, $response);
     }
@@ -62,7 +63,7 @@ class OperatingDayControllerTest extends TestCase
         $day = OperatingDay::factory()->create(['season_id' => $season->id]);
         Ticket::factory()->cash()->create(['operating_day_id' => $day->id]);
 
-        $response = $this->controller->show($day);
+        $response = $this->controller->show($day, app(SeasonCashLedger::class));
 
         $this->assertInstanceOf(Response::class, $response);
     }
@@ -101,7 +102,7 @@ class OperatingDayControllerTest extends TestCase
 
     private function openingBalanceFor(OperatingDay $day): mixed
     {
-        $response = $this->controller->show($day);
+        $response = $this->controller->show($day, app(SeasonCashLedger::class));
         $request = Request::create('/', 'GET', [], [], [], ['HTTP_X_INERTIA' => 'true']);
         $content = $response->toResponse($request)->getContent();
 

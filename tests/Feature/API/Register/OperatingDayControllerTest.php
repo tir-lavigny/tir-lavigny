@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\API\Register;
 
-use App\Mail\OperatingDayClosed;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
+use App\Domains\Register\Mail\OperatingDayClosed;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;

@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Migrations;
 
-use App\Models\OperatingDay;
-use App\Models\Ticket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Ticket;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;

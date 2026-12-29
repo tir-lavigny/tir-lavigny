@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\API\Stock;
 
-use App\Actions\Stock\RecordStockLossAction;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Stock\Actions\RecordStockLoss;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Stock\StoreStockLossRequest;
 use App\Http\Resources\StockMovementResource;
-use App\Models\OperatingDay;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -44,7 +44,7 @@ class StockLossController extends Controller implements HasMiddleware
         return response()->json(['data' => StockMovementResource::collection($losses)]);
     }
 
-    public function store(StoreStockLossRequest $request, RecordStockLossAction $action): JsonResponse
+    public function store(StoreStockLossRequest $request, RecordStockLoss $action): JsonResponse
     {
         $operatingDay = OperatingDay::findOrFail((int) $request->validated('operating_day_id'));
         $stockLocation = StockLocation::findOrFail((int) $request->validated('stock_location_id'));
@@ -53,11 +53,10 @@ class StockLossController extends Controller implements HasMiddleware
             return response()->json(['data' => []], 400);
         }
 
-        $season = $operatingDay->season;
         $product = Product::findOrFail((int) $request->validated('product_id'));
 
         $stockLoss = $action->execute(
-            season: $season,
+            seasonId: $operatingDay->season_id,
             location: $stockLocation,
             product: $product,
             quantity: $request->validated('quantity'),

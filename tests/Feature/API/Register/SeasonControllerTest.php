@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\API\Register;
 
-use App\Models\Season;
+use App\Domains\Register\Models\Season;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
