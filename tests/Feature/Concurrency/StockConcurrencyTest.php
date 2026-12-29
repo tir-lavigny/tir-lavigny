@@ -1,0 +1,77 @@
+<?php
+
+namespace Tests\Feature\Concurrency;
+
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Stock\Actions\CompactStockHistory;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
+use PHPUnit\Framework\Attributes\Group;
+
+#[Group('concurrency')]
+class StockConcurrencyTest extends ConcurrencyTestCase
+{
+    private OperatingDay $day;
+
+    private StockLocation $location;
+
+    private Product $product;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->day = OperatingDay::factory()->create([
+            'date' => now('Europe/Zurich')->toDateString(),
+            'season_id' => Season::factory()->create(['initial_balance_cents' => 0])->id,
+        ]);
+        $this->location = StockLocation::factory()->create(['active' => true]);
+        $this->product = Product::factory()->create(['is_stockable' => true, 'name' => 'Beer']);
+        app(StockLedger::class)->record($this->product, $this->location, 20, StockMovementType::Initial);
+    }
+
+    public function test_compaction_counts_a_sale_recorded_meanwhile(): void
+    {
+        $results = $this->runWhileLocked($this->location, <<<'PHP'
+app(App\Domains\Stock\Actions\CompactStockHistory::class)->execute(App\Domains\Stock\Models\StockLocation::findOrFail((int) $argv[1]));
+PHP, [[(string) $this->location->id]], fn () => app(CreateTicket::class)->execute($this->day, $this->ticketData()));
+
+        $this->assertSame(['ok'], $results);
+        $this->assertSame([19, 0], [$this->stockOnHand(), StockMovement::count()]);
+    }
+
+    public function test_sale_waits_for_the_end_of_a_compaction(): void
+    {
+        $results = $this->runWhileLocked($this->location, <<<'PHP'
+app(App\Domains\Register\Actions\Tickets\CreateTicket::class)->execute(
+    App\Domains\Register\Models\OperatingDay::findOrFail((int) $argv[1]),
+    json_decode($argv[2], true),
+);
+PHP, [[(string) $this->day->id, json_encode($this->ticketData())]], fn () => app(CompactStockHistory::class)->execute($this->location));
+
+        $this->assertSame(['ok'], $results);
+        $this->assertSame([19, 1], [$this->stockOnHand(), StockMovement::count()]);
+    }
+
+    private function stockOnHand(): int
+    {
+        return app(StockLevels::class)->forProduct($this->product, $this->location);
+    }
+
+    /** @return array<string, mixed> */
+    private function ticketData(): array
+    {
+        return [
+            'payment_method' => 'cash',
+            'sold_at' => now()->toDateTimeString(),
+            'stock_location_id' => $this->location->id,
+            'items' => [['product_id' => $this->product->id, 'quantity' => 1]],
+        ];
+    }
+}

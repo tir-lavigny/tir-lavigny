@@ -49,13 +49,6 @@ class StockLevelsTest extends TestCase
         $product = Product::factory()->create();
         $location = StockLocation::factory()->create();
 
-        $this->stockLedger->record(
-            product: $product,
-            location: $location,
-            quantity: 100,
-            type: StockMovementType::Purchase,
-        );
-
         $snapshot = StockSnapshot::create([
             'stock_location_id' => $location->id,
             'snapshot_at' => now()->addSecond(),
@@ -73,13 +66,6 @@ class StockLevelsTest extends TestCase
     {
         $product = Product::factory()->create();
         $location = StockLocation::factory()->create();
-
-        $this->stockLedger->record(
-            product: $product,
-            location: $location,
-            quantity: 100,
-            type: StockMovementType::Purchase,
-        );
 
         $snapshot = StockSnapshot::create([
             'stock_location_id' => $location->id,
@@ -133,19 +119,6 @@ class StockLevelsTest extends TestCase
         $beer = Product::factory()->create(['is_stockable' => true, 'name' => 'Beer']);
         $coffee = Product::factory()->create(['is_stockable' => true, 'name' => 'Coffee']);
 
-        $this->stockLedger->record(
-            product: $beer,
-            location: $location,
-            quantity: 100,
-            type: StockMovementType::Purchase,
-        );
-        $this->stockLedger->record(
-            product: $coffee,
-            location: $location,
-            quantity: 50,
-            type: StockMovementType::Purchase,
-        );
-
         $snapshot = StockSnapshot::create([
             'stock_location_id' => $location->id,
             'snapshot_at' => now()->addSecond(),
@@ -174,13 +147,6 @@ class StockLevelsTest extends TestCase
         $product = Product::factory()->create();
         $location = StockLocation::factory()->create();
 
-        $this->stockLedger->record(
-            product: $product,
-            location: $location,
-            quantity: 100,
-            type: StockMovementType::Purchase,
-        );
-
         $oldSnapshot = StockSnapshot::create([
             'stock_location_id' => $location->id,
             'snapshot_at' => now()->subHour(),
@@ -190,15 +156,6 @@ class StockLevelsTest extends TestCase
             'product_id' => $product->id,
             'quantity' => 100,
         ]);
-
-        Carbon::setTestNow(Carbon::now()->addSecond());
-
-        $this->stockLedger->record(
-            product: $product,
-            location: $location,
-            quantity: -20,
-            type: StockMovementType::Sale,
-        );
 
         Carbon::setTestNow(Carbon::now()->addSecond());
 

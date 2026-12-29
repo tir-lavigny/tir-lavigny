@@ -519,15 +519,6 @@
         "logs": [
             {
                 "context": {
-                    "line_count": 2,
-                    "stock_location_id": 2,
-                    "stock_snapshot_id": 1
-                },
-                "level": "info",
-                "message": "Stock snapshot created"
-            },
-            {
-                "context": {
                     "archived_movements": 7,
                     "stock_location_id": 2,
                     "stock_snapshot_id": 1

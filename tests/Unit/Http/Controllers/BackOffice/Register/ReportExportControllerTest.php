@@ -10,6 +10,7 @@ use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Models\TicketItem;
 use App\Domains\Register\Models\Voucher;
 use App\Domains\Register\Services\SeasonReport;
+use App\Domains\Stock\Models\StockArchivedMovement;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
@@ -525,21 +526,22 @@ class ReportExportControllerTest extends TestCase
         $location = StockLocation::factory()->create(['active' => true]);
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        // Create movements before snapshot
-        StockMovement::factory()->create([
+        // Create movements archived by the snapshot
+        StockArchivedMovement::factory()->create([
             'stock_location_id' => $location->id,
             'product_id' => $product->id,
             'season_id' => $season->id,
             'quantity' => 100,
             'type' => 'purchase',
-            'created_at' => Carbon::parse('2026-01-05 10:00:00'),
+            'original_created_at' => Carbon::parse('2026-01-05 10:00:00'),
         ]);
-        StockMovement::factory()->sale()->create([
+        StockArchivedMovement::factory()->create([
+            'type' => 'sale',
             'stock_location_id' => $location->id,
             'product_id' => $product->id,
             'season_id' => $season->id,
             'quantity' => -20,
-            'created_at' => Carbon::parse('2026-01-10 12:00:00'),
+            'original_created_at' => Carbon::parse('2026-01-10 12:00:00'),
         ]);
 
         // Create snapshot with value 80

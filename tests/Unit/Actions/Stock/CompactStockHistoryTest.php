@@ -6,13 +6,11 @@ use App\Domains\Catalog\Models\Product;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
 use App\Domains\Stock\Actions\CompactStockHistory;
-use App\Domains\Stock\Actions\CreateStockSnapshot;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockArchivedMovement;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
-use App\Domains\Stock\Models\StockSnapshotLine;
 use App\Domains\Stock\Services\StockLedger;
 use App\Domains\Stock\Services\StockLevels;
 use Carbon\Carbon;
@@ -35,9 +33,7 @@ class CompactStockHistoryTest extends TestCase
         parent::setUp();
         $this->stockLedger = new StockLedger;
         $this->stockLevels = new StockLevels;
-        $this->action = new CompactStockHistory(
-            new CreateStockSnapshot($this->stockLevels),
-        );
+        $this->action = new CompactStockHistory($this->stockLevels);
     }
 
     public function test_compact_does_not_change_current_stock(): void
@@ -326,53 +322,6 @@ class CompactStockHistoryTest extends TestCase
         $this->assertEquals(5, StockArchivedMovement::where('stock_location_id', $location->id)->count());
     }
 
-    public function test_compact_rolls_back_on_failure(): void
-    {
-        $location = StockLocation::factory()->create();
-        $product = Product::factory()->create(['is_stockable' => true]);
-
-        $this->stockLedger->record(
-            product: $product,
-            location: $location,
-            quantity: 100,
-            type: StockMovementType::Purchase,
-        );
-
-        $movementsBefore = StockMovement::count();
-        $snapshotsBefore = StockSnapshot::count();
-
-        // Test that the transaction rolls back everything on failure.
-        // Simulate a failure after snapshot creation but before archiving completes.
-        try {
-            DB::transaction(function () use ($location) {
-                $snapshot = StockSnapshot::create([
-                    'stock_location_id' => $location->id,
-                    'snapshot_at' => now(),
-                ]);
-
-                StockSnapshotLine::create([
-                    'stock_snapshot_id' => $snapshot->id,
-                    'product_id' => Product::factory()->create(['is_stockable' => true])->id,
-                    'quantity' => 50,
-                ]);
-
-                throw new \RuntimeException('Simulated failure');
-            });
-        } catch (\RuntimeException $e) {
-            // Expected.
-        }
-
-        // Everything should be rolled back: no snapshot, no archived movements,
-        // original movements still present.
-        $this->assertEquals($snapshotsBefore, StockSnapshot::count());
-        $this->assertEquals(0, StockArchivedMovement::count());
-        $this->assertEquals($movementsBefore, StockMovement::count());
-
-        // Stock unchanged.
-        $stock = $this->stockLevels->forProduct($product, $location);
-        $this->assertEquals(100, $stock);
-    }
-
     public function test_compact_rollback_preserves_movements_on_action_failure(): void
     {
         $location = StockLocation::factory()->create();
@@ -630,53 +579,32 @@ class CompactStockHistoryTest extends TestCase
         Carbon::setTestNow();
     }
 
-    public function test_compact_rollback_on_archival_failure(): void
+    public function test_compact_rolls_back_when_archiving_fails(): void
     {
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
+        $this->stockLedger->record($product, $location, 100, StockMovementType::Purchase);
+        StockArchivedMovement::creating(fn () => throw new \RuntimeException('Archiving failed'));
 
-        $this->stockLedger->record(
-            product: $product,
-            location: $location,
-            quantity: 100,
-            type: StockMovementType::Purchase,
-        );
-
-        $movementsBefore = StockMovement::count();
-        $snapshotsBefore = StockSnapshot::count();
-
-        // Simulate failure inside the actual CompactStockHistory flow
-        // by intercepting the StockArchivedMovement create.
         try {
-            DB::transaction(function () use ($location) {
-                StockMovement::where('stock_location_id', $location->id)
-                    ->lockForUpdate()
-                    ->get();
-
-                $snapshot = StockSnapshot::create([
-                    'stock_location_id' => $location->id,
-                    'snapshot_at' => now(),
-                ]);
-                $snapshot->update(['snapshot_at' => $snapshot->created_at]);
-
-                StockSnapshotLine::create([
-                    'stock_snapshot_id' => $snapshot->id,
-                    'product_id' => Product::factory()->create(['is_stockable' => true])->id,
-                    'quantity' => 50,
-                ]);
-
-                throw new \RuntimeException('Simulated archiving failure');
-            });
+            $this->action->execute($location);
+            $this->fail('The compaction should have failed.');
         } catch (\RuntimeException $e) {
-            // Expected.
+            $this->assertSame('Archiving failed', $e->getMessage());
         }
 
-        $this->assertEquals($snapshotsBefore, StockSnapshot::count());
-        $this->assertEquals(0, StockArchivedMovement::count());
-        $this->assertEquals($movementsBefore, StockMovement::count());
+        $this->assertDatabaseCount('stock_snapshots', 0);
+        $this->assertDatabaseCount('stock_movements', 1);
+        $this->assertSame(100, $this->stockLevels->forProduct($product, $location));
+    }
 
-        $stock = $this->stockLevels->forProduct($product, $location);
-        $this->assertEquals(100, $stock);
+    public function test_snapshot_includes_stockable_products_without_movement(): void
+    {
+        $product = Product::factory()->create(['is_stockable' => true]);
+
+        $snapshot = $this->action->execute(StockLocation::factory()->create());
+
+        $this->assertSame([$product->id => 0], $snapshot->stockSnapshotLines()->pluck('quantity', 'product_id')->all());
     }
 
     public function test_compact_preserves_negative_stock_across_boundary(): void

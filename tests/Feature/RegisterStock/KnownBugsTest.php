@@ -225,15 +225,15 @@ class KnownBugsTest extends TestCase
         $this->assertKnownBug(correct: [302, 'completed'], today: [500, 'pending'], actual: [$response->getStatusCode(), $count->refresh()->status]);
     }
 
-    public function test_b17_sale_in_the_same_second_as_a_compaction_is_lost(): void
+    public function test_b17_sale_in_the_same_second_as_a_compaction_is_counted(): void
     {
         $this->compact();
         $this->sell();
 
-        $this->assertKnownBug(correct: 18, today: 20, actual: $this->stockOnHand());
+        $this->assertSame(18, $this->stockOnHand());
     }
 
-    public function test_b18_stock_is_wrong_when_a_product_was_not_stockable_during_a_compaction(): void
+    public function test_b18_stock_is_kept_when_a_product_was_not_stockable_during_a_compaction(): void
     {
         $this->compact();
         $this->travel(1)->minutes();
@@ -245,7 +245,7 @@ class KnownBugsTest extends TestCase
 
         $inList = app(StockLevels::class)->forLocation($this->location)->firstWhere('product_id', $this->beer->id)['quantity'];
 
-        $this->assertKnownBug(correct: [15, 15], today: [20, 0], actual: [$this->stockOnHand(), $inList]);
+        $this->assertSame([15, 15], [$this->stockOnHand(), $inList]);
     }
 
     #[TestWith(['location'], 'inactive location')]
