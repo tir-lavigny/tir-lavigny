@@ -47,7 +47,7 @@ class StockMovementTest extends TestCase
     {
         $ticket = Ticket::factory()->create();
         $movement = StockMovement::factory()->create([
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
 

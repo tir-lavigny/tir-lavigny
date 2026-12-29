@@ -35,7 +35,7 @@ class StockService
             'stock_location_id' => $location->id,
             'quantity' => $quantity,
             'type' => $type,
-            'reference_type' => $reference ? get_class($reference) : null,
+            'reference_type' => $reference?->getMorphClass(),
             'reference_id' => $reference ? $reference->getKey() : null,
             'season_id' => $season ? $season->id : null,
             'reason' => $reason,
@@ -114,7 +114,7 @@ class StockService
      */
     public function reverseForTicket(Ticket $ticket): void
     {
-        $movements = StockMovement::where('reference_type', Ticket::class)
+        $movements = StockMovement::where('reference_type', $ticket->getMorphClass())
             ->where('reference_id', $ticket->id)
             ->get();
 

@@ -63,7 +63,7 @@ class CompleteStockCountActionTest extends TestCase
             'stock_location_id' => $location->id,
             'quantity' => 5,
             'type' => StockMovementType::Adjustment,
-            'reference_type' => StockCount::class,
+            'reference_type' => (new StockCount)->getMorphClass(),
             'reference_id' => $count->id,
         ]);
     }
@@ -130,7 +130,7 @@ class CompleteStockCountActionTest extends TestCase
 
         $this->action->execute($count);
 
-        $movement = StockMovement::where('reference_type', StockCount::class)
+        $movement = StockMovement::where('reference_type', (new StockCount)->getMorphClass())
             ->where('reference_id', $count->id)
             ->first();
 

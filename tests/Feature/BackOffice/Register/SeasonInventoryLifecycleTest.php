@@ -231,13 +231,13 @@ class SeasonInventoryLifecycleTest extends TestCase
         $warehouseBeerMovements = $this->movementsFor($this->beer, $this->warehouse);
         $transferOutBeer = $warehouseBeerMovements->where('type', StockMovementType::Transfer)->first();
         $this->assertEquals(-20, $transferOutBeer->quantity);
-        $this->assertEquals(StockTransfer::class, $transferOutBeer->reference_type);
+        $this->assertEquals((new StockTransfer)->getMorphClass(), $transferOutBeer->reference_type);
         $this->assertEquals($transfer->id, $transferOutBeer->reference_id);
 
         $barBeerMovements = $this->movementsFor($this->beer, $this->bar);
         $transferInBeer = $barBeerMovements->where('type', StockMovementType::Transfer)->first();
         $this->assertEquals(20, $transferInBeer->quantity);
-        $this->assertEquals(StockTransfer::class, $transferInBeer->reference_type);
+        $this->assertEquals((new StockTransfer)->getMorphClass(), $transferInBeer->reference_type);
         $this->assertEquals($transfer->id, $transferInBeer->reference_id);
 
         // ─── Step 3: Sell products at Bar ───────────────────────────────
@@ -260,7 +260,7 @@ class SeasonInventoryLifecycleTest extends TestCase
             ->get());
         $this->assertDatabaseCount('stock_movements', 8);
 
-        $ticket1Movements = StockMovement::where('reference_type', Ticket::class)
+        $ticket1Movements = StockMovement::where('reference_type', (new Ticket)->getMorphClass())
             ->where('reference_id', $ticket1->id)
             ->get();
 
@@ -270,7 +270,7 @@ class SeasonInventoryLifecycleTest extends TestCase
         $this->assertEquals(StockMovementType::Sale, $beerSale->type);
         $this->assertEquals(-3, $beerSale->quantity);
         $this->assertEquals($this->bar->id, $beerSale->stock_location_id);
-        $this->assertEquals(Ticket::class, $beerSale->reference_type);
+        $this->assertEquals((new Ticket)->getMorphClass(), $beerSale->reference_type);
         $this->assertEquals($ticket1->id, $beerSale->reference_id);
 
         $coffeeSale = $ticket1Movements->where('product_id', $this->coffee->id)->first();
@@ -306,7 +306,7 @@ class SeasonInventoryLifecycleTest extends TestCase
             ->first();
         $this->assertNotNull($beerReversal);
         $this->assertEquals(3, $beerReversal->quantity);
-        $this->assertEquals(Ticket::class, $beerReversal->reference_type);
+        $this->assertEquals((new Ticket)->getMorphClass(), $beerReversal->reference_type);
         $this->assertEquals($ticket1->id, $beerReversal->reference_id);
         $this->assertStringContainsString(
             "Reversal of stock movement #{$beerSale->id}",
@@ -358,7 +358,7 @@ class SeasonInventoryLifecycleTest extends TestCase
         $this->assertEquals(15, $this->currentStock($this->beer, $this->bar));
         $this->assertEquals(9, $this->currentStock($this->coffee, $this->bar));
 
-        $ticket2Movements = StockMovement::where('reference_type', Ticket::class)
+        $ticket2Movements = StockMovement::where('reference_type', (new Ticket)->getMorphClass())
             ->where('reference_id', $ticket2->id)
             ->get();
 

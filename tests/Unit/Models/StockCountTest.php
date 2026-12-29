@@ -60,7 +60,7 @@ class StockCountTest extends TestCase
     {
         $count = StockCount::factory()->create();
         StockMovement::factory()->create([
-            'reference_type' => StockCount::class,
+            'reference_type' => (new StockCount)->getMorphClass(),
             'reference_id' => $count->id,
         ]);
 

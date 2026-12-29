@@ -3,16 +3,22 @@
 namespace Tests\Feature\RegisterStock;
 
 use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Invoicing\Models\Payment;
 use App\Enums\StockMovementType;
+use App\Models\CashMovement;
+use App\Models\Category;
 use App\Models\OperatingDay;
+use App\Models\PriceList;
 use App\Models\Product;
 use App\Models\Season;
 use App\Models\StockCount;
 use App\Models\StockLocation;
 use App\Models\StockMovement;
+use App\Models\StockSnapshot;
 use App\Models\StockTransfer;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Models\Voucher;
 use App\Services\StockReportService;
 use App\Services\StockService;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -79,16 +85,26 @@ class LegacyRowsTest extends TestCase
         $this->assertTrue($origin->is(StockMovement::findOrFail($movement->id)->reference));
     }
 
-    public function test_activity_log_keeps_its_stored_names(): void
+    /** @param class-string<Model> $model */
+    #[TestWith([CashMovement::class, 'App\Models\CashMovement'])]
+    #[TestWith([Category::class, 'App\Models\Category'])]
+    #[TestWith([OperatingDay::class, 'App\Models\OperatingDay'])]
+    #[TestWith([PriceList::class, 'App\Models\PriceList'])]
+    #[TestWith([Product::class, 'App\Models\Product'])]
+    #[TestWith([Season::class, 'App\Models\Season'])]
+    #[TestWith([StockCount::class, 'App\Models\StockCount'])]
+    #[TestWith([StockLocation::class, 'App\Models\StockLocation'])]
+    #[TestWith([StockMovement::class, 'App\Models\StockMovement'])]
+    #[TestWith([StockSnapshot::class, 'App\Models\StockSnapshot'])]
+    #[TestWith([StockTransfer::class, 'App\Models\StockTransfer'])]
+    #[TestWith([Ticket::class, 'App\Models\Ticket'])]
+    #[TestWith([Voucher::class, 'App\Models\Voucher'])]
+    #[TestWith([Payment::class, 'App\Domains\Invoicing\Models\Payment'])]
+    public function test_activity_log_keeps_its_stored_names(string $model, string $storedName): void
     {
-        $ticket = $this->createTicket();
-        app(StockService::class)->addMovement($this->product, $this->location, 1, StockMovementType::Purchase);
+        $id = $model::factory()->create()->getKey();
 
-        $this->assertDatabaseHas('activity_logs', ['model' => 'App\Models\Ticket', 'model_id' => $ticket->id]);
-
-        foreach (['OperatingDay', 'Product', 'Season', 'StockLocation', 'StockMovement'] as $model) {
-            $this->assertDatabaseHas('activity_logs', ['model' => "App\Models\\{$model}"]);
-        }
+        $this->assertDatabaseHas('activity_logs', ['model' => $storedName, 'model_id' => $id, 'action' => 'created']);
     }
 
     public function test_dashboard_hides_old_and_new_activity_of_stock_movements(): void

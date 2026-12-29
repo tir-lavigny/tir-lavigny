@@ -185,7 +185,7 @@ class CreateStockTransferActionTest extends TestCase
             items: collect([['product_id' => $product->id, 'quantity' => 10]]),
         );
 
-        $movements = StockMovement::where('reference_type', StockTransfer::class)
+        $movements = StockMovement::where('reference_type', (new StockTransfer)->getMorphClass())
             ->where('reference_id', $transfer->id)
             ->get();
 

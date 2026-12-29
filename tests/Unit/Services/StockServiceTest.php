@@ -68,7 +68,7 @@ class StockServiceTest extends TestCase
 
         $this->assertDatabaseHas('stock_movements', [
             'id' => $movement->id,
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
     }
@@ -140,7 +140,7 @@ class StockServiceTest extends TestCase
 
         $this->assertDatabaseHas('stock_movements', [
             'id' => $reversal->id,
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
     }
@@ -209,7 +209,7 @@ class StockServiceTest extends TestCase
             'stock_location_id' => $location->id,
             'quantity' => -3,
             'type' => StockMovementType::Sale,
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
     }
@@ -260,7 +260,7 @@ class StockServiceTest extends TestCase
             'stock_location_id' => $location->id,
             'quantity' => 3,
             'type' => StockMovementType::Reversal,
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
 
@@ -269,7 +269,7 @@ class StockServiceTest extends TestCase
             'stock_location_id' => $location->id,
             'quantity' => -3,
             'type' => StockMovementType::Sale,
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
     }
@@ -365,7 +365,7 @@ class StockServiceTest extends TestCase
             'stock_location_id' => $location->id,
             'quantity' => -12,
             'type' => StockMovementType::Sale,
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
 

@@ -705,7 +705,7 @@ class ReportExportControllerTest extends TestCase
             'season_id' => $season->id,
             'quantity' => -5,
             'type' => 'sale',
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
             'created_at' => Carbon::parse('2026-02-01 10:00:00'),
         ]);

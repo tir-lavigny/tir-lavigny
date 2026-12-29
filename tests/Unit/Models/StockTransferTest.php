@@ -54,7 +54,7 @@ class StockTransferTest extends TestCase
     {
         $transfer = StockTransfer::factory()->create();
         StockMovement::factory()->create([
-            'reference_type' => StockTransfer::class,
+            'reference_type' => (new StockTransfer)->getMorphClass(),
             'reference_id' => $transfer->id,
         ]);
 

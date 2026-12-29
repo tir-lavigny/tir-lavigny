@@ -562,7 +562,7 @@ class CompactStockHistoryActionTest extends TestCase
         $this->action->execute($location);
 
         $archived = StockArchivedMovement::where('stock_location_id', $location->id)->first();
-        $this->assertEquals(Ticket::class, $archived->reference_type);
+        $this->assertEquals((new Ticket)->getMorphClass(), $archived->reference_type);
         $this->assertEquals($ticket->id, $archived->reference_id);
     }
 

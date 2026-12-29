@@ -156,7 +156,7 @@ class StockReportService
         }
 
         return match ($movement->reference_type) {
-            Ticket::class => "Ticket #{$movement->reference_id}",
+            (new Ticket)->getMorphClass() => "Ticket #{$movement->reference_id}",
             default => '',
         };
     }

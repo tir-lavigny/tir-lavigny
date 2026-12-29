@@ -102,7 +102,7 @@ class TicketTest extends TestCase
     {
         $ticket = Ticket::factory()->create();
         StockMovement::factory()->count(2)->create([
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
 
@@ -132,7 +132,7 @@ class TicketTest extends TestCase
 
         $this->assertDatabaseCount('stock_movements', 1);
         $this->assertDatabaseHas('stock_movements', [
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
         ]);
     }

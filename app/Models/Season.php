@@ -49,9 +49,6 @@ class Season extends Model
     }
 
     /**
-     * Seasons running today in Switzerland, first and last day included. When two seasons share a day, the newest
-     * one comes first.
-     *
      * @param  Builder<Season>  $query
      */
     public function scopeCurrent(Builder $query): void
