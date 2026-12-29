@@ -6,12 +6,12 @@ use App\Domains\Catalog\Models\Product;
 use App\Domains\Register\Actions\Tickets\CreateTicket;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\SeasonCashLedger;
 use App\Domains\Register\Services\TicketCalculator;
 use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreOperatingDayRequest;
 use App\Http\Requests\BackOffice\Register\UpdateOperatingDayRequest;
-use App\Support\Money;
 use Carbon\Carbon;
 use Closure;
 use Illuminate\Http\RedirectResponse;
@@ -72,7 +72,7 @@ class OperatingDayController extends Controller implements HasMiddleware
             ->with('success', 'Journée ouverte avec succès.');
     }
 
-    public function show(OperatingDay $operatingDay): Response
+    public function show(OperatingDay $operatingDay, SeasonCashLedger $cashLedger): Response
     {
         $operatingDay->load([
             'tickets' => fn ($q) => $q->withTrashed(),
@@ -84,34 +84,14 @@ class OperatingDayController extends Controller implements HasMiddleware
             'season',
         ]);
 
-        $season = $operatingDay->season;
-        $previousDay = $season->operatingDays()
-            ->where('date', '<', $operatingDay->date->toDateString())
-            ->orderByDesc('date')
-            ->orderByDesc('id')
-            ->first();
-
-        $cashMovements = $season->cashMovements()
-            ->whereDate('occurred_at', '<=', $operatingDay->date->toDateString())
-            ->when($previousDay, fn ($query) => $query->whereDate('occurred_at', '>', $previousDay->date->toDateString()))
-            ->orderBy('occurred_at')
-            ->orderBy('id')
-            ->get();
-
-        $closingBalanceCents = $operatingDay->closing_balance_cents
-            ?? $season->closingBalanceCentsFor($operatingDay);
-
-        $openingBalanceCents = (int) $closingBalanceCents
-            - (int) $operatingDay->total_cash_cents
-            - (int) $cashMovements->sum('amount_cents');
-        $openingBalance = Money::toFloat($openingBalanceCents);
+        $statement = $cashLedger->dayStatement($operatingDay);
 
         return Inertia::render('backOffice/Register/OperatingDays/Show', [
             'operatingDay' => $operatingDay,
             'correctionProduct' => Product::where('name', 'Correction')->first(),
-            'openingBalance' => $openingBalance,
-            'cashMovements' => $cashMovements,
-            'laterClosedDaysCount' => $season->operatingDays()
+            'openingBalance' => $statement['opening_balance'],
+            'cashMovements' => $statement['cash_movements'],
+            'laterClosedDaysCount' => $operatingDay->season->operatingDays()
                 ->whereDate('date', '>', $operatingDay->date->toDateString())
                 ->whereNotNull('closed_at')
                 ->count(),
@@ -123,6 +103,7 @@ class OperatingDayController extends Controller implements HasMiddleware
         OperatingDay $operatingDay,
         CreateTicket $action,
         TicketCalculator $calculator,
+        SeasonCashLedger $cashLedger,
     ): RedirectResponse {
         $validated = $request->validate([
             'amount' => [
@@ -167,7 +148,7 @@ class OperatingDayController extends Controller implements HasMiddleware
         ], $operatingDay, $calculator);
 
         $season = $operatingDay->season;
-        $season->recalculateClosingBalances();
+        $cashLedger->refreshClosingBalances($season);
 
         Log::info('Operating day correction ticket created', [
             'operating_day_id' => $operatingDay->id,

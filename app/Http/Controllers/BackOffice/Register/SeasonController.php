@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Actions\Seasons\UpdateSeason;
 use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\SeasonCashLedger;
 use App\Domains\Register\Services\SeasonVoucherService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreSeasonRequest;
 use App\Http\Requests\BackOffice\Register\UpdateSeasonRequest;
 use App\Models\Member;
-use App\Support\Money;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use App\Traits\SearchesAccentInsensitively;
@@ -17,7 +18,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -63,7 +63,7 @@ class SeasonController extends Controller implements HasMiddleware
         return redirect()->route('bo.register.seasons.index')->with('success', 'Saison créée.');
     }
 
-    public function show(Season $season): Response
+    public function show(Season $season, SeasonCashLedger $cashLedger): Response
     {
         $season->load([
             'operatingDays' => function ($query) {
@@ -76,7 +76,7 @@ class SeasonController extends Controller implements HasMiddleware
 
         return Inertia::render('backOffice/Register/Seasons/Show', [
             'season' => $season,
-            'balanceSummary' => $season->balanceSummary(),
+            'balanceSummary' => $cashLedger->summary($season),
         ]);
     }
 
@@ -88,19 +88,9 @@ class SeasonController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function update(UpdateSeasonRequest $request, Season $season): RedirectResponse
+    public function update(UpdateSeasonRequest $request, Season $season, UpdateSeason $update): RedirectResponse
     {
-        $data = $request->validated();
-        $initialBalanceChanged = array_key_exists('initial_balance', $data)
-            && Money::toCents($data['initial_balance']) !== $season->initial_balance_cents;
-
-        DB::transaction(function () use ($season, $data, $initialBalanceChanged) {
-            $season->update($data);
-
-            if ($initialBalanceChanged) {
-                $season->recalculateClosingBalances();
-            }
-        });
+        $update->execute($season, $request->validated());
 
         return redirect()->route('bo.register.seasons.index')->with('success', 'Saison mise à jour.');
     }

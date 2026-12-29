@@ -2,6 +2,7 @@
 
 namespace App\Domains\Register\Models;
 
+use App\Domains\Register\Services\SeasonCashLedger;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Support\Money;
@@ -105,8 +106,8 @@ class OperatingDay extends Model
                     return Money::toFloat((int) $cents);
                 }
 
-                return ($attributes['closed_at'] ?? null) === null
-                    ? $this->season?->closingBalanceFor($this)
+                return ($attributes['closed_at'] ?? null) === null && $this->season !== null
+                    ? app(SeasonCashLedger::class)->closingBalance($this)
                     : null;
             },
             set: function (mixed $value): array {

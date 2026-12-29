@@ -14,6 +14,7 @@ class TicketService
 
     public function __construct(
         private readonly TicketStock $ticketStock,
+        private readonly SeasonCashLedger $cashLedger,
     ) {}
 
     /**
@@ -76,7 +77,7 @@ class TicketService
             $ticket->delete();
 
             $day->recalculateTotals();
-            $day->season->recalculateClosingBalances();
+            $this->cashLedger->refreshClosingBalances($day->season);
         });
 
         Log::info('Ticket refunded', [

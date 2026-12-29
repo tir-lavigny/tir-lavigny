@@ -7,6 +7,7 @@ use App\Domains\Catalog\Models\Product;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Services\SeasonCashLedger;
 use App\Domains\Register\Services\TicketCalculator;
 use App\Domains\Register\Services\TicketService;
 use App\Domains\Register\Services\TicketStock;
@@ -31,7 +32,7 @@ class TicketServiceTest extends TestCase
     {
         parent::setUp();
         $this->stockLedger = new StockLedger;
-        $this->service = new TicketService(new TicketStock($this->stockLedger));
+        $this->service = new TicketService(new TicketStock($this->stockLedger), new SeasonCashLedger);
         $this->calculator = $this->app->make(TicketCalculator::class);
     }
 

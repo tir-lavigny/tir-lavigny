@@ -5,6 +5,7 @@ namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\SeasonCashLedger;
 use App\Domains\Register\Services\SeasonVoucherService;
 use App\Http\Controllers\BackOffice\Register\SeasonController;
 use App\Models\Member;
@@ -49,7 +50,7 @@ class SeasonControllerTest extends TestCase
     {
         $season = Season::factory()->create();
 
-        $response = $this->controller->show($season);
+        $response = $this->controller->show($season, app(SeasonCashLedger::class));
 
         $this->assertInstanceOf(Response::class, $response);
     }

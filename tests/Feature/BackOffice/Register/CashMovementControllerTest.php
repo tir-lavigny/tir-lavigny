@@ -5,6 +5,7 @@ namespace Tests\Feature\BackOffice\Register;
 use App\Domains\Register\Models\CashMovement;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\SeasonCashLedger;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -129,7 +130,7 @@ class CashMovementControllerTest extends TestCase
             'occurred_at' => '2026-06-20',
         ]);
 
-        $summary = $season->fresh()->balanceSummary();
+        $summary = app(SeasonCashLedger::class)->summary($season->fresh());
 
         $this->assertEquals(1000.00, $summary['initial_balance']);
         $this->assertEquals(300.00, $summary['sales_total']);
@@ -150,7 +151,7 @@ class CashMovementControllerTest extends TestCase
             'amount' => 500,
             'occurred_at' => '2026-05-02',
         ]);
-        $season->recalculateClosingBalances();
+        app(SeasonCashLedger::class)->refreshClosingBalances($season);
         $this->assertEquals(1800.00, $day2->fresh()->closing_balance);
 
         $this->put(route('bo.register.seasons.cash-movements.update', [$season, $movement]), [
@@ -195,7 +196,7 @@ class CashMovementControllerTest extends TestCase
             'amount' => -300,
             'occurred_at' => '2026-05-01',
         ]);
-        $season->recalculateClosingBalances();
+        app(SeasonCashLedger::class)->refreshClosingBalances($season);
         $this->assertEquals(900.00, $day1->fresh()->closing_balance);
 
         $this->delete(route('bo.register.seasons.cash-movements.destroy', [$season, $movement]))
@@ -224,7 +225,7 @@ class CashMovementControllerTest extends TestCase
         ])->assertRedirect()->assertSessionHasNoErrors();
 
         $day2 = $this->createClosedDay($season, '2026-05-02', 0, 0);
-        $season->refresh()->recalculateClosingBalances();
+        app(SeasonCashLedger::class)->refreshClosingBalances($season->refresh());
         $this->assertEquals(2200.00, $day2->fresh()->closing_balance);
 
         $this->post(route('bo.register.seasons.cash-movements.store', $season), [
@@ -250,7 +251,7 @@ class CashMovementControllerTest extends TestCase
             'occurred_at' => '2026-05-03',
         ]);
 
-        $season->recalculateClosingBalances();
+        app(SeasonCashLedger::class)->refreshClosingBalances($season);
 
         $this->assertEquals(1200.00, $day1->fresh()->closing_balance);
         $this->assertEquals(1300.00, $day2->fresh()->closing_balance);
