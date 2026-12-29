@@ -34,7 +34,7 @@ The register client pins a specific commit of this file and verifies its generat
 ## Tests
 
 - **Frontend** (Vue components): `pnpm test` — Vitest + Vue Test Utils; tests live next to the code as `*.test.ts`
-- **Backend**: `php artisan test` — PHPUnit Unit + Feature suites, SQLite in-memory, `RefreshDatabase`
+- **Backend**: `php artisan test` — PHPUnit Unit + Feature suites, `RefreshDatabase`, on in-memory SQLite locally and on MariaDB 10.6 in CI, like production
 - **E2E**: `pnpm run test:e2e` — Playwright against a real stack (the config boots a fresh SQLite DB, migrations, seeder and frontend build)
 
 ## Code style

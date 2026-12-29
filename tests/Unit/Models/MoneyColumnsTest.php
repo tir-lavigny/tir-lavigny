@@ -62,7 +62,7 @@ class MoneyColumnsTest extends TestCase
 
     public function test_a_null_amount_stays_null(): void
     {
-        $season = Season::factory()->create(['initial_balance' => null]);
+        $season = Season::factory()->make(['initial_balance' => null]);
 
         $this->assertNull($season->initial_balance_cents);
         $this->assertNull($season->initial_balance);
