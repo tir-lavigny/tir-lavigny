@@ -12,7 +12,7 @@ jobs:
   workflow-lint:
     permissions:
       contents: read
-    uses: tir-lavigny/ci/.github/workflows/lint-workflows.yml@8a7cf01e6d9087b7360ab1a55491563721ca54fa # v3.1.0
+    uses: tir-lavigny/ci/.github/workflows/lint-workflows.yml@02698e7a767fd009b8ccc5e6a893836d99e0bdd9 # v3.1.1
     with:
       # actionlint 1.7.12 predates $/; names listed so new refs fail lint
       actionlint-ignore: |

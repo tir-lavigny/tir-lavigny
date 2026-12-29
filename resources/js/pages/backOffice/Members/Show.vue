@@ -270,8 +270,9 @@ const handleRemoveUnused = () => {
                 <div v-if="!member.anonymized_at" class="mt-6">
                     <H3>Suppression définitive</H3>
                     <Muted class="mt-2">
-                        Cette action est irréversible. Si le membre possède des bons ou des tickets, ses données personnelles seront supprimées et le
-                        membre sera anonymisé.
+                        Cette action est irréversible. Si le membre possède des bons, des tickets, des factures émises ou des paiements, il est
+                        anonymisé et ses données personnelles sont supprimées. Les factures et les coordonnées de facturation sont conservées pour la
+                        comptabilité. Sinon, le membre est supprimé, y compris ses factures brouillon.
                     </Muted>
                     <AlertDialog v-model:open="showDeleteDialog">
                         <AlertDialogTrigger as-child>
@@ -281,8 +282,9 @@ const handleRemoveUnused = () => {
                             <AlertDialogHeader>
                                 <AlertDialogTitle>Supprimer définitivement ce membre ?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                    Cette action est irréversible. Si le membre possède des bons ou des tickets, ses données personnelles seront
-                                    supprimées et le membre sera anonymisé.
+                                    Cette action est irréversible. Si le membre possède des bons, des tickets, des factures émises ou des paiements,
+                                    il est anonymisé et ses données personnelles sont supprimées. Les factures et les coordonnées de facturation sont
+                                    conservées pour la comptabilité. Sinon, le membre est supprimé, y compris ses factures brouillon.
                                 </AlertDialogDescription>
                             </AlertDialogHeader>
                             <div class="grid gap-2">

@@ -33,6 +33,20 @@ describe('showValidationErrors', () => {
         expect(toast.error).toHaveBeenCalledWith(expect.any(String), { description: 'A. B. C. (+2)' });
     });
 
+    it.each(['action', 'document', 'settings'])('shows a refusal sent as "%s" without asking to check the input', (key) => {
+        showValidationErrors({ [key]: 'Cette facture est déjà payée.' }, 'backOffice/Invoicing/Invoices/Show');
+
+        expect(toast.error).toHaveBeenCalledExactlyOnceWith('Cette facture est déjà payée.');
+    });
+
+    it('keeps refusals apart from the fields to correct', () => {
+        showValidationErrors({ action: 'Action refusée.', amount: 'Montant requis.' }, 'backOffice/Invoicing/Invoices/Show');
+
+        expect(toast.error).toHaveBeenCalledTimes(2);
+        expect(toast.error).toHaveBeenCalledWith('Action refusée.');
+        expect(toast.error).toHaveBeenCalledWith('Veuillez vérifier les informations saisies.', { description: 'Montant requis.' });
+    });
+
     it('stays silent outside the back office', () => {
         showValidationErrors({ email: 'Identifiants invalides.' }, 'auth/Login');
 

@@ -10,15 +10,21 @@ import { type NavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
 import {
     BarChart3,
+    BellRing,
     Calendar,
     CalendarDays,
     ClipboardList,
     FileText,
+    LayoutDashboard,
     LayoutGrid,
+    Mail,
     MapPin,
     Newspaper,
     PanelTop,
+    Printer,
+    Receipt,
     Repeat,
+    Settings,
     ShoppingCart,
     Tag,
     Tags,
@@ -26,6 +32,7 @@ import {
     Ticket,
     Trash2,
     Users,
+    Wallet,
     BookUser,
     WineOff,
     Forklift,
@@ -201,6 +208,84 @@ const stockNavItems: NavItem[] = [
         : []),
 ];
 
+const invoicingNavItems: NavItem[] = [
+    ...(hasAnyPermission(user, ['view invoices', 'manage invoicing'])
+        ? [
+              {
+                  title: 'Tableau de bord facturation',
+                  href: route('bo.invoicing.dashboard'),
+                  icon: LayoutDashboard,
+              },
+              {
+                  title: 'Clients de facturation',
+                  href: route('bo.invoicing.billing-customers.index'),
+                  icon: Receipt,
+              },
+              {
+                  title: 'Factures',
+                  href: route('bo.invoicing.invoices.index'),
+                  icon: Receipt,
+              },
+              {
+                  title: 'Rappels',
+                  href: route('bo.invoicing.reminders.overdue.index'),
+                  icon: BellRing,
+              },
+              {
+                  title: 'Avoirs',
+                  href: route('bo.invoicing.credit-notes.index'),
+                  icon: Receipt,
+              },
+              ...(hasAnyPermission(user, ['view invoices', 'manage membership fees', 'manage invoicing'])
+                  ? [
+                        {
+                            title: 'Types de cotisation',
+                            href: route('bo.invoicing.membership-fee-types.index'),
+                            icon: Receipt,
+                        },
+                        {
+                            title: 'Campagnes de cotisation',
+                            href: route('bo.invoicing.membership-fee-campaigns.index'),
+                            icon: Calendar,
+                        },
+                    ]
+                  : []),
+              ...(hasAnyPermission(user, ['send invoices', 'manage invoicing'])
+                  ? [
+                        {
+                            title: 'Envois email',
+                            href: route('bo.invoicing.deliveries.email.index'),
+                            icon: Mail,
+                        },
+                        {
+                            title: 'Impressions postales',
+                            href: route('bo.invoicing.deliveries.postal.index'),
+                            icon: Printer,
+                        },
+                    ]
+                  : []),
+              ...(hasPermissionTo(user, 'manage invoicing')
+                  ? [
+                        {
+                            title: 'Paramètres',
+                            href: route('bo.invoicing.settings.edit'),
+                            icon: Settings,
+                        },
+                    ]
+                  : []),
+          ]
+        : []),
+    ...(hasAnyPermission(user, ['view payments', 'manage invoicing'])
+        ? [
+              {
+                  title: 'Paiements',
+                  href: route('bo.invoicing.payments.index'),
+                  icon: Wallet,
+              },
+          ]
+        : []),
+];
+
 const managementNavItems: NavItem[] = [
     ...(hasPermissionTo(user, 'manage members')
         ? [
@@ -291,6 +376,13 @@ watch(
                 :items="stockNavItems"
                 label="Stock"
                 :default-open="persistentMenusState.stock"
+            />
+            <NavMainCollapsible
+                v-if="invoicingNavItems.length"
+                @update:open="persistentMenusState.invoicing = $event"
+                :items="invoicingNavItems"
+                label="Facturation"
+                :default-open="persistentMenusState.invoicing"
             />
             <NavMainCollapsible
                 v-if="managementNavItems.length"
