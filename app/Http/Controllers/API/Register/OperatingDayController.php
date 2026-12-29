@@ -62,7 +62,7 @@ class OperatingDayController extends Controller
     public function current(): JsonResponse
     {
         $day = OperatingDay::whereDate('date', Carbon::today('Europe/Zurich'))
-            ->with(['tickets' => fn ($q) => $q->withTrashed()], 'tickets.ticketItems.product', 'tickets.ticketItems.voucher')
+            ->with(['tickets' => fn ($q) => $q->withTrashed(), 'tickets.ticketItems.product', 'tickets.ticketItems.voucher'])
             ->first();
 
         if (! $day) {
@@ -76,7 +76,7 @@ class OperatingDayController extends Controller
     {
         $day = OperatingDay::whereDate('date', '<', Carbon::today('Europe/Zurich'))
             ->whereNull('closed_at')
-            ->with(['tickets' => fn ($q) => $q->withTrashed()], 'tickets.ticketItems.product', 'tickets.ticketItems.voucher')
+            ->with(['tickets' => fn ($q) => $q->withTrashed(), 'tickets.ticketItems.product', 'tickets.ticketItems.voucher'])
             ->orderBy('date', 'desc')
             ->first();
 

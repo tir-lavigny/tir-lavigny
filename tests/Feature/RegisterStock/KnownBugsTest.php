@@ -65,13 +65,13 @@ class KnownBugsTest extends TestCase
         app(StockLedger::class)->record($this->beer, $this->location, 20, StockMovementType::Initial);
     }
 
-    public function test_b02_open_day_is_sent_to_the_pos_without_its_ticket_lines(): void
+    public function test_b02_open_day_is_sent_to_the_pos_with_its_ticket_lines(): void
     {
         $this->sell();
 
         $ticket = $this->pos('GET', route('api.register.operating-days.current'))->assertOk()->json('data.tickets.0');
 
-        $this->assertKnownBug(correct: true, today: false, actual: array_key_exists('ticketItems', $ticket));
+        $this->assertSame([2], array_column($ticket['ticketItems'], 'quantity'));
     }
 
     public function test_b03_past_day_cannot_be_opened_when_today_has_one(): void
