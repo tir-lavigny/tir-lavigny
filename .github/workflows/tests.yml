@@ -93,8 +93,6 @@ jobs:
           key: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-${{ github.ref_name }}
           restore-keys: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-
 
-      # Runs paratest with Laravel's runner, which gives each process its own database (laravel_test_1, laravel_test_2...).
-      # Plain paratest would make all processes share, and reset, the same MariaDB database.
       - name: Tests
         run: |
           mkdir -p build
@@ -102,13 +100,11 @@ jobs:
           php artisan test --parallel --processes=auto --max-processes=4 --no-coverage \
             --order-by=defects --log-junit build/junit.xml
 
-      # Not in parallel: these tests start their own PHP processes, which connect to DB_DATABASE.
       - name: Concurrency Tests
         run: ./vendor/bin/phpunit --no-coverage --group=concurrency
         env:
           RUN_CONCURRENCY_TESTS: '1'
 
-      # Development and E2E tests still use SQLite.
       - name: Migration Tests on SQLite
         run: ./vendor/bin/phpunit --no-coverage tests/Feature/Migrations
         env:
