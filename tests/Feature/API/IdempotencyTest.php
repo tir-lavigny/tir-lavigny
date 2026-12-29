@@ -4,12 +4,12 @@ namespace Tests\Feature\API;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Stock\Models\StockLocation;
 use App\Http\Middleware\EnsureIdempotentRequest;
 use App\Mail\OperatingDayClosed;
 use App\Models\IdempotencyKey;
 use App\Models\OperatingDay;
 use App\Models\Season;
-use App\Models\StockLocation;
 use App\Models\Ticket;
 use App\Models\TicketItem;
 use App\Models\User;

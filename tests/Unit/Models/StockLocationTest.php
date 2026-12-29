@@ -2,10 +2,10 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\StockCount;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\StockTransfer;
+use App\Domains\Stock\Models\StockCount;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockTransfer;
 use App\Models\Ticket;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;

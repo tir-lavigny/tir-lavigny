@@ -2,11 +2,11 @@
 
 namespace App\Domains\Catalog\Models;
 
+use App\Domains\Stock\Models\StockCountLine;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockTransferLine;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
-use App\Models\StockCountLine;
-use App\Models\StockMovement;
-use App\Models\StockTransferLine;
 use App\Models\TicketItem;
 use App\Models\Voucher;
 use Database\Factories\Domains\Catalog\Models\ProductFactory;

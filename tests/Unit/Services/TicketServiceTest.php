@@ -4,12 +4,12 @@ namespace Tests\Unit\Services;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
-use App\Enums\StockMovementType;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Services\StockService;
 use App\Models\OperatingDay;
 use App\Models\Season;
-use App\Models\StockLocation;
 use App\Models\Ticket;
-use App\Services\StockService;
 use App\Services\TicketCalculator;
 use App\Services\TicketService;
 use Carbon\Carbon;

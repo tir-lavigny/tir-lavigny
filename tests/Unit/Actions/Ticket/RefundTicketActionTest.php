@@ -3,9 +3,9 @@
 namespace Tests\Unit\Actions\Ticket;
 
 use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Stock\Models\StockLocation;
 use App\Models\OperatingDay;
 use App\Models\Season;
-use App\Models\StockLocation;
 use App\Models\Ticket;
 use App\Services\TicketService;
 use Carbon\Carbon;

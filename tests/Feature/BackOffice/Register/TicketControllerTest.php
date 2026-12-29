@@ -4,9 +4,9 @@ namespace Tests\Feature\BackOffice\Register;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Stock\Models\StockLocation;
 use App\Models\OperatingDay;
 use App\Models\Season;
-use App\Models\StockLocation;
 use App\Models\Ticket;
 use App\Models\TicketItem;
 use App\Models\User;

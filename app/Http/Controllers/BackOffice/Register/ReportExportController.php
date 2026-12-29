@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Stock\Services\StockReportService;
 use App\Http\Controllers\Controller;
 use App\Models\Season;
-use App\Services\StockReportService;
 use App\Support\Money;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;

@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Domains\Stock\Models\StockCount;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockTransfer;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Support\Money;

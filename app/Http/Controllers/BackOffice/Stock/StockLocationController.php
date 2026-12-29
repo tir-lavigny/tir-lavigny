@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers\BackOffice\Stock;
 
-use App\Actions\Stock\CompactStockHistoryAction;
-use App\Actions\Stock\CreateStockLocationAction;
-use App\Actions\Stock\UpdateStockLocationAction;
+use App\Domains\Stock\Actions\CompactStockHistory;
+use App\Domains\Stock\Actions\CreateStockLocation;
+use App\Domains\Stock\Actions\UpdateStockLocation;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockSnapshot;
+use App\Domains\Stock\Services\StockService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Stock\StoreStockLocationRequest;
 use App\Http\Requests\BackOffice\Stock\UpdateStockLocationRequest;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\StockSnapshot;
-use App\Services\StockService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -44,7 +44,7 @@ class StockLocationController extends Controller implements HasMiddleware
         return Inertia::render('backOffice/Stock/StockLocations/Create');
     }
 
-    public function store(StoreStockLocationRequest $request, CreateStockLocationAction $action): RedirectResponse
+    public function store(StoreStockLocationRequest $request, CreateStockLocation $action): RedirectResponse
     {
         $location = $action->execute($request->validated());
 
@@ -80,14 +80,14 @@ class StockLocationController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function update(StockLocation $stockLocation, UpdateStockLocationRequest $request, UpdateStockLocationAction $action): RedirectResponse
+    public function update(StockLocation $stockLocation, UpdateStockLocationRequest $request, UpdateStockLocation $action): RedirectResponse
     {
         $action->execute($stockLocation, $request->validated());
 
         return redirect()->route('bo.stock.locations.show', $stockLocation)->with('success', 'Emplacement mis à jour.');
     }
 
-    public function compact(StockLocation $stockLocation, CompactStockHistoryAction $action): RedirectResponse
+    public function compact(StockLocation $stockLocation, CompactStockHistory $action): RedirectResponse
     {
         $action->execute($stockLocation);
 

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Domains\Stock\Services\StockService;
 use App\Models\OperatingDay;
 use App\Models\Ticket;
 use App\Traits\ConvertsLocalDatetimes;

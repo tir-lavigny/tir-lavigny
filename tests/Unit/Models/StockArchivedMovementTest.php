@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\StockArchivedMovement;
+use App\Domains\Stock\Models\StockArchivedMovement;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;

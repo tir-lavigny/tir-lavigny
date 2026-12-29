@@ -3,26 +3,26 @@
 namespace Tests\Feature\RegisterStock;
 
 use App\Actions\Member\DeleteUnusedMemberVouchersAction;
-use App\Actions\Stock\CompactStockHistoryAction;
-use App\Actions\Stock\CompleteStockCountAction;
-use App\Actions\Stock\CreateStockCountAction;
 use App\Actions\Ticket\CreateTicketAction;
 use App\Actions\Ticket\RefundTicketAction;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
-use App\Enums\StockCountType;
-use App\Enums\StockMovementType;
+use App\Domains\Stock\Actions\CompactStockHistory;
+use App\Domains\Stock\Actions\CompleteStockCount;
+use App\Domains\Stock\Actions\CreateStockCount;
+use App\Domains\Stock\Enums\StockCountType;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockCount;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Services\StockReportService;
+use App\Domains\Stock\Services\StockService;
 use App\Http\Controllers\BackOffice\Register\ReportExportController;
 use App\Models\Member;
 use App\Models\OperatingDay;
 use App\Models\Season;
-use App\Models\StockCount;
-use App\Models\StockLocation;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Models\Voucher;
-use App\Services\StockReportService;
-use App\Services\StockService;
 use App\Services\TicketCalculator;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -186,7 +186,7 @@ class KnownBugsTest extends TestCase
         $this->sell();
         $count->stockCountLines()->update(['counted_quantity' => 18]);
 
-        app(CompleteStockCountAction::class)->execute($count);
+        app(CompleteStockCount::class)->execute($count);
 
         $this->assertKnownBug(correct: 18, today: 16, actual: $this->stockOnHand());
     }
@@ -314,12 +314,12 @@ class KnownBugsTest extends TestCase
 
     private function startCount(): StockCount
     {
-        return app(CreateStockCountAction::class)->execute($this->season, $this->location, StockCountType::Adjustment, collect([$this->beer]));
+        return app(CreateStockCount::class)->execute($this->season, $this->location, StockCountType::Adjustment, collect([$this->beer]));
     }
 
     private function compact(): void
     {
-        app(CompactStockHistoryAction::class)->execute($this->location);
+        app(CompactStockHistory::class)->execute($this->location);
     }
 
     private function stockOnHand(): int

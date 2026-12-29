@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use Database\Factories\TicketFactory;

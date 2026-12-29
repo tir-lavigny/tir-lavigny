@@ -3,11 +3,11 @@
 namespace Tests\Unit\Services;
 
 use App\Domains\Catalog\Models\Product;
-use App\Enums\StockMovementType;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Services\StockService;
 use App\Models\Season;
-use App\Models\StockLocation;
 use App\Models\Ticket;
-use App\Services\StockService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;

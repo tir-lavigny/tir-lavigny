@@ -3,11 +3,11 @@
 namespace Tests\Unit\Services;
 
 use App\Domains\Catalog\Models\Product;
-use App\Enums\StockMovementType;
-use App\Models\StockLocation;
-use App\Models\StockSnapshot;
-use App\Models\StockSnapshotLine;
-use App\Services\StockService;
+use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockSnapshot;
+use App\Domains\Stock\Models\StockSnapshotLine;
+use App\Domains\Stock\Services\StockService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;

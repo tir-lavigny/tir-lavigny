@@ -3,8 +3,8 @@
 namespace Tests\Unit\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\StockTransfer;
-use App\Models\StockTransferLine;
+use App\Domains\Stock\Models\StockTransfer;
+use App\Domains\Stock\Models\StockTransferLine;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
