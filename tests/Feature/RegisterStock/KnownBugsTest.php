@@ -191,38 +191,37 @@ class KnownBugsTest extends TestCase
         $this->assertSame(18, $this->stockOnHand());
     }
 
-    public function test_b14_ticket_of_a_deleted_product_cannot_be_refunded(): void
+    public function test_b14_ticket_of_a_deleted_product_can_be_refunded(): void
     {
         $ticket = $this->sell();
         $this->beer->delete();
 
         $response = $this->pos('POST', route('api.register.tickets.refund', $ticket));
 
-        $this->assertKnownBug(correct: [200, true], today: [500, false], actual: [$response->getStatusCode(), Ticket::withTrashed()->findOrFail($ticket->id)->trashed()]);
+        $response->assertOk();
+        $this->assertSoftDeleted($ticket);
+        $this->assertSame(20, $this->stockOnHand());
     }
 
-    public function test_b15_movements_export_fails_with_a_deleted_product(): void
+    public function test_b15_movements_export_names_a_deleted_product(): void
     {
         $this->sell();
         $this->beer->delete();
 
-        try {
-            $result = count(iterator_to_array(app(StockReport::class)->movementRows($this->season->start_date, $this->season->end_date), false));
-        } catch (\ErrorException $exception) {
-            $result = $exception->getMessage();
-        }
+        $rows = iterator_to_array(app(StockReport::class)->movementRows($this->season->start_date, $this->season->end_date), false);
 
-        $this->assertKnownBug(correct: 2, today: 'Attempt to read property "name" on null', actual: $result);
+        $this->assertSame([$this->beer->name, $this->beer->name], array_column($rows, 'Produit'));
     }
 
-    public function test_b16_count_cannot_be_completed_when_a_product_was_deleted_meanwhile(): void
+    public function test_b16_count_can_be_completed_when_a_product_was_deleted_meanwhile(): void
     {
         $count = $this->startCount();
         $this->beer->delete();
 
         $response = $this->office('POST', route('bo.stock.counts.complete', $count), ['lines' => [['product_id' => $this->beer->id, 'counted_quantity' => 3]]]);
 
-        $this->assertKnownBug(correct: [302, 'completed'], today: [500, 'pending'], actual: [$response->getStatusCode(), $count->refresh()->status]);
+        $response->assertRedirect(route('bo.stock.counts.show', $count));
+        $this->assertSame(['completed', 3], [$count->refresh()->status, $this->stockOnHand()]);
     }
 
     public function test_b17_sale_in_the_same_second_as_a_compaction_is_counted(): void
