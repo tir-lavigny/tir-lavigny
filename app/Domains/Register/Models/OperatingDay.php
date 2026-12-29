@@ -2,6 +2,7 @@
 
 namespace App\Domains\Register\Models;
 
+use App\Domains\Register\Exceptions\OperatingDayNotDeletable;
 use App\Domains\Register\Services\SeasonCashLedger;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
@@ -133,7 +134,7 @@ class OperatingDay extends Model
     {
         static::deleting(function (OperatingDay $day) {
             if ($day->tickets()->exists()) {
-                abort(422, 'Impossible de supprimer cette journée car elle contient des tickets.');
+                throw OperatingDayNotDeletable::hasTickets();
             }
         });
     }

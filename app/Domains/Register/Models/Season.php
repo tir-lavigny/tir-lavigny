@@ -2,6 +2,7 @@
 
 namespace App\Domains\Register\Models;
 
+use App\Domains\Register\Exceptions\SeasonNotDeletable;
 use App\Domains\Register\Services\SeasonCashLedger;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockMovement;
@@ -120,10 +121,10 @@ class Season extends Model
     {
         static::deleting(function (Season $season) {
             if ($season->operatingDays()->exists()) {
-                abort(422, 'Impossible de supprimer cette saison car elle contient des journées.');
+                throw SeasonNotDeletable::hasDays();
             }
             if ($season->vouchers()->exists()) {
-                abort(422, 'Impossible de supprimer cette saison car elle contient des bons.');
+                throw SeasonNotDeletable::hasVouchers();
             }
         });
     }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\BackOffice\Register;
 use App\Domains\Register\Actions\Seasons\UpdateSeason;
 use App\Domains\Register\Actions\Vouchers\GenerateBaseVouchers;
 use App\Domains\Register\Exceptions\BaseVoucherProductMissing;
+use App\Domains\Register\Exceptions\SeasonNotDeletable;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Services\BaseVoucherPackage;
 use App\Domains\Register\Services\SeasonCashLedger;
@@ -23,7 +24,6 @@ use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
-use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class SeasonController extends Controller implements HasMiddleware
 {
@@ -103,22 +103,20 @@ class SeasonController extends Controller implements HasMiddleware
             $season->delete();
 
             return $this->redirectToPreviousList('bo.register.seasons.index')->with('success', 'Saison supprimée.');
+        } catch (SeasonNotDeletable $e) {
+            Log::warning('Season deletion blocked', [
+                'season_id' => $season->id,
+                'reason' => $e->getMessage(),
+            ]);
+
+            return back()->with('error', $e->getMessage());
         } catch (\Exception $e) {
-            if ($e instanceof HttpExceptionInterface) {
-                Log::warning('Season deletion blocked', [
-                    'season_id' => $season->id,
-                    'reason' => $e->getMessage(),
-                ]);
+            report($e);
 
-                return back()->with('error', $e->getMessage());
-            } else {
-                report($e);
-
-                Log::error('Season deletion failed', [
-                    'season_id' => $season->id,
-                    'exception' => $e,
-                ]);
-            }
+            Log::error('Season deletion failed', [
+                'season_id' => $season->id,
+                'exception' => $e,
+            ]);
 
             return back()->with('error', 'Impossible de supprimer la saison. Veuillez réessayer plus tard.');
         }
