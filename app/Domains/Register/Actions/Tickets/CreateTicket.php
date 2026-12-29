@@ -4,9 +4,12 @@ namespace App\Domains\Register\Actions\Tickets;
 
 use App\Domains\Register\Exceptions\OperatingDayNotOpen;
 use App\Domains\Register\Exceptions\OperatingDayPast;
+use App\Domains\Register\Exceptions\VoucherAlreadyUsed;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
 use App\Domains\Register\Services\TicketRecorder;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 class CreateTicket
@@ -29,6 +32,12 @@ class CreateTicket
 
             if ($day->date->toDateString() < now('Europe/Zurich')->toDateString()) {
                 throw OperatingDayPast::for($day);
+            }
+
+            $voucherIds = Arr::flatten(array_column($data['items'], 'voucher_ids'));
+
+            if (TicketItem::whereIn('voucher_id', $voucherIds)->exists()) {
+                throw VoucherAlreadyUsed::cannotUseAgain();
             }
 
             return $this->ticketRecorder->record($day, $data);

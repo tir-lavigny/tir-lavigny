@@ -8,9 +8,12 @@ use App\Domains\Register\Actions\Tickets\CreateTicket;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Services\StockLedger;
+use App\Models\Member;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('concurrency')]
@@ -73,6 +76,19 @@ PHP, [[(string) $this->day->id]], fn () => app(CreateTicket::class)->execute($th
 
         $this->assertSame(['ok'], $results);
         $this->assertSame([500, 500], [$this->day->refresh()->total_cash_cents, $this->day->closing_balance_cents]);
+    }
+
+    public function test_voucher_is_used_by_only_one_of_two_simultaneous_tickets(): void
+    {
+        $voucher = Voucher::factory()->create([
+            'product_id' => $this->product->id, 'season_id' => $this->day->season_id, 'member_id' => Member::factory()->create()->id, 'discount_percent' => 100,
+        ]);
+        $sale = [(string) $this->day->id, json_encode($this->ticketData(['voucher_ids' => [$voucher->id]]))];
+
+        $results = $this->runWhileLocked($this->day, self::SELL, [$sale, $sale]);
+
+        $this->assertSame(['Ce bon a déjà été utilisé.', 'ok'], $results);
+        $this->assertSame([1, 1], [Ticket::count(), TicketItem::where('voucher_id', $voucher->id)->count()]);
     }
 
     /**

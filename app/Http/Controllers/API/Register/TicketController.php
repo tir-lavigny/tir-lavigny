@@ -6,6 +6,7 @@ use App\Domains\Register\Actions\Tickets\CreateTicket;
 use App\Domains\Register\Actions\Tickets\RefundTicket;
 use App\Domains\Register\Exceptions\OperatingDayNotOpen;
 use App\Domains\Register\Exceptions\OperatingDayPast;
+use App\Domains\Register\Exceptions\VoucherAlreadyUsed;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Services\TicketCalculator;
@@ -15,6 +16,7 @@ use App\Http\Requests\API\Register\StoreTicketRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Validation\ValidationException;
 
 class TicketController extends Controller implements HasMiddleware
 {
@@ -36,6 +38,8 @@ class TicketController extends Controller implements HasMiddleware
             return response()->json(['message' => 'The operating day is closed.'], 422);
         } catch (OperatingDayPast) {
             return response()->json(['message' => 'The operating day is in the past. Can\'t create tickets for it.'], 422);
+        } catch (VoucherAlreadyUsed) {
+            throw ValidationException::withMessages(['items' => 'The voucher has already been used.']);
         }
 
         $ticket->load(['ticketItems.product', 'ticketItems.voucher']);
