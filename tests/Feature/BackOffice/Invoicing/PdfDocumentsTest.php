@@ -374,9 +374,12 @@ class PdfDocumentsTest extends TestCase
         return $numbers[1];
     }
 
+    /**
+     * FPDF ends lines with "\n" only: a "\r" before "endstream" is the last byte of the compressed data.
+     */
     private function pageContent(string $pdf): string
     {
-        preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $pdf, $streams);
+        preg_match_all('/stream\n(.*?)\nendstream/s', $pdf, $streams);
 
         return implode("\n", array_map(fn (string $stream): string => (string) @gzuncompress($stream), $streams[1]));
     }
