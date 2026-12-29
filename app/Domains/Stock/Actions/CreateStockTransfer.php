@@ -67,19 +67,24 @@ class CreateStockTransfer
             if (! $product->is_stockable) {
                 throw new LogicException("Product #{$item['product_id']} is not stockable.");
             }
-
-            $currentStock = $this->stockLevels->forProduct($product, $fromLocation);
-
-            if ($currentStock - $item['quantity'] < 0) {
-                throw new StockTransferInsufficientStock(
-                    product: $product,
-                    available: $currentStock,
-                    requested: $item['quantity'],
-                );
-            }
         }
 
         $transfer = DB::transaction(function () use ($seasonId, $fromLocation, $toLocation, $items, $reason, $products) {
+            StockLocation::whereKey([$fromLocation->id, $toLocation->id])->orderBy('id')->lockForUpdate()->get();
+
+            foreach ($items as $item) {
+                $product = $products->firstWhere('id', $item['product_id']);
+                $currentStock = $this->stockLevels->forProduct($product, $fromLocation);
+
+                if ($currentStock < $item['quantity']) {
+                    throw new StockTransferInsufficientStock(
+                        product: $product,
+                        available: $currentStock,
+                        requested: $item['quantity'],
+                    );
+                }
+            }
+
             $transfer = StockTransfer::create([
                 'from_location_id' => $fromLocation->id,
                 'to_location_id' => $toLocation->id,

@@ -61,6 +61,24 @@ PHP, [[(string) $this->day->id, json_encode($this->ticketData())]], fn () => app
         $this->assertSame([19, 1], [$this->stockOnHand(), StockMovement::count()]);
     }
 
+    public function test_simultaneous_transfers_cannot_take_more_than_the_stock(): void
+    {
+        $destination = StockLocation::factory()->create(['active' => true]);
+        $worker = [(string) $this->location->id, (string) $destination->id, (string) $this->product->id];
+
+        $results = $this->runWhileLocked($this->location, <<<'PHP'
+app(App\Domains\Stock\Actions\CreateStockTransfer::class)->execute(
+    null,
+    App\Domains\Stock\Models\StockLocation::findOrFail((int) $argv[1]),
+    App\Domains\Stock\Models\StockLocation::findOrFail((int) $argv[2]),
+    collect([['product_id' => (int) $argv[3], 'quantity' => 15]]),
+);
+PHP, [$worker, $worker]);
+
+        $this->assertSame(['Insufficient stock for product "Beer": available 5, requested 15.', 'ok'], $results);
+        $this->assertSame(5, $this->stockOnHand());
+    }
+
     public function test_count_is_completed_only_once(): void
     {
         $count = app(CreateStockCount::class)->execute(null, $this->location, StockCountType::Adjustment, collect([$this->product]));
