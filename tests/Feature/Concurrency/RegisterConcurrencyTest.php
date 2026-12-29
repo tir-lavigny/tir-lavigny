@@ -13,6 +13,7 @@ use App\Domains\Register\Models\Voucher;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use App\Models\Member;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -89,6 +90,20 @@ PHP, [[(string) $this->day->id]], fn () => app(CreateTicket::class)->execute($th
 
         $this->assertSame(['Ce bon a déjà été utilisé.', 'ok'], $results);
         $this->assertSame([1, 1], [Ticket::count(), TicketItem::where('voucher_id', $voucher->id)->count()]);
+    }
+
+    public function test_ticket_is_refunded_only_once(): void
+    {
+        $ticket = app(CreateTicket::class)->execute($this->day, $this->ticketData());
+        $worker = [(string) $ticket->id];
+
+        $results = $this->runWhileLocked($ticket, <<<'PHP'
+app(App\Domains\Register\Actions\Tickets\RefundTicket::class)->execute(App\Domains\Register\Models\Ticket::findOrFail((int) $argv[1]));
+PHP, [$worker, $worker]);
+
+        $this->assertSame(["Ticket #{$ticket->id} is already refunded.", 'ok'], $results);
+        $this->assertSame(20, app(StockLevels::class)->forProduct($this->product, $this->location));
+        $this->assertSame(0, $this->day->refresh()->total_cash_cents);
     }
 
     /**

@@ -23,6 +23,7 @@ class RefundTicket
 
         DB::transaction(function () use ($ticket, $day): void {
             $day->refreshForUpdate();
+            $ticket->refresh();
 
             if (! $day->isOpen()) {
                 throw OperatingDayNotOpen::for($day);
