@@ -257,6 +257,24 @@ class PdfDocumentsTest extends TestCase
         $this->assertSame($invoice->recipient_name, $qrBill->getUltimateDebtor()?->getName());
     }
 
+    #[TestWith(['Đorđe Petrović', 'Dorde Petrovic'], 'Slavic letters')]
+    #[TestWith(['Işıl Yılmaz', 'Isil Yilmaz'], 'Turkish letters')]
+    #[TestWith(['Łukasz Müller', 'Lukasz Müller'], 'only the unsupported letters are replaced')]
+    #[TestWith(['Zoé Škoda', 'Zoé Škoda'], 'supported accents are kept')]
+    #[TestWith(["Zoe\u{0301} Muller", 'Zoé Muller'], 'an accent stored as a separate character')]
+    public function test_the_qr_bill_prints_the_same_readable_name_as_its_qr_code(string $name, string $expectedName): void
+    {
+        $invoice = $this->issuedInvoice();
+        $invoice->recipient_name = $name;
+        $invoice->creditor_name = $name;
+
+        $qrBill = app(SwissQrBillFactory::class)->forInvoice($invoice);
+        $printed = $this->pageContent(app(FinancialDocumentGenerator::class)->invoice($invoice));
+
+        $this->assertSame(2, substr_count($qrBill->getQrCode()->getText(), "\n{$expectedName}\n"));
+        $this->assertSame(4, substr_count($printed, '('.mb_convert_encoding($expectedName, 'CP1252', 'UTF-8').') Tj'));
+    }
+
     public function test_pdf_view_omits_swiss_country_from_recipient_address(): void
     {
         $invoice = $this->issuedInvoice();
@@ -351,11 +369,16 @@ class PdfDocumentsTest extends TestCase
      */
     private function pageNumbers(string $pdf): array
     {
-        preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $pdf, $streams);
-        $content = implode("\n", array_map(fn (string $stream): string => (string) @gzuncompress($stream), $streams[1]));
-        preg_match_all('#\((\d+/\d+)\) Tj#', $content, $numbers);
+        preg_match_all('#\((\d+/\d+)\) Tj#', $this->pageContent($pdf), $numbers);
 
         return $numbers[1];
+    }
+
+    private function pageContent(string $pdf): string
+    {
+        preg_match_all('/stream\r?\n(.*?)\r?\nendstream/s', $pdf, $streams);
+
+        return implode("\n", array_map(fn (string $stream): string => (string) @gzuncompress($stream), $streams[1]));
     }
 
     private function issuedInvoice(): Invoice
