@@ -332,6 +332,22 @@ class SeasonVoucherServiceTest extends TestCase
         $this->assertSame(5, $member->vouchers()->count());
     }
 
+    public function test_generate_for_member_does_not_replace_deleted_vouchers(): void
+    {
+        $season = Season::factory()->create();
+        $products = $this->createBasePackageProducts();
+        $member = Member::factory()->create();
+        Voucher::factory()->percent()->create([
+            'member_id' => $member->id,
+            'season_id' => $season->id,
+            'product_id' => $products['Ouverture']->id,
+        ])->delete();
+
+        $result = $this->service->generateBaseVouchersForMember($member, $season);
+
+        $this->assertSame(4, $result['created']);
+    }
+
     public function test_generate_for_member_reports_missing_products(): void
     {
         $season = Season::factory()->create();

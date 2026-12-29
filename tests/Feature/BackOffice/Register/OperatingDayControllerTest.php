@@ -209,6 +209,18 @@ class OperatingDayControllerTest extends TestCase
         $this->assertEquals(700.00, $day->closing_balance);
     }
 
+    public function test_close_recalculates_totals_from_tickets(): void
+    {
+        $day = OperatingDay::factory()->create(['closed_at' => null, 'total_cash_cents' => 999, 'total_twint_cents' => 999]);
+        Ticket::factory()->create(['operating_day_id' => $day->id, 'payment_method' => 'cash', 'total_cents' => 1250]);
+        Ticket::factory()->create(['operating_day_id' => $day->id, 'payment_method' => 'twint', 'total_cents' => 700]);
+
+        $this->put(route('bo.register.operating-days.update', $day), ['status' => 'closed'])->assertSessionHas('success');
+
+        $day->refresh();
+        $this->assertSame([1250, 700], [$day->total_cash_cents, $day->total_twint_cents]);
+    }
+
     public function test_closing_balance_cleared_when_day_is_reopened(): void
     {
         $season = Season::factory()->create(['initial_balance' => 500.00]);
