@@ -4,6 +4,8 @@ namespace App\Http\Controllers\API\Register;
 
 use App\Domains\Register\Actions\Tickets\CreateTicket;
 use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Exceptions\OperatingDayNotOpen;
+use App\Domains\Register\Exceptions\OperatingDayPast;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Services\TicketCalculator;
@@ -23,20 +25,18 @@ class TicketController extends Controller implements HasMiddleware
         ];
     }
 
-    public function store(CreateTicket $action, StoreTicketRequest $request, TicketCalculator $calculator): JsonResponse
+    public function store(StoreTicketRequest $request, CreateTicket $create): JsonResponse
     {
         $day = OperatingDay::findOrFail($request->input('operating_day_id'));
         assert($day instanceof OperatingDay);
 
-        if (! $day->isOpen()) {
+        try {
+            $ticket = $create->execute($day, $request->validated());
+        } catch (OperatingDayNotOpen) {
             return response()->json(['message' => 'The operating day is closed.'], 422);
-        }
-
-        if ($day->date < now('Europe/Zurich')->toDateString()) {
+        } catch (OperatingDayPast) {
             return response()->json(['message' => 'The operating day is in the past. Can\'t create tickets for it.'], 422);
         }
-
-        $ticket = $action->execute($request->validated(), $day, $calculator);
 
         $ticket->load(['ticketItems.product', 'ticketItems.voucher']);
 
@@ -71,16 +71,13 @@ class TicketController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function refund(RefundTicket $action, Ticket $ticket): JsonResponse
+    public function refund(Ticket $ticket, RefundTicket $refund): JsonResponse
     {
-        $day = $ticket->operatingDay;
-        assert($day instanceof OperatingDay);
-
-        if (! $day->isOpen()) {
+        try {
+            $refund->execute($ticket);
+        } catch (OperatingDayNotOpen) {
             return response()->json(['message' => 'The operating day is closed.'], 422);
         }
-
-        $action->execute($ticket);
 
         return response()->json(['message' => 'Ticket remboursé.']);
     }

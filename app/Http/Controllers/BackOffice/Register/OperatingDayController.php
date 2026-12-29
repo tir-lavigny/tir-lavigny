@@ -3,22 +3,24 @@
 namespace App\Http\Controllers\BackOffice\Register;
 
 use App\Domains\Catalog\Models\Product;
-use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Actions\Days\CloseDay;
+use App\Domains\Register\Actions\Days\OpenDay;
+use App\Domains\Register\Actions\Days\ReopenDay;
+use App\Domains\Register\Actions\Days\UpdateCashRemark;
+use App\Domains\Register\Actions\Tickets\RecordCorrection;
+use App\Domains\Register\Exceptions\CorrectionNotPossible;
+use App\Domains\Register\Exceptions\OperatingDayNotOpen;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Services\SeasonCashLedger;
-use App\Domains\Register\Services\TicketCalculator;
-use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreOperatingDayRequest;
 use App\Http\Requests\BackOffice\Register\UpdateOperatingDayRequest;
-use Carbon\Carbon;
 use Closure;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -54,19 +56,9 @@ class OperatingDayController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function store(StoreOperatingDayRequest $request): RedirectResponse
+    public function store(StoreOperatingDayRequest $request, OpenDay $openDay): RedirectResponse
     {
-        $day = OperatingDay::create([
-            'date' => $request->input('date'),
-            'started_at' => Carbon::now('Europe/Zurich')->utc(),
-            'season_id' => $request->input('season_id'),
-        ]);
-
-        Log::info('Operating day opened', [
-            'operating_day_id' => $day->id,
-            'date' => $day->date->toDateString(),
-            'season_id' => $day->season_id,
-        ]);
+        $day = $openDay->execute($request->integer('season_id'), $request->input('date'));
 
         return redirect()->route('bo.register.operating-days.show', $day)
             ->with('success', 'Journée ouverte avec succès.');
@@ -98,13 +90,8 @@ class OperatingDayController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function storeCorrection(
-        Request $request,
-        OperatingDay $operatingDay,
-        CreateTicket $action,
-        TicketCalculator $calculator,
-        SeasonCashLedger $cashLedger,
-    ): RedirectResponse {
+    public function storeCorrection(Request $request, OperatingDay $operatingDay, RecordCorrection $recordCorrection): RedirectResponse
+    {
         $validated = $request->validate([
             'amount' => [
                 'required',
@@ -119,91 +106,39 @@ class OperatingDayController extends Controller implements HasMiddleware
             ],
         ]);
 
-        $product = Product::where('name', 'Correction')->first();
-
-        if ($product === null) {
-            return back()->with('error', 'Le produit Correction est introuvable.');
+        try {
+            $recordCorrection->execute($operatingDay, (float) $validated['amount']);
+        } catch (CorrectionNotPossible $e) {
+            return back()->with('error', $e->getMessage());
         }
-
-        $lastTicket = $operatingDay->tickets()->withTrashed()->latest('sold_at')->first();
-        $location = $lastTicket !== null
-            ? $lastTicket->stockLocation
-            : StockLocation::where('active', true)->orderBy('id')->first();
-
-        if ($location === null) {
-            return back()->with('error', 'Aucun emplacement de stock actif.');
-        }
-
-        $action->execute([
-            'payment_method' => 'cash',
-            'operating_day_id' => $operatingDay->id,
-            'member_id' => null,
-            'sold_at' => Carbon::now('Europe/Zurich')->toDateTimeString(),
-            'stock_location_id' => $location->id,
-            'items' => [[
-                'product_id' => $product->id,
-                'quantity' => 1,
-                'custom_unit_price' => (float) $validated['amount'],
-            ]],
-        ], $operatingDay, $calculator);
-
-        $season = $operatingDay->season;
-        $cashLedger->refreshClosingBalances($season);
-
-        Log::info('Operating day correction ticket created', [
-            'operating_day_id' => $operatingDay->id,
-            'season_id' => $season->id,
-            'stock_location_id' => $location->id,
-            'amount' => (float) $validated['amount'],
-        ]);
 
         return redirect()->route('bo.register.operating-days.show', $operatingDay)
             ->with('success', 'Ticket correctif enregistré.');
     }
 
-    public function update(UpdateOperatingDayRequest $request, OperatingDay $operatingDay): RedirectResponse
-    {
+    public function update(
+        UpdateOperatingDayRequest $request,
+        OperatingDay $operatingDay,
+        CloseDay $closeDay,
+        ReopenDay $reopenDay,
+        UpdateCashRemark $updateCashRemark,
+    ): RedirectResponse {
         $status = $request->input('status');
 
         if ($status === 'closed') {
-            if (! $operatingDay->isOpen()) {
+            try {
+                $closeDay->execute($operatingDay, $operatingDay->cash_remark);
+            } catch (OperatingDayNotOpen) {
                 return back()->with('error', 'Cette journée est déjà fermée.');
             }
 
             $message = 'Journée fermée.';
-            $operatingDay->recalculateTotals();
-            $operatingDay->update([
-                'closed_at' => Carbon::now('Europe/Zurich')->utc(),
-                'closing_balance' => $operatingDay->closing_balance,
-            ]);
-
-            Log::info('Operating day closed', [
-                'operating_day_id' => $operatingDay->id,
-                'season_id' => $operatingDay->season_id,
-                'date' => $operatingDay->date->toDateString(),
-                'total_cash' => $operatingDay->total_cash,
-                'total_twint' => $operatingDay->total_twint,
-                'closing_balance' => $operatingDay->closing_balance,
-                'cash_remark_present' => filled($operatingDay->cash_remark),
-            ]);
-
         } elseif ($status === 'open') {
+            $reopenDay->execute($operatingDay);
             $message = 'Journée rouverte.';
-            $operatingDay->update(['closed_at' => null, 'closing_balance' => null]);
-
-            Log::warning('Operating day reopened', [
-                'operating_day_id' => $operatingDay->id,
-                'season_id' => $operatingDay->season_id,
-                'date' => $operatingDay->date->toDateString(),
-            ]);
         } else {
+            $updateCashRemark->execute($operatingDay, $request->input('cash_remark', $operatingDay->cash_remark));
             $message = 'Journée mise à jour.';
-            $operatingDay->update($request->only(['cash_remark']));
-
-            Log::info('Operating day cash remark updated', [
-                'operating_day_id' => $operatingDay->id,
-                'cash_remark_present' => filled($operatingDay->cash_remark),
-            ]);
         }
 
         return redirect()->route('bo.register.operating-days.show', $operatingDay)

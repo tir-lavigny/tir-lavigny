@@ -280,7 +280,7 @@ class IdempotencyTest extends TestCase
             route('api.register.tickets.refund', $ticket),
             [],
             $this->authHeaders((string) Str::uuid()),
-        )->assertStatus(422);
+        )->assertStatus(422)->assertJsonPath('message', 'Ticket is already refunded.');
     }
 
     public function test_closing_day_with_same_key_replays_and_sends_single_email(): void

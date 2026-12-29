@@ -8,31 +8,18 @@ use App\Domains\Register\Actions\Tickets\CreateTicket;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
-use App\Domains\Register\Services\TicketCalculator;
-use App\Domains\Register\Services\TicketService;
+use App\Domains\Register\Services\TicketStock;
+use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
-use Mockery;
 use Tests\TestCase;
 
 class CreateTicketTest extends TestCase
 {
     use RefreshDatabase;
-
-    private TicketCalculator $calculator;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        $this->calculator = $this->app->make(TicketCalculator::class);
-    }
-
-    private function makePayload(array $data): array
-    {
-        return $data;
-    }
 
     private function createOpenDay(): OperatingDay
     {
@@ -69,13 +56,13 @@ class CreateTicketTest extends TestCase
 
         $action = $this->app->make(CreateTicket::class);
 
-        $ticket = $action->execute($this->makePayload([
+        $ticket = $action->execute($day, [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
             'sold_at' => now()->toDateTimeString(),
             'stock_location_id' => $location->id,
             'items' => [['product_id' => $product->id, 'quantity' => 2]],
-        ]), $day, $this->calculator);
+        ]);
 
         $this->assertDatabaseHas('tickets', [
             'id' => $ticket->id,
@@ -98,36 +85,134 @@ class CreateTicketTest extends TestCase
         );
     }
 
-    public function test_execute_delegates_to_ticket_service(): void
+    public function test_execute_creates_ticket_items(): void
     {
         $day = $this->createOpenDay();
         $category = Category::factory()->create(['is_restricted' => false]);
         $product = $this->createProduct($category);
         $location = StockLocation::factory()->create();
 
-        $payload = $this->makePayload([
+        $data = [
+            'payment_method' => 'twint',
+            'operating_day_id' => $day->id,
+            'sold_at' => now()->toDateTimeString(),
+            'stock_location_id' => $location->id,
+            'items' => [
+                ['product_id' => $product->id, 'quantity' => 2],
+                ['product_id' => $product->id, 'quantity' => 1],
+            ],
+        ];
+
+        $this->app->make(CreateTicket::class)->execute($day, $data);
+
+        $this->assertDatabaseCount('ticket_items', 2);
+    }
+
+    public function test_execute_recalculates_day_totals(): void
+    {
+        $day = $this->createOpenDay();
+        $category = Category::factory()->create(['is_restricted' => false]);
+        $product = $this->createProduct($category);
+        $location = StockLocation::factory()->create();
+
+        $data = [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
             'sold_at' => now()->toDateTimeString(),
             'stock_location_id' => $location->id,
-            'items' => [['product_id' => $product->id, 'quantity' => 1]],
-        ]);
+            'items' => [['product_id' => $product->id, 'quantity' => 2]],
+        ];
 
-        $service = $this->app->make(TicketService::class);
-        $spy = Mockery::mock(TicketService::class)->makePartial();
-        $spy->shouldReceive('create')
-            ->andReturnUsing(fn ($r, $d, $c) => $service->create($r, $d, $c));
+        $this->app->make(CreateTicket::class)->execute($day, $data);
 
-        $action = new CreateTicket($spy);
-        $ticket = $action->execute($payload, $day, $this->calculator);
+        $day->refresh();
+        $this->assertEquals('10.00', $day->total_cash);
+    }
 
-        $spy->shouldHaveReceived('create')->with($payload, $day, $this->calculator);
-        $this->assertDatabaseHas('tickets', [
-            'id' => $ticket->id,
-            'operating_day_id' => $day->id,
+    public function test_execute_deducts_stock_when_location_provided(): void
+    {
+        $day = $this->createOpenDay();
+        $category = Category::factory()->create(['is_restricted' => false]);
+        $product = $this->createProduct($category);
+        $location = StockLocation::factory()->create();
+
+        $data = [
             'payment_method' => 'cash',
-            'total_cents' => 500,
+            'operating_day_id' => $day->id,
+            'sold_at' => now()->toDateTimeString(),
+            'stock_location_id' => $location->id,
+            'items' => [['product_id' => $product->id, 'quantity' => 3]],
+        ];
+
+        $ticket = $this->app->make(CreateTicket::class)->execute($day, $data);
+
+        $this->assertDatabaseHas('stock_movements', [
+            'product_id' => $product->id,
+            'stock_location_id' => $location->id,
+            'quantity' => -3,
+            'type' => StockMovementType::Sale,
+            'reference_type' => (new Ticket)->getMorphClass(),
+            'reference_id' => $ticket->id,
         ]);
+    }
+
+    public function test_execute_deducts_stock_for_multiple_items(): void
+    {
+        $day = $this->createOpenDay();
+        $category = Category::factory()->create(['is_restricted' => false]);
+        $product1 = $this->createProduct($category);
+        $product2 = Product::factory()->create([
+            'category_id' => $category->id,
+            'unit_price' => 3.00,
+        ]);
+        $location = StockLocation::factory()->create();
+
+        $data = [
+            'payment_method' => 'cash',
+            'operating_day_id' => $day->id,
+            'sold_at' => now()->toDateTimeString(),
+            'stock_location_id' => $location->id,
+            'items' => [
+                ['product_id' => $product1->id, 'quantity' => 3],
+                ['product_id' => $product2->id, 'quantity' => 1],
+            ],
+        ];
+
+        $ticket = $this->app->make(CreateTicket::class)->execute($day, $data);
+
+        $this->assertDatabaseHas('stock_movements', [
+            'product_id' => $product1->id,
+            'quantity' => -3,
+            'type' => StockMovementType::Sale,
+            'reference_id' => $ticket->id,
+        ]);
+        $this->assertDatabaseHas('stock_movements', [
+            'product_id' => $product2->id,
+            'quantity' => -1,
+            'type' => StockMovementType::Sale,
+            'reference_id' => $ticket->id,
+        ]);
+    }
+
+    public function test_execute_does_not_deduct_stock_for_non_stockable_product(): void
+    {
+        $day = $this->createOpenDay();
+        $category = Category::factory()->create(['is_restricted' => false]);
+        $product = $this->createProduct($category);
+        $product->update(['is_stockable' => false]);
+        $location = StockLocation::factory()->create();
+
+        $data = [
+            'payment_method' => 'cash',
+            'operating_day_id' => $day->id,
+            'sold_at' => now()->toDateTimeString(),
+            'stock_location_id' => $location->id,
+            'items' => [['product_id' => $product->id, 'quantity' => 3]],
+        ];
+
+        $this->app->make(CreateTicket::class)->execute($day, $data);
+
+        $this->assertDatabaseCount('stock_movements', 0);
     }
 
     public function test_execute_rolls_back_on_failure(): void
@@ -137,38 +222,21 @@ class CreateTicketTest extends TestCase
         $product = $this->createProduct($category);
         $location = StockLocation::factory()->create();
 
-        $spy = Mockery::mock(TicketService::class);
-        $spy->shouldReceive('create')->andReturnUsing(function ($r, $d, $c) use ($day, $location) {
-            Ticket::create([
-                'total' => 5.00,
-                'payment_method' => 'cash',
-                'operating_day_id' => $day->id,
-                'sold_at' => now()->toDateTimeString(),
-                'stock_location_id' => $location->id,
-            ]);
-            throw new \Exception('failure');
-        });
-
-        $action = new CreateTicket($spy);
+        $this->mock(TicketStock::class)->shouldReceive('deduct')->andThrow(new Exception('failure'));
 
         try {
-            $action->execute($this->makePayload([
+            $this->app->make(CreateTicket::class)->execute($day, [
                 'payment_method' => 'cash',
-                'operating_day_id' => $day->id,
                 'sold_at' => now()->toDateTimeString(),
                 'stock_location_id' => $location->id,
                 'items' => [['product_id' => $product->id, 'quantity' => 1]],
-            ]), $day, $this->calculator);
-        } catch (\Exception $e) {
+            ]);
+            $this->fail('The failure was swallowed.');
+        } catch (Exception $e) {
             $this->assertSame('failure', $e->getMessage());
         }
 
         $this->assertDatabaseCount('tickets', 0);
-    }
-
-    protected function tearDown(): void
-    {
-        Mockery::close();
-        parent::tearDown();
+        $this->assertDatabaseCount('ticket_items', 0);
     }
 }

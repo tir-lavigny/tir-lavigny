@@ -4,13 +4,12 @@ namespace Tests\Feature\BackOffice\Register;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Exceptions\TicketAlreadyRefunded;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
-use App\Domains\Register\Services\SeasonCashLedger;
-use App\Domains\Register\Services\TicketCalculator;
-use App\Domains\Register\Services\TicketService;
-use App\Domains\Register\Services\TicketStock;
 use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockCount;
@@ -23,7 +22,6 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 class SeasonInventoryLifecycleTest extends TestCase
@@ -31,10 +29,6 @@ class SeasonInventoryLifecycleTest extends TestCase
     use RefreshDatabase;
 
     private StockLedger $stockLedger;
-
-    private TicketService $ticketService;
-
-    private TicketCalculator $calculator;
 
     private Season $season;
 
@@ -55,8 +49,6 @@ class SeasonInventoryLifecycleTest extends TestCase
         parent::setUp();
 
         $this->stockLedger = new StockLedger;
-        $this->ticketService = new TicketService(new TicketStock($this->stockLedger), new SeasonCashLedger);
-        $this->calculator = $this->app->make(TicketCalculator::class);
 
         $this->season = Season::factory()->create([
             'start_date' => Carbon::now()->startOfYear(),
@@ -243,14 +235,13 @@ class SeasonInventoryLifecycleTest extends TestCase
         $this->assertEquals($transfer->id, $transferInBeer->reference_id);
 
         // ─── Step 3: Sell products at Bar ───────────────────────────────
-        $ticket1 = $this->ticketService->create(
+        $ticket1 = app(CreateTicket::class)->execute(
+            $this->day,
             $this->makeTicketRequest([
                 ['product_id' => $this->beer->id, 'quantity' => 3],
                 ['product_id' => $this->coffee->id, 'quantity' => 2],
                 ['product_id' => $this->correction->id, 'quantity' => 1, 'custom_unit_price' => 0],
             ], $this->bar),
-            $this->day,
-            $this->calculator,
         );
 
         $this->assertEquals($this->bar->id, $ticket1->stock_location_id);
@@ -287,7 +278,7 @@ class SeasonInventoryLifecycleTest extends TestCase
         $this->assertEquals(3, $ticket1->ticketItems()->count());
 
         // ─── Step 4: Refund/correct the ticket ──────────────────────────
-        $this->ticketService->refund($ticket1);
+        app(RefundTicket::class)->execute($ticket1);
 
         $this->assertEquals(20, $this->currentStock($this->beer, $this->bar));
         $this->assertEquals(10, $this->currentStock($this->coffee, $this->bar));
@@ -336,10 +327,9 @@ class SeasonInventoryLifecycleTest extends TestCase
         $movementsBefore = StockMovement::count();
 
         try {
-            $this->ticketService->refund($ticket1);
-            $this->fail('Expected HttpException for double refund');
-        } catch (HttpException $e) {
-            $this->assertEquals(422, $e->getStatusCode());
+            app(RefundTicket::class)->execute($ticket1);
+            $this->fail('Expected TicketAlreadyRefunded for double refund');
+        } catch (TicketAlreadyRefunded $e) {
             $this->assertStringContainsString('already refunded', $e->getMessage());
         }
 
@@ -348,13 +338,12 @@ class SeasonInventoryLifecycleTest extends TestCase
         $this->assertEquals($movementsBefore, StockMovement::count());
 
         // ─── Step 6: Sell again after correction ────────────────────────
-        $ticket2 = $this->ticketService->create(
+        $ticket2 = app(CreateTicket::class)->execute(
+            $this->day,
             $this->makeTicketRequest([
                 ['product_id' => $this->beer->id, 'quantity' => 5],
                 ['product_id' => $this->coffee->id, 'quantity' => 1],
             ], $this->bar),
-            $this->day,
-            $this->calculator,
         );
 
         $this->assertEquals(15, $this->currentStock($this->beer, $this->bar));
@@ -477,13 +466,12 @@ class SeasonInventoryLifecycleTest extends TestCase
             [$this->coffee, 10],
         ]);
 
-        $ticket = $this->ticketService->create(
+        $ticket = app(CreateTicket::class)->execute(
+            $this->day,
             $this->makeTicketRequest([
                 ['product_id' => $this->beer->id, 'quantity' => 3],
                 ['product_id' => $this->coffee->id, 'quantity' => 2],
             ], $this->bar),
-            $this->day,
-            $this->calculator,
         );
 
         $beerSale = StockMovement::where('product_id', $this->beer->id)
@@ -497,7 +485,7 @@ class SeasonInventoryLifecycleTest extends TestCase
             ->first();
 
         // Refund succeeds
-        $this->ticketService->refund($ticket);
+        app(RefundTicket::class)->execute($ticket);
 
         // Stock restored
         $this->assertEquals(20, $this->currentStock($this->beer, $this->bar));
@@ -545,10 +533,9 @@ class SeasonInventoryLifecycleTest extends TestCase
         $stockBeforeCoffee = $this->currentStock($this->coffee, $this->bar);
 
         try {
-            $this->ticketService->refund($ticket);
-            $this->fail('Expected HttpException for double refund');
-        } catch (HttpException $e) {
-            $this->assertEquals(422, $e->getStatusCode());
+            app(RefundTicket::class)->execute($ticket);
+            $this->fail('Expected TicketAlreadyRefunded for double refund');
+        } catch (TicketAlreadyRefunded $e) {
             $this->assertStringContainsString('already refunded', $e->getMessage());
         }
 
@@ -560,13 +547,12 @@ class SeasonInventoryLifecycleTest extends TestCase
 
     public function test_immutability_of_stock_movements(): void
     {
-        $ticket = $this->ticketService->create(
+        $ticket = app(CreateTicket::class)->execute(
+            $this->day,
             $this->makeTicketRequest([
                 ['product_id' => $this->beer->id, 'quantity' => 3],
                 ['product_id' => $this->coffee->id, 'quantity' => 2],
             ], $this->bar),
-            $this->day,
-            $this->calculator,
         );
 
         $beerSale = StockMovement::where('product_id', $this->beer->id)
@@ -584,7 +570,7 @@ class SeasonInventoryLifecycleTest extends TestCase
         $originalBeerType = $beerSale->type;
         $originalCoffeeType = $coffeeSale->type;
 
-        $this->ticketService->refund($ticket);
+        app(RefundTicket::class)->execute($ticket);
 
         $beerSale->refresh();
         $coffeeSale->refresh();

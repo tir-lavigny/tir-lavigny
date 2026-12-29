@@ -1,5 +1,6 @@
 <?php
 
+use App\Domains\Register\Exceptions\TicketAlreadyRefunded;
 use App\Http\Middleware\EnsureFeatureEnabled;
 use App\Http\Middleware\ForceJson;
 use App\Http\Middleware\HandleAppearance;
@@ -17,6 +18,7 @@ use Laravel\Nightwatch\Http\Middleware\Sample;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
+use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -53,6 +55,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
+        $exceptions->map(
+            TicketAlreadyRefunded::class,
+            fn (TicketAlreadyRefunded $e) => new UnprocessableEntityHttpException('Ticket is already refunded.', $e),
+        );
+
         $exceptions->respond(function ($response, Throwable $exception, Request $request) {
             if ($response instanceof Response) {
                 if ($request->is('api/*')) {
