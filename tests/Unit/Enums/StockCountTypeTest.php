@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Enums;
 
-use App\Enums\StockCountType;
+use App\Domains\Stock\Enums\StockCountType;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 

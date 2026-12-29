@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Casts\EncryptedMemberData;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\Voucher;
 use App\Events\MemberProfileUpdated;
 use App\LogsActivity;
 use App\MemberStatus;

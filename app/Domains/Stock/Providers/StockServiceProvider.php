@@ -2,11 +2,11 @@
 
 namespace App\Domains\Stock\Providers;
 
-use App\Models\StockCount;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\StockSnapshot;
-use App\Models\StockTransfer;
+use App\Domains\Stock\Models\StockCount;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockSnapshot;
+use App\Domains\Stock\Models\StockTransfer;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
 

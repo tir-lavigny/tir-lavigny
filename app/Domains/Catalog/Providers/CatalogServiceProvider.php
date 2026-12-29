@@ -2,9 +2,9 @@
 
 namespace App\Domains\Catalog\Providers;
 
-use App\Models\Category;
-use App\Models\PriceList;
-use App\Models\Product;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\PriceList;
+use App\Domains\Catalog\Models\Product;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
 

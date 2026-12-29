@@ -2,16 +2,18 @@
 
 namespace Tests\Unit\Http\Controllers\API\Register;
 
+use App\Domains\Register\Actions\Days\OpenDay;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
 use App\Http\Controllers\API\Register\OperatingDayController;
 use App\Http\Requests\API\Register\StoreDayRequest;
 use App\Http\Requests\API\Register\UpdateDayRequest;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Tests\TestCase;
 
@@ -61,7 +63,7 @@ class OperatingDayControllerTest extends TestCase
 
         $response = $this->controller->store($this->storeRequest([
             'season_id' => $season->id,
-        ]));
+        ]), app(OpenDay::class));
 
         $this->assertEquals(201, $response->status());
         $this->assertDatabaseHas('operating_days', [
@@ -87,7 +89,7 @@ class OperatingDayControllerTest extends TestCase
         $before = Carbon::now();
         $this->controller->store($this->storeRequest([
             'season_id' => $season->id,
-        ]));
+        ]), app(OpenDay::class));
         $after = Carbon::now();
 
         $day = OperatingDay::where('season_id', $season->id)->first();
@@ -97,6 +99,15 @@ class OperatingDayControllerTest extends TestCase
     }
 
     // --- update() ---
+
+    /** @param array<string, mixed> $data */
+    private function update(array $data, OperatingDay $day): JsonResponse
+    {
+        return $this->app->call([$this->controller, 'update'], [
+            'request' => $this->updateRequest($data),
+            'operatingDay' => $day,
+        ]);
+    }
 
     public function test_update_closes_open_day(): void
     {
@@ -109,9 +120,9 @@ class OperatingDayControllerTest extends TestCase
             'closed_at' => null,
         ]);
 
-        $response = $this->controller->update($this->updateRequest([
+        $response = $this->update([
             'status' => 'closed',
-        ]), $day);
+        ], $day);
 
         $this->assertEquals(200, $response->status());
         $this->assertNotNull($day->fresh()->closed_at);
@@ -129,9 +140,9 @@ class OperatingDayControllerTest extends TestCase
             'closed_at' => null,
         ]);
 
-        $response = $this->controller->update($this->updateRequest([
+        $response = $this->update([
             'status' => 'closed',
-        ]), $day);
+        ], $day);
 
         $this->assertEquals(200, $response->status());
         $this->assertNotNull($day->fresh()->closed_at);
@@ -148,9 +159,9 @@ class OperatingDayControllerTest extends TestCase
             'season_id' => $season->id,
         ]);
 
-        $response = $this->controller->update($this->updateRequest([
+        $response = $this->update([
             'status' => 'open',
-        ]), $day);
+        ], $day);
 
         $this->assertEquals(200, $response->status());
         $this->assertNull($day->fresh()->closed_at);
@@ -167,9 +178,9 @@ class OperatingDayControllerTest extends TestCase
             'cash_remark' => null,
         ]);
 
-        $response = $this->controller->update($this->updateRequest([
+        $response = $this->update([
             'cash_remark' => 'Short 2.50 CHF',
-        ]), $day);
+        ], $day);
 
         $this->assertEquals(200, $response->status());
         $this->assertEquals('Short 2.50 CHF', $day->fresh()->cash_remark);
@@ -185,9 +196,9 @@ class OperatingDayControllerTest extends TestCase
             'season_id' => $season->id,
         ]);
 
-        $response = $this->controller->update($this->updateRequest([
+        $response = $this->update([
             'status' => 'closed',
-        ]), $day);
+        ], $day);
 
         $this->assertEquals(422, $response->status());
     }

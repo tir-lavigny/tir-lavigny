@@ -2,9 +2,13 @@
 
 namespace App\Http\Resources;
 
+use App\Domains\Stock\Models\StockLocation;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @property-read StockLocation $resource
+ */
 class StockLocationResource extends JsonResource
 {
     /** @return array<string, mixed> */

@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\OperatingDay;
-use App\Models\Ticket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Ticket;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

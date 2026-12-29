@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\StockLocation;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Stock\Models\StockLocation;
 use Illuminate\Database\Seeder;
 
 class RegisterSeeder extends Seeder
