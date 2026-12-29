@@ -33,9 +33,7 @@ class DashboardController extends Controller
             ->sortByDesc('year')
             ->values();
 
-        $currentSeason = Season::where('start_date', '<=', now())
-            ->where('end_date', '>=', now())
-            ->first();
+        $currentSeason = Season::current()->first();
 
         $dailySales = $currentSeason
             ? $currentSeason->operatingDays()

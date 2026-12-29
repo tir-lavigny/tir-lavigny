@@ -126,9 +126,7 @@ class SeasonVoucherService
             return $result;
         }
 
-        $season ??= Season::where('start_date', '<=', now())
-            ->where('end_date', '>=', now())
-            ->first();
+        $season ??= Season::current()->first();
 
         if (! $season) {
             Log::warning('Base vouchers skipped because no active season exists', [

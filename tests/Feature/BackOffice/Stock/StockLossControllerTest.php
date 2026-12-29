@@ -7,6 +7,7 @@ use App\Models\Season;
 use App\Models\StockLocation;
 use App\Models\StockMovement;
 use App\Models\User;
+use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -163,6 +164,21 @@ class StockLossControllerTest extends TestCase
         ]);
 
         $response->assertForbidden();
+    }
+
+    public function test_store_links_loss_to_season_on_its_last_day(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-31 14:00:00', 'Europe/Zurich'));
+        $season = Season::factory()->create(['start_date' => '2026-01-01', 'end_date' => '2026-12-31']);
+        $location = StockLocation::factory()->create(['active' => true]);
+        $product = Product::factory()->create(['is_stockable' => true]);
+
+        $this->post(route('bo.stock.losses.store', $location), [
+            'product_id' => $product->id,
+            'quantity' => 3,
+        ])->assertRedirect(route('bo.stock.losses.index'));
+
+        $this->assertDatabaseHas('stock_movements', ['product_id' => $product->id, 'season_id' => $season->id]);
     }
 
     public function test_store_does_not_requires_current_season(): void

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\OperatingDay;
 use App\Models\Season;
 use App\Models\User;
+use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -93,6 +94,20 @@ class DashboardTest extends TestCase
                     && $sales[1]['cash'] === '200.00'
                     && $sales[1]['twint'] === '80.00'
                 )
+            );
+    }
+
+    public function test_daily_sales_are_shown_on_the_last_day_of_the_season()
+    {
+        $this->travelTo(Carbon::parse('2026-12-31 14:00:00', 'Europe/Zurich'));
+        $this->actingAs($this->backOfficeUser());
+        $season = Season::factory()->create(['start_date' => '2026-01-01', 'end_date' => '2026-12-31']);
+        OperatingDay::factory()->create(['season_id' => $season->id, 'date' => '2026-12-31']);
+
+        $this->get('back-office/dashboard')
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('backOffice/Dashboard')
+                ->has('dailySales', 1)
             );
     }
 
