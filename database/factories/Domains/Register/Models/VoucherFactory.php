@@ -1,11 +1,11 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Domains\Register\Models;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Voucher;
 use App\Models\Member;
-use App\Models\Season;
-use App\Models\Voucher;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class VoucherFactory extends Factory
 {
+    protected $model = Voucher::class;
+
     public function definition(): array
     {
         return [

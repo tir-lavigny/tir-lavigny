@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
-use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\Ticket;
 use App\Http\Controllers\Controller;
-use App\Models\Ticket;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -26,7 +26,7 @@ class TicketController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function refund(Ticket $ticket, RefundTicketAction $action): RedirectResponse
+    public function refund(Ticket $ticket, RefundTicket $action): RedirectResponse
     {
         if (! $ticket->operatingDay->isOpen()) {
             return back()->with('error', 'Impossible de rembourser un ticket d\'une journée fermée.');

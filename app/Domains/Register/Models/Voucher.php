@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Register\Models;
 
 use App\Domains\Catalog\Models\Product;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
-use Database\Factories\VoucherFactory;
+use App\Models\Member;
+use Database\Factories\Domains\Register\Models\VoucherFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

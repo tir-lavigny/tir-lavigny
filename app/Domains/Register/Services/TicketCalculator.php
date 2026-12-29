@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Domains\Register\Services;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\Voucher;
+use App\Domains\Register\Models\Voucher;
 use App\Support\Money;
 
 class TicketCalculator

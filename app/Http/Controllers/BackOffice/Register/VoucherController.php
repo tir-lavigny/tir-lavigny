@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\BackOffice\Register;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Voucher;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreVoucherRequest;
 use App\Http\Requests\BackOffice\Register\UpdateVoucherRequest;
 use App\Models\Member;
-use App\Models\Season;
-use App\Models\Voucher;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;
 use Illuminate\Http\RedirectResponse;

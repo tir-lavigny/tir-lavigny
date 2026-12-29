@@ -2,11 +2,11 @@
 
 namespace Tests\Unit\Models;
 
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockTransfer;
 use App\Domains\Stock\Models\StockTransferLine;
-use App\Models\Season;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

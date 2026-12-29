@@ -2,9 +2,9 @@
 
 namespace Database\Factories\Domains\Stock\Models;
 
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockTransfer;
-use App\Models\Season;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

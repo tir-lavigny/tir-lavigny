@@ -3,11 +3,11 @@
 namespace App\Domains\Stock\Services;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
-use App\Models\Season;
-use App\Models\Ticket;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 

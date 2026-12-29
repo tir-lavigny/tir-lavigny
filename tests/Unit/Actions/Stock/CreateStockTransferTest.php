@@ -3,6 +3,7 @@
 namespace Tests\Unit\Actions\Stock;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\CreateStockTransfer;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Exceptions\StockTransferInsufficientStock;
@@ -10,7 +11,6 @@ use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockTransfer;
 use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
 use LogicException;

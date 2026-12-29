@@ -2,9 +2,9 @@
 
 namespace App\Actions\Member;
 
+use App\Domains\Register\Services\SeasonVoucherService;
 use App\Models\Member;
 use App\Services\MemberSyncService;
-use App\Services\SeasonVoucherService;
 use Illuminate\Support\Facades\DB;
 
 class OnboardMemberAction

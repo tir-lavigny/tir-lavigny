@@ -3,14 +3,14 @@
 namespace Tests\Feature\BackOffice;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use App\Mail\MemberDavSyncFailed;
 use App\Models\Member;
 use App\Models\MemberRegistration;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
 use App\Models\User;
-use App\Models\Voucher;
 use App\Services\DavServiceInterface;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

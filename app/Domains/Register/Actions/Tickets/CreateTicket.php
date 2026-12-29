@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Actions\Ticket;
+namespace App\Domains\Register\Actions\Tickets;
 
-use App\Models\OperatingDay;
-use App\Models\Ticket;
-use App\Services\TicketCalculator;
-use App\Services\TicketService;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Services\TicketCalculator;
+use App\Domains\Register\Services\TicketService;
 use Illuminate\Support\Facades\DB;
 
-class CreateTicketAction
+class CreateTicket
 {
     public function __construct(
         private readonly TicketService $ticketService,

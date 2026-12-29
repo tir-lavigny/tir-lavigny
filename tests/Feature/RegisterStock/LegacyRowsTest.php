@@ -2,11 +2,16 @@
 
 namespace Tests\Feature\RegisterStock;
 
-use App\Actions\Ticket\RefundTicketAction;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\PriceList;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Invoicing\Models\Payment;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\CashMovement;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\Voucher;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockLocation;
@@ -15,12 +20,7 @@ use App\Domains\Stock\Models\StockSnapshot;
 use App\Domains\Stock\Models\StockTransfer;
 use App\Domains\Stock\Services\StockReportService;
 use App\Domains\Stock\Services\StockService;
-use App\Models\CashMovement;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
 use App\Models\User;
-use App\Models\Voucher;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -55,7 +55,7 @@ class LegacyRowsTest extends TestCase
         $ticket = $this->createTicket();
         $this->insertStoredMovement('App\Models\Ticket', $ticket->id);
 
-        app(RefundTicketAction::class)->execute($ticket);
+        app(RefundTicket::class)->execute($ticket);
 
         $this->assertSame(0, app(StockService::class)->getStockForProduct($this->product, $this->location));
     }

@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\SeasonVoucherService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreSeasonRequest;
 use App\Http\Requests\BackOffice\Register\UpdateSeasonRequest;
 use App\Models\Member;
-use App\Models\Season;
-use App\Services\SeasonVoucherService;
 use App\Support\Money;
 use App\Traits\PaginatesWithinRange;
 use App\Traits\RedirectsToPreviousList;

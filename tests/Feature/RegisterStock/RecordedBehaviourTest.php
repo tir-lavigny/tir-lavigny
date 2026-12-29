@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\RegisterStock;
 
+use App\Domains\Register\Models\Season;
 use App\Http\Controllers\BackOffice\Register\ReportExportController;
 use App\Models\Member;
-use App\Models\Season;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;

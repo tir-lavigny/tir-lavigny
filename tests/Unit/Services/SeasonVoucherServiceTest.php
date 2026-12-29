@@ -4,10 +4,10 @@ namespace Tests\Unit\Services;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Services\SeasonVoucherService;
 use App\Models\Member;
-use App\Models\Season;
-use App\Models\Voucher;
-use App\Services\SeasonVoucherService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Symfony\Component\HttpKernel\Exception\HttpException;

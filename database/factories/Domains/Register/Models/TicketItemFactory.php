@@ -1,11 +1,11 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Domains\Register\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class TicketItemFactory extends Factory
 {
+    protected $model = TicketItem::class;
+
     public function definition(): array
     {
         $unitPriceCents = fake()->numberBetween(100, 5000);

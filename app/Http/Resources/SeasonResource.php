@@ -2,9 +2,13 @@
 
 namespace App\Http\Resources;
 
+use App\Domains\Register\Models\Season;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * @property-read Season $resource
+ */
 class SeasonResource extends JsonResource
 {
     /** @return array<string, mixed> */

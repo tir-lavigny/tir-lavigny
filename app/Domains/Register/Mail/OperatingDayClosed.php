@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Mail;
+namespace App\Domains\Register\Mail;
 
-use App\Models\OperatingDay;
+use App\Domains\Register\Models\OperatingDay;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;

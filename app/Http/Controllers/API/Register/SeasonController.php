@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\API\Register;
 
+use App\Domains\Register\Models\Season;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\SeasonResource;
-use App\Models\Season;
 use Illuminate\Http\JsonResponse;
 
 class SeasonController extends Controller

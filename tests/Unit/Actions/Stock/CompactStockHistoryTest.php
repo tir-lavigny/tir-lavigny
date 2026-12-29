@@ -3,6 +3,8 @@
 namespace Tests\Unit\Actions\Stock;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
 use App\Domains\Stock\Actions\CompactStockHistory;
 use App\Domains\Stock\Actions\CreateStockSnapshot;
 use App\Domains\Stock\Enums\StockMovementType;
@@ -12,8 +14,6 @@ use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
 use App\Domains\Stock\Models\StockSnapshotLine;
 use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
-use App\Models\Ticket;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;

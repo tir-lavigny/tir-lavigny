@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Services;
+namespace App\Domains\Register\Services;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Voucher;
 use App\MemberStatus;
 use App\Models\Member;
-use App\Models\Season;
-use App\Models\Voucher;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

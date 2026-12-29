@@ -3,10 +3,15 @@
 namespace Tests\Feature\RegisterStock;
 
 use App\Actions\Member\DeleteUnusedMemberVouchersAction;
-use App\Actions\Ticket\CreateTicketAction;
-use App\Actions\Ticket\RefundTicketAction;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Services\TicketCalculator;
 use App\Domains\Stock\Actions\CompactStockHistory;
 use App\Domains\Stock\Actions\CompleteStockCount;
 use App\Domains\Stock\Actions\CreateStockCount;
@@ -18,12 +23,7 @@ use App\Domains\Stock\Services\StockReportService;
 use App\Domains\Stock\Services\StockService;
 use App\Http\Controllers\BackOffice\Register\ReportExportController;
 use App\Models\Member;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
 use App\Models\User;
-use App\Models\Voucher;
-use App\Services\TicketCalculator;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -150,7 +150,7 @@ class KnownBugsTest extends TestCase
         $this->compact();
         $this->travel(1)->minutes();
 
-        app(RefundTicketAction::class)->execute($ticket);
+        app(RefundTicket::class)->execute($ticket);
 
         $this->assertKnownBug(correct: 20, today: 18, actual: $this->stockOnHand());
     }
@@ -281,7 +281,7 @@ class KnownBugsTest extends TestCase
     public function test_b21_refunded_voucher_is_shown_as_unused_but_not_deleted_as_such(): void
     {
         $voucher = $this->createVoucher(['discount_percent' => 100]);
-        app(RefundTicketAction::class)->execute($this->sell(1, ['voucher_ids' => [$voucher->id]]));
+        app(RefundTicket::class)->execute($this->sell(1, ['voucher_ids' => [$voucher->id]]));
         $this->assertFalse($voucher->refresh()->isUsed());
 
         $deleted = app(DeleteUnusedMemberVouchersAction::class)->execute($voucher->member);
@@ -298,7 +298,7 @@ class KnownBugsTest extends TestCase
     /** @param array<string, mixed> $item */
     private function sell(int $quantity = 2, array $item = []): Ticket
     {
-        return app(CreateTicketAction::class)->execute([
+        return app(CreateTicket::class)->execute([
             'payment_method' => 'cash', 'sold_at' => now()->toDateTimeString(), 'stock_location_id' => $this->location->id,
             'items' => [['product_id' => $this->beer->id, 'quantity' => $quantity] + $item],
         ], $this->day, app(TicketCalculator::class));

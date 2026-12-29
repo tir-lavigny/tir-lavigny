@@ -3,12 +3,12 @@
 namespace App\Domains\Stock\Actions;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockCountLine;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

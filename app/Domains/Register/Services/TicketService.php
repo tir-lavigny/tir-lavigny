@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services;
+namespace App\Domains\Register\Services;
 
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Ticket;
 use App\Domains\Stock\Services\StockService;
-use App\Models\OperatingDay;
-use App\Models\Ticket;
 use App\Traits\ConvertsLocalDatetimes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

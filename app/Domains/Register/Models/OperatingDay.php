@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Register\Models;
 
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Support\Money;
-use Database\Factories\OperatingDayFactory;
+use Database\Factories\Domains\Register\Models\OperatingDayFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

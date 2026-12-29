@@ -2,9 +2,9 @@
 
 namespace App\Domains\Stock\Models;
 
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockCountType;
 use App\LogsActivity;
-use App\Models\Season;
 use Database\Factories\Domains\Stock\Models\StockCountFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

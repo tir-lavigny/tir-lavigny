@@ -3,7 +3,7 @@
 namespace App\Domains\Stock\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\Season;
+use App\Domains\Register\Models\Season;
 use Database\Factories\Domains\Stock\Models\StockArchivedMovementFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\API\Register;
 
+use App\Domains\Register\Mail\OperatingDayClosed;
+use App\Domains\Register\Models\OperatingDay;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Register\StoreDayRequest;
 use App\Http\Requests\API\Register\UpdateDayRequest;
 use App\Http\Resources\OperatingDayResource;
-use App\Mail\OperatingDayClosed;
-use App\Models\OperatingDay;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;

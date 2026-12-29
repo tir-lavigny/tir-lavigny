@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\OperatingDay;
-use App\Models\Season;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;

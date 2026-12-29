@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\API\Register;
 
-use App\Actions\Ticket\CreateTicketAction;
-use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Services\TicketCalculator;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Register\StoreTicketPreviewRequest;
 use App\Http\Requests\API\Register\StoreTicketRequest;
-use App\Models\OperatingDay;
-use App\Models\Ticket;
-use App\Services\TicketCalculator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -23,7 +23,7 @@ class TicketController extends Controller implements HasMiddleware
         ];
     }
 
-    public function store(CreateTicketAction $action, StoreTicketRequest $request, TicketCalculator $calculator): JsonResponse
+    public function store(CreateTicket $action, StoreTicketRequest $request, TicketCalculator $calculator): JsonResponse
     {
         $day = OperatingDay::findOrFail($request->input('operating_day_id'));
         assert($day instanceof OperatingDay);
@@ -71,7 +71,7 @@ class TicketController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function refund(RefundTicketAction $action, Ticket $ticket): JsonResponse
+    public function refund(RefundTicket $action, Ticket $ticket): JsonResponse
     {
         $day = $ticket->operatingDay;
         assert($day instanceof OperatingDay);

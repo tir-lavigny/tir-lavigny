@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Actions\Ticket;
+namespace App\Domains\Register\Actions\Tickets;
 
-use App\Models\Ticket;
-use App\Services\TicketService;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Services\TicketService;
 use Illuminate\Support\Facades\DB;
 
-class RefundTicketAction
+class RefundTicket
 {
     public function __construct(
         private readonly TicketService $ticketService,

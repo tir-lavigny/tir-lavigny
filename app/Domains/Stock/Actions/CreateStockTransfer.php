@@ -3,13 +3,13 @@
 namespace App\Domains\Stock\Actions;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Exceptions\StockTransferInsufficientStock;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockTransfer;
 use App\Domains\Stock\Models\StockTransferLine;
 use App\Domains\Stock\Services\StockService;
-use App\Models\Season;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

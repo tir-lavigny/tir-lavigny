@@ -2,11 +2,11 @@
 
 namespace App\Actions\Member;
 
+use App\Domains\Register\Models\Voucher;
 use App\Models\ActivityLog;
 use App\Models\Member;
 use App\Models\MemberRegistration;
 use App\Models\User;
-use App\Models\Voucher;
 use App\Services\MemberDataOwnerInterface;
 use App\Services\MemberSyncService;
 use Illuminate\Container\Attributes\Tag;

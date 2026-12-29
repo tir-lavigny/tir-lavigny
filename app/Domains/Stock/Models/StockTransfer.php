@@ -2,8 +2,8 @@
 
 namespace App\Domains\Stock\Models;
 
+use App\Domains\Register\Models\Season;
 use App\LogsActivity;
-use App\Models\Season;
 use Database\Factories\Domains\Stock\Models\StockTransferFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

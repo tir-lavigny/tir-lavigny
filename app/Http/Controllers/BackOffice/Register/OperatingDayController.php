@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
-use App\Actions\Ticket\CreateTicketAction;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\TicketCalculator;
 use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Register\StoreOperatingDayRequest;
 use App\Http\Requests\BackOffice\Register\UpdateOperatingDayRequest;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Services\TicketCalculator;
 use App\Support\Money;
 use Carbon\Carbon;
 use Closure;
@@ -121,7 +121,7 @@ class OperatingDayController extends Controller implements HasMiddleware
     public function storeCorrection(
         Request $request,
         OperatingDay $operatingDay,
-        CreateTicketAction $action,
+        CreateTicket $action,
         TicketCalculator $calculator,
     ): RedirectResponse {
         $validated = $request->validate([

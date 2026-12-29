@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Models\CashMovement;
+use App\Domains\Register\Models\Season;
 use App\Http\Controllers\Controller;
-use App\Models\CashMovement;
-use App\Models\Season;
 use App\Support\Money;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;

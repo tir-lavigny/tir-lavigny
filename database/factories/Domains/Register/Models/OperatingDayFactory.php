@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Domains\Register\Models;
 
-use App\Models\OperatingDay;
-use App\Models\Season;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class OperatingDayFactory extends Factory
 {
+    protected $model = OperatingDay::class;
+
     public function definition(): array
     {
         $date = fake()->dateTimeBetween('-1 year', 'now');

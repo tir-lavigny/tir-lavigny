@@ -2,12 +2,12 @@
 
 namespace Tests\Unit\Models;
 
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockCountLine;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
-use App\Models\Season;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;

@@ -3,9 +3,9 @@
 namespace Tests\Unit\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;

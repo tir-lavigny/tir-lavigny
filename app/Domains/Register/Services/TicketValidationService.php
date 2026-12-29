@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Domains\Register\Services;
 
+use App\Domains\Register\Models\OperatingDay;
 use App\MemberStatus;
-use App\Models\OperatingDay;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Validator;
 

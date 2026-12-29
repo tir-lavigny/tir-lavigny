@@ -1,10 +1,10 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Domains\Register\Models;
 
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Ticket;
 use App\Domains\Stock\Models\StockLocation;
-use App\Models\OperatingDay;
-use App\Models\Ticket;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class TicketFactory extends Factory
 {
+    protected $model = Ticket::class;
+
     public function definition(): array
     {
         return [

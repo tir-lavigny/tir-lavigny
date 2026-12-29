@@ -4,10 +4,10 @@ namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Services\SeasonVoucherService;
 use App\Http\Controllers\BackOffice\Register\SeasonController;
 use App\Models\Member;
-use App\Models\Season;
-use App\Services\SeasonVoucherService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\JsonResponse;

@@ -2,13 +2,13 @@
 
 namespace App\Domains\Catalog\Models;
 
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use App\Domains\Stock\Models\StockCountLine;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockTransferLine;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
-use App\Models\TicketItem;
-use App\Models\Voucher;
 use Database\Factories\Domains\Catalog\Models\ProductFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

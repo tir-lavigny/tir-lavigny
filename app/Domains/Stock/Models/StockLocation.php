@@ -2,8 +2,8 @@
 
 namespace App\Domains\Stock\Models;
 
+use App\Domains\Register\Models\Ticket;
 use App\LogsActivity;
-use App\Models\Ticket;
 use Database\Factories\Domains\Stock\Models\StockLocationFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

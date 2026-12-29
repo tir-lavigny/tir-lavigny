@@ -4,11 +4,11 @@ namespace Tests\Unit\Models;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
-use App\Models\CashMovement;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
+use App\Domains\Register\Models\CashMovement;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;

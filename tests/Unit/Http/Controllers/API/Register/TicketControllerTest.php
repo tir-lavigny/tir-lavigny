@@ -2,20 +2,20 @@
 
 namespace Tests\Unit\Http\Controllers\API\Register;
 
-use App\Actions\Ticket\CreateTicketAction;
-use App\Actions\Ticket\RefundTicketAction;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Services\TicketCalculator;
 use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\API\Register\TicketController;
 use App\Http\Requests\API\Register\StoreTicketRequest;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
 use App\Models\User;
-use App\Models\Voucher;
-use App\Services\TicketCalculator;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -27,9 +27,9 @@ class TicketControllerTest extends TestCase
 
     private TicketController $controller;
 
-    private CreateTicketAction $createTicketAction;
+    private CreateTicket $createTicketAction;
 
-    private RefundTicketAction $refundTicketAction;
+    private RefundTicket $refundTicketAction;
 
     private TicketCalculator $calculator;
 
@@ -38,8 +38,8 @@ class TicketControllerTest extends TestCase
         parent::setUp();
         $this->seed(RolesAndPermissionsSeeder::class);
         $this->controller = $this->app->make(TicketController::class);
-        $this->createTicketAction = $this->app->make(CreateTicketAction::class);
-        $this->refundTicketAction = $this->app->make(RefundTicketAction::class);
+        $this->createTicketAction = $this->app->make(CreateTicket::class);
+        $this->refundTicketAction = $this->app->make(RefundTicket::class);
         $this->calculator = $this->app->make(TicketCalculator::class);
     }
 

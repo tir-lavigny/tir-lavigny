@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Models\CashMovement;
-use App\Models\OperatingDay;
-use App\Models\Season;
+use App\Domains\Register\Models\CashMovement;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;

@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Register\Models;
 
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
-use Database\Factories\TicketFactory;
+use App\Models\Member;
+use Database\Factories\Domains\Register\Models\TicketFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

@@ -2,19 +2,19 @@
 
 namespace Tests\Unit\Actions\Ticket;
 
-use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Services\TicketService;
 use App\Domains\Stock\Models\StockLocation;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Services\TicketService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
 use Mockery;
 use Tests\TestCase;
 
-class RefundTicketActionTest extends TestCase
+class RefundTicketTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -53,7 +53,7 @@ class RefundTicketActionTest extends TestCase
 
         $day->update(['total_cash' => 25.00, 'total_twint' => 0]);
 
-        $action = $this->app->make(RefundTicketAction::class);
+        $action = $this->app->make(RefundTicket::class);
         $action->execute($ticket);
 
         $this->assertSoftDeleted('tickets', ['id' => $ticket->id]);
@@ -81,7 +81,7 @@ class RefundTicketActionTest extends TestCase
         $spy->shouldReceive('refund')
             ->andReturnUsing(fn ($t) => $service->refund($t));
 
-        $action = new RefundTicketAction($spy);
+        $action = new RefundTicket($spy);
         $action->execute($ticket);
 
         $spy->shouldHaveReceived('refund')->with($ticket);
@@ -104,7 +104,7 @@ class RefundTicketActionTest extends TestCase
             throw new \Exception('failure');
         });
 
-        $action = new RefundTicketAction($spy);
+        $action = new RefundTicket($spy);
 
         try {
             $action->execute($ticket);

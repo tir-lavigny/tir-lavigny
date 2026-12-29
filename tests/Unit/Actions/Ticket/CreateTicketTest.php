@@ -2,22 +2,22 @@
 
 namespace Tests\Unit\Actions\Ticket;
 
-use App\Actions\Ticket\CreateTicketAction;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Services\TicketCalculator;
+use App\Domains\Register\Services\TicketService;
 use App\Domains\Stock\Models\StockLocation;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Services\TicketCalculator;
-use App\Services\TicketService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Log;
 use Mockery;
 use Tests\TestCase;
 
-class CreateTicketActionTest extends TestCase
+class CreateTicketTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -67,7 +67,7 @@ class CreateTicketActionTest extends TestCase
         $product = $this->createProduct($category);
         $location = StockLocation::factory()->create();
 
-        $action = $this->app->make(CreateTicketAction::class);
+        $action = $this->app->make(CreateTicket::class);
 
         $ticket = $action->execute($this->makePayload([
             'payment_method' => 'cash',
@@ -118,7 +118,7 @@ class CreateTicketActionTest extends TestCase
         $spy->shouldReceive('create')
             ->andReturnUsing(fn ($r, $d, $c) => $service->create($r, $d, $c));
 
-        $action = new CreateTicketAction($spy);
+        $action = new CreateTicket($spy);
         $ticket = $action->execute($payload, $day, $this->calculator);
 
         $spy->shouldHaveReceived('create')->with($payload, $day, $this->calculator);
@@ -149,7 +149,7 @@ class CreateTicketActionTest extends TestCase
             throw new \Exception('failure');
         });
 
-        $action = new CreateTicketAction($spy);
+        $action = new CreateTicket($spy);
 
         try {
             $action->execute($this->makePayload([

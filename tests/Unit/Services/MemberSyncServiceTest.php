@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Services;
 
+use App\Domains\Register\Models\Voucher;
 use App\MemberStatus;
 use App\Models\Member;
-use App\Models\Voucher;
 use App\Services\DavServiceInterface;
 use App\Services\MemberSyncService;
 use Illuminate\Foundation\Testing\RefreshDatabase;

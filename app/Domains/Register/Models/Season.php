@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Register\Models;
 
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockMovement;
@@ -9,7 +9,7 @@ use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Support\Money;
 use Carbon\Carbon;
-use Database\Factories\SeasonFactory;
+use Database\Factories\Domains\Register\Models\SeasonFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

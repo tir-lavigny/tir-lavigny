@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\BackOffice\Stock;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\CompleteStockCount;
 use App\Domains\Stock\Actions\CreateStockCount;
 use App\Domains\Stock\Enums\StockCountType;
@@ -11,7 +12,6 @@ use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BackOffice\Stock\CompleteStockCountRequest;
 use App\Http\Requests\BackOffice\Stock\StoreStockCountRequest;
-use App\Models\Season;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;

@@ -1,8 +1,8 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Domains\Register\Models;
 
-use App\Models\Season;
+use App\Domains\Register\Models\Season;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class SeasonFactory extends Factory
 {
+    protected $model = Season::class;
+
     public function definition(): array
     {
         $start = fake()->dateTimeBetween('-1 year', 'now');

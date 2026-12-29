@@ -2,12 +2,12 @@
 
 namespace Tests\Unit\Http\Controllers\API\Register;
 
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
 use App\Http\Controllers\API\Register\OperatingDayController;
 use App\Http\Requests\API\Register\StoreDayRequest;
 use App\Http\Requests\API\Register\UpdateDayRequest;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;

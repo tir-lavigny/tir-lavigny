@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Domains\Register\Models;
 
-use App\Models\CashMovement;
-use App\Models\Season;
+use App\Domains\Register\Models\CashMovement;
+use App\Domains\Register\Models\Season;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

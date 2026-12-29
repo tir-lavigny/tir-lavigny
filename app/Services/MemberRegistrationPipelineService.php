@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Actions\Member\OnboardMemberAction;
+use App\Domains\Register\Services\SeasonVoucherService;
 use App\Mail\MemberRegistrationCompleted as MemberRegistrationCompletedMail;
 use App\Mail\MemberRegistrationError;
 use App\Mail\MemberRegistrationValidationRequested;
