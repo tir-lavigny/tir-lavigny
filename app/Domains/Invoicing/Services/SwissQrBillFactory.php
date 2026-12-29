@@ -3,6 +3,7 @@
 namespace App\Domains\Invoicing\Services;
 
 use App\Domains\Invoicing\Models\Invoice;
+use App\Domains\Invoicing\Support\QrBillText;
 use RuntimeException;
 use Sprain\SwissQrBill\DataGroup\Element\AdditionalInformation;
 use Sprain\SwissQrBill\DataGroup\Element\CreditorInformation;
@@ -30,11 +31,11 @@ class SwissQrBillFactory
         $qrBill->setCreditorInformation(CreditorInformation::create((string) $invoice->creditor_iban));
 
         $qrBill->setUltimateDebtor(StructuredAddress::createWithStreet(
-            $invoice->recipient_name,
-            $invoice->recipient_address,
+            QrBillText::printable($invoice->recipient_name),
+            QrBillText::printable($invoice->recipient_address),
             null,
             $invoice->recipient_postal_code,
-            $invoice->recipient_city,
+            QrBillText::printable($invoice->recipient_city),
             $invoice->recipient_country,
         ));
 
