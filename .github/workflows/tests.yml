@@ -26,6 +26,14 @@ jobs:
           --health-timeout=5s
           --health-retries=20
 
+    env:
+      DB_CONNECTION: mariadb
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: laravel
+      DB_USERNAME: root
+      DB_PASSWORD: root
+
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -85,24 +93,27 @@ jobs:
           key: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-${{ github.ref_name }}
           restore-keys: phpunit-result-${{ runner.os }}-${{ hashFiles('composer.lock') }}-
 
-      # Each parallel process gets its own database (laravel_test_1, laravel_test_2...).
+      # Runs paratest with Laravel's runner, which gives each process its own database (laravel_test_1, laravel_test_2...).
+      # Plain paratest would make all processes share, and reset, the same MariaDB database.
       - name: Tests
-        env:
-          DB_CONNECTION: mariadb
-          DB_HOST: 127.0.0.1
-          DB_PORT: 3306
-          DB_DATABASE: laravel
-          DB_USERNAME: root
-          DB_PASSWORD: root
         run: |
           mkdir -p build
           echo "cores: $(nproc)"
           php artisan test --parallel --processes=auto --max-processes=4 --no-coverage \
             --order-by=defects --log-junit build/junit.xml
 
+      # Not in parallel: these tests start their own PHP processes, which connect to DB_DATABASE.
+      - name: Concurrency Tests
+        run: ./vendor/bin/phpunit --no-coverage --group=concurrency
+        env:
+          RUN_CONCURRENCY_TESTS: '1'
+
       # Development and E2E tests still use SQLite.
       - name: Migration Tests on SQLite
         run: ./vendor/bin/phpunit --no-coverage tests/Feature/Migrations
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
 
       - name: Publish slowest tests
         if: always()
@@ -127,60 +138,3 @@ jobs:
             fi
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-
-  concurrency:
-    runs-on: ubuntu-latest
-
-    services:
-      mariadb:
-        image: mariadb:10.6
-        env:
-          MARIADB_DATABASE: laravel
-          MARIADB_ROOT_PASSWORD: root
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mariadb-admin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval=5s
-          --health-timeout=5s
-          --health-retries=20
-
-    env:
-      MEMBER_DATA_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
-      DB_CONNECTION: mariadb
-      DB_HOST: 127.0.0.1
-      DB_PORT: 3306
-      DB_DATABASE: laravel
-      DB_USERNAME: root
-      DB_PASSWORD: root
-      RUN_CONCURRENCY_TESTS: '1'
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Setup PHP
-        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
-        with:
-          php-version: 8.4
-          extensions: pdo_mysql
-          tools: composer:v2
-
-      - name: Install Dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
-
-      - name: Create SQLite Database for Telescope
-        run: touch database/telescope.sqlite
-
-      - name: Copy Environment File
-        run: cp .env.example .env
-
-      - name: Generate Application Key
-        run: php artisan key:generate
-
-      - name: Migrate Test Database
-        run: php artisan migrate --force
-
-      - name: Concurrency Tests
-        run: ./vendor/bin/phpunit --group=concurrency
