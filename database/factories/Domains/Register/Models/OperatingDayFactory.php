@@ -15,7 +15,7 @@ class OperatingDayFactory extends Factory
 
     public function definition(): array
     {
-        $date = fake()->dateTimeBetween('-1 year', 'now');
+        $date = now()->subDays(fake()->unique()->numberBetween(0, 365));
 
         return [
             'date' => $date,
