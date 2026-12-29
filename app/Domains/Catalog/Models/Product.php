@@ -2,11 +2,7 @@
 
 namespace App\Domains\Catalog\Models;
 
-use App\Domains\Register\Models\TicketItem;
-use App\Domains\Register\Models\Voucher;
-use App\Domains\Stock\Models\StockCountLine;
-use App\Domains\Stock\Models\StockMovement;
-use App\Domains\Stock\Models\StockTransferLine;
+use App\Domains\Catalog\Exceptions\CorrectionProductProtected;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use Database\Factories\Domains\Catalog\Models\ProductFactory;
@@ -83,46 +79,6 @@ class Product extends Model
     }
 
     /**
-     * @return HasMany<TicketItem, $this>
-     */
-    public function ticketItems(): HasMany
-    {
-        return $this->hasMany(TicketItem::class);
-    }
-
-    /**
-     * @return HasMany<Voucher, $this>
-     */
-    public function vouchers(): HasMany
-    {
-        return $this->hasMany(Voucher::class);
-    }
-
-    /**
-     * @return HasMany<StockMovement, $this>
-     */
-    public function stockMovements(): HasMany
-    {
-        return $this->hasMany(StockMovement::class);
-    }
-
-    /**
-     * @return HasMany<StockCountLine, $this>
-     */
-    public function stockCountLines(): HasMany
-    {
-        return $this->hasMany(StockCountLine::class);
-    }
-
-    /**
-     * @return HasMany<StockTransferLine, $this>
-     */
-    public function stockTransferLines(): HasMany
-    {
-        return $this->hasMany(StockTransferLine::class);
-    }
-
-    /**
      * @return HasMany<PriceListItem, $this>
      */
     public function priceListItems(): HasMany
@@ -139,13 +95,13 @@ class Product extends Model
     {
         static::updating(function (Product $product) {
             if ($product->getOriginal('name') === 'Correction' && $product->isDirty(['name', 'category_id', 'unit_price_cents', 'allows_custom_price', 'is_stockable'])) {
-                abort(422, 'Le produit Correction est protégé.');
+                throw CorrectionProductProtected::product();
             }
         });
 
         static::deleting(function (Product $product) {
             if ($product->isCorrection()) {
-                abort(422, 'Le produit Correction est protégé.');
+                throw CorrectionProductProtected::product();
             }
         });
     }

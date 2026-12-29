@@ -3,7 +3,6 @@
 namespace App\Domains\Stock\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Domains\Register\Models\Season;
 use Database\Factories\Domains\Stock\Models\StockArchivedMovementFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -48,14 +47,6 @@ class StockArchivedMovement extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
-    }
-
-    /**
-     * @return BelongsTo<Season, $this>
-     */
-    public function season(): BelongsTo
-    {
-        return $this->belongsTo(Season::class);
     }
 
     protected static function booted(): void

@@ -3,7 +3,6 @@
 namespace App\Domains\Stock\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\LogsActivity;
 use Database\Factories\Domains\Stock\Models\StockMovementFactory;
@@ -48,14 +47,6 @@ class StockMovement extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
-    }
-
-    /**
-     * @return BelongsTo<Season, $this>
-     */
-    public function season(): BelongsTo
-    {
-        return $this->belongsTo(Season::class);
     }
 
     /**

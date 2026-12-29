@@ -54,7 +54,7 @@ class StockLossController extends Controller implements HasMiddleware
         $product = Product::findOrFail((int) $request->validated('product_id'));
 
         $action->execute(
-            season: $season,
+            seasonId: $season?->id,
             location: $location,
             product: $product,
             quantity: $request->validated('quantity'),

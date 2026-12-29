@@ -53,11 +53,10 @@ class StockLossController extends Controller implements HasMiddleware
             return response()->json(['data' => []], 400);
         }
 
-        $season = $operatingDay->season;
         $product = Product::findOrFail((int) $request->validated('product_id'));
 
         $stockLoss = $action->execute(
-            season: $season,
+            seasonId: $operatingDay->season_id,
             location: $stockLocation,
             product: $product,
             quantity: $request->validated('quantity'),

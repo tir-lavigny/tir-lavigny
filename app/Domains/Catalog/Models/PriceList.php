@@ -4,6 +4,7 @@ namespace App\Domains\Catalog\Models;
 
 use App\LogsActivity;
 use Database\Factories\Domains\Catalog\Models\PriceListFactory;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,5 +32,13 @@ class PriceList extends Model
     public function items(): HasMany
     {
         return $this->hasMany(PriceListItem::class);
+    }
+
+    /**
+     * @return Collection<int, PriceListItem>
+     */
+    public function itemsWithDeletedProducts(): Collection
+    {
+        return $this->items()->with(['product' => fn ($query) => $query->withTrashed()])->get();
     }
 }

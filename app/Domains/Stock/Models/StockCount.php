@@ -2,7 +2,6 @@
 
 namespace App\Domains\Stock\Models;
 
-use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Enums\StockCountType;
 use App\LogsActivity;
 use Database\Factories\Domains\Stock\Models\StockCountFactory;
@@ -30,14 +29,6 @@ class StockCount extends Model
         'type' => StockCountType::class,
         'completed_at' => 'datetime',
     ];
-
-    /**
-     * @return BelongsTo<Season, $this>
-     */
-    public function season(): BelongsTo
-    {
-        return $this->belongsTo(Season::class);
-    }
 
     /**
      * @return BelongsTo<StockLocation, $this>

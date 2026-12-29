@@ -62,7 +62,7 @@ class StockTransferController extends Controller implements HasMiddleware
 
         try {
             $action->execute(
-                season: $season,
+                seasonId: $season?->id,
                 fromLocation: $fromLocation,
                 toLocation: $toLocation,
                 items: $items,

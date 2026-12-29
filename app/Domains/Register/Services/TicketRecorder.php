@@ -4,29 +4,33 @@ namespace App\Domains\Register\Services;
 
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Ticket;
-use App\Domains\Stock\Services\StockService;
 use App\Traits\ConvertsLocalDatetimes;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class TicketService
+/**
+ * Writes a ticket with its lines, its stock movements and the totals of its day,
+ * whatever the state of the day.
+ */
+class TicketRecorder
 {
     use ConvertsLocalDatetimes;
 
     public function __construct(
-        private readonly StockService $stockService,
+        private readonly TicketCalculator $calculator,
+        private readonly TicketStock $ticketStock,
     ) {}
 
     /**
      * @param  array<string, mixed>  $data
      */
-    public function create(array $data, OperatingDay $day, TicketCalculator $calculator): Ticket
+    public function record(OperatingDay $day, array $data): Ticket
     {
-        $ticket = DB::transaction(function () use ($data, $day, $calculator) {
+        $ticket = DB::transaction(function () use ($day, $data): Ticket {
             /** @var array<int, array{product_id: int, quantity: int, custom_unit_price?: float, voucher_ids?: array<int, int|null>}> $items */
             $items = $data['items'];
 
-            $result = $calculator->computeCents($items);
+            $result = $this->calculator->computeCents($items);
 
             $ticket = Ticket::create([
                 'total_cents' => $result['total_cents'],
@@ -41,7 +45,7 @@ class TicketService
                 $ticket->ticketItems()->create($itemData);
             }
 
-            $this->stockService->deductForTicket($ticket);
+            $this->ticketStock->deduct($ticket);
 
             $day->recalculateTotals();
 
@@ -59,34 +63,5 @@ class TicketService
         ]);
 
         return $ticket;
-    }
-
-    public function refund(Ticket $ticket): void
-    {
-        abort_if($ticket->trashed(), 422, 'Ticket is already refunded.');
-
-        $day = $ticket->operatingDay;
-        $ticketId = $ticket->id;
-        $total = $ticket->total;
-        $paymentMethod = $ticket->payment_method;
-        $memberId = $ticket->member_id;
-
-        DB::transaction(function () use ($ticket, $day) {
-            $this->stockService->reverseForTicket($ticket);
-
-            $ticket->delete();
-
-            $day->recalculateTotals();
-            $day->season->recalculateClosingBalances();
-        });
-
-        Log::info('Ticket refunded', [
-            'ticket_id' => $ticketId,
-            'operating_day_id' => $day->id,
-            'stock_location_id' => $ticket->stock_location_id,
-            'member_id' => $memberId,
-            'payment_method' => $paymentMethod,
-            'total' => $total,
-        ]);
     }
 }

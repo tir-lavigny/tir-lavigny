@@ -4,7 +4,7 @@ namespace App\Domains\Stock\Actions;
 
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockCount;
-use App\Domains\Stock\Services\StockService;
+use App\Domains\Stock\Services\StockLedger;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use LogicException;
@@ -12,7 +12,7 @@ use LogicException;
 class CompleteStockCount
 {
     public function __construct(
-        private readonly StockService $stockService,
+        private readonly StockLedger $stockLedger,
     ) {}
 
     public function execute(StockCount $count): StockCount
@@ -37,13 +37,13 @@ class CompleteStockCount
                 $difference = $line->counted_quantity - $line->expected_quantity;
 
                 if ($difference !== 0) {
-                    $this->stockService->addMovement(
+                    $this->stockLedger->record(
                         product: $line->product,
                         location: $count->stockLocation,
                         quantity: $difference,
                         type: StockMovementType::Adjustment,
                         reference: $count,
-                        season: $count->season,
+                        seasonId: $count->season_id,
                     );
 
                     $adjustedLines++;

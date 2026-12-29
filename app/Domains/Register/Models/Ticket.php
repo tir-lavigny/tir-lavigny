@@ -2,6 +2,7 @@
 
 namespace App\Domains\Register\Models;
 
+use App\Domains\Stock\Contracts\StockMovementSource;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\LogsActivity;
@@ -21,7 +22,7 @@ use LogicException;
  * @property string $total
  * @property int $total_cents
  */
-class Ticket extends Model
+class Ticket extends Model implements StockMovementSource
 {
     /** @use HasFactory<TicketFactory> */
     use HasFactory, HasMoneyColumns, LogsActivity, SoftDeletes;
@@ -104,6 +105,11 @@ class Ticket extends Model
     public function stockLocation(): BelongsTo
     {
         return $this->belongsTo(StockLocation::class);
+    }
+
+    public static function stockMovementLabel(int $id): string
+    {
+        return "Ticket #{$id}";
     }
 
     /**
