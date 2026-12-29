@@ -144,7 +144,7 @@ class KnownBugsTest extends TestCase
         $this->assertKnownBug(correct: 0, today: 1, actual: $this->beer->childProducts()->count());
     }
 
-    public function test_b10_refund_after_a_compaction_does_not_restore_the_stock(): void
+    public function test_b10_refund_after_a_compaction_restores_the_stock(): void
     {
         $ticket = $this->sell();
         $this->compact();
@@ -152,7 +152,7 @@ class KnownBugsTest extends TestCase
 
         app(RefundTicket::class)->execute($ticket);
 
-        $this->assertKnownBug(correct: 20, today: 18, actual: $this->stockOnHand());
+        $this->assertSame(20, $this->stockOnHand());
     }
 
     public function test_b11_season_report_loses_the_movements_archived_by_a_compaction(): void
