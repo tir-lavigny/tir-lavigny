@@ -7,11 +7,13 @@ use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\CompleteStockCount;
 use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Exceptions\StockCountAlreadyCompleted;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockCountLine;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;
@@ -28,7 +30,7 @@ class CompleteStockCountTest extends TestCase
     {
         parent::setUp();
         $this->stockLedger = new StockLedger;
-        $this->action = new CompleteStockCount($this->stockLedger);
+        $this->action = new CompleteStockCount($this->stockLedger, new StockLevels);
     }
 
     private function createOpenCount(StockLocation $location, Season $season): StockCount
@@ -41,6 +43,17 @@ class CompleteStockCountTest extends TestCase
         ]);
     }
 
+    private function countLine(StockCount $count, Product $product, int $stock): void
+    {
+        $this->stockLedger->record($product, $count->stockLocation, $stock, StockMovementType::Initial);
+
+        StockCountLine::create([
+            'stock_count_id' => $count->id,
+            'product_id' => $product->id,
+            'expected_quantity' => $stock,
+        ]);
+    }
+
     public function test_positive_difference_creates_positive_adjustment(): void
     {
         $season = Season::factory()->create();
@@ -49,14 +62,9 @@ class CompleteStockCountTest extends TestCase
 
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 10,
-            'counted_quantity' => 15,
-        ]);
+        $this->countLine($count, $product, stock: 10);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => 15]);
 
         $this->assertDatabaseHas('stock_movements', [
             'product_id' => $product->id,
@@ -76,14 +84,9 @@ class CompleteStockCountTest extends TestCase
 
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 10,
-            'counted_quantity' => 7,
-        ]);
+        $this->countLine($count, $product, stock: 10);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => 7]);
 
         $this->assertDatabaseHas('stock_movements', [
             'product_id' => $product->id,
@@ -101,16 +104,11 @@ class CompleteStockCountTest extends TestCase
 
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 10,
-            'counted_quantity' => 10,
-        ]);
+        $this->countLine($count, $product, stock: 10);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => 10]);
 
-        $this->assertDatabaseCount('stock_movements', 0);
+        $this->assertDatabaseMissing('stock_movements', ['type' => StockMovementType::Adjustment]);
     }
 
     public function test_movement_references_the_stock_count(): void
@@ -121,14 +119,9 @@ class CompleteStockCountTest extends TestCase
 
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 5,
-            'counted_quantity' => 8,
-        ]);
+        $this->countLine($count, $product, stock: 5);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => 8]);
 
         $movement = StockMovement::where('reference_type', (new StockCount)->getMorphClass())
             ->where('reference_id', $count->id)
@@ -147,14 +140,9 @@ class CompleteStockCountTest extends TestCase
 
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 10,
-            'counted_quantity' => 10,
-        ]);
+        $this->countLine($count, $product, stock: 10);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => 10]);
 
         $count->refresh();
         $this->assertEquals('completed', $count->status);
@@ -163,8 +151,7 @@ class CompleteStockCountTest extends TestCase
 
     public function test_completed_count_cannot_be_completed_again(): void
     {
-        $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('already been completed');
+        $this->expectException(StockCountAlreadyCompleted::class);
 
         $season = Season::factory()->create();
         $location = StockLocation::factory()->create();
@@ -175,14 +162,9 @@ class CompleteStockCountTest extends TestCase
             'stock_location_id' => $location->id,
         ]);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 10,
-            'counted_quantity' => 10,
-        ]);
+        $this->countLine($count, $product, stock: 10);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => 10]);
     }
 
     public function test_all_lines_must_be_counted(): void
@@ -196,14 +178,9 @@ class CompleteStockCountTest extends TestCase
 
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 10,
-            'counted_quantity' => null,
-        ]);
+        $this->countLine($count, $product, stock: 10);
 
-        $this->action->execute($count);
+        $this->action->execute($count, []);
     }
 
     public function test_existing_movements_remain_untouched(): void
@@ -212,31 +189,18 @@ class CompleteStockCountTest extends TestCase
         $location = StockLocation::factory()->create();
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        $this->stockLedger->record(
-            product: $product,
-            location: $location,
-            quantity: 20,
-            type: StockMovementType::Purchase,
-            seasonId: $season->id,
-        );
-
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 20,
-            'counted_quantity' => 18,
-        ]);
+        $this->countLine($count, $product, stock: 20);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => 18]);
 
-        $purchaseMovement = StockMovement::where('product_id', $product->id)
+        $initialMovement = StockMovement::where('product_id', $product->id)
             ->where('stock_location_id', $location->id)
-            ->where('type', StockMovementType::Purchase)
+            ->where('type', StockMovementType::Initial)
             ->first();
 
-        $this->assertEquals(20, $purchaseMovement->quantity);
+        $this->assertEquals(20, $initialMovement->quantity);
     }
 
     public function test_zero_counted_quantity_creates_adjustment(): void
@@ -247,14 +211,9 @@ class CompleteStockCountTest extends TestCase
 
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => 10,
-            'counted_quantity' => 0,
-        ]);
+        $this->countLine($count, $product, stock: 10);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => 0]);
 
         $this->assertDatabaseHas('stock_movements', [
             'product_id' => $product->id,
@@ -272,14 +231,9 @@ class CompleteStockCountTest extends TestCase
 
         $count = $this->createOpenCount($location, $season);
 
-        StockCountLine::create([
-            'stock_count_id' => $count->id,
-            'product_id' => $product->id,
-            'expected_quantity' => -3,
-            'counted_quantity' => -2,
-        ]);
+        $this->countLine($count, $product, stock: -3);
 
-        $this->action->execute($count);
+        $this->action->execute($count, [$product->id => -2]);
 
         $this->assertDatabaseHas('stock_movements', [
             'product_id' => $product->id,
@@ -292,5 +246,20 @@ class CompleteStockCountTest extends TestCase
             ->where('stock_location_id', $location->id)
             ->where('type', StockMovementType::Adjustment)
             ->sum('quantity'));
+    }
+
+    public function test_line_shows_the_stock_it_was_compared_with(): void
+    {
+        $location = StockLocation::factory()->create();
+        $product = Product::factory()->create(['is_stockable' => true]);
+        $count = $this->createOpenCount($location, Season::factory()->create());
+        $this->countLine($count, $product, stock: 20);
+        $this->stockLedger->record($product, $location, -2, StockMovementType::Sale);
+
+        $this->action->execute($count, [$product->id => 17]);
+
+        $line = $count->stockCountLines()->firstOrFail();
+        $this->assertSame([18, 17], [$line->expected_quantity, $line->counted_quantity]);
+        $this->assertSame(17, (new StockLevels)->forProduct($product, $location));
     }
 }

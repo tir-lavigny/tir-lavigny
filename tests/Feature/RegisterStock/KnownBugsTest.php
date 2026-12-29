@@ -167,7 +167,7 @@ class KnownBugsTest extends TestCase
         $this->assertSame([2, 18, 2], [$stock[0]['Ventes'], $stock[0]['Variation saison'], count($movements)]);
     }
 
-    public function test_b12_completed_count_can_be_rewritten(): void
+    public function test_b12_completed_count_cannot_be_rewritten(): void
     {
         $count = $this->startCount();
         $complete = fn (int $quantity): TestResponse => $this->office('POST', route('bo.stock.counts.complete', $count), [
@@ -177,18 +177,18 @@ class KnownBugsTest extends TestCase
 
         $status = $complete(99)->getStatusCode();
 
-        $this->assertKnownBug(correct: [18, 302], today: [99, 500], actual: [$count->stockCountLines()->firstOrFail()->counted_quantity, $status]);
+        $this->assertSame([18, 302], [$count->stockCountLines()->firstOrFail()->counted_quantity, $status]);
+        $this->assertSame('Cet inventaire est déjà terminé.', session('error'));
     }
 
-    public function test_b13_sale_during_a_count_is_deducted_twice(): void
+    public function test_b13_stock_equals_the_counted_quantity_after_a_sale_during_the_count(): void
     {
         $count = $this->startCount();
         $this->sell();
-        $count->stockCountLines()->update(['counted_quantity' => 18]);
 
-        app(CompleteStockCount::class)->execute($count);
+        app(CompleteStockCount::class)->execute($count, [$this->beer->id => 18]);
 
-        $this->assertKnownBug(correct: 18, today: 16, actual: $this->stockOnHand());
+        $this->assertSame(18, $this->stockOnHand());
     }
 
     public function test_b14_ticket_of_a_deleted_product_cannot_be_refunded(): void

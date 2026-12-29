@@ -7,6 +7,8 @@ use App\Domains\Register\Actions\Tickets\CreateTicket;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\CompactStockHistory;
+use App\Domains\Stock\Actions\CreateStockCount;
+use App\Domains\Stock\Enums\StockCountType;
 use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
@@ -57,6 +59,22 @@ PHP, [[(string) $this->day->id, json_encode($this->ticketData())]], fn () => app
 
         $this->assertSame(['ok'], $results);
         $this->assertSame([19, 1], [$this->stockOnHand(), StockMovement::count()]);
+    }
+
+    public function test_count_is_completed_only_once(): void
+    {
+        $count = app(CreateStockCount::class)->execute(null, $this->location, StockCountType::Adjustment, collect([$this->product]));
+        $worker = [(string) $count->id, (string) $this->product->id];
+
+        $results = $this->runWhileLocked($this->location, <<<'PHP'
+app(App\Domains\Stock\Actions\CompleteStockCount::class)->execute(
+    App\Domains\Stock\Models\StockCount::findOrFail((int) $argv[1]),
+    [(int) $argv[2] => 18],
+);
+PHP, [$worker, $worker]);
+
+        $this->assertSame(["Stock count #{$count->id} has already been completed.", 'ok'], $results);
+        $this->assertSame([18, 1], [$this->stockOnHand(), StockMovement::where('type', StockMovementType::Adjustment)->count()]);
     }
 
     private function stockOnHand(): int
