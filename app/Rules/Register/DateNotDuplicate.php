@@ -7,6 +7,9 @@ use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * On a field other than the date, checks today.
+ */
 class DateNotDuplicate implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
@@ -14,15 +17,15 @@ class DateNotDuplicate implements ValidationRule
         $request = request();
         $seasonId = $request->input('season_id');
 
-        $dt = Carbon::now('Europe/Zurich')->setTime(0, 0);
-
         if (! $seasonId) {
             return;
         }
 
+        $date = $attribute === 'date' ? Carbon::parse($value) : Carbon::today('Europe/Zurich');
+
         $exists = DB::table('operating_days')
             ->where('season_id', $seasonId)
-            ->whereDate('date', $dt)
+            ->whereDate('date', $date)
             ->exists();
 
         if ($exists) {

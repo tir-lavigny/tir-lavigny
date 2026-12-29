@@ -74,22 +74,22 @@ class KnownBugsTest extends TestCase
         $this->assertSame([2], array_column($ticket['ticketItems'], 'quantity'));
     }
 
-    public function test_b03_past_day_cannot_be_opened_when_today_has_one(): void
+    public function test_b03_past_day_can_be_opened_when_today_has_one(): void
     {
         $this->day->update(['closed_at' => now()]);
 
         $this->office('POST', route('bo.register.operating-days.store'), ['season_id' => $this->season->id, 'date' => '2026-06-01']);
 
-        $this->assertKnownBug(correct: true, today: false, actual: OperatingDay::whereDate('date', '2026-06-01')->exists());
+        $this->assertTrue(OperatingDay::whereDate('date', '2026-06-01')->exists());
     }
 
-    public function test_b04_opening_an_existing_past_day_is_a_server_error(): void
+    public function test_b04_opening_an_existing_past_day_shows_a_message(): void
     {
         $this->day->update(['closed_at' => now(), 'date' => '2026-06-01']);
 
         $response = $this->office('POST', route('bo.register.operating-days.store'), ['season_id' => $this->season->id, 'date' => '2026-06-01']);
 
-        $this->assertKnownBug(correct: 302, today: 500, actual: $response->getStatusCode());
+        $response->assertRedirect()->assertSessionHasErrors(['date']);
     }
 
     #[TestWith(['api.register.tickets.store', ['operating_day_id' => null]], 'ticket without day')]
