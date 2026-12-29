@@ -43,7 +43,7 @@ class CreditNoteActionsTest extends TestCase
         $this->assertSame(CreditNoteStatus::FullyUsed, $issued->status);
         $this->assertSame('CN-2027-0001', $issued->credit_note_number);
         $this->assertNotNull($issued->issued_at);
-        $this->assertSame(12000, CreditNoteApplication::where('credit_note_id', $issued->id)->sum('amount_cents'));
+        $this->assertSame(12000, (int) CreditNoteApplication::where('credit_note_id', $issued->id)->sum('amount_cents'));
         $this->assertSame(InvoiceStatus::Paid, $invoice->fresh()->status);
         $this->assertSame(0, app(CreditNoteBalanceCalculator::class)->availableCents($issued));
         $this->assertSame(0, app(CustomerAccountLedger::class)->invoiceOutstandingCents($invoice->fresh()));
@@ -58,7 +58,7 @@ class CreditNoteActionsTest extends TestCase
         $issued = app(IssueCreditNote::class)->execute($creditNote, $actor);
 
         $this->assertSame(CreditNoteStatus::FullyUsed, $issued->status);
-        $this->assertSame(5000, CreditNoteApplication::where('credit_note_id', $issued->id)->sum('amount_cents'));
+        $this->assertSame(5000, (int) CreditNoteApplication::where('credit_note_id', $issued->id)->sum('amount_cents'));
         $this->assertSame(InvoiceStatus::PartiallyPaid, $invoice->fresh()->status);
         $this->assertSame(7000, app(CustomerAccountLedger::class)->invoiceOutstandingCents($invoice->fresh()));
         $this->assertSame(0, app(CreditNoteBalanceCalculator::class)->availableCents($issued));

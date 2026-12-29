@@ -11,9 +11,7 @@ class SeasonController extends Controller
 {
     public function getCurrentSeason(): JsonResponse
     {
-        $season = Season::where('start_date', '<=', now())
-            ->where('end_date', '>=', now())
-            ->first();
+        $season = Season::current()->first();
 
         if (! $season) {
             return response()->json(['data' => null], 404);

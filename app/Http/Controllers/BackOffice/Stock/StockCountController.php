@@ -49,9 +49,7 @@ class StockCountController extends Controller implements HasMiddleware
 
     public function store(StoreStockCountRequest $request, CreateStockCountAction $action): RedirectResponse
     {
-        $season = Season::where('start_date', '<=', now())
-            ->where('end_date', '>=', now())
-            ->first();
+        $season = Season::current()->first();
 
         $location = StockLocation::findOrFail((int) $request->validated('stock_location_id'));
         $products = Product::where('is_stockable', true)->get();

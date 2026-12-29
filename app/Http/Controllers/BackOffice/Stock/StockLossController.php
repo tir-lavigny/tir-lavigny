@@ -49,9 +49,7 @@ class StockLossController extends Controller implements HasMiddleware
 
     public function store(StockLocation $location, StoreStockLossRequest $request, RecordStockLossAction $action): RedirectResponse
     {
-        $season = Season::where('start_date', '<=', now())
-            ->where('end_date', '>=', now())
-            ->first();
+        $season = Season::current()->first();
 
         $product = Product::findOrFail((int) $request->validated('product_id'));
 

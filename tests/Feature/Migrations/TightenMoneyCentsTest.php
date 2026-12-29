@@ -25,6 +25,7 @@ class TightenMoneyCentsTest extends TestCase
 
     public function test_it_fills_missing_operating_day_totals_with_zero(): void
     {
+        $this->migration()->down();
         $day = OperatingDay::factory()->create();
 
         DB::table('operating_days')->where('id', $day->id)->update([
@@ -42,6 +43,7 @@ class TightenMoneyCentsTest extends TestCase
 
     public function test_it_fails_when_a_required_amount_is_missing(): void
     {
+        $this->migration()->down();
         $ticket = Ticket::factory()->create();
 
         DB::table('tickets')->where('id', $ticket->id)->update(['total_cents' => null]);
@@ -54,6 +56,10 @@ class TightenMoneyCentsTest extends TestCase
 
     public function test_it_leaves_the_schema_untouched_on_sqlite(): void
     {
+        if (Schema::getConnection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('Only SQLite keeps the columns nullable.');
+        }
+
         $this->migration()->up();
 
         $column = collect(Schema::getColumns('tickets'))->keyBy('name')['total_cents'];

@@ -97,6 +97,24 @@ class InertiaRenderTest extends TestCase
             );
     }
 
+    public function test_home_only_includes_the_six_most_recent_posts(): void
+    {
+        foreach ([3, 7, 1, 5, 2, 6, 4] as $daysAgo) {
+            Post::factory()->create([
+                'title' => "Post {$daysAgo}",
+                'publish_at' => now()->subDays($daysAgo),
+                'expire_at' => null,
+            ]);
+        }
+
+        $this->get('/')
+            ->assertInertia(fn ($page) => $page
+                ->where('posts', fn ($posts) => $posts->pluck('title')->all() === [
+                    'Post 1', 'Post 2', 'Post 3', 'Post 4', 'Post 5', 'Post 6',
+                ])
+            );
+    }
+
     public function test_become_member_page_renders_correct_component(): void
     {
         $this->get('/become-member')
