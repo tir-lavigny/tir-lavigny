@@ -5,9 +5,11 @@ namespace App\Domains\Stock\Services;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Stock\Contracts\StockMovementSource;
 use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockArchivedMovement;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\DB;
@@ -55,9 +57,8 @@ class StockReport
      */
     public function movementRows(CarbonInterface $firstDay, CarbonInterface $lastDay): iterable
     {
-        $movements = StockMovement::with(['stockLocation', 'product'])
-            ->where('created_at', '>=', $firstDay->copy()->startOfDay())
-            ->where('created_at', '<=', $lastDay->copy()->endOfDay())
+        $movements = $this->movementsBetween($firstDay, $lastDay)
+            ->with(['stockLocation', 'product'])
             ->orderBy('created_at')
             ->get();
 
@@ -100,9 +101,8 @@ class StockReport
      */
     private function getActivities(CarbonInterface $firstDay, CarbonInterface $lastDay): array
     {
-        $rows = DB::table('stock_movements')
-            ->where('created_at', '>=', $firstDay->copy()->startOfDay())
-            ->where('created_at', '<=', $lastDay->copy()->endOfDay())
+        $rows = $this->movementsBetween($firstDay, $lastDay)
+            ->toBase()
             ->select(
                 'stock_location_id',
                 'product_id',
@@ -134,6 +134,25 @@ class StockReport
         }
 
         return $result;
+    }
+
+    /**
+     * Includes the movements archived by a compaction.
+     *
+     * @return Builder<StockMovement>
+     */
+    private function movementsBetween(CarbonInterface $firstDay, CarbonInterface $lastDay): Builder
+    {
+        $columns = ['stock_location_id', 'product_id', 'quantity', 'type', 'reference_type', 'reference_id', 'reason'];
+
+        $movements = StockMovement::select([...$columns, 'created_at'])
+            ->toBase()
+            ->unionAll(StockArchivedMovement::select([...$columns, 'original_created_at'])->toBase());
+
+        return StockMovement::query()
+            ->fromSub($movements, 'stock_movements')
+            ->where('created_at', '>=', $firstDay->copy()->startOfDay())
+            ->where('created_at', '<=', $lastDay->copy()->endOfDay());
     }
 
     private function getTypeLabel(StockMovementType $type): string

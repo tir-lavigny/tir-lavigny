@@ -570,6 +570,8 @@ class ReportExportControllerTest extends TestCase
 
         $this->assertCount(1, $rows);
         $this->assertEquals(90, $rows[0]['Stock actuel']);
+        $this->assertEquals(20, $rows[0]['Ventes']);
+        $this->assertEquals(90, $rows[0]['Variation saison']);
     }
 
     public function test_stock_movements_rows_contain_correct_data(): void

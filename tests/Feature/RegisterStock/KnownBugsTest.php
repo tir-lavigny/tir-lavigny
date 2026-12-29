@@ -155,7 +155,7 @@ class KnownBugsTest extends TestCase
         $this->assertSame(20, $this->stockOnHand());
     }
 
-    public function test_b11_season_report_loses_the_movements_archived_by_a_compaction(): void
+    public function test_b11_season_report_includes_the_movements_archived_by_a_compaction(): void
     {
         $this->sell();
         $this->compact();
@@ -164,7 +164,7 @@ class KnownBugsTest extends TestCase
         $stock = iterator_to_array($report->levelRows($this->season->start_date, $this->season->end_date), false);
         $movements = iterator_to_array($report->movementRows($this->season->start_date, $this->season->end_date), false);
 
-        $this->assertKnownBug(correct: [2, 18, 2], today: [0, 0, 0], actual: [$stock[0]['Ventes'], $stock[0]['Variation saison'], count($movements)]);
+        $this->assertSame([2, 18, 2], [$stock[0]['Ventes'], $stock[0]['Variation saison'], count($movements)]);
     }
 
     public function test_b12_completed_count_can_be_rewritten(): void
