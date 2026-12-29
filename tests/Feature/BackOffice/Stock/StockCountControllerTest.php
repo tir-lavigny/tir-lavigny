@@ -9,6 +9,7 @@ use App\Models\StockCount;
 use App\Models\StockCountLine;
 use App\Models\StockLocation;
 use App\Models\User;
+use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -134,6 +135,20 @@ class StockCountControllerTest extends TestCase
         ]);
 
         $response->assertForbidden();
+    }
+
+    public function test_store_links_count_to_season_on_its_last_day(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-31 14:00:00', 'Europe/Zurich'));
+        $season = Season::factory()->create(['start_date' => '2026-01-01', 'end_date' => '2026-12-31']);
+        $location = StockLocation::factory()->create(['active' => true]);
+
+        $this->post(route('bo.stock.counts.store'), [
+            'stock_location_id' => $location->id,
+            'type' => StockCountType::Initial->value,
+        ])->assertRedirect(route('bo.stock.counts.index'));
+
+        $this->assertDatabaseHas('stock_counts', ['stock_location_id' => $location->id, 'season_id' => $season->id]);
     }
 
     public function test_store_does_not_requires_current_season(): void

@@ -9,6 +9,7 @@ use App\Models\StockLocation;
 use App\Models\StockMovement;
 use App\Models\StockTransfer;
 use App\Models\User;
+use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -205,6 +206,29 @@ class StockTransferControllerTest extends TestCase
         ]);
 
         $response->assertForbidden();
+    }
+
+    public function test_store_links_transfer_to_season_on_its_last_day(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-31 14:00:00', 'Europe/Zurich'));
+        $season = Season::factory()->create(['start_date' => '2026-01-01', 'end_date' => '2026-12-31']);
+        $fromLocation = StockLocation::factory()->create(['active' => true]);
+        $toLocation = StockLocation::factory()->create(['active' => true]);
+        $product = Product::factory()->create(['is_stockable' => true]);
+        StockMovement::factory()->create([
+            'product_id' => $product->id,
+            'stock_location_id' => $fromLocation->id,
+            'quantity' => 20,
+            'type' => StockMovementType::Purchase,
+            'season_id' => $season->id,
+        ]);
+
+        $this->post(route('bo.stock.transfers.store', $fromLocation), [
+            'to_location_id' => $toLocation->id,
+            'items' => [['product_id' => $product->id, 'quantity' => 10]],
+        ])->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('stock_transfers', ['from_location_id' => $fromLocation->id, 'season_id' => $season->id]);
     }
 
     public function test_store_does_not_requires_current_season(): void

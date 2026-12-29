@@ -5,7 +5,9 @@ namespace App\Models;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use App\Support\Money;
+use Carbon\Carbon;
 use Database\Factories\SeasonFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -44,6 +46,21 @@ class Season extends Model
     protected function initialBalance(): Attribute
     {
         return $this->moneyAttribute('initial_balance');
+    }
+
+    /**
+     * Seasons running today in Switzerland, first and last day included. When two seasons share a day, the newest
+     * one comes first.
+     *
+     * @param  Builder<Season>  $query
+     */
+    public function scopeCurrent(Builder $query): void
+    {
+        $today = Carbon::today('Europe/Zurich')->toDateString();
+
+        $query->whereDate('start_date', '<=', $today)
+            ->whereDate('end_date', '>=', $today)
+            ->orderByDesc('start_date');
     }
 
     /**
