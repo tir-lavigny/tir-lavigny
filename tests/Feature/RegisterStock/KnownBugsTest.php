@@ -115,16 +115,16 @@ class KnownBugsTest extends TestCase
         $response->assertUnprocessable()->assertJsonValidationErrors(['items.0.custom_unit_price' => 'This product has a fixed price.']);
     }
 
-    #[TestWith([null, 800, '5,00', '8,00'], 'fixed discount above the price')]
-    #[TestWith([0, 200, '2,00', ''], 'fixed discount saved with 0 %')]
-    public function test_b07_report_shows_another_discount_than_the_one_applied(?int $percent, int $fixedCents, string $correct, string $today): void
+    #[TestWith([null, 800, '5,00'], 'fixed discount above the price')]
+    #[TestWith([0, 200, '2,00'], 'fixed discount saved with 0 %')]
+    public function test_b07_report_shows_the_discount_applied(?int $percent, int $fixedCents, string $discount): void
     {
         $voucher = $this->createVoucher(['discount_percent' => $percent, 'discount_fixed_cents' => $fixedCents]);
         $this->sell(1, ['voucher_ids' => [$voucher->id]]);
 
         $rows = iterator_to_array(app(ReportExportController::class)->getRows($this->season, 'items'), false);
 
-        $this->assertKnownBug($correct, $today, $rows[0]['Réduction']);
+        $this->assertSame($discount, $rows[0]['Réduction']);
     }
 
     public function test_b08_attaching_the_same_child_twice_is_a_server_error(): void
