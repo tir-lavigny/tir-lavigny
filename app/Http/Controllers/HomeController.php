@@ -8,11 +8,14 @@ use Inertia\Response;
 
 class HomeController extends Controller
 {
+    private const POST_LIMIT = 6;
+
     public function index(): Response
     {
         $events = Event::with('location')->where('start_datetime', '>=', now())->orderBy('start_datetime')->take(3)->get();
         $posts = Post::published()
             ->orderBy('publish_at', 'desc')
+            ->take(self::POST_LIMIT)
             ->get();
         $nextShootingEvent = Event::whereLike('title', '%Tir militaire%', false)
             ->where('start_datetime', '>=', now())
