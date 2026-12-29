@@ -70,10 +70,19 @@ class TicketValidationService
             ->whereNull('deleted_at')
             ->value('allows_custom_price');
 
-        if ($allowsCustom && ($customPrice === null || $customPrice === '')) {
+        $hasCustomPrice = $customPrice !== null && $customPrice !== '';
+
+        if ($allowsCustom && ! $hasCustomPrice) {
             $validator->errors()->add(
                 "items.{$index}.custom_unit_price",
                 'The custom unit price is required for this product.'
+            );
+        }
+
+        if (! $allowsCustom && $hasCustomPrice) {
+            $validator->errors()->add(
+                "items.{$index}.custom_unit_price",
+                'This product has a fixed price.'
             );
         }
     }

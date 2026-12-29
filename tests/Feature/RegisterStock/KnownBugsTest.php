@@ -105,14 +105,14 @@ class KnownBugsTest extends TestCase
         $response->assertStatus($status);
     }
 
-    public function test_b06_custom_price_is_accepted_on_a_fixed_price_product(): void
+    public function test_b06_custom_price_is_refused_on_a_fixed_price_product(): void
     {
         $response = $this->pos('POST', route('api.register.tickets.store'), [
             'payment_method' => 'cash', 'operating_day_id' => $this->day->id, 'sold_at' => now()->toIso8601String(), 'stock_location_id' => $this->location->id,
             'items' => [['product_id' => $this->beer->id, 'quantity' => 1, 'custom_unit_price' => -50]],
         ]);
 
-        $this->assertKnownBug(correct: 422, today: 201, actual: $response->getStatusCode());
+        $response->assertUnprocessable()->assertJsonValidationErrors(['items.0.custom_unit_price' => 'This product has a fixed price.']);
     }
 
     #[TestWith([null, 800, '5,00', '8,00'], 'fixed discount above the price')]
