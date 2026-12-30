@@ -449,6 +449,7 @@
                     "quantity": 1
                 }
             ],
+            "member_id": 1,
             "operating_day_id": 2,
             "sold_at": "2026-06-15T11:09:00+00:00"
         },

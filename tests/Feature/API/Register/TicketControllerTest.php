@@ -12,6 +12,7 @@ use App\Domains\Register\Models\Ticket;
 use App\Domains\Register\Models\TicketItem;
 use App\Domains\Register\Models\Voucher;
 use App\Domains\Stock\Models\StockLocation;
+use App\Models\Member;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -199,6 +200,7 @@ class TicketControllerTest extends TestCase
         $this->postJson(route('api.register.tickets.store'), [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $voucher->member_id,
             'sold_at' => now()->toDateTimeString(),
             'stock_location_id' => StockLocation::factory()->create()->id,
             'items' => [
@@ -229,20 +231,24 @@ class TicketControllerTest extends TestCase
             'category_id' => $category->id,
             'unit_price' => 10.00,
         ]);
+        $member = Member::factory()->create();
         $voucher1 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
         $voucher2 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
 
         $this->postJson(route('api.register.tickets.store'), [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $member->id,
             'sold_at' => now()->toDateTimeString(),
             'stock_location_id' => StockLocation::factory()->create()->id,
             'items' => [
@@ -288,20 +294,24 @@ class TicketControllerTest extends TestCase
             'category_id' => $category->id,
             'unit_price' => 10.00,
         ]);
+        $member = Member::factory()->create();
         $voucher1 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
         $voucher2 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
 
         $response = $this->postJson(route('api.register.tickets.store'), [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $member->id,
             'sold_at' => now()->toDateTimeString(),
             'stock_location_id' => StockLocation::factory()->create()->id,
             'items' => [
@@ -338,6 +348,7 @@ class TicketControllerTest extends TestCase
         $response = $this->postJson(route('api.register.tickets.store'), [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $voucher->member_id,
             'sold_at' => now()->toDateTimeString(),
             'stock_location_id' => StockLocation::factory()->create()->id,
             'items' => [
@@ -594,6 +605,7 @@ class TicketControllerTest extends TestCase
         $response = $this->postJson(route('api.register.tickets.preview'), [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $voucher->member_id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]],
@@ -620,20 +632,24 @@ class TicketControllerTest extends TestCase
             'category_id' => $category->id,
             'unit_price' => 10.00,
         ]);
+        $member = Member::factory()->create();
         $voucher1 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
         $voucher2 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
 
         $response = $this->postJson(route('api.register.tickets.preview'), [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $member->id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 3, 'voucher_ids' => [$voucher1->id, $voucher2->id]],
@@ -712,6 +728,7 @@ class TicketControllerTest extends TestCase
         $payload = [
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $voucher->member_id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 3, 'voucher_ids' => [$voucher->id]],
