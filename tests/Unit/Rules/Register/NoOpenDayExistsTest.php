@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Rules\Register;
 
-use App\Rules\Register\NoOpenDayExists;
+use App\Domains\Register\Rules\NoOpenDayExists;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;

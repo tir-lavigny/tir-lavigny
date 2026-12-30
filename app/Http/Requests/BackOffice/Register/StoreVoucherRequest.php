@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\BackOffice\Register;
 
-use App\Rules\Register\OnlyOneDiscountType;
+use App\Domains\Register\Rules\OnlyOneDiscountType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 

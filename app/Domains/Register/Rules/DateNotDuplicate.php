@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Rules\Register;
+namespace App\Domains\Register\Rules;
 
 use Carbon\Carbon;
 use Closure;

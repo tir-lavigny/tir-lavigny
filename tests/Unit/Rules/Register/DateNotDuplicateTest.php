@@ -3,7 +3,7 @@
 namespace Tests\Unit\Rules\Register;
 
 use App\Domains\Register\Models\OperatingDay;
-use App\Rules\Register\DateNotDuplicate;
+use App\Domains\Register\Rules\DateNotDuplicate;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
