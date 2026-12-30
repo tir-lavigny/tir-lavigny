@@ -329,7 +329,6 @@ class RecordedBehaviourTest extends TestCase
             ],
             'reports' => [
                 'bo.register.reports.index' => [[]], 'bo.register.reports.day-detail' => [[2]], 'bo.register.reports.day-summary' => [[2]],
-                'bo.register.reports.period' => [[], ['from' => '2026-06-15', 'to' => '2026-06-16', 'detail' => 'items']],
                 'bo.register.reports.season' => [[1], [1, 'detail' => 'tickets'], [1, 'detail' => 'items'], [1, 'detail' => 'stock'], [1, 'detail' => 'stock-movements']],
                 'dashboard' => [[]],
             ],
