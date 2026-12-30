@@ -54,12 +54,4 @@ class StockLocation extends Model
     {
         return $this->hasMany(StockTransfer::class, 'to_location_id');
     }
-
-    /**
-     * @return HasMany<StockSnapshot, $this>
-     */
-    public function stockSnapshots(): HasMany
-    {
-        return $this->hasMany(StockSnapshot::class);
-    }
 }

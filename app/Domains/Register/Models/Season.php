@@ -4,9 +4,6 @@ namespace App\Domains\Register\Models;
 
 use App\Domains\Register\Exceptions\SeasonNotDeletable;
 use App\Domains\Register\Services\SeasonCashLedger;
-use App\Domains\Stock\Models\StockCount;
-use App\Domains\Stock\Models\StockMovement;
-use App\Domains\Stock\Models\StockTransfer;
 use App\LogsActivity;
 use App\Models\Concerns\HasMoneyColumns;
 use Carbon\Carbon;
@@ -78,30 +75,6 @@ class Season extends Model
     public function vouchers(): HasMany
     {
         return $this->hasMany(Voucher::class);
-    }
-
-    /**
-     * @return HasMany<StockMovement, $this>
-     */
-    public function stockMovements(): HasMany
-    {
-        return $this->hasMany(StockMovement::class);
-    }
-
-    /**
-     * @return HasMany<StockCount, $this>
-     */
-    public function stockCounts(): HasMany
-    {
-        return $this->hasMany(StockCount::class);
-    }
-
-    /**
-     * @return HasMany<StockTransfer, $this>
-     */
-    public function stockTransfers(): HasMany
-    {
-        return $this->hasMany(StockTransfer::class);
     }
 
     /**

@@ -46,14 +46,14 @@ class DomainBoundariesTest extends TestCase
     }
 
     /** @param array<int, string> $exceptions */
-    #[TestWith([self::CATALOG, []])]
-    #[TestWith([self::STOCK, []])]
+    #[TestWith([self::CATALOG])]
+    #[TestWith([self::STOCK])]
     #[TestWith([self::REGISTER, [
         'Http/Controllers/BackOffice/DashboardController.php',
         'Http/Controllers/BackOffice/MemberController.php',
         'Models/Member.php',
     ]])]
-    public function test_the_rest_of_the_application_does_not_know_about_the_register(string $domain, array $exceptions): void
+    public function test_the_rest_of_the_application_does_not_know_about_the_register(string $domain, array $exceptions = []): void
     {
         $this->assertNoReference(
             $domain,
