@@ -3,7 +3,7 @@
 namespace Tests\Unit\Rules\Register;
 
 use App\Domains\Register\Models\OperatingDay;
-use App\Rules\Register\DateNotDuplicate;
+use App\Domains\Register\Rules\DateNotDuplicate;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -106,7 +106,7 @@ class DateNotDuplicateTest extends TestCase
         $failed = false;
         $fail = function ($msg) use (&$failed) {
             $failed = true;
-            $this->assertStringContainsString('already exists', $msg);
+            $this->assertSame('Une journée existe déjà à cette date pour cette saison.', $msg);
         };
 
         $this->rule->validate('date', $testDate, $fail);
@@ -132,6 +132,6 @@ class DateNotDuplicateTest extends TestCase
             $messages[] = $message;
         });
 
-        $this->assertSame(['An operating day with this date already exists for this season.'], $messages);
+        $this->assertSame(['Une journée existe déjà à cette date pour cette saison.'], $messages);
     }
 }

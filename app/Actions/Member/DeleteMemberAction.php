@@ -2,7 +2,6 @@
 
 namespace App\Actions\Member;
 
-use App\Domains\Register\Models\Voucher;
 use App\Models\ActivityLog;
 use App\Models\Member;
 use App\Models\MemberRegistration;
@@ -27,9 +26,7 @@ class DeleteMemberAction
     /** @return array{anonymized: bool, dav_success: bool, dav_error: string|null} */
     public function execute(Member $member, User $actor): array
     {
-        $hasVouchers = $member->vouchers()->withTrashed()->exists();
-        $hasTickets = $member->tickets()->withTrashed()->exists();
-        $anonymized = $hasVouchers || $hasTickets || $this->isKeptByADataOwner($member);
+        $anonymized = $this->isKeptByADataOwner($member);
         $registrationId = $member->registration?->id;
 
         DB::transaction(function () use ($member, $anonymized, $registrationId, $actor): void {
@@ -90,12 +87,6 @@ class DeleteMemberAction
             'dav_sync_error' => null,
             'anonymized_at' => now(),
         ])->saveQuietly();
-
-        $member->vouchers()
-            ->withTrashed()
-            ->whereDoesntHave('ticketItems', fn ($query) => $query->withTrashed())
-            ->get()
-            ->each(fn (Voucher $voucher) => $voucher->forceDelete());
 
         $member->delete();
     }

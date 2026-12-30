@@ -9,7 +9,6 @@ use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\DB;
 
@@ -25,19 +24,24 @@ class StockReport
     public function levelRows(CarbonInterface $firstDay, CarbonInterface $lastDay): iterable
     {
         $locations = StockLocation::where('active', true)->orderBy('name')->get();
-        $stockableProducts = Product::where('is_stockable', true)->orderBy('name')->get();
-
-        $currentStock = $this->getCurrentStock($locations);
+        $stockableProducts = Product::withTrashed()->where('is_stockable', true)->orderBy('name')->get();
         $activities = $this->getActivities($firstDay, $lastDay);
 
         foreach ($locations as $location) {
+            $currentStock = $this->stockLevels->quantities($location);
+
             foreach ($stockableProducts as $product) {
                 $activity = $activities[$location->id][$product->id] ?? [];
+                $quantity = $currentStock->get($product->id, 0);
+
+                if ($product->trashed() && $activity === [] && $quantity === 0) {
+                    continue;
+                }
 
                 yield [
                     'Lieu' => $location->name,
-                    'Produit' => $product->name,
-                    'Stock actuel' => $currentStock[$location->id][$product->id] ?? 0,
+                    'Produit' => $product->trashed() ? $product->name.' (supprimé)' : $product->name,
+                    'Stock actuel' => $quantity,
                     'Ventes' => abs($activity['sale_qty'] ?? 0),
                     'Pertes' => abs($activity['loss_qty'] ?? 0),
                     'Entrées transferts' => $activity['transfer_in_qty'] ?? 0,
@@ -75,24 +79,6 @@ class StockReport
                 'Référence' => $this->getReferenceLabel($movement),
             ];
         }
-    }
-
-    /**
-     * @param  Collection<int, StockLocation>  $locations
-     * @return array<int, array<int, int>>
-     */
-    private function getCurrentStock(Collection $locations): array
-    {
-        $result = [];
-
-        foreach ($locations as $location) {
-            $stocks = $this->stockLevels->forLocation($location);
-            foreach ($stocks as $stock) {
-                $result[$location->id][$stock['product_id']] = $stock['quantity'];
-            }
-        }
-
-        return $result;
     }
 
     /**

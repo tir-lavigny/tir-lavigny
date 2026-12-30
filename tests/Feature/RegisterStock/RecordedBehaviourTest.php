@@ -224,7 +224,7 @@ class RecordedBehaviourTest extends TestCase
             ['product_id' => self::PACK, 'quantity' => 2],
             ['product_id' => self::DONATION, 'quantity' => 1, 'custom_unit_price' => 7.35],
         ];
-        $this->pos('POST', 'api.register.tickets.preview', [], ['operating_day_id' => 2, 'sold_at' => now()->toIso8601String(), 'items' => $everything]);
+        $this->pos('POST', 'api.register.tickets.preview', [], ['operating_day_id' => 2, 'member_id' => 1, 'sold_at' => now()->toIso8601String(), 'items' => $everything]);
         $this->sell(2, 'cash', $everything, member: 1);
         $this->sell(2, 'twint', [['product_id' => self::BEER, 'quantity' => 1]], location: self::CELLAR);
         $this->sell(2, 'cash', [['product_id' => self::SYRUP, 'quantity' => 4]]);
@@ -329,7 +329,6 @@ class RecordedBehaviourTest extends TestCase
             ],
             'reports' => [
                 'bo.register.reports.index' => [[]], 'bo.register.reports.day-detail' => [[2]], 'bo.register.reports.day-summary' => [[2]],
-                'bo.register.reports.period' => [[], ['from' => '2026-06-15', 'to' => '2026-06-16', 'detail' => 'items']],
                 'bo.register.reports.season' => [[1], [1, 'detail' => 'tickets'], [1, 'detail' => 'items'], [1, 'detail' => 'stock'], [1, 'detail' => 'stock-movements']],
                 'dashboard' => [[]],
             ],

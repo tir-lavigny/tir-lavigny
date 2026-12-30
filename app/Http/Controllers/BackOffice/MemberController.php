@@ -4,7 +4,6 @@ namespace App\Http\Controllers\BackOffice;
 
 use App\Actions\Member\ArchiveMemberAction;
 use App\Actions\Member\DeleteMemberAction;
-use App\Actions\Member\DeleteUnusedMemberVouchersAction;
 use App\Actions\Member\OnboardMemberAction;
 use App\Actions\Member\RestoreMemberAction;
 use App\Actions\Member\RetryDavDeleteAction;
@@ -19,6 +18,7 @@ use App\Http\Requests\BackOffice\UpdateMemberRequest;
 use App\MemberStatus;
 use App\Models\Member;
 use App\Services\MemberDavSyncFailureNotifier;
+use App\Services\MemberVouchersInterface;
 use App\Traits\SearchesAccentInsensitively;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -245,7 +245,7 @@ class MemberController extends Controller implements HasMiddleware
 
     public function destroyUnusedVouchers(
         Member $member,
-        DeleteUnusedMemberVouchersAction $action,
+        MemberVouchersInterface $vouchers,
     ): RedirectResponse {
         if (! Auth::user()?->can('manage vouchers')) {
             abort(403);
@@ -255,7 +255,7 @@ class MemberController extends Controller implements HasMiddleware
             return back()->with('error', 'Impossible de supprimer les bons d\'un membre anonymisé.');
         }
 
-        $count = $action->execute($member);
+        $count = $vouchers->deleteUnused($member);
 
         return back()->with('success', $count.' bon(s) inutilisé(s) supprimé(s).');
     }

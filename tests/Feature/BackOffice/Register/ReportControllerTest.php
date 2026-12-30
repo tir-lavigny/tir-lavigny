@@ -6,7 +6,6 @@ use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
 use App\Models\User;
-use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -54,27 +53,6 @@ class ReportControllerTest extends TestCase
         Ticket::factory()->cash()->create(['operating_day_id' => $day->id, 'total' => 30.00]);
 
         $response = $this->get(route('bo.register.reports.day-summary', $day));
-
-        $response->assertOk();
-    }
-
-    public function test_period_returns_report(): void
-    {
-        $season = Season::factory()->create();
-        OperatingDay::factory()->create([
-            'season_id' => $season->id,
-            'date' => Carbon::now()->subDays(5)->toDateString(),
-        ]);
-        OperatingDay::factory()->create([
-            'season_id' => $season->id,
-            'date' => Carbon::now()->subDays(3)->toDateString(),
-        ]);
-
-        $response = $this->get(route('bo.register.reports.period'), [
-            'from' => Carbon::now()->subWeek()->toDateString(),
-            'to' => Carbon::now()->toDateString(),
-            'detail' => 'balance',
-        ]);
 
         $response->assertOk();
     }

@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Rules\Register;
 
-use App\Rules\Register\OnlyOneDiscountType;
+use App\Domains\Register\Rules\OnlyOneDiscountType;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Request;
 use Tests\TestCase;

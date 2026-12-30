@@ -25,14 +25,6 @@ class StockSnapshotLine extends Model
     ];
 
     /**
-     * @return BelongsTo<StockSnapshot, $this>
-     */
-    public function stockSnapshot(): BelongsTo
-    {
-        return $this->belongsTo(StockSnapshot::class);
-    }
-
-    /**
      * @return BelongsTo<Product, $this>
      */
     public function product(): BelongsTo

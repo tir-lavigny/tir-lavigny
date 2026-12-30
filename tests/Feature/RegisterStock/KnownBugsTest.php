@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\RegisterStock;
 
-use App\Actions\Member\DeleteUnusedMemberVouchersAction;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Register\Actions\Tickets\CreateTicket;
@@ -24,6 +23,7 @@ use App\Domains\Stock\Services\StockReport;
 use App\Http\Controllers\BackOffice\Register\ReportExportController;
 use App\Models\Member;
 use App\Models\User;
+use App\Services\MemberVouchersInterface;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -280,7 +280,7 @@ class KnownBugsTest extends TestCase
         app(RefundTicket::class)->execute($this->sell(1, ['voucher_ids' => [$voucher->id]]));
         $this->assertFalse($voucher->refresh()->isUsed());
 
-        $deleted = app(DeleteUnusedMemberVouchersAction::class)->execute($voucher->member);
+        $deleted = app(MemberVouchersInterface::class)->deleteUnused($voucher->member);
 
         $this->assertSame(1, $deleted);
     }

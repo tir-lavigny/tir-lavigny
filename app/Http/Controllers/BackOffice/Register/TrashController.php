@@ -99,7 +99,7 @@ class TrashController extends Controller implements HasMiddleware
                     'type' => $type,
                     'deleted_at' => $model->deleted_at,
                 ],
-                'will_restore' => $this->getChildrenCounts($model, $type),
+                'will_restore' => $model instanceof Category ? $this->getTrashedProducts($model) : [],
             ]);
         }
 
@@ -204,18 +204,24 @@ class TrashController extends Controller implements HasMiddleware
     /** @return array<array<string, int|string>> */
     protected function getChildrenForCategory(Category $category): array
     {
-        $trashedProducts = Product::where('category_id', $category->id)->onlyTrashed()->count();
         $activeProducts = Product::where('category_id', $category->id)->withoutTrashed()->count();
-        $children = [];
+        $children = $this->getTrashedProducts($category);
 
-        if ($trashedProducts > 0) {
-            $children[] = ['type' => 'product', 'count' => $trashedProducts, 'label' => $trashedProducts.' produit(s) supprimé(s)'];
-        }
         if ($activeProducts > 0) {
             $children[] = ['type' => 'product', 'count' => $activeProducts, 'label' => $activeProducts.' produit(s) actif(s)'];
         }
 
         return $children;
+    }
+
+    /** @return array<array<string, int|string>> */
+    private function getTrashedProducts(Category $category): array
+    {
+        $trashedProducts = Product::where('category_id', $category->id)->onlyTrashed()->count();
+
+        return $trashedProducts > 0
+            ? [['type' => 'product', 'count' => $trashedProducts, 'label' => $trashedProducts.' produit(s) supprimé(s)']]
+            : [];
     }
 
     /** @return array<array<string, int|string>> */

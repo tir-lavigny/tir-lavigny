@@ -157,7 +157,12 @@ class TicketValidationService
             }
         }
 
-        if ($memberId && $voucher->member_id != $memberId) {
+        if ($memberId === null) {
+            $validator->errors()->add(
+                $errorKey,
+                'Sélectionnez le membre à qui appartient ce bon, ou retirez le bon.'
+            );
+        } elseif ($voucher->member_id != $memberId) {
             $validator->errors()->add(
                 $errorKey,
                 'The voucher does not belong to this member.'

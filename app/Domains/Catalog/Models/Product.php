@@ -11,7 +11,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -76,14 +75,6 @@ class Product extends Model
         return $this->belongsToMany(Product::class, 'product_product', 'child_product_id', 'product_id')
             ->using(ProductProduct::class)
             ->withPivot('quantity');
-    }
-
-    /**
-     * @return HasMany<PriceListItem, $this>
-     */
-    public function priceListItems(): HasMany
-    {
-        return $this->hasMany(PriceListItem::class);
     }
 
     public function isCorrection(): bool

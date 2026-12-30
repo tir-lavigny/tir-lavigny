@@ -51,29 +51,6 @@ class ReportController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function period(Request $request): Response
-    {
-        $from = $request->input('from');
-        $to = $request->input('to');
-        $detail = $request->input('detail', 'balance');
-
-        $query = OperatingDay::query()->orderBy('date');
-
-        if ($from) {
-            $query->where('date', '>=', $from);
-        }
-        if ($to) {
-            $query->where('date', '<=', $to);
-        }
-
-        $days = $query->get();
-
-        return Inertia::render('backOffice/Register/Reports/Period', [
-            'operatingDays' => $days,
-            'filters' => ['from' => $from, 'to' => $to, 'detail' => $detail],
-        ]);
-    }
-
     public function season(Request $request, Season $season): Response
     {
         $detail = $request->input('detail', 'balance');

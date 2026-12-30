@@ -14,6 +14,7 @@ use App\Domains\Register\Models\Voucher;
 use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\API\Register\TicketController;
 use App\Http\Requests\API\Register\StoreTicketRequest;
+use App\Models\Member;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -193,6 +194,7 @@ class TicketControllerTest extends TestCase
         $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $voucher->member_id,
             'stock_location_id' => StockLocation::factory()->create()->id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [
@@ -223,20 +225,24 @@ class TicketControllerTest extends TestCase
             'category_id' => $category->id,
             'unit_price' => 10.00,
         ]);
+        $member = Member::factory()->create();
         $voucher1 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
         $voucher2 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
 
         $response = $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $member->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [
@@ -305,6 +311,7 @@ class TicketControllerTest extends TestCase
         $response = $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $voucher->member_id,
             'stock_location_id' => StockLocation::factory()->create()->id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [

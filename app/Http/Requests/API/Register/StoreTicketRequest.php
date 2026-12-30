@@ -22,13 +22,21 @@ class StoreTicketRequest extends FormRequest
             'operating_day_id' => ['required', 'exists:operating_days,id'],
             'member_id' => ['nullable', 'exists:members,id,deleted_at,NULL'],
             'sold_at' => ['required', 'date'],
-            'stock_location_id' => ['required', 'exists:stock_locations,id'],
+            'stock_location_id' => ['required', Rule::exists('stock_locations', 'id')->where('active', true)],
             'items' => ['required', 'array', 'min:1'],
             'items.*.product_id' => ['required', 'exists:products,id,deleted_at,NULL'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
             'items.*.custom_unit_price' => ['nullable', 'numeric'],
             'items.*.voucher_ids' => ['nullable', 'array'],
             'items.*.voucher_ids.*' => ['integer', 'exists:vouchers,id,deleted_at,NULL'],
+        ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return [
+            'stock_location_id.exists' => 'Cet emplacement n\'existe pas ou est désactivé. Choisissez-en un autre.',
         ];
     }
 
