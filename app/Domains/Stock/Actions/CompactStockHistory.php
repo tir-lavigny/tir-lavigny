@@ -2,52 +2,47 @@
 
 namespace App\Domains\Stock\Actions;
 
+use App\Domains\Catalog\Models\Product;
 use App\Domains\Stock\Models\StockArchivedMovement;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockSnapshot;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Archives the movements of a location and keeps their sum in a snapshot.
+ */
 class CompactStockHistory
 {
     public function __construct(
-        private readonly CreateStockSnapshot $createSnapshot,
+        private readonly StockLevels $stockLevels,
     ) {}
 
-    /**
-     * Create a snapshot of current stock, then archive all movements
-     * that occurred before the snapshot timestamp.
-     *
-     * The snapshot becomes the new baseline. Archived movements are
-     * preserved in stock_archived_movements for historical reconstruction.
-     *
-     * Uses raw DB queries to bypass the Eloquent deleting guard on StockMovement,
-     * since this is a controlled compaction operation, not an accidental deletion.
-     */
     public function execute(StockLocation $location): StockSnapshot
     {
         $archivedCount = 0;
 
-        $snapshot = DB::transaction(function () use ($location, &$archivedCount) {
-            // Lock all movements for this location before calculating stock.
-            // This prevents a concurrent movement from being committed with
-            // created_at <= snapshot.created_at but not visible to the stock
-            // calculation (MVCC gap), which would cause silent stock loss.
-            // The gap lock also blocks concurrent inserts for this location
-            // until the transaction commits.
-            StockMovement::where('stock_location_id', $location->id)
-                ->lockForUpdate()
-                ->get();
+        $snapshot = DB::transaction(function () use ($location, &$archivedCount): StockSnapshot {
+            // Writing a movement also locks its location, through the foreign key: none can be added until the end.
+            $location->refreshForUpdate();
 
-            $snapshot = $this->createSnapshot->execute($location);
+            $movements = StockMovement::where('stock_location_id', $location->id)->get();
+            $quantities = $this->stockLevels->quantities($location);
+            $stockableProductIds = Product::where('is_stockable', true)->pluck('id');
 
-            // Use the snapshot's persisted created_at as the cutoff.
-            // Movements at or before this timestamp are represented in the
-            // snapshot and must be archived. Movements after remain active.
-            $movements = StockMovement::where('stock_location_id', $location->id)
-                ->where('created_at', '<=', $snapshot->created_at)
-                ->get();
+            $snapshot = StockSnapshot::create([
+                'stock_location_id' => $location->id,
+                'snapshot_at' => now(),
+            ]);
+
+            foreach ($quantities->keys()->merge($stockableProductIds)->unique() as $productId) {
+                $snapshot->stockSnapshotLines()->create([
+                    'product_id' => $productId,
+                    'quantity' => $quantities->get($productId, 0),
+                ]);
+            }
 
             foreach ($movements as $movement) {
                 StockArchivedMovement::create([
@@ -62,11 +57,9 @@ class CompactStockHistory
                     'original_created_at' => $movement->created_at,
                     'original_updated_at' => $movement->updated_at,
                 ]);
-
-                DB::table('stock_movements')->where('id', $movement->id)->delete();
-
-                $archivedCount++;
             }
+
+            $archivedCount = StockMovement::whereKey($movements->modelKeys())->delete();
 
             return $snapshot;
         });

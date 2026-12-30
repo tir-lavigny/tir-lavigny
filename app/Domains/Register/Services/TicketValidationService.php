@@ -13,7 +13,7 @@ class TicketValidationService
      * Validate ticket items against business rules.
      */
     /** @param array<int, array<string, mixed>>  $items */
-    public function validateItems(array $items, int $operatingDayId, ?int $memberId, Validator $validator): void
+    public function validateItems(array $items, ?int $operatingDayId, ?int $memberId, Validator $validator): void
     {
         $usedVoucherIds = [];
 
@@ -70,10 +70,19 @@ class TicketValidationService
             ->whereNull('deleted_at')
             ->value('allows_custom_price');
 
-        if ($allowsCustom && ($customPrice === null || $customPrice === '')) {
+        $hasCustomPrice = $customPrice !== null && $customPrice !== '';
+
+        if ($allowsCustom && ! $hasCustomPrice) {
             $validator->errors()->add(
                 "items.{$index}.custom_unit_price",
                 'The custom unit price is required for this product.'
+            );
+        }
+
+        if (! $allowsCustom && $hasCustomPrice) {
+            $validator->errors()->add(
+                "items.{$index}.custom_unit_price",
+                'This product has a fixed price.'
             );
         }
     }
@@ -94,7 +103,7 @@ class TicketValidationService
         );
     }
 
-    private function validateVoucherRules(int $voucherId, ?int $productId, int $operatingDayId, ?int $memberId, string $errorKey, Validator $validator): void
+    private function validateVoucherRules(int $voucherId, ?int $productId, ?int $operatingDayId, ?int $memberId, string $errorKey, Validator $validator): void
     {
         $day = OperatingDay::find($operatingDayId);
 

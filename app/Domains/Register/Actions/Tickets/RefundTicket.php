@@ -21,15 +21,18 @@ class RefundTicket
     {
         $day = $ticket->operatingDay;
 
-        if (! $day->isOpen()) {
-            throw OperatingDayNotOpen::for($day);
-        }
-
-        if ($ticket->trashed()) {
-            throw TicketAlreadyRefunded::for($ticket);
-        }
-
         DB::transaction(function () use ($ticket, $day): void {
+            $day->refreshForUpdate();
+            $ticket->refresh();
+
+            if (! $day->isOpen()) {
+                throw OperatingDayNotOpen::for($day);
+            }
+
+            if ($ticket->trashed()) {
+                throw TicketAlreadyRefunded::for($ticket);
+            }
+
             $this->ticketStock->restore($ticket);
 
             $ticket->delete();

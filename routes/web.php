@@ -312,6 +312,7 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
 
     Route::middleware('permission:refund ticket')->prefix('register')->group(function () {
         Route::post('tickets/{ticket}/refund', [Register\TicketController::class, 'refund'])
+            ->withTrashed()
             ->name('bo.register.tickets.refund');
     });
 

@@ -52,21 +52,14 @@ class SeasonReport
     public function itemRows(Season $season): iterable
     {
         $days = $season->operatingDays()
-            ->with(['tickets.ticketItems.product', 'tickets.ticketItems.voucher'])
+            ->with(['tickets.ticketItems.product'])
             ->orderBy('date')
             ->get();
 
         foreach ($days as $day) {
             foreach ($day->tickets as $ticket) {
                 foreach ($ticket->ticketItems as $item) {
-                    $discountCents = 0;
-                    if ($item->voucher) {
-                        if ($item->voucher->discount_percent !== null) {
-                            $discountCents = Money::percentOf((int) $item->unit_price_cents, $item->voucher->discount_percent);
-                        } else {
-                            $discountCents = (int) $item->voucher->discount_fixed_cents;
-                        }
-                    }
+                    $discountCents = $item->unit_price_cents * $item->quantity - $item->subtotal_cents;
 
                     yield [
                         'Date' => $day->date->format('d.m.Y'),

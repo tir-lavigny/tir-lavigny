@@ -7,6 +7,7 @@ use App\Domains\Register\Models\Season;
 use App\Domains\Stock\Actions\CompleteStockCount;
 use App\Domains\Stock\Actions\CreateStockCount;
 use App\Domains\Stock\Enums\StockCountType;
+use App\Domains\Stock\Exceptions\StockCountAlreadyCompleted;
 use App\Domains\Stock\Models\StockCount;
 use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\Controller;
@@ -78,13 +79,11 @@ class StockCountController extends Controller implements HasMiddleware
         /** @var array<int, array{product_id: int, counted_quantity: int}> $lines */
         $lines = $request->validated('lines');
 
-        foreach ($lines as $line) {
-            $stockCount->stockCountLines()
-                ->where('product_id', $line['product_id'])
-                ->update(['counted_quantity' => $line['counted_quantity']]);
+        try {
+            $action->execute($stockCount, array_map(intval(...), array_column($lines, 'counted_quantity', 'product_id')));
+        } catch (StockCountAlreadyCompleted) {
+            return redirect()->route('bo.stock.counts.show', $stockCount)->with('error', 'Cet inventaire est déjà terminé.');
         }
-
-        $action->execute($stockCount);
 
         return redirect()->route('bo.stock.counts.show', $stockCount)->with('success', 'Inventaire terminé.');
     }

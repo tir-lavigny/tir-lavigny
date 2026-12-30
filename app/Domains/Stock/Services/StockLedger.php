@@ -4,6 +4,7 @@ namespace App\Domains\Stock\Services;
 
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Models\StockArchivedMovement;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use Illuminate\Database\Eloquent\Model;
@@ -42,7 +43,7 @@ class StockLedger
     /**
      * @throws LogicException if the movement has already been reversed
      */
-    public function reverse(StockMovement $movement): StockMovement
+    public function reverse(StockMovement|StockArchivedMovement $movement): StockMovement
     {
         $this->guardAgainstDoubleReversal($movement);
 
@@ -59,16 +60,18 @@ class StockLedger
 
     public function reverseAllOf(Model $reference): void
     {
-        $movements = StockMovement::where('reference_type', $reference->getMorphClass())
-            ->where('reference_id', $reference->getKey())
-            ->get();
+        foreach ([StockMovement::class, StockArchivedMovement::class] as $model) {
+            $movements = $model::where('reference_type', $reference->getMorphClass())
+                ->where('reference_id', $reference->getKey())
+                ->get();
 
-        foreach ($movements as $movement) {
-            $this->reverse($movement);
+            foreach ($movements as $movement) {
+                $this->reverse($movement);
+            }
         }
     }
 
-    private function guardAgainstDoubleReversal(StockMovement $movement): void
+    private function guardAgainstDoubleReversal(StockMovement|StockArchivedMovement $movement): void
     {
         $alreadyReversed = StockMovement::where('reference_type', $movement->reference_type)
             ->where('reference_id', $movement->reference_id)
@@ -83,8 +86,10 @@ class StockLedger
         }
     }
 
-    private function reversalReason(StockMovement $movement): string
+    private function reversalReason(StockMovement|StockArchivedMovement $movement): string
     {
-        return "Reversal of stock movement #{$movement->id}";
+        $kind = $movement instanceof StockArchivedMovement ? 'archived stock movement' : 'stock movement';
+
+        return "Reversal of {$kind} #{$movement->id}";
     }
 }

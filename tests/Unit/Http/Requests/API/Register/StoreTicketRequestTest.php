@@ -220,6 +220,7 @@ class StoreTicketRequestTest extends TestCase
         $data = [
             'payment_method' => 'cash',
             'operating_day_id' => $operatingDayId,
+            'sold_at' => now()->toDateTimeString(),
             'stock_location_id' => $locationId,
             'items' => [['product_id' => $productId, 'quantity' => 1]],
         ];

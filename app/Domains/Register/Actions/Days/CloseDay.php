@@ -11,11 +11,13 @@ class CloseDay
 {
     public function execute(OperatingDay $day, ?string $cashRemark): void
     {
-        if (! $day->isOpen()) {
-            throw OperatingDayNotOpen::for($day);
-        }
-
         DB::transaction(function () use ($day, $cashRemark): void {
+            $day->refreshForUpdate();
+
+            if (! $day->isOpen()) {
+                throw OperatingDayNotOpen::for($day);
+            }
+
             $day->recalculateTotals();
             $day->update([
                 'closed_at' => now(),

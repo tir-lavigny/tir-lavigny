@@ -3,43 +3,53 @@
 namespace App\Domains\Stock\Actions;
 
 use App\Domains\Stock\Enums\StockMovementType;
+use App\Domains\Stock\Exceptions\StockCountAlreadyCompleted;
 use App\Domains\Stock\Models\StockCount;
+use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Services\StockLedger;
+use App\Domains\Stock\Services\StockLevels;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use LogicException;
 
+/**
+ * Brings the stock to the counted quantities, whatever was sold since the count was created.
+ */
 class CompleteStockCount
 {
     public function __construct(
         private readonly StockLedger $stockLedger,
+        private readonly StockLevels $stockLevels,
     ) {}
 
-    public function execute(StockCount $count): StockCount
+    /**
+     * @param  array<int, int>  $countedQuantities  Counted quantity by product id
+     */
+    public function execute(StockCount $count, array $countedQuantities): StockCount
     {
-        if ($count->status === 'completed') {
-            throw new LogicException('This stock count has already been completed.');
-        }
-
-        $lines = $count->stockCountLines;
-
-        foreach ($lines as $line) {
-            if ($line->counted_quantity === null) {
-                throw new LogicException("Stock count line for product #{$line->product_id} has not been counted yet.");
-            }
-        }
-
         $adjustedLines = 0;
         $totalDifference = 0;
 
-        $count = DB::transaction(function () use ($count, $lines, &$adjustedLines, &$totalDifference) {
-            foreach ($lines as $line) {
-                $difference = $line->counted_quantity - $line->expected_quantity;
+        DB::transaction(function () use ($count, $countedQuantities, &$adjustedLines, &$totalDifference): void {
+            $location = StockLocation::query()->lockForUpdate()->findOrFail($count->stock_location_id);
+            $count->refresh();
+
+            if ($count->status === 'completed') {
+                throw StockCountAlreadyCompleted::for($count);
+            }
+
+            foreach ($count->stockCountLines as $line) {
+                $countedQuantity = $countedQuantities[$line->product_id]
+                    ?? throw new LogicException("Stock count line for product #{$line->product_id} has not been counted yet.");
+                $currentStock = $this->stockLevels->forProduct($line->product, $location);
+                $difference = $countedQuantity - $currentStock;
+
+                $line->update(['expected_quantity' => $currentStock, 'counted_quantity' => $countedQuantity]);
 
                 if ($difference !== 0) {
                     $this->stockLedger->record(
                         product: $line->product,
-                        location: $count->stockLocation,
+                        location: $location,
                         quantity: $difference,
                         type: StockMovementType::Adjustment,
                         reference: $count,
@@ -55,15 +65,13 @@ class CompleteStockCount
                 'status' => 'completed',
                 'completed_at' => now(),
             ]);
-
-            return $count;
         });
 
         Log::info('Stock count completed', [
             'stock_count_id' => $count->id,
             'season_id' => $count->season_id,
             'stock_location_id' => $count->stock_location_id,
-            'line_count' => $lines->count(),
+            'line_count' => $count->stockCountLines->count(),
             'adjusted_lines' => $adjustedLines,
             'total_difference' => $totalDifference,
         ]);

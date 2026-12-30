@@ -89,6 +89,56 @@
                             "operating_day_id": 1,
                             "payment_method": "cash",
                             "sold_at": "2026-06-14T07:56:00.000000Z",
+                            "ticketItems": [
+                                {
+                                    "created_at": "2026-06-14T07:57:00.000000Z",
+                                    "id": 1,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:07:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 1,
+                                        "is_stockable": true,
+                                        "name": "Bière",
+                                        "picture": null,
+                                        "unit_price": "3.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 1,
+                                    "quantity": 2,
+                                    "subtotal": "6.00",
+                                    "ticket_id": 1,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:57:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                },
+                                {
+                                    "created_at": "2026-06-14T07:57:00.000000Z",
+                                    "id": 2,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:08:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 2,
+                                        "is_stockable": true,
+                                        "name": "Sirop",
+                                        "picture": null,
+                                        "unit_price": "2.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 2,
+                                    "quantity": 1,
+                                    "subtotal": "2.00",
+                                    "ticket_id": 1,
+                                    "unit_price": "2.00",
+                                    "updated_at": "2026-06-14T07:57:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                }
+                            ],
                             "total": "8.00",
                             "updated_at": "2026-06-14T07:57:00.000000Z"
                         },
@@ -100,6 +150,41 @@
                             "operating_day_id": 1,
                             "payment_method": "twint",
                             "sold_at": "2026-06-14T07:57:00.000000Z",
+                            "ticketItems": [
+                                {
+                                    "created_at": "2026-06-14T07:58:00.000000Z",
+                                    "id": 3,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 3,
+                                        "created_at": "2026-06-14T07:09:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 3,
+                                        "is_stockable": false,
+                                        "name": "Tir du jeudi",
+                                        "picture": null,
+                                        "unit_price": "20.00",
+                                        "updated_at": "2026-06-14T07:09:00.000000Z"
+                                    },
+                                    "product_id": 3,
+                                    "quantity": 1,
+                                    "subtotal": "0.00",
+                                    "ticket_id": 2,
+                                    "unit_price": "20.00",
+                                    "updated_at": "2026-06-14T07:58:00.000000Z",
+                                    "voucher": {
+                                        "created_at": "2026-06-14T07:36:00.000000Z",
+                                        "discount_fixed": null,
+                                        "discount_percent": "100.00",
+                                        "id": 1,
+                                        "member_id": 1,
+                                        "product_id": 3,
+                                        "season_id": 1,
+                                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                                    },
+                                    "voucher_id": 1
+                                }
+                            ],
                             "total": "0.00",
                             "updated_at": "2026-06-14T07:58:00.000000Z"
                         }

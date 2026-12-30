@@ -4,6 +4,8 @@ namespace Tests\Feature\API\Register;
 
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Exceptions\VoucherAlreadyUsed;
 use App\Domains\Register\Models\OperatingDay;
 use App\Domains\Register\Models\Season;
 use App\Domains\Register\Models\Ticket;
@@ -50,6 +52,21 @@ class TicketControllerTest extends TestCase
     }
 
     // --- store() ---
+
+    public function test_store_is_refused_when_the_voucher_was_used_meanwhile(): void
+    {
+        $this->mock(CreateTicket::class)->shouldReceive('execute')->andThrow(VoucherAlreadyUsed::cannotUseAgain());
+
+        $this->postJson(route('api.register.tickets.store'), [
+            'payment_method' => 'cash',
+            'operating_day_id' => OperatingDay::factory()->create()->id,
+            'sold_at' => now()->toDateTimeString(),
+            'stock_location_id' => StockLocation::factory()->create()->id,
+            'items' => [['product_id' => Product::factory()->create(['allows_custom_price' => false])->id, 'quantity' => 1]],
+        ], $this->authHeaders())
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'The voucher has already been used.');
+    }
 
     public function test_store_creates_ticket_with_items(): void
     {

@@ -203,9 +203,9 @@ const handleCompact = () => {
                             <AlertDialogHeader>
                                 <AlertDialogTitle>Compacter l'historique des mouvements ?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                    Cette opération va créer un snapshot du stock actuel et archiver les mouvements antérieurs. Le stock physique ne
-                                    changera pas. Les mouvements récents seront conservés. Cette action est destinée à réduire la taille de
-                                    l'historique.
+                                    Cette opération va créer un snapshot du stock actuel et archiver tous les mouvements de cet emplacement. Le stock
+                                    physique ne changera pas. Les mouvements archivés restent visibles dans les pertes et les rapports. Cette action
+                                    est destinée à réduire la taille de l'historique.
                                 </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>

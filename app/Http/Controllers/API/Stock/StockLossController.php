@@ -33,9 +33,12 @@ class StockLossController extends Controller implements HasMiddleware
             return response()->json(['data' => []]);
         }
 
-        $losses = StockMovement::where('type', 'loss')
-            ->whereDate('created_at', '>=', $operatingDay->date->copy()->startOfDay())
-            ->whereDate('created_at', '<=', $operatingDay->date->copy()->endOfDay())
+        $dayStart = $operatingDay->date->shiftTimezone('Europe/Zurich');
+
+        $losses = StockMovement::withArchived()
+            ->where('type', 'loss')
+            ->where('created_at', '>=', $dayStart->copy()->utc())
+            ->where('created_at', '<', $dayStart->copy()->addDay()->utc())
             ->where('stock_location_id', $stockLocation->id)
             ->with(['stockLocation', 'product'])
             ->orderBy('created_at', 'desc')

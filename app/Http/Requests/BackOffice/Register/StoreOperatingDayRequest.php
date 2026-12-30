@@ -23,12 +23,13 @@ class StoreOperatingDayRequest extends FormRequest
                 'required',
                 'exists:seasons,id,deleted_at,NULL',
                 new NoOpenDayExists,
-                new DateNotDuplicate,
             ],
             'date' => [
+                'bail',
                 'required',
                 'date',
                 Rule::date()->beforeOrEqual(Carbon::today('Europe/Zurich')),
+                new DateNotDuplicate,
             ],
         ];
     }
