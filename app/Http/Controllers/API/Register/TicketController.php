@@ -2,17 +2,21 @@
 
 namespace App\Http\Controllers\API\Register;
 
-use App\Actions\Ticket\CreateTicketAction;
-use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Exceptions\OperatingDayNotOpen;
+use App\Domains\Register\Exceptions\OperatingDayPast;
+use App\Domains\Register\Exceptions\VoucherAlreadyUsed;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Services\TicketCalculator;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Register\StoreTicketPreviewRequest;
 use App\Http\Requests\API\Register\StoreTicketRequest;
-use App\Models\OperatingDay;
-use App\Models\Ticket;
-use App\Services\TicketCalculator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Validation\ValidationException;
 
 class TicketController extends Controller implements HasMiddleware
 {
@@ -23,20 +27,20 @@ class TicketController extends Controller implements HasMiddleware
         ];
     }
 
-    public function store(CreateTicketAction $action, StoreTicketRequest $request, TicketCalculator $calculator): JsonResponse
+    public function store(StoreTicketRequest $request, CreateTicket $create): JsonResponse
     {
         $day = OperatingDay::findOrFail($request->input('operating_day_id'));
         assert($day instanceof OperatingDay);
 
-        if (! $day->isOpen()) {
+        try {
+            $ticket = $create->execute($day, $request->validated());
+        } catch (OperatingDayNotOpen) {
             return response()->json(['message' => 'The operating day is closed.'], 422);
-        }
-
-        if ($day->date < now('Europe/Zurich')->toDateString()) {
+        } catch (OperatingDayPast) {
             return response()->json(['message' => 'The operating day is in the past. Can\'t create tickets for it.'], 422);
+        } catch (VoucherAlreadyUsed) {
+            throw ValidationException::withMessages(['items' => 'The voucher has already been used.']);
         }
-
-        $ticket = $action->execute($request->validated(), $day, $calculator);
 
         $ticket->load(['ticketItems.product', 'ticketItems.voucher']);
 
@@ -71,16 +75,13 @@ class TicketController extends Controller implements HasMiddleware
         ]);
     }
 
-    public function refund(RefundTicketAction $action, Ticket $ticket): JsonResponse
+    public function refund(Ticket $ticket, RefundTicket $refund): JsonResponse
     {
-        $day = $ticket->operatingDay;
-        assert($day instanceof OperatingDay);
-
-        if (! $day->isOpen()) {
+        try {
+            $refund->execute($ticket);
+        } catch (OperatingDayNotOpen) {
             return response()->json(['message' => 'The operating day is closed.'], 422);
         }
-
-        $action->execute($ticket);
 
         return response()->json(['message' => 'Ticket remboursé.']);
     }

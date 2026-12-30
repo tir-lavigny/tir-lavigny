@@ -22,7 +22,7 @@ class MemberRegistrationPipelineService
     public function __construct(
         private readonly MemberSyncService $sync,
         private readonly ?MemberDavSyncFailureNotifier $davFailureNotifier = null,
-        private readonly ?SeasonVoucherService $seasonVoucherService = null,
+        private readonly ?MemberVouchersInterface $vouchers = null,
         private readonly ?OnboardMemberAction $onboard = null,
         private readonly ?MemberRegistrationEmailVerificationService $emailVerification = null,
     ) {}
@@ -180,7 +180,7 @@ class MemberRegistrationPipelineService
 
         $onboard = $this->onboard ?? new OnboardMemberAction(
             $this->sync,
-            $this->seasonVoucherService ?? app(SeasonVoucherService::class),
+            $this->vouchers ?? app(MemberVouchersInterface::class),
         );
 
         return $onboard->execute([
@@ -212,8 +212,7 @@ class MemberRegistrationPipelineService
 
     private function generateBaseVouchers(Member $member): void
     {
-        $voucherService = $this->seasonVoucherService ?? app(SeasonVoucherService::class);
-        $result = $voucherService->generateBaseVouchersForMember($member);
+        $result = ($this->vouchers ?? app(MemberVouchersInterface::class))->createBaseVouchers($member);
 
         if ($result['missing'] !== []) {
             throw new \RuntimeException('Produits de base introuvables : '.implode(', ', $result['missing']).'.');

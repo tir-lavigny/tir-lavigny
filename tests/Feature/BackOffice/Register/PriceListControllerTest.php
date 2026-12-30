@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Models\Category;
-use App\Models\PriceList;
-use App\Models\Product;
+use App\Domains\Catalog\Actions\PriceLists\CreatePriceList;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\PriceList;
+use App\Domains\Catalog\Models\Product;
 use App\Models\User;
-use App\Services\PriceListService;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -85,7 +85,7 @@ class PriceListControllerTest extends TestCase
         $product = Product::factory()->create(['category_id' => $this->category->id]);
 
         try {
-            app(PriceListService::class)->create([
+            app(CreatePriceList::class)->execute([
                 'name' => 'Broken',
                 'items' => [
                     ['product_id' => $product->id, 'unit_price' => 10.00],

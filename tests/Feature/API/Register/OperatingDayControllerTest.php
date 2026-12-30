@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\API\Register;
 
-use App\Mail\OperatingDayClosed;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
+use App\Domains\Register\Mail\OperatingDayClosed;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -152,6 +152,18 @@ class OperatingDayControllerTest extends TestCase
                 && $context['season_id'] === $season->id
                 && $context['cash_remark_present'] === false
         );
+    }
+
+    public function test_update_recalculates_totals_from_tickets_on_close(): void
+    {
+        $day = OperatingDay::factory()->create(['closed_at' => null, 'total_cash_cents' => 999, 'total_twint_cents' => 999]);
+        Ticket::factory()->create(['operating_day_id' => $day->id, 'payment_method' => 'cash', 'total_cents' => 1250]);
+        Ticket::factory()->create(['operating_day_id' => $day->id, 'payment_method' => 'twint', 'total_cents' => 700]);
+
+        $this->patchJson(route('api.register.operating-days.update', $day), ['status' => 'closed'], $this->authHeaders())->assertOk();
+
+        $day->refresh();
+        $this->assertSame([1250, 700], [$day->total_cash_cents, $day->total_twint_cents]);
     }
 
     public function test_update_reopens_closed_day(): void

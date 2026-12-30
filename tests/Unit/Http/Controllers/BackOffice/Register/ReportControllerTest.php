@@ -2,10 +2,9 @@
 
 namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
 use App\Http\Controllers\BackOffice\Register\ReportController;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Inertia\Response;
@@ -39,19 +38,6 @@ class ReportControllerTest extends TestCase
         $day = OperatingDay::factory()->create(['season_id' => $season->id]);
 
         $response = $this->controller->daySummary($day);
-
-        $this->assertInstanceOf(Response::class, $response);
-    }
-
-    public function test_period_returns_inertia_response(): void
-    {
-        $request = Request::create('/reports/period', 'GET', [
-            'from' => Carbon::now()->subWeek()->toDateString(),
-            'to' => Carbon::now()->toDateString(),
-            'detail' => 'balance',
-        ]);
-
-        $response = $this->controller->period($request);
 
         $this->assertInstanceOf(Response::class, $response);
     }

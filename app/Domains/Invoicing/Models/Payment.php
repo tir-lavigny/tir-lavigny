@@ -98,6 +98,12 @@ class Payment extends Model implements Auditable
         return $this->moneyAttribute('amount');
     }
 
+    /** The activity log of older payments holds the class name, not the short name of the morph map. */
+    protected function getActivityModel(): string
+    {
+        return self::class;
+    }
+
     public function getMethodLabelAttribute(): string
     {
         return $this->method->label();

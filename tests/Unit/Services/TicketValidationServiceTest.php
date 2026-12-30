@@ -2,15 +2,15 @@
 
 namespace Tests\Unit\Services;
 
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Services\TicketValidationService;
 use App\Models\Member;
-use App\Models\OperatingDay;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
-use App\Services\TicketValidationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -138,7 +138,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -163,7 +163,7 @@ class TicketValidationServiceTest extends TestCase
                 ['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]],
             ],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -180,13 +180,16 @@ class TicketValidationServiceTest extends TestCase
         $category = Category::factory()->create(['is_restricted' => false]);
         $product = Product::factory()->create(['category_id' => $category->id]);
         $day = OperatingDay::factory()->create(['season_id' => $season->id]);
+        $member = Member::factory()->create();
         $voucher1 = Voucher::factory()->percent()->create([
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
         $voucher2 = Voucher::factory()->percent()->create([
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
 
         $validator = $this->makeValidator();
@@ -196,7 +199,7 @@ class TicketValidationServiceTest extends TestCase
                 ['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher2->id]],
             ],
             $day->id,
-            null,
+            $member->id,
             $validator
         );
 
@@ -210,20 +213,23 @@ class TicketValidationServiceTest extends TestCase
         $category = Category::factory()->create(['is_restricted' => false]);
         $product = Product::factory()->create(['category_id' => $category->id]);
         $day = OperatingDay::factory()->create(['season_id' => $season->id]);
+        $member = Member::factory()->create();
         $voucher1 = Voucher::factory()->percent()->create([
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
         $voucher2 = Voucher::factory()->percent()->create([
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
 
         $validator = $this->makeValidator();
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher1->id, $voucher2->id]]],
             $day->id,
-            null,
+            $member->id,
             $validator
         );
 
@@ -249,7 +255,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 2, 'voucher_ids' => [$voucher->id, $voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -278,7 +284,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product1->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -304,7 +310,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -329,7 +335,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -355,7 +361,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -385,7 +391,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -418,7 +424,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -442,7 +448,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -464,7 +470,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             $day->id,
-            null,
+            $voucher->member_id,
             $validator
         );
 
@@ -526,7 +532,7 @@ class TicketValidationServiceTest extends TestCase
         $this->assertFalse($this->hasError($validator, 'items.0.voucher_ids.0'));
     }
 
-    public function test_skips_member_check_when_no_member_id(): void
+    public function test_rejects_voucher_when_no_member_is_selected(): void
     {
         $season = Season::factory()->create();
         $category = Category::factory()->create(['is_restricted' => false]);
@@ -547,7 +553,10 @@ class TicketValidationServiceTest extends TestCase
             $validator
         );
 
-        $this->assertFalse($this->hasError($validator, 'items.0.voucher_ids.0'));
+        $this->assertSame(
+            ['Sélectionnez le membre à qui appartient ce bon, ou retirez le bon.'],
+            $this->getErrorMessages($validator, 'items.0.voucher_ids.0')
+        );
     }
 
     // ── No operating day ────────────────────────────────────────────────────
@@ -562,7 +571,7 @@ class TicketValidationServiceTest extends TestCase
         $this->service->validateItems(
             [['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]]],
             9999,
-            null,
+            $voucher->member_id,
             $validator
         );
 

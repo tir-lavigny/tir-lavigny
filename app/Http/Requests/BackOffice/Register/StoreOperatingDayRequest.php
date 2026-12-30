@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests\BackOffice\Register;
 
-use App\Rules\Register\DateNotDuplicate;
-use App\Rules\Register\NoOpenDayExists;
+use App\Domains\Register\Rules\DateNotDuplicate;
+use App\Domains\Register\Rules\NoOpenDayExists;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -23,12 +23,13 @@ class StoreOperatingDayRequest extends FormRequest
                 'required',
                 'exists:seasons,id,deleted_at,NULL',
                 new NoOpenDayExists,
-                new DateNotDuplicate,
             ],
             'date' => [
+                'bail',
                 'required',
                 'date',
                 Rule::date()->beforeOrEqual(Carbon::today('Europe/Zurich')),
+                new DateNotDuplicate,
             ],
         ];
     }

@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\Product;
-use App\Models\StockCount;
-use App\Models\StockCountLine;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Stock\Models\StockCount;
+use App\Domains\Stock\Models\StockCountLine;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

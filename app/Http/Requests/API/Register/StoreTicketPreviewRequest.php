@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\API\Register;
 
-use App\Services\TicketValidationService;
+use App\Domains\Register\Services\TicketValidationService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -34,6 +34,10 @@ class StoreTicketPreviewRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $validator->after(function ($validator) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+
             app(TicketValidationService::class)->validateItems(
                 $this->input('items', []),
                 $this->input('operating_day_id'),

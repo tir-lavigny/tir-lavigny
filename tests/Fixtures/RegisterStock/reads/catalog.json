@@ -1,0 +1,1284 @@
+{
+    "bo.register.categories.create": {
+        "component": "backOffice/Register/Categories/Create",
+        "props": [],
+        "status": 200
+    },
+    "bo.register.categories.edit [1]": {
+        "component": "backOffice/Register/Categories/Edit",
+        "props": {
+            "category": {
+                "created_at": "2026-06-14T07:01:00.000000Z",
+                "deleted_at": null,
+                "id": 1,
+                "is_restricted": false,
+                "name": "Boissons",
+                "updated_at": "2026-06-14T07:01:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.categories.index": {
+        "component": "backOffice/Register/Categories/Index",
+        "props": {
+            "categories": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "products_count": 3,
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:02:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_restricted": true,
+                        "name": "Réservé",
+                        "products_count": 2,
+                        "updated_at": "2026-06-14T07:02:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "products_count": 3,
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:04:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_restricted": false,
+                        "name": "Vieux articles",
+                        "products_count": 1,
+                        "updated_at": "2026-06-15T11:57:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/categories?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/categories?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/categories?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/categories",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 4,
+                "total": 4
+            },
+            "filters": {
+                "search": null
+            }
+        },
+        "status": 200
+    },
+    "bo.register.price-lists.apply.preview [2]": {
+        "component": "backOffice/Register/PriceLists/Apply",
+        "props": {
+            "preview": {
+                "rows": [
+                    {
+                        "category_name": "Boissons",
+                        "current_price": 3.0,
+                        "new_price": 3.0,
+                        "product_id": 1,
+                        "product_name": "Bière",
+                        "status": "unchanged"
+                    },
+                    {
+                        "category_name": "Tirs",
+                        "current_price": 25.0,
+                        "new_price": 25.0,
+                        "product_id": 5,
+                        "product_name": "Challenge \"La Gouille\"",
+                        "status": "unchanged"
+                    },
+                    {
+                        "category_name": "Réservé",
+                        "current_price": 0.0,
+                        "new_price": 0.0,
+                        "product_id": 6,
+                        "product_name": "Correction",
+                        "status": "unchanged"
+                    },
+                    {
+                        "category_name": "Boissons",
+                        "current_price": null,
+                        "new_price": 0.0,
+                        "product_id": 7,
+                        "product_name": "Don",
+                        "status": "missing"
+                    },
+                    {
+                        "category_name": "Réservé",
+                        "current_price": 80.0,
+                        "new_price": 80.0,
+                        "product_id": 9,
+                        "product_name": "Licence",
+                        "status": "unchanged"
+                    },
+                    {
+                        "category_name": "Tirs",
+                        "current_price": 15.0,
+                        "new_price": 15.0,
+                        "product_id": 4,
+                        "product_name": "Ouverture",
+                        "status": "unchanged"
+                    },
+                    {
+                        "category_name": "Boissons",
+                        "current_price": 9.9,
+                        "new_price": 9.9,
+                        "product_id": 8,
+                        "product_name": "Pack apéro",
+                        "status": "unchanged"
+                    },
+                    {
+                        "category_name": "Vieux articles",
+                        "current_price": 1.0,
+                        "new_price": null,
+                        "product_id": 11,
+                        "product_name": "Produit retiré",
+                        "status": "not_in_list"
+                    },
+                    {
+                        "category_name": "Boissons",
+                        "current_price": 2.0,
+                        "new_price": 2.0,
+                        "product_id": 2,
+                        "product_name": "Sirop",
+                        "status": "unchanged"
+                    },
+                    {
+                        "category_name": "Tirs",
+                        "current_price": 20.0,
+                        "new_price": 20.0,
+                        "product_id": 3,
+                        "product_name": "Tir du jeudi",
+                        "status": "unchanged"
+                    }
+                ],
+                "summary": {
+                    "changed": 0,
+                    "missing": 1,
+                    "not_in_list": 1,
+                    "unchanged": 8
+                }
+            },
+            "priceList": {
+                "created_at": "2026-06-14T07:26:00.000000Z",
+                "id": 2,
+                "is_active": false,
+                "last_applied_at": null,
+                "name": "Tarif normal",
+                "notes": null,
+                "updated_at": "2026-06-14T07:27:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.price-lists.create": {
+        "component": "backOffice/Register/PriceLists/Create",
+        "props": {
+            "products": [
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:11:00.000000Z",
+                    "deleted_at": null,
+                    "id": 5,
+                    "is_stockable": false,
+                    "name": "Challenge \"La Gouille\"",
+                    "picture": null,
+                    "unit_price": "25.00",
+                    "updated_at": "2026-06-14T07:11:00.000000Z"
+                },
+                {
+                    "allows_custom_price": true,
+                    "category": {
+                        "created_at": "2026-06-14T07:02:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_restricted": true,
+                        "name": "Réservé",
+                        "updated_at": "2026-06-14T07:02:00.000000Z"
+                    },
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:12:00.000000Z",
+                    "deleted_at": null,
+                    "id": 6,
+                    "is_stockable": false,
+                    "name": "Correction",
+                    "picture": null,
+                    "unit_price": "0.00",
+                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:02:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_restricted": true,
+                        "name": "Réservé",
+                        "updated_at": "2026-06-14T07:02:00.000000Z"
+                    },
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:15:00.000000Z",
+                    "deleted_at": null,
+                    "id": 9,
+                    "is_stockable": false,
+                    "name": "Licence",
+                    "picture": null,
+                    "unit_price": "80.00",
+                    "updated_at": "2026-06-14T07:15:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:10:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_stockable": false,
+                    "name": "Ouverture",
+                    "picture": null,
+                    "unit_price": "15.00",
+                    "updated_at": "2026-06-14T07:10:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:14:00.000000Z",
+                    "deleted_at": null,
+                    "id": 8,
+                    "is_stockable": false,
+                    "name": "Pack apéro",
+                    "picture": null,
+                    "unit_price": "9.90",
+                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:04:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_restricted": false,
+                        "name": "Vieux articles",
+                        "updated_at": "2026-06-15T11:57:00.000000Z"
+                    },
+                    "category_id": 4,
+                    "created_at": "2026-06-14T07:17:00.000000Z",
+                    "deleted_at": null,
+                    "id": 11,
+                    "is_stockable": false,
+                    "name": "Produit retiré",
+                    "picture": null,
+                    "unit_price": "1.00",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:09:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_stockable": false,
+                    "name": "Tir du jeudi",
+                    "picture": null,
+                    "unit_price": "20.00",
+                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.register.price-lists.edit [1]": {
+        "component": "backOffice/Register/PriceLists/Edit",
+        "props": {
+            "priceList": {
+                "created_at": "2026-06-14T07:25:00.000000Z",
+                "id": 1,
+                "is_active": true,
+                "items": [
+                    {
+                        "created_at": "2026-06-14T07:25:00.000000Z",
+                        "id": 1,
+                        "price_list_id": 1,
+                        "product_id": 1,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:25:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:25:00.000000Z",
+                        "id": 2,
+                        "price_list_id": 1,
+                        "product_id": 2,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:25:00.000000Z"
+                    }
+                ],
+                "last_applied_at": "2026-06-14T07:29:00.000000Z",
+                "name": "Tarif membres",
+                "notes": "Été",
+                "updated_at": "2026-06-14T07:29:00.000000Z"
+            },
+            "products": [
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:11:00.000000Z",
+                    "deleted_at": null,
+                    "id": 5,
+                    "is_stockable": false,
+                    "name": "Challenge \"La Gouille\"",
+                    "picture": null,
+                    "unit_price": "25.00",
+                    "updated_at": "2026-06-14T07:11:00.000000Z"
+                },
+                {
+                    "allows_custom_price": true,
+                    "category": {
+                        "created_at": "2026-06-14T07:02:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_restricted": true,
+                        "name": "Réservé",
+                        "updated_at": "2026-06-14T07:02:00.000000Z"
+                    },
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:12:00.000000Z",
+                    "deleted_at": null,
+                    "id": 6,
+                    "is_stockable": false,
+                    "name": "Correction",
+                    "picture": null,
+                    "unit_price": "0.00",
+                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:02:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_restricted": true,
+                        "name": "Réservé",
+                        "updated_at": "2026-06-14T07:02:00.000000Z"
+                    },
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:15:00.000000Z",
+                    "deleted_at": null,
+                    "id": 9,
+                    "is_stockable": false,
+                    "name": "Licence",
+                    "picture": null,
+                    "unit_price": "80.00",
+                    "updated_at": "2026-06-14T07:15:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:10:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_stockable": false,
+                    "name": "Ouverture",
+                    "picture": null,
+                    "unit_price": "15.00",
+                    "updated_at": "2026-06-14T07:10:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:14:00.000000Z",
+                    "deleted_at": null,
+                    "id": 8,
+                    "is_stockable": false,
+                    "name": "Pack apéro",
+                    "picture": null,
+                    "unit_price": "9.90",
+                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:04:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_restricted": false,
+                        "name": "Vieux articles",
+                        "updated_at": "2026-06-15T11:57:00.000000Z"
+                    },
+                    "category_id": 4,
+                    "created_at": "2026-06-14T07:17:00.000000Z",
+                    "deleted_at": null,
+                    "id": 11,
+                    "is_stockable": false,
+                    "name": "Produit retiré",
+                    "picture": null,
+                    "unit_price": "1.00",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:09:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_stockable": false,
+                    "name": "Tir du jeudi",
+                    "picture": null,
+                    "unit_price": "20.00",
+                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.register.price-lists.index": {
+        "component": "backOffice/Register/PriceLists/Index",
+        "props": {
+            "priceLists": [
+                {
+                    "drift": {
+                        "changed": 0,
+                        "missing": 0,
+                        "not_in_list": 7
+                    },
+                    "id": 1,
+                    "is_active": true,
+                    "items_count": 2,
+                    "last_applied_at": "2026-06-14T07:29:00.000000Z",
+                    "name": "Tarif membres",
+                    "notes": "Été"
+                },
+                {
+                    "drift": {
+                        "changed": 0,
+                        "missing": 1,
+                        "not_in_list": 1
+                    },
+                    "id": 2,
+                    "is_active": false,
+                    "items_count": 9,
+                    "last_applied_at": null,
+                    "name": "Tarif normal",
+                    "notes": null
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.register.price-lists.preview [2]": {
+        "json": {
+            "rows": [
+                {
+                    "category_name": "Boissons",
+                    "current_price": 3,
+                    "new_price": 3,
+                    "product_id": 1,
+                    "product_name": "Bière",
+                    "status": "unchanged"
+                },
+                {
+                    "category_name": "Tirs",
+                    "current_price": 25,
+                    "new_price": 25,
+                    "product_id": 5,
+                    "product_name": "Challenge \"La Gouille\"",
+                    "status": "unchanged"
+                },
+                {
+                    "category_name": "Réservé",
+                    "current_price": 0,
+                    "new_price": 0,
+                    "product_id": 6,
+                    "product_name": "Correction",
+                    "status": "unchanged"
+                },
+                {
+                    "category_name": "Boissons",
+                    "current_price": null,
+                    "new_price": 0,
+                    "product_id": 7,
+                    "product_name": "Don",
+                    "status": "missing"
+                },
+                {
+                    "category_name": "Réservé",
+                    "current_price": 80,
+                    "new_price": 80,
+                    "product_id": 9,
+                    "product_name": "Licence",
+                    "status": "unchanged"
+                },
+                {
+                    "category_name": "Tirs",
+                    "current_price": 15,
+                    "new_price": 15,
+                    "product_id": 4,
+                    "product_name": "Ouverture",
+                    "status": "unchanged"
+                },
+                {
+                    "category_name": "Boissons",
+                    "current_price": 9.9,
+                    "new_price": 9.9,
+                    "product_id": 8,
+                    "product_name": "Pack apéro",
+                    "status": "unchanged"
+                },
+                {
+                    "category_name": "Vieux articles",
+                    "current_price": 1,
+                    "new_price": null,
+                    "product_id": 11,
+                    "product_name": "Produit retiré",
+                    "status": "not_in_list"
+                },
+                {
+                    "category_name": "Boissons",
+                    "current_price": 2,
+                    "new_price": 2,
+                    "product_id": 2,
+                    "product_name": "Sirop",
+                    "status": "unchanged"
+                },
+                {
+                    "category_name": "Tirs",
+                    "current_price": 20,
+                    "new_price": 20,
+                    "product_id": 3,
+                    "product_name": "Tir du jeudi",
+                    "status": "unchanged"
+                }
+            ],
+            "summary": {
+                "changed": 0,
+                "missing": 1,
+                "not_in_list": 1,
+                "unchanged": 8
+            }
+        },
+        "status": 200
+    },
+    "bo.register.products.create": {
+        "component": "backOffice/Register/Products/Create",
+        "props": {
+            "categories": [
+                {
+                    "created_at": "2026-06-14T07:01:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_restricted": false,
+                    "name": "Boissons",
+                    "updated_at": "2026-06-14T07:01:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:02:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_restricted": true,
+                    "name": "Réservé",
+                    "updated_at": "2026-06-14T07:02:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:03:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_restricted": false,
+                    "name": "Tirs",
+                    "updated_at": "2026-06-14T07:06:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:04:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_restricted": false,
+                    "name": "Vieux articles",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.register.products.edit [1]": {
+        "component": "backOffice/Register/Products/Edit",
+        "props": {
+            "categories": [
+                {
+                    "created_at": "2026-06-14T07:01:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_restricted": false,
+                    "name": "Boissons",
+                    "updated_at": "2026-06-14T07:01:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:02:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_restricted": true,
+                    "name": "Réservé",
+                    "updated_at": "2026-06-14T07:02:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:03:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_restricted": false,
+                    "name": "Tirs",
+                    "updated_at": "2026-06-14T07:06:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:04:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_restricted": false,
+                    "name": "Vieux articles",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                }
+            ],
+            "product": {
+                "allows_custom_price": false,
+                "category": {
+                    "created_at": "2026-06-14T07:01:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_restricted": false,
+                    "name": "Boissons",
+                    "updated_at": "2026-06-14T07:01:00.000000Z"
+                },
+                "category_id": 1,
+                "created_at": "2026-06-14T07:07:00.000000Z",
+                "deleted_at": null,
+                "id": 1,
+                "is_stockable": true,
+                "name": "Bière",
+                "picture": null,
+                "unit_price": "3.00",
+                "updated_at": "2026-06-14T07:29:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.products.index": {
+        "component": "backOffice/Register/Products/Index",
+        "props": {
+            "filters": {
+                "search": null
+            },
+            "products": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:01:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_restricted": false,
+                            "name": "Boissons",
+                            "updated_at": "2026-06-14T07:01:00.000000Z"
+                        },
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:03:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_restricted": false,
+                            "name": "Tirs",
+                            "updated_at": "2026-06-14T07:06:00.000000Z"
+                        },
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 5,
+                        "is_stockable": false,
+                        "name": "Challenge \"La Gouille\"",
+                        "picture": null,
+                        "unit_price": "25.00",
+                        "updated_at": "2026-06-14T07:11:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": true,
+                        "category": {
+                            "created_at": "2026-06-14T07:02:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_restricted": true,
+                            "name": "Réservé",
+                            "updated_at": "2026-06-14T07:02:00.000000Z"
+                        },
+                        "category_id": 2,
+                        "created_at": "2026-06-14T07:12:00.000000Z",
+                        "deleted_at": null,
+                        "id": 6,
+                        "is_stockable": false,
+                        "name": "Correction",
+                        "picture": null,
+                        "unit_price": "0.00",
+                        "updated_at": "2026-06-14T07:12:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:02:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_restricted": true,
+                            "name": "Réservé",
+                            "updated_at": "2026-06-14T07:02:00.000000Z"
+                        },
+                        "category_id": 2,
+                        "created_at": "2026-06-14T07:15:00.000000Z",
+                        "deleted_at": null,
+                        "id": 9,
+                        "is_stockable": false,
+                        "name": "Licence",
+                        "picture": null,
+                        "unit_price": "80.00",
+                        "updated_at": "2026-06-14T07:15:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:03:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_restricted": false,
+                            "name": "Tirs",
+                            "updated_at": "2026-06-14T07:06:00.000000Z"
+                        },
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:10:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_stockable": false,
+                        "name": "Ouverture",
+                        "picture": null,
+                        "unit_price": "15.00",
+                        "updated_at": "2026-06-14T07:10:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:01:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_restricted": false,
+                            "name": "Boissons",
+                            "updated_at": "2026-06-14T07:01:00.000000Z"
+                        },
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:14:00.000000Z",
+                        "deleted_at": null,
+                        "id": 8,
+                        "is_stockable": false,
+                        "name": "Pack apéro",
+                        "picture": null,
+                        "unit_price": "9.90",
+                        "updated_at": "2026-06-14T07:14:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:04:00.000000Z",
+                            "deleted_at": null,
+                            "id": 4,
+                            "is_restricted": false,
+                            "name": "Vieux articles",
+                            "updated_at": "2026-06-15T11:57:00.000000Z"
+                        },
+                        "category_id": 4,
+                        "created_at": "2026-06-14T07:17:00.000000Z",
+                        "deleted_at": null,
+                        "id": 11,
+                        "is_stockable": false,
+                        "name": "Produit retiré",
+                        "picture": null,
+                        "unit_price": "1.00",
+                        "updated_at": "2026-06-15T11:57:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:01:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_restricted": false,
+                            "name": "Boissons",
+                            "updated_at": "2026-06-14T07:01:00.000000Z"
+                        },
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:08:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_stockable": true,
+                        "name": "Sirop",
+                        "picture": null,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:03:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "is_restricted": false,
+                            "name": "Tirs",
+                            "updated_at": "2026-06-14T07:06:00.000000Z"
+                        },
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:09:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_stockable": false,
+                        "name": "Tir du jeudi",
+                        "picture": null,
+                        "unit_price": "20.00",
+                        "updated_at": "2026-06-14T07:09:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/products?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/products?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/products?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/products",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 9,
+                "total": 9
+            }
+        },
+        "status": 200
+    },
+    "bo.register.products.index {\"search\":\"biere\"}": {
+        "component": "backOffice/Register/Products/Index",
+        "props": {
+            "filters": {
+                "search": "biere"
+            },
+            "products": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "allows_custom_price": false,
+                        "category": {
+                            "created_at": "2026-06-14T07:01:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_restricted": false,
+                            "name": "Boissons",
+                            "updated_at": "2026-06-14T07:01:00.000000Z"
+                        },
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/register/products?search=biere&page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/register/products?search=biere&page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/register/products?search=biere&page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/register/products",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            }
+        },
+        "status": 200
+    },
+    "bo.register.products.show [8]": {
+        "component": "backOffice/Register/Products/Show",
+        "props": {
+            "product": {
+                "allows_custom_price": false,
+                "category": {
+                    "created_at": "2026-06-14T07:01:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_restricted": false,
+                    "name": "Boissons",
+                    "updated_at": "2026-06-14T07:01:00.000000Z"
+                },
+                "category_id": 1,
+                "child_products": [
+                    {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "pivot": {
+                            "child_product_id": 1,
+                            "product_id": 8,
+                            "quantity": 2
+                        },
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:08:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_stockable": true,
+                        "name": "Sirop",
+                        "picture": null,
+                        "pivot": {
+                            "child_product_id": 2,
+                            "product_id": 8,
+                            "quantity": 1
+                        },
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    }
+                ],
+                "created_at": "2026-06-14T07:14:00.000000Z",
+                "deleted_at": null,
+                "id": 8,
+                "is_stockable": false,
+                "name": "Pack apéro",
+                "picture": null,
+                "unit_price": "9.90",
+                "updated_at": "2026-06-14T07:14:00.000000Z"
+            },
+            "products": [
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:11:00.000000Z",
+                    "deleted_at": null,
+                    "id": 5,
+                    "is_stockable": false,
+                    "name": "Challenge \"La Gouille\"",
+                    "picture": null,
+                    "unit_price": "25.00",
+                    "updated_at": "2026-06-14T07:11:00.000000Z"
+                },
+                {
+                    "allows_custom_price": true,
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:12:00.000000Z",
+                    "deleted_at": null,
+                    "id": 6,
+                    "is_stockable": false,
+                    "name": "Correction",
+                    "picture": null,
+                    "unit_price": "0.00",
+                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 2,
+                    "created_at": "2026-06-14T07:15:00.000000Z",
+                    "deleted_at": null,
+                    "id": 9,
+                    "is_stockable": false,
+                    "name": "Licence",
+                    "picture": null,
+                    "unit_price": "80.00",
+                    "updated_at": "2026-06-14T07:15:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:10:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_stockable": false,
+                    "name": "Ouverture",
+                    "picture": null,
+                    "unit_price": "15.00",
+                    "updated_at": "2026-06-14T07:10:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 4,
+                    "created_at": "2026-06-14T07:17:00.000000Z",
+                    "deleted_at": null,
+                    "id": 11,
+                    "is_stockable": false,
+                    "name": "Produit retiré",
+                    "picture": null,
+                    "unit_price": "1.00",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 3,
+                    "created_at": "2026-06-14T07:09:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_stockable": false,
+                    "name": "Tir du jeudi",
+                    "picture": null,
+                    "unit_price": "20.00",
+                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    }
+}

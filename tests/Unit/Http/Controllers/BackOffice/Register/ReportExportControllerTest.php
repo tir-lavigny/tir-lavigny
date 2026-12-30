@@ -2,21 +2,23 @@
 
 namespace Tests\Unit\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Services\SeasonReport;
+use App\Domains\Stock\Models\StockArchivedMovement;
+use App\Domains\Stock\Models\StockLocation;
+use App\Domains\Stock\Models\StockMovement;
+use App\Domains\Stock\Models\StockSnapshot;
+use App\Domains\Stock\Models\StockSnapshotLine;
+use App\Domains\Stock\Services\StockLevels;
+use App\Domains\Stock\Services\StockReport;
 use App\Http\Controllers\BackOffice\Register\ReportExportController;
-use App\Models\Category;
 use App\Models\Member;
-use App\Models\OperatingDay;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\StockLocation;
-use App\Models\StockMovement;
-use App\Models\StockSnapshot;
-use App\Models\StockSnapshotLine;
-use App\Models\Ticket;
-use App\Models\TicketItem;
-use App\Models\Voucher;
-use App\Services\StockReportService;
-use App\Services\StockService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -31,7 +33,8 @@ class ReportExportControllerTest extends TestCase
     {
         parent::setUp();
         $this->controller = new ReportExportController(
-            new StockReportService(new StockService),
+            new SeasonReport,
+            new StockReport(new StockLevels),
         );
     }
 
@@ -372,6 +375,32 @@ class ReportExportControllerTest extends TestCase
         $this->assertEquals(0, $rows[1]['Ventes']);
     }
 
+    public function test_stock_rows_include_the_deleted_products_that_moved_or_are_in_stock(): void
+    {
+        $season = Season::factory()->create([
+            'start_date' => Carbon::parse('2026-01-01'),
+            'end_date' => Carbon::parse('2026-03-31'),
+        ]);
+        $location = StockLocation::factory()->create(['active' => true]);
+        $soldOut = Product::factory()->create(['name' => 'Bière', 'is_stockable' => true]);
+        $leftOver = Product::factory()->create(['name' => 'Cidre', 'is_stockable' => true]);
+        $neverStocked = Product::factory()->create(['name' => 'Soda', 'is_stockable' => true]);
+        $movement = ['stock_location_id' => $location->id, 'season_id' => $season->id];
+
+        StockMovement::factory()->create($movement + ['product_id' => $soldOut->id, 'quantity' => 10, 'type' => 'purchase', 'created_at' => Carbon::parse('2026-02-01')]);
+        StockMovement::factory()->sale()->create($movement + ['product_id' => $soldOut->id, 'quantity' => -10, 'created_at' => Carbon::parse('2026-02-15')]);
+        StockMovement::factory()->create($movement + ['product_id' => $leftOver->id, 'quantity' => 4, 'type' => 'purchase', 'created_at' => Carbon::parse('2025-12-01')]);
+        $soldOut->delete();
+        $leftOver->delete();
+        $neverStocked->delete();
+
+        $rows = iterator_to_array($this->controller->getRows($season, 'stock'));
+
+        $this->assertSame(['Bière (supprimé)', 'Cidre (supprimé)'], array_column($rows, 'Produit'));
+        $this->assertSame([0, 4], array_column($rows, 'Stock actuel'));
+        $this->assertSame([10, 0], array_column($rows, 'Ventes'));
+    }
+
     public function test_stock_rows_excludes_non_stockable_products(): void
     {
         $season = Season::factory()->create([
@@ -523,21 +552,22 @@ class ReportExportControllerTest extends TestCase
         $location = StockLocation::factory()->create(['active' => true]);
         $product = Product::factory()->create(['is_stockable' => true]);
 
-        // Create movements before snapshot
-        StockMovement::factory()->create([
+        // Create movements archived by the snapshot
+        StockArchivedMovement::factory()->create([
             'stock_location_id' => $location->id,
             'product_id' => $product->id,
             'season_id' => $season->id,
             'quantity' => 100,
             'type' => 'purchase',
-            'created_at' => Carbon::parse('2026-01-05 10:00:00'),
+            'original_created_at' => Carbon::parse('2026-01-05 10:00:00'),
         ]);
-        StockMovement::factory()->sale()->create([
+        StockArchivedMovement::factory()->create([
+            'type' => 'sale',
             'stock_location_id' => $location->id,
             'product_id' => $product->id,
             'season_id' => $season->id,
             'quantity' => -20,
-            'created_at' => Carbon::parse('2026-01-10 12:00:00'),
+            'original_created_at' => Carbon::parse('2026-01-10 12:00:00'),
         ]);
 
         // Create snapshot with value 80
@@ -566,6 +596,8 @@ class ReportExportControllerTest extends TestCase
 
         $this->assertCount(1, $rows);
         $this->assertEquals(90, $rows[0]['Stock actuel']);
+        $this->assertEquals(20, $rows[0]['Ventes']);
+        $this->assertEquals(90, $rows[0]['Variation saison']);
     }
 
     public function test_stock_movements_rows_contain_correct_data(): void
@@ -705,7 +737,7 @@ class ReportExportControllerTest extends TestCase
             'season_id' => $season->id,
             'quantity' => -5,
             'type' => 'sale',
-            'reference_type' => Ticket::class,
+            'reference_type' => (new Ticket)->getMorphClass(),
             'reference_id' => $ticket->id,
             'created_at' => Carbon::parse('2026-02-01 10:00:00'),
         ]);

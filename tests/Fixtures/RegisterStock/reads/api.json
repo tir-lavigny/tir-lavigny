@@ -1,0 +1,2664 @@
+{
+    "api.register.categories.index (admin)": {
+        "json": {
+            "data": [
+                {
+                    "created_at": "2026-06-14T07:01:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_restricted": false,
+                    "name": "Boissons",
+                    "updated_at": "2026-06-14T07:01:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:02:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_restricted": true,
+                    "name": "Réservé",
+                    "updated_at": "2026-06-14T07:02:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:03:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_restricted": false,
+                    "name": "Tirs",
+                    "updated_at": "2026-06-14T07:06:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:04:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_restricted": false,
+                    "name": "Vieux articles",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.categories.index (caisse)": {
+        "json": {
+            "data": [
+                {
+                    "created_at": "2026-06-14T07:01:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_restricted": false,
+                    "name": "Boissons",
+                    "updated_at": "2026-06-14T07:01:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:03:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_restricted": false,
+                    "name": "Tirs",
+                    "updated_at": "2026-06-14T07:06:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:04:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_restricted": false,
+                    "name": "Vieux articles",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.members.index (admin)": {
+        "json": {
+            "data": [
+                {
+                    "first_name": "Anna",
+                    "id": 1,
+                    "last_name": "Exemple"
+                },
+                {
+                    "first_name": "Bruno",
+                    "id": 2,
+                    "last_name": "Modèle"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.members.index (caisse)": {
+        "json": {
+            "data": [
+                {
+                    "first_name": "Anna",
+                    "id": 1,
+                    "last_name": "Exemple"
+                },
+                {
+                    "first_name": "Bruno",
+                    "id": 2,
+                    "last_name": "Modèle"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.members.vouchers [1] (admin)": {
+        "json": {
+            "data": [
+                {
+                    "created_at": "2026-06-14T07:36:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 2,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:09:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_stockable": false,
+                        "name": "Tir du jeudi",
+                        "picture": null,
+                        "unit_price": "20.00",
+                        "updated_at": "2026-06-14T07:09:00.000000Z"
+                    },
+                    "product_id": 3,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:36:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 3,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:09:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_stockable": false,
+                        "name": "Tir du jeudi",
+                        "picture": null,
+                        "unit_price": "20.00",
+                        "updated_at": "2026-06-14T07:09:00.000000Z"
+                    },
+                    "product_id": 3,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:36:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 4,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:10:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_stockable": false,
+                        "name": "Ouverture",
+                        "picture": null,
+                        "unit_price": "15.00",
+                        "updated_at": "2026-06-14T07:10:00.000000Z"
+                    },
+                    "product_id": 4,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:36:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 5,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 5,
+                        "is_stockable": false,
+                        "name": "Challenge \"La Gouille\"",
+                        "picture": null,
+                        "unit_price": "25.00",
+                        "updated_at": "2026-06-14T07:11:00.000000Z"
+                    },
+                    "product_id": 5,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:40:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "15.00",
+                    "id": 13,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 1,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:43:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.members.vouchers [1] (caisse)": {
+        "json": {
+            "data": [
+                {
+                    "created_at": "2026-06-14T07:36:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 2,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:09:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_stockable": false,
+                        "name": "Tir du jeudi",
+                        "picture": null,
+                        "unit_price": "20.00",
+                        "updated_at": "2026-06-14T07:09:00.000000Z"
+                    },
+                    "product_id": 3,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:36:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 3,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:09:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_stockable": false,
+                        "name": "Tir du jeudi",
+                        "picture": null,
+                        "unit_price": "20.00",
+                        "updated_at": "2026-06-14T07:09:00.000000Z"
+                    },
+                    "product_id": 3,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:36:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 4,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:10:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_stockable": false,
+                        "name": "Ouverture",
+                        "picture": null,
+                        "unit_price": "15.00",
+                        "updated_at": "2026-06-14T07:10:00.000000Z"
+                    },
+                    "product_id": 4,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:36:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 5,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 3,
+                        "created_at": "2026-06-14T07:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 5,
+                        "is_stockable": false,
+                        "name": "Challenge \"La Gouille\"",
+                        "picture": null,
+                        "unit_price": "25.00",
+                        "updated_at": "2026-06-14T07:11:00.000000Z"
+                    },
+                    "product_id": 5,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                },
+                {
+                    "created_at": "2026-06-14T07:40:00.000000Z",
+                    "deleted_at": null,
+                    "discount_fixed": null,
+                    "discount_percent": "15.00",
+                    "id": 13,
+                    "member_id": 1,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 1,
+                    "season_id": 1,
+                    "updated_at": "2026-06-14T07:43:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.operating-days.current (admin)": {
+        "json": {
+            "data": {
+                "cash_remark": "Compté deux fois",
+                "closed_at": null,
+                "closing_balance": 203.45,
+                "created_at": "2026-06-15T11:08:00.000000Z",
+                "date": "2026-06-15T00:00:00.000000Z",
+                "id": 2,
+                "season_id": 1,
+                "started_at": "2026-06-15T11:08:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "member_id": 1,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:10:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 4,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.80",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:38:00.000000Z",
+                                    "discount_fixed": "1.20",
+                                    "discount_percent": null,
+                                    "id": 11,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:38:00.000000Z"
+                                },
+                                "voucher_id": 11
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 5,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.50",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:39:00.000000Z",
+                                    "discount_fixed": null,
+                                    "discount_percent": "50.00",
+                                    "id": 12,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:39:00.000000Z"
+                                },
+                                "voucher_id": 12
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 6,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "3.00",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 7,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:14:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 8,
+                                    "is_stockable": false,
+                                    "name": "Pack apéro",
+                                    "picture": null,
+                                    "unit_price": "9.90",
+                                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                                },
+                                "product_id": 8,
+                                "quantity": 2,
+                                "subtotal": "19.80",
+                                "ticket_id": 3,
+                                "unit_price": "9.90",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 8,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:13:00.000000Z",
+                                    "deleted_at": "2026-06-15T11:51:00.000000Z",
+                                    "id": 7,
+                                    "is_stockable": false,
+                                    "name": "Don",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-15T11:51:00.000000Z"
+                                },
+                                "product_id": 7,
+                                "quantity": 1,
+                                "subtotal": "7.35",
+                                "ticket_id": 3,
+                                "unit_price": "7.35",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "33.45",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "ticketItems": [],
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "ticketItems": [],
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:39:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:38:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:39:00.000000Z",
+                                "id": 12,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 7,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:39:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "6.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "total_cash": "39.45",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:39:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.operating-days.current (caisse)": {
+        "json": {
+            "data": {
+                "cash_remark": "Compté deux fois",
+                "closed_at": null,
+                "closing_balance": 203.45,
+                "created_at": "2026-06-15T11:08:00.000000Z",
+                "date": "2026-06-15T00:00:00.000000Z",
+                "id": 2,
+                "season_id": 1,
+                "started_at": "2026-06-15T11:08:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "member_id": 1,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:10:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 4,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.80",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:38:00.000000Z",
+                                    "discount_fixed": "1.20",
+                                    "discount_percent": null,
+                                    "id": 11,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:38:00.000000Z"
+                                },
+                                "voucher_id": 11
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 5,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.50",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:39:00.000000Z",
+                                    "discount_fixed": null,
+                                    "discount_percent": "50.00",
+                                    "id": 12,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:39:00.000000Z"
+                                },
+                                "voucher_id": 12
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 6,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "3.00",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 7,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:14:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 8,
+                                    "is_stockable": false,
+                                    "name": "Pack apéro",
+                                    "picture": null,
+                                    "unit_price": "9.90",
+                                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                                },
+                                "product_id": 8,
+                                "quantity": 2,
+                                "subtotal": "19.80",
+                                "ticket_id": 3,
+                                "unit_price": "9.90",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 8,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:13:00.000000Z",
+                                    "deleted_at": "2026-06-15T11:51:00.000000Z",
+                                    "id": 7,
+                                    "is_stockable": false,
+                                    "name": "Don",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-15T11:51:00.000000Z"
+                                },
+                                "product_id": 7,
+                                "quantity": 1,
+                                "subtotal": "7.35",
+                                "ticket_id": 3,
+                                "unit_price": "7.35",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "33.45",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "ticketItems": [],
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "ticketItems": [],
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:39:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:38:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:39:00.000000Z",
+                                "id": 12,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 7,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:39:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "6.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "total_cash": "39.45",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:39:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.operating-days.previous-unclosed (admin)": {
+        "json": {
+            "message": "No previous unclosed operating day found."
+        },
+        "status": 404
+    },
+    "api.register.operating-days.previous-unclosed (caisse)": {
+        "json": {
+            "message": "No previous unclosed operating day found."
+        },
+        "status": 404
+    },
+    "api.register.operating-days.show [1] (admin)": {
+        "json": {
+            "data": {
+                "cash_remark": "Rien à signaler",
+                "closed_at": "2026-06-15T11:04:00.000000Z",
+                "closing_balance": 174,
+                "created_at": "2026-06-14T07:55:00.000000Z",
+                "date": "2026-06-14T00:00:00.000000Z",
+                "id": 1,
+                "season_id": 1,
+                "started_at": "2026-06-14T07:55:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-14T07:57:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "member_id": null,
+                        "operating_day_id": 1,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-14T07:56:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-14T07:57:00.000000Z",
+                                "id": 1,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 1,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-14T07:57:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-14T07:57:00.000000Z",
+                                "id": 2,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:08:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 2,
+                                    "is_stockable": true,
+                                    "name": "Sirop",
+                                    "picture": null,
+                                    "unit_price": "2.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 2,
+                                "quantity": 1,
+                                "subtotal": "2.00",
+                                "ticket_id": 1,
+                                "unit_price": "2.00",
+                                "updated_at": "2026-06-14T07:57:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "8.00",
+                        "updated_at": "2026-06-14T07:57:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:58:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "member_id": 1,
+                        "operating_day_id": 1,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-14T07:57:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-14T07:58:00.000000Z",
+                                "id": 3,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 3,
+                                    "created_at": "2026-06-14T07:09:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 3,
+                                    "is_stockable": false,
+                                    "name": "Tir du jeudi",
+                                    "picture": null,
+                                    "unit_price": "20.00",
+                                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                                },
+                                "product_id": 3,
+                                "quantity": 1,
+                                "subtotal": "0.00",
+                                "ticket_id": 2,
+                                "unit_price": "20.00",
+                                "updated_at": "2026-06-14T07:58:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:36:00.000000Z",
+                                    "discount_fixed": null,
+                                    "discount_percent": "100.00",
+                                    "id": 1,
+                                    "member_id": 1,
+                                    "product_id": 3,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                                },
+                                "voucher_id": 1
+                            }
+                        ],
+                        "total": "0.00",
+                        "updated_at": "2026-06-14T07:58:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:24:00.000000Z",
+                        "deleted_at": null,
+                        "id": 6,
+                        "member_id": null,
+                        "operating_day_id": 1,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:24:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:24:00.000000Z",
+                                "id": 11,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 2,
+                                    "created_at": "2026-06-14T07:12:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 6,
+                                    "is_stockable": false,
+                                    "name": "Correction",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                                },
+                                "product_id": 6,
+                                "quantity": 1,
+                                "subtotal": "-4.50",
+                                "ticket_id": 6,
+                                "unit_price": "-4.50",
+                                "updated_at": "2026-06-15T11:24:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "-4.50",
+                        "updated_at": "2026-06-15T11:24:00.000000Z"
+                    }
+                ],
+                "total_cash": "3.50",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.operating-days.show [1] (caisse)": {
+        "json": {
+            "data": {
+                "cash_remark": "Rien à signaler",
+                "closed_at": "2026-06-15T11:04:00.000000Z",
+                "closing_balance": 174,
+                "created_at": "2026-06-14T07:55:00.000000Z",
+                "date": "2026-06-14T00:00:00.000000Z",
+                "id": 1,
+                "season_id": 1,
+                "started_at": "2026-06-14T07:55:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-14T07:57:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "member_id": null,
+                        "operating_day_id": 1,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-14T07:56:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-14T07:57:00.000000Z",
+                                "id": 1,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 1,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-14T07:57:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-14T07:57:00.000000Z",
+                                "id": 2,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:08:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 2,
+                                    "is_stockable": true,
+                                    "name": "Sirop",
+                                    "picture": null,
+                                    "unit_price": "2.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 2,
+                                "quantity": 1,
+                                "subtotal": "2.00",
+                                "ticket_id": 1,
+                                "unit_price": "2.00",
+                                "updated_at": "2026-06-14T07:57:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "8.00",
+                        "updated_at": "2026-06-14T07:57:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:58:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "member_id": 1,
+                        "operating_day_id": 1,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-14T07:57:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-14T07:58:00.000000Z",
+                                "id": 3,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 3,
+                                    "created_at": "2026-06-14T07:09:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 3,
+                                    "is_stockable": false,
+                                    "name": "Tir du jeudi",
+                                    "picture": null,
+                                    "unit_price": "20.00",
+                                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                                },
+                                "product_id": 3,
+                                "quantity": 1,
+                                "subtotal": "0.00",
+                                "ticket_id": 2,
+                                "unit_price": "20.00",
+                                "updated_at": "2026-06-14T07:58:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:36:00.000000Z",
+                                    "discount_fixed": null,
+                                    "discount_percent": "100.00",
+                                    "id": 1,
+                                    "member_id": 1,
+                                    "product_id": 3,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:36:00.000000Z"
+                                },
+                                "voucher_id": 1
+                            }
+                        ],
+                        "total": "0.00",
+                        "updated_at": "2026-06-14T07:58:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:24:00.000000Z",
+                        "deleted_at": null,
+                        "id": 6,
+                        "member_id": null,
+                        "operating_day_id": 1,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:24:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:24:00.000000Z",
+                                "id": 11,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 2,
+                                    "created_at": "2026-06-14T07:12:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 6,
+                                    "is_stockable": false,
+                                    "name": "Correction",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                                },
+                                "product_id": 6,
+                                "quantity": 1,
+                                "subtotal": "-4.50",
+                                "ticket_id": 6,
+                                "unit_price": "-4.50",
+                                "updated_at": "2026-06-15T11:24:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "-4.50",
+                        "updated_at": "2026-06-15T11:24:00.000000Z"
+                    }
+                ],
+                "total_cash": "3.50",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.operating-days.show [2] (admin)": {
+        "json": {
+            "data": {
+                "cash_remark": "Compté deux fois",
+                "closed_at": null,
+                "closing_balance": 203.45,
+                "created_at": "2026-06-15T11:08:00.000000Z",
+                "date": "2026-06-15T00:00:00.000000Z",
+                "id": 2,
+                "season_id": 1,
+                "started_at": "2026-06-15T11:08:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "member_id": 1,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:10:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 4,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.80",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:38:00.000000Z",
+                                    "discount_fixed": "1.20",
+                                    "discount_percent": null,
+                                    "id": 11,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:38:00.000000Z"
+                                },
+                                "voucher_id": 11
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 5,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.50",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:39:00.000000Z",
+                                    "discount_fixed": null,
+                                    "discount_percent": "50.00",
+                                    "id": 12,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:39:00.000000Z"
+                                },
+                                "voucher_id": 12
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 6,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "3.00",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 7,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:14:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 8,
+                                    "is_stockable": false,
+                                    "name": "Pack apéro",
+                                    "picture": null,
+                                    "unit_price": "9.90",
+                                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                                },
+                                "product_id": 8,
+                                "quantity": 2,
+                                "subtotal": "19.80",
+                                "ticket_id": 3,
+                                "unit_price": "9.90",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 8,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:13:00.000000Z",
+                                    "deleted_at": "2026-06-15T11:51:00.000000Z",
+                                    "id": 7,
+                                    "is_stockable": false,
+                                    "name": "Don",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-15T11:51:00.000000Z"
+                                },
+                                "product_id": 7,
+                                "quantity": 1,
+                                "subtotal": "7.35",
+                                "ticket_id": 3,
+                                "unit_price": "7.35",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "33.45",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "ticketItems": [],
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "ticketItems": [],
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:39:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:38:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:39:00.000000Z",
+                                "id": 12,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 7,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:39:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "6.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "total_cash": "39.45",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:39:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.operating-days.show [2] (caisse)": {
+        "json": {
+            "data": {
+                "cash_remark": "Compté deux fois",
+                "closed_at": null,
+                "closing_balance": 203.45,
+                "created_at": "2026-06-15T11:08:00.000000Z",
+                "date": "2026-06-15T00:00:00.000000Z",
+                "id": 2,
+                "season_id": 1,
+                "started_at": "2026-06-15T11:08:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "member_id": 1,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:10:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 4,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.80",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:38:00.000000Z",
+                                    "discount_fixed": "1.20",
+                                    "discount_percent": null,
+                                    "id": 11,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:38:00.000000Z"
+                                },
+                                "voucher_id": 11
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 5,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.50",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:39:00.000000Z",
+                                    "discount_fixed": null,
+                                    "discount_percent": "50.00",
+                                    "id": 12,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:39:00.000000Z"
+                                },
+                                "voucher_id": 12
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 6,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "3.00",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 7,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:14:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 8,
+                                    "is_stockable": false,
+                                    "name": "Pack apéro",
+                                    "picture": null,
+                                    "unit_price": "9.90",
+                                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                                },
+                                "product_id": 8,
+                                "quantity": 2,
+                                "subtotal": "19.80",
+                                "ticket_id": 3,
+                                "unit_price": "9.90",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "id": 8,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:13:00.000000Z",
+                                    "deleted_at": "2026-06-15T11:51:00.000000Z",
+                                    "id": 7,
+                                    "is_stockable": false,
+                                    "name": "Don",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-15T11:51:00.000000Z"
+                                },
+                                "product_id": 7,
+                                "quantity": 1,
+                                "subtotal": "7.35",
+                                "ticket_id": 3,
+                                "unit_price": "7.35",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "33.45",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "ticketItems": [],
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "ticketItems": [],
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:39:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:38:00.000000Z",
+                        "ticketItems": [
+                            {
+                                "created_at": "2026-06-15T11:39:00.000000Z",
+                                "id": 12,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 7,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:39:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "6.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "total_cash": "39.45",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:39:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.products.index (admin)": {
+        "json": {
+            "data": [
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:11:00.000000Z",
+                    "deleted_at": null,
+                    "id": 5,
+                    "is_stockable": false,
+                    "name": "Challenge \"La Gouille\"",
+                    "picture": null,
+                    "unit_price": "25.00",
+                    "updated_at": "2026-06-14T07:11:00.000000Z"
+                },
+                {
+                    "allows_custom_price": true,
+                    "category": {
+                        "created_at": "2026-06-14T07:02:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_restricted": true,
+                        "name": "Réservé",
+                        "updated_at": "2026-06-14T07:02:00.000000Z"
+                    },
+                    "category_id": 2,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:12:00.000000Z",
+                    "deleted_at": null,
+                    "id": 6,
+                    "is_stockable": false,
+                    "name": "Correction",
+                    "picture": null,
+                    "unit_price": "0.00",
+                    "updated_at": "2026-06-14T07:12:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:02:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_restricted": true,
+                        "name": "Réservé",
+                        "updated_at": "2026-06-14T07:02:00.000000Z"
+                    },
+                    "category_id": 2,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:15:00.000000Z",
+                    "deleted_at": null,
+                    "id": 9,
+                    "is_stockable": false,
+                    "name": "Licence",
+                    "picture": null,
+                    "unit_price": "80.00",
+                    "updated_at": "2026-06-14T07:15:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:10:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_stockable": false,
+                    "name": "Ouverture",
+                    "picture": null,
+                    "unit_price": "15.00",
+                    "updated_at": "2026-06-14T07:10:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "child_products": [
+                        {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "name": "Bière",
+                            "picture": null,
+                            "quantity": 2,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "name": "Sirop",
+                            "picture": null,
+                            "quantity": 1,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        }
+                    ],
+                    "created_at": "2026-06-14T07:14:00.000000Z",
+                    "deleted_at": null,
+                    "id": 8,
+                    "is_stockable": false,
+                    "name": "Pack apéro",
+                    "picture": null,
+                    "unit_price": "9.90",
+                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:04:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_restricted": false,
+                        "name": "Vieux articles",
+                        "updated_at": "2026-06-15T11:57:00.000000Z"
+                    },
+                    "category_id": 4,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:17:00.000000Z",
+                    "deleted_at": null,
+                    "id": 11,
+                    "is_stockable": false,
+                    "name": "Produit retiré",
+                    "picture": null,
+                    "unit_price": "1.00",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:09:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_stockable": false,
+                    "name": "Tir du jeudi",
+                    "picture": null,
+                    "unit_price": "20.00",
+                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.products.index (caisse)": {
+        "json": {
+            "data": [
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:11:00.000000Z",
+                    "deleted_at": null,
+                    "id": 5,
+                    "is_stockable": false,
+                    "name": "Challenge \"La Gouille\"",
+                    "picture": null,
+                    "unit_price": "25.00",
+                    "updated_at": "2026-06-14T07:11:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:10:00.000000Z",
+                    "deleted_at": null,
+                    "id": 4,
+                    "is_stockable": false,
+                    "name": "Ouverture",
+                    "picture": null,
+                    "unit_price": "15.00",
+                    "updated_at": "2026-06-14T07:10:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "child_products": [
+                        {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "name": "Bière",
+                            "picture": null,
+                            "quantity": 2,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "name": "Sirop",
+                            "picture": null,
+                            "quantity": 1,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        }
+                    ],
+                    "created_at": "2026-06-14T07:14:00.000000Z",
+                    "deleted_at": null,
+                    "id": 8,
+                    "is_stockable": false,
+                    "name": "Pack apéro",
+                    "picture": null,
+                    "unit_price": "9.90",
+                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:04:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_restricted": false,
+                        "name": "Vieux articles",
+                        "updated_at": "2026-06-15T11:57:00.000000Z"
+                    },
+                    "category_id": 4,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:17:00.000000Z",
+                    "deleted_at": null,
+                    "id": 11,
+                    "is_stockable": false,
+                    "name": "Produit retiré",
+                    "picture": null,
+                    "unit_price": "1.00",
+                    "updated_at": "2026-06-15T11:57:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:01:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": false,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14T07:01:00.000000Z"
+                    },
+                    "category_id": 1,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category": {
+                        "created_at": "2026-06-14T07:03:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": false,
+                        "name": "Tirs",
+                        "updated_at": "2026-06-14T07:06:00.000000Z"
+                    },
+                    "category_id": 3,
+                    "child_products": [],
+                    "created_at": "2026-06-14T07:09:00.000000Z",
+                    "deleted_at": null,
+                    "id": 3,
+                    "is_stockable": false,
+                    "name": "Tir du jeudi",
+                    "picture": null,
+                    "unit_price": "20.00",
+                    "updated_at": "2026-06-14T07:09:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.products.show [8] (admin)": {
+        "json": {
+            "data": {
+                "allows_custom_price": false,
+                "category": {
+                    "created_at": "2026-06-14T07:01:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_restricted": false,
+                    "name": "Boissons",
+                    "updated_at": "2026-06-14T07:01:00.000000Z"
+                },
+                "category_id": 1,
+                "child_products": [
+                    {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "name": "Bière",
+                        "picture": null,
+                        "quantity": 2,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:08:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "name": "Sirop",
+                        "picture": null,
+                        "quantity": 1,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    }
+                ],
+                "created_at": "2026-06-14T07:14:00.000000Z",
+                "deleted_at": null,
+                "id": 8,
+                "is_stockable": false,
+                "name": "Pack apéro",
+                "picture": null,
+                "unit_price": "9.90",
+                "updated_at": "2026-06-14T07:14:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.products.show [8] (caisse)": {
+        "json": {
+            "data": {
+                "allows_custom_price": false,
+                "category": {
+                    "created_at": "2026-06-14T07:01:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_restricted": false,
+                    "name": "Boissons",
+                    "updated_at": "2026-06-14T07:01:00.000000Z"
+                },
+                "category_id": 1,
+                "child_products": [
+                    {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "name": "Bière",
+                        "picture": null,
+                        "quantity": 2,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:08:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "name": "Sirop",
+                        "picture": null,
+                        "quantity": 1,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    }
+                ],
+                "created_at": "2026-06-14T07:14:00.000000Z",
+                "deleted_at": null,
+                "id": 8,
+                "is_stockable": false,
+                "name": "Pack apéro",
+                "picture": null,
+                "unit_price": "9.90",
+                "updated_at": "2026-06-14T07:14:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.seasons.current (admin)": {
+        "json": {
+            "data": {
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "name": "Saison 2026",
+                "start_date": "2026-01-01T00:00:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.seasons.current (caisse)": {
+        "json": {
+            "data": {
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "name": "Saison 2026",
+                "start_date": "2026-01-01T00:00:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.tickets.show [3] (admin)": {
+        "json": {
+            "data": {
+                "created_at": "2026-06-15T11:11:00.000000Z",
+                "deleted_at": null,
+                "id": 3,
+                "member_id": 1,
+                "operating_day_id": 2,
+                "payment_method": "cash",
+                "sold_at": "2026-06-15T11:10:00.000000Z",
+                "stock_location_id": 1,
+                "ticket_items": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": "1.80",
+                        "ticket_id": 3,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": {
+                            "created_at": "2026-06-14T07:38:00.000000Z",
+                            "deleted_at": null,
+                            "discount_fixed": "1.20",
+                            "discount_percent": null,
+                            "id": 11,
+                            "member_id": 1,
+                            "product_id": 1,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14T07:38:00.000000Z"
+                        },
+                        "voucher_id": 11
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 5,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": "1.50",
+                        "ticket_id": 3,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": {
+                            "created_at": "2026-06-14T07:39:00.000000Z",
+                            "deleted_at": null,
+                            "discount_fixed": null,
+                            "discount_percent": "50.00",
+                            "id": 12,
+                            "member_id": 1,
+                            "product_id": 1,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14T07:39:00.000000Z"
+                        },
+                        "voucher_id": 12
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 6,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": "3.00",
+                        "ticket_id": 3,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": null,
+                        "voucher_id": null
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:14:00.000000Z",
+                            "deleted_at": null,
+                            "id": 8,
+                            "is_stockable": false,
+                            "name": "Pack apéro",
+                            "picture": null,
+                            "unit_price": "9.90",
+                            "updated_at": "2026-06-14T07:14:00.000000Z"
+                        },
+                        "product_id": 8,
+                        "quantity": 2,
+                        "subtotal": "19.80",
+                        "ticket_id": 3,
+                        "unit_price": "9.90",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": null,
+                        "voucher_id": null
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 8,
+                        "product": {
+                            "allows_custom_price": true,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:13:00.000000Z",
+                            "deleted_at": "2026-06-15T11:51:00.000000Z",
+                            "id": 7,
+                            "is_stockable": false,
+                            "name": "Don",
+                            "picture": null,
+                            "unit_price": "0.00",
+                            "updated_at": "2026-06-15T11:51:00.000000Z"
+                        },
+                        "product_id": 7,
+                        "quantity": 1,
+                        "subtotal": "7.35",
+                        "ticket_id": 3,
+                        "unit_price": "7.35",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": null,
+                        "voucher_id": null
+                    }
+                ],
+                "total": "33.45",
+                "updated_at": "2026-06-15T11:11:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.tickets.show [3] (caisse)": {
+        "json": {
+            "data": {
+                "created_at": "2026-06-15T11:11:00.000000Z",
+                "deleted_at": null,
+                "id": 3,
+                "member_id": 1,
+                "operating_day_id": 2,
+                "payment_method": "cash",
+                "sold_at": "2026-06-15T11:10:00.000000Z",
+                "stock_location_id": 1,
+                "ticket_items": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 4,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": "1.80",
+                        "ticket_id": 3,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": {
+                            "created_at": "2026-06-14T07:38:00.000000Z",
+                            "deleted_at": null,
+                            "discount_fixed": "1.20",
+                            "discount_percent": null,
+                            "id": 11,
+                            "member_id": 1,
+                            "product_id": 1,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14T07:38:00.000000Z"
+                        },
+                        "voucher_id": 11
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 5,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": "1.50",
+                        "ticket_id": 3,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": {
+                            "created_at": "2026-06-14T07:39:00.000000Z",
+                            "deleted_at": null,
+                            "discount_fixed": null,
+                            "discount_percent": "50.00",
+                            "id": 12,
+                            "member_id": 1,
+                            "product_id": 1,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14T07:39:00.000000Z"
+                        },
+                        "voucher_id": 12
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 6,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": "3.00",
+                        "ticket_id": 3,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": null,
+                        "voucher_id": null
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:14:00.000000Z",
+                            "deleted_at": null,
+                            "id": 8,
+                            "is_stockable": false,
+                            "name": "Pack apéro",
+                            "picture": null,
+                            "unit_price": "9.90",
+                            "updated_at": "2026-06-14T07:14:00.000000Z"
+                        },
+                        "product_id": 8,
+                        "quantity": 2,
+                        "subtotal": "19.80",
+                        "ticket_id": 3,
+                        "unit_price": "9.90",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": null,
+                        "voucher_id": null
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 8,
+                        "product": {
+                            "allows_custom_price": true,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:13:00.000000Z",
+                            "deleted_at": "2026-06-15T11:51:00.000000Z",
+                            "id": 7,
+                            "is_stockable": false,
+                            "name": "Don",
+                            "picture": null,
+                            "unit_price": "0.00",
+                            "updated_at": "2026-06-15T11:51:00.000000Z"
+                        },
+                        "product_id": 7,
+                        "quantity": 1,
+                        "subtotal": "7.35",
+                        "ticket_id": 3,
+                        "unit_price": "7.35",
+                        "updated_at": "2026-06-15T11:11:00.000000Z",
+                        "voucher": null,
+                        "voucher_id": null
+                    }
+                ],
+                "total": "33.45",
+                "updated_at": "2026-06-15T11:11:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "api.register.tickets.show [5] (admin)": {
+        "json": {
+            "message": "No query results for model [App\\Domains\\Register\\Models\\Ticket] 5"
+        },
+        "status": 404
+    },
+    "api.register.tickets.show [5] (caisse)": {
+        "json": {
+            "message": "No query results for model [App\\Domains\\Register\\Models\\Ticket] 5"
+        },
+        "status": 404
+    },
+    "api.stock.locations.index (admin)": {
+        "json": {
+            "data": [
+                {
+                    "active": true,
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette"
+                },
+                {
+                    "active": true,
+                    "description": null,
+                    "id": 2,
+                    "name": "Cave"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.stock.locations.index (caisse)": {
+        "json": {
+            "data": [
+                {
+                    "active": true,
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette"
+                },
+                {
+                    "active": true,
+                    "description": null,
+                    "id": 2,
+                    "name": "Cave"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.stock.losses.index [1,2] (admin)": {
+        "json": {
+            "data": [
+                {
+                    "created_at": "2026-06-15T11:21:00.000000Z",
+                    "id": 16,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 1,
+                    "quantity": -1,
+                    "stockLocation": {
+                        "active": true,
+                        "created_at": "2026-06-14T07:45:00.000000Z",
+                        "description": "Rez",
+                        "id": 1,
+                        "name": "Buvette",
+                        "updated_at": "2026-06-14T07:45:00.000000Z"
+                    },
+                    "stock_location_id": 1,
+                    "type": "loss",
+                    "updated_at": "2026-06-15T11:21:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.stock.losses.index [1,2] (caisse)": {
+        "json": {
+            "data": [
+                {
+                    "created_at": "2026-06-15T11:21:00.000000Z",
+                    "id": 16,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 1,
+                    "quantity": -1,
+                    "stockLocation": {
+                        "active": true,
+                        "created_at": "2026-06-14T07:45:00.000000Z",
+                        "description": "Rez",
+                        "id": 1,
+                        "name": "Buvette",
+                        "updated_at": "2026-06-14T07:45:00.000000Z"
+                    },
+                    "stock_location_id": 1,
+                    "type": "loss",
+                    "updated_at": "2026-06-15T11:21:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.stock.losses.index [2,2] (admin)": {
+        "json": {
+            "data": [
+                {
+                    "created_at": "2026-06-15T11:37:00.000000Z",
+                    "id": -7,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:08:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_stockable": true,
+                        "name": "Sirop",
+                        "picture": null,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 2,
+                    "quantity": -2,
+                    "stockLocation": {
+                        "active": true,
+                        "created_at": "2026-06-14T07:46:00.000000Z",
+                        "description": null,
+                        "id": 2,
+                        "name": "Cave",
+                        "updated_at": "2026-06-14T07:46:00.000000Z"
+                    },
+                    "stock_location_id": 2,
+                    "type": "loss",
+                    "updated_at": "2026-06-15T11:37:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.stock.losses.index [2,2] (caisse)": {
+        "json": {
+            "data": [
+                {
+                    "created_at": "2026-06-15T11:37:00.000000Z",
+                    "id": -7,
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:08:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_stockable": true,
+                        "name": "Sirop",
+                        "picture": null,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 2,
+                    "quantity": -2,
+                    "stockLocation": {
+                        "active": true,
+                        "created_at": "2026-06-14T07:46:00.000000Z",
+                        "description": null,
+                        "id": 2,
+                        "name": "Cave",
+                        "updated_at": "2026-06-14T07:46:00.000000Z"
+                    },
+                    "stock_location_id": 2,
+                    "type": "loss",
+                    "updated_at": "2026-06-15T11:37:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    }
+}

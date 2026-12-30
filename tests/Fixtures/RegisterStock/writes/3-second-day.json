@@ -1,0 +1,2673 @@
+[
+    {
+        "body": {
+            "status": "open"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "closed_at": null,
+                            "closing_balance_cents": null,
+                            "updated_at": "2026-06-15 11:01:00"
+                        },
+                        "created_at": "2026-06-15 11:01:00",
+                        "id": 71,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "1",
+                        "updated_at": "2026-06-15 11:01:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "closed_at": {
+                            "from": "2026-06-14 08:03:00",
+                            "to": null
+                        },
+                        "closing_balance_cents": {
+                            "from": 13765,
+                            "to": null
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 08:03:00",
+                            "to": "2026-06-15 11:01:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "date": "2026-06-14",
+                    "operating_day_id": 1,
+                    "season_id": 1
+                },
+                "level": "warning",
+                "message": "Operating day reopened"
+            }
+        ],
+        "request": "PUT bo.register.operating-days.update [1]",
+        "response": {
+            "flash": {
+                "success": "Journée rouverte."
+            },
+            "location": "{site}/back-office/register/operating-days/1",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "GET api.register.operating-days.previous-unclosed",
+        "response": {
+            "json": {
+                "data": {
+                    "cash_remark": "Rien à signaler",
+                    "closed_at": null,
+                    "closing_balance": 137.65,
+                    "created_at": "2026-06-14T07:55:00.000000Z",
+                    "date": "2026-06-14T00:00:00.000000Z",
+                    "id": 1,
+                    "season_id": 1,
+                    "started_at": "2026-06-14T07:55:00.000000Z",
+                    "tickets": [
+                        {
+                            "created_at": "2026-06-14T07:57:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "member_id": null,
+                            "operating_day_id": 1,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-14T07:56:00.000000Z",
+                            "ticketItems": [
+                                {
+                                    "created_at": "2026-06-14T07:57:00.000000Z",
+                                    "id": 1,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:07:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 1,
+                                        "is_stockable": true,
+                                        "name": "Bière",
+                                        "picture": null,
+                                        "unit_price": "3.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 1,
+                                    "quantity": 2,
+                                    "subtotal": "6.00",
+                                    "ticket_id": 1,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:57:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                },
+                                {
+                                    "created_at": "2026-06-14T07:57:00.000000Z",
+                                    "id": 2,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:08:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 2,
+                                        "is_stockable": true,
+                                        "name": "Sirop",
+                                        "picture": null,
+                                        "unit_price": "2.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 2,
+                                    "quantity": 1,
+                                    "subtotal": "2.00",
+                                    "ticket_id": 1,
+                                    "unit_price": "2.00",
+                                    "updated_at": "2026-06-14T07:57:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                }
+                            ],
+                            "total": "8.00",
+                            "updated_at": "2026-06-14T07:57:00.000000Z"
+                        },
+                        {
+                            "created_at": "2026-06-14T07:58:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "member_id": 1,
+                            "operating_day_id": 1,
+                            "payment_method": "twint",
+                            "sold_at": "2026-06-14T07:57:00.000000Z",
+                            "ticketItems": [
+                                {
+                                    "created_at": "2026-06-14T07:58:00.000000Z",
+                                    "id": 3,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 3,
+                                        "created_at": "2026-06-14T07:09:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 3,
+                                        "is_stockable": false,
+                                        "name": "Tir du jeudi",
+                                        "picture": null,
+                                        "unit_price": "20.00",
+                                        "updated_at": "2026-06-14T07:09:00.000000Z"
+                                    },
+                                    "product_id": 3,
+                                    "quantity": 1,
+                                    "subtotal": "0.00",
+                                    "ticket_id": 2,
+                                    "unit_price": "20.00",
+                                    "updated_at": "2026-06-14T07:58:00.000000Z",
+                                    "voucher": {
+                                        "created_at": "2026-06-14T07:36:00.000000Z",
+                                        "discount_fixed": null,
+                                        "discount_percent": "100.00",
+                                        "id": 1,
+                                        "member_id": 1,
+                                        "product_id": 3,
+                                        "season_id": 1,
+                                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                                    },
+                                    "voucher_id": 1
+                                }
+                            ],
+                            "total": "0.00",
+                            "updated_at": "2026-06-14T07:58:00.000000Z"
+                        }
+                    ],
+                    "total_cash": "8.00",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:01:00.000000Z"
+                }
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 1
+                }
+            ],
+            "member_id": null,
+            "operating_day_id": 1,
+            "payment_method": "cash",
+            "sold_at": "2026-06-15T13:02:00+02:00",
+            "stock_location_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "message": "The operating day is in the past. Can't create tickets for it."
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": {
+            "status": "closed"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "closed_at": "2026-06-15 11:04:00",
+                            "closing_balance_cents": 13765,
+                            "updated_at": "2026-06-15 11:04:00"
+                        },
+                        "created_at": "2026-06-15 11:04:00",
+                        "id": 72,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "1",
+                        "updated_at": "2026-06-15 11:04:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "closed_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:04:00"
+                        },
+                        "closing_balance_cents": {
+                            "from": null,
+                            "to": 13765
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:01:00",
+                            "to": "2026-06-15 11:04:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "cash_remark_present": true,
+                    "closing_balance": 137.65,
+                    "date": "2026-06-14",
+                    "operating_day_id": 1,
+                    "season_id": 1,
+                    "total_cash": "8.00",
+                    "total_twint": "0.00"
+                },
+                "level": "info",
+                "message": "Operating day closed"
+            }
+        ],
+        "request": "PUT bo.register.operating-days.update [1]",
+        "response": {
+            "flash": {
+                "success": "Journée fermée."
+            },
+            "location": "{site}/back-office/register/operating-days/1",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "GET api.register.operating-days.current",
+        "response": {
+            "json": {
+                "message": "No open operating day for today."
+            },
+            "status": 404
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "GET api.register.members.vouchers [1]",
+        "response": {
+            "json": {
+                "message": "No open operating day for today."
+            },
+            "status": 404
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "GET api.register.members.vouchers [3]",
+        "response": {
+            "json": {
+                "message": "Member is not active."
+            },
+            "status": 404
+        }
+    },
+    {
+        "body": {
+            "season_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:08:00",
+                            "date": "2026-06-15 00:00:00",
+                            "id": 2,
+                            "season_id": 1,
+                            "started_at": "2026-06-15 11:08:00",
+                            "total_cash_cents": 0,
+                            "total_twint_cents": 0,
+                            "updated_at": "2026-06-15 11:08:00"
+                        },
+                        "created_at": "2026-06-15 11:08:00",
+                        "id": 73,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:08:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "inserted": [
+                    {
+                        "cash_remark": null,
+                        "closed_at": null,
+                        "closing_balance_cents": null,
+                        "created_at": "2026-06-15 11:08:00",
+                        "date": "2026-06-15",
+                        "id": 2,
+                        "season_id": 1,
+                        "started_at": "2026-06-15 11:08:00",
+                        "total_cash_cents": 0,
+                        "total_twint_cents": 0,
+                        "updated_at": "2026-06-15 11:08:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "date": "2026-06-15",
+                    "operating_day_id": 2,
+                    "season_id": 1
+                },
+                "level": "info",
+                "message": "Operating day opened"
+            }
+        ],
+        "request": "POST api.register.operating-days.store",
+        "response": {
+            "json": {
+                "data": {
+                    "cash_remark": null,
+                    "closed_at": null,
+                    "closing_balance": 137.65,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "total_cash": "0.00",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:08:00.000000Z"
+                }
+            },
+            "status": 201
+        }
+    },
+    {
+        "body": {
+            "season_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.operating-days.store",
+        "response": {
+            "json": {
+                "errors": {
+                    "season_id": [
+                        "Une journée est déjà ouverte pour cette saison.",
+                        "Une journée existe déjà à cette date pour cette saison."
+                    ]
+                },
+                "message": "Une journée est déjà ouverte pour cette saison. (et 1 erreur en plus)"
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 3,
+                    "voucher_ids": [
+                        11,
+                        12
+                    ]
+                },
+                {
+                    "product_id": 8,
+                    "quantity": 2
+                },
+                {
+                    "custom_unit_price": 7.35,
+                    "product_id": 7,
+                    "quantity": 1
+                }
+            ],
+            "member_id": 1,
+            "operating_day_id": 2,
+            "sold_at": "2026-06-15T11:09:00+00:00"
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.tickets.preview",
+        "response": {
+            "json": {
+                "items": [
+                    {
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": 1.8,
+                        "unit_price": 3,
+                        "voucher_id": 11
+                    },
+                    {
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": 1.5,
+                        "unit_price": 3,
+                        "voucher_id": 12
+                    },
+                    {
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal": 3,
+                        "unit_price": 3,
+                        "voucher_id": null
+                    },
+                    {
+                        "product_id": 8,
+                        "quantity": 2,
+                        "subtotal": 19.8,
+                        "unit_price": 9.9,
+                        "voucher_id": null
+                    },
+                    {
+                        "product_id": 7,
+                        "quantity": 1,
+                        "subtotal": 7.35,
+                        "unit_price": 7.35,
+                        "voucher_id": null
+                    }
+                ],
+                "total": 33.45
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 3,
+                    "voucher_ids": [
+                        11,
+                        12
+                    ]
+                },
+                {
+                    "product_id": 8,
+                    "quantity": 2
+                },
+                {
+                    "custom_unit_price": 7.35,
+                    "product_id": 7,
+                    "quantity": 1
+                }
+            ],
+            "member_id": 1,
+            "operating_day_id": 2,
+            "payment_method": "cash",
+            "sold_at": "2026-06-15T13:10:00+02:00",
+            "stock_location_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:11:00",
+                            "id": 3,
+                            "member_id": 1,
+                            "operating_day_id": 2,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15 11:10:00",
+                            "stock_location_id": 1,
+                            "total_cents": 3345,
+                            "updated_at": "2026-06-15 11:11:00"
+                        },
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 74,
+                        "model": "App\\Models\\Ticket",
+                        "model_id": "3",
+                        "updated_at": "2026-06-15 11:11:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:11:00",
+                            "id": 7,
+                            "product_id": 1,
+                            "quantity": -1,
+                            "reason": null,
+                            "reference_id": 3,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "sale",
+                            "updated_at": "2026-06-15 11:11:00"
+                        },
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 75,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "7",
+                        "updated_at": "2026-06-15 11:11:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:11:00",
+                            "id": 8,
+                            "product_id": 1,
+                            "quantity": -1,
+                            "reason": null,
+                            "reference_id": 3,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "sale",
+                            "updated_at": "2026-06-15 11:11:00"
+                        },
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 76,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "8",
+                        "updated_at": "2026-06-15 11:11:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:11:00",
+                            "id": 9,
+                            "product_id": 1,
+                            "quantity": -1,
+                            "reason": null,
+                            "reference_id": 3,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "sale",
+                            "updated_at": "2026-06-15 11:11:00"
+                        },
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 77,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "9",
+                        "updated_at": "2026-06-15 11:11:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:11:00",
+                            "id": 10,
+                            "product_id": 1,
+                            "quantity": -4,
+                            "reason": null,
+                            "reference_id": 3,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "sale",
+                            "updated_at": "2026-06-15 11:11:00"
+                        },
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 78,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "10",
+                        "updated_at": "2026-06-15 11:11:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:11:00",
+                            "id": 11,
+                            "product_id": 2,
+                            "quantity": -2,
+                            "reason": null,
+                            "reference_id": 3,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "sale",
+                            "updated_at": "2026-06-15 11:11:00"
+                        },
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 79,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "11",
+                        "updated_at": "2026-06-15 11:11:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "total_cash_cents": 3345,
+                            "updated_at": "2026-06-15 11:11:00"
+                        },
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 80,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:11:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "total_cash_cents": {
+                            "from": 0,
+                            "to": 3345
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:08:00",
+                            "to": "2026-06-15 11:11:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 7,
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:11:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 8,
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:11:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 9,
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:11:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 10,
+                        "product_id": 1,
+                        "quantity": -4,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:11:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "id": 11,
+                        "product_id": 2,
+                        "quantity": -2,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:11:00"
+                    }
+                ]
+            },
+            "ticket_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "deleted_at": null,
+                        "id": 4,
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal_cents": 180,
+                        "ticket_id": 3,
+                        "unit_price_cents": 300,
+                        "updated_at": "2026-06-15 11:11:00",
+                        "voucher_id": 11
+                    },
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "deleted_at": null,
+                        "id": 5,
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal_cents": 150,
+                        "ticket_id": 3,
+                        "unit_price_cents": 300,
+                        "updated_at": "2026-06-15 11:11:00",
+                        "voucher_id": 12
+                    },
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "deleted_at": null,
+                        "id": 6,
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal_cents": 300,
+                        "ticket_id": 3,
+                        "unit_price_cents": 300,
+                        "updated_at": "2026-06-15 11:11:00",
+                        "voucher_id": null
+                    },
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "deleted_at": null,
+                        "id": 7,
+                        "product_id": 8,
+                        "quantity": 2,
+                        "subtotal_cents": 1980,
+                        "ticket_id": 3,
+                        "unit_price_cents": 990,
+                        "updated_at": "2026-06-15 11:11:00",
+                        "voucher_id": null
+                    },
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "deleted_at": null,
+                        "id": 8,
+                        "product_id": 7,
+                        "quantity": 1,
+                        "subtotal_cents": 735,
+                        "ticket_id": 3,
+                        "unit_price_cents": 735,
+                        "updated_at": "2026-06-15 11:11:00",
+                        "voucher_id": null
+                    }
+                ]
+            },
+            "tickets": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:11:00",
+                        "deleted_at": null,
+                        "id": 3,
+                        "member_id": 1,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15 11:10:00",
+                        "stock_location_id": 1,
+                        "total_cents": 3345,
+                        "updated_at": "2026-06-15 11:11:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "item_count": 5,
+                    "member_id": 1,
+                    "operating_day_id": 2,
+                    "payment_method": "cash",
+                    "stock_location_id": 1,
+                    "ticket_id": 3,
+                    "total": "33.45"
+                },
+                "level": "info",
+                "message": "Ticket created"
+            }
+        ],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "data": {
+                    "created_at": "2026-06-15T11:11:00.000000Z",
+                    "id": 3,
+                    "member_id": 1,
+                    "operating_day": {
+                        "cash_remark": null,
+                        "closed_at": null,
+                        "closing_balance": 171.1,
+                        "created_at": "2026-06-15T11:08:00.000000Z",
+                        "date": "2026-06-15T00:00:00.000000Z",
+                        "id": 2,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 171.1,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "100.00",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-14T07:33:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "started_at": "2026-06-15T11:08:00.000000Z",
+                        "total_cash": "0.00",
+                        "total_twint": "0.00",
+                        "updated_at": "2026-06-15T11:08:00.000000Z"
+                    },
+                    "operating_day_id": 2,
+                    "payment_method": "cash",
+                    "sold_at": "2026-06-15T11:10:00.000000Z",
+                    "stock_location": {
+                        "active": true,
+                        "created_at": "2026-06-14T07:45:00.000000Z",
+                        "description": "Rez",
+                        "id": 1,
+                        "name": "Buvette",
+                        "updated_at": "2026-06-14T07:45:00.000000Z"
+                    },
+                    "stock_location_id": 1,
+                    "ticket_items": [
+                        {
+                            "created_at": "2026-06-15T11:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 4,
+                            "product": {
+                                "allows_custom_price": false,
+                                "category_id": 1,
+                                "created_at": "2026-06-14T07:07:00.000000Z",
+                                "deleted_at": null,
+                                "id": 1,
+                                "is_stockable": true,
+                                "name": "Bière",
+                                "picture": null,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-14T07:29:00.000000Z"
+                            },
+                            "product_id": 1,
+                            "quantity": 1,
+                            "subtotal": "1.80",
+                            "ticket_id": 3,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-15T11:11:00.000000Z",
+                            "voucher": {
+                                "created_at": "2026-06-14T07:38:00.000000Z",
+                                "deleted_at": null,
+                                "discount_fixed": "1.20",
+                                "discount_percent": null,
+                                "id": 11,
+                                "member_id": 1,
+                                "product_id": 1,
+                                "season_id": 1,
+                                "updated_at": "2026-06-14T07:38:00.000000Z"
+                            },
+                            "voucher_id": 11
+                        },
+                        {
+                            "created_at": "2026-06-15T11:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 5,
+                            "product": {
+                                "allows_custom_price": false,
+                                "category_id": 1,
+                                "created_at": "2026-06-14T07:07:00.000000Z",
+                                "deleted_at": null,
+                                "id": 1,
+                                "is_stockable": true,
+                                "name": "Bière",
+                                "picture": null,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-14T07:29:00.000000Z"
+                            },
+                            "product_id": 1,
+                            "quantity": 1,
+                            "subtotal": "1.50",
+                            "ticket_id": 3,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-15T11:11:00.000000Z",
+                            "voucher": {
+                                "created_at": "2026-06-14T07:39:00.000000Z",
+                                "deleted_at": null,
+                                "discount_fixed": null,
+                                "discount_percent": "50.00",
+                                "id": 12,
+                                "member_id": 1,
+                                "product_id": 1,
+                                "season_id": 1,
+                                "updated_at": "2026-06-14T07:39:00.000000Z"
+                            },
+                            "voucher_id": 12
+                        },
+                        {
+                            "created_at": "2026-06-15T11:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 6,
+                            "product": {
+                                "allows_custom_price": false,
+                                "category_id": 1,
+                                "created_at": "2026-06-14T07:07:00.000000Z",
+                                "deleted_at": null,
+                                "id": 1,
+                                "is_stockable": true,
+                                "name": "Bière",
+                                "picture": null,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-14T07:29:00.000000Z"
+                            },
+                            "product_id": 1,
+                            "quantity": 1,
+                            "subtotal": "3.00",
+                            "ticket_id": 3,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-15T11:11:00.000000Z",
+                            "voucher": null,
+                            "voucher_id": null
+                        },
+                        {
+                            "created_at": "2026-06-15T11:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 7,
+                            "product": {
+                                "allows_custom_price": false,
+                                "category_id": 1,
+                                "created_at": "2026-06-14T07:14:00.000000Z",
+                                "deleted_at": null,
+                                "id": 8,
+                                "is_stockable": false,
+                                "name": "Pack apéro",
+                                "picture": null,
+                                "unit_price": "9.90",
+                                "updated_at": "2026-06-14T07:14:00.000000Z"
+                            },
+                            "product_id": 8,
+                            "quantity": 2,
+                            "subtotal": "19.80",
+                            "ticket_id": 3,
+                            "unit_price": "9.90",
+                            "updated_at": "2026-06-15T11:11:00.000000Z",
+                            "voucher": null,
+                            "voucher_id": null
+                        },
+                        {
+                            "created_at": "2026-06-15T11:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 8,
+                            "product": {
+                                "allows_custom_price": true,
+                                "category_id": 1,
+                                "created_at": "2026-06-14T07:13:00.000000Z",
+                                "deleted_at": null,
+                                "id": 7,
+                                "is_stockable": false,
+                                "name": "Don",
+                                "picture": null,
+                                "unit_price": "0.00",
+                                "updated_at": "2026-06-14T07:13:00.000000Z"
+                            },
+                            "product_id": 7,
+                            "quantity": 1,
+                            "subtotal": "7.35",
+                            "ticket_id": 3,
+                            "unit_price": "7.35",
+                            "updated_at": "2026-06-15T11:11:00.000000Z",
+                            "voucher": null,
+                            "voucher_id": null
+                        }
+                    ],
+                    "total": "33.45",
+                    "updated_at": "2026-06-15T11:11:00.000000Z"
+                }
+            },
+            "status": 201
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 1
+                }
+            ],
+            "member_id": null,
+            "operating_day_id": 2,
+            "payment_method": "twint",
+            "sold_at": "2026-06-15T13:11:00+02:00",
+            "stock_location_id": 2
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:12:00",
+                            "id": 4,
+                            "member_id": null,
+                            "operating_day_id": 2,
+                            "payment_method": "twint",
+                            "sold_at": "2026-06-15 11:11:00",
+                            "stock_location_id": 2,
+                            "total_cents": 300,
+                            "updated_at": "2026-06-15 11:12:00"
+                        },
+                        "created_at": "2026-06-15 11:12:00",
+                        "id": 81,
+                        "model": "App\\Models\\Ticket",
+                        "model_id": "4",
+                        "updated_at": "2026-06-15 11:12:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:12:00",
+                            "id": 12,
+                            "product_id": 1,
+                            "quantity": -1,
+                            "reason": null,
+                            "reference_id": 4,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 2,
+                            "type": "sale",
+                            "updated_at": "2026-06-15 11:12:00"
+                        },
+                        "created_at": "2026-06-15 11:12:00",
+                        "id": 82,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "12",
+                        "updated_at": "2026-06-15 11:12:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "total_twint_cents": 300,
+                            "updated_at": "2026-06-15 11:12:00"
+                        },
+                        "created_at": "2026-06-15 11:12:00",
+                        "id": 83,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:12:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "total_twint_cents": {
+                            "from": 0,
+                            "to": 300
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:11:00",
+                            "to": "2026-06-15 11:12:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:12:00",
+                        "id": 12,
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 4,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:12:00"
+                    }
+                ]
+            },
+            "ticket_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:12:00",
+                        "deleted_at": null,
+                        "id": 9,
+                        "product_id": 1,
+                        "quantity": 1,
+                        "subtotal_cents": 300,
+                        "ticket_id": 4,
+                        "unit_price_cents": 300,
+                        "updated_at": "2026-06-15 11:12:00",
+                        "voucher_id": null
+                    }
+                ]
+            },
+            "tickets": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:12:00",
+                        "deleted_at": null,
+                        "id": 4,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15 11:11:00",
+                        "stock_location_id": 2,
+                        "total_cents": 300,
+                        "updated_at": "2026-06-15 11:12:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "item_count": 1,
+                    "member_id": null,
+                    "operating_day_id": 2,
+                    "payment_method": "twint",
+                    "stock_location_id": 2,
+                    "ticket_id": 4,
+                    "total": "3.00"
+                },
+                "level": "info",
+                "message": "Ticket created"
+            }
+        ],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "data": {
+                    "created_at": "2026-06-15T11:12:00.000000Z",
+                    "id": 4,
+                    "member_id": null,
+                    "operating_day": {
+                        "cash_remark": null,
+                        "closed_at": null,
+                        "closing_balance": 171.1,
+                        "created_at": "2026-06-15T11:08:00.000000Z",
+                        "date": "2026-06-15T00:00:00.000000Z",
+                        "id": 2,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 171.1,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "100.00",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-14T07:33:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "started_at": "2026-06-15T11:08:00.000000Z",
+                        "total_cash": "33.45",
+                        "total_twint": "0.00",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    "operating_day_id": 2,
+                    "payment_method": "twint",
+                    "sold_at": "2026-06-15T11:11:00.000000Z",
+                    "stock_location": {
+                        "active": true,
+                        "created_at": "2026-06-14T07:46:00.000000Z",
+                        "description": null,
+                        "id": 2,
+                        "name": "Cave",
+                        "updated_at": "2026-06-14T07:46:00.000000Z"
+                    },
+                    "stock_location_id": 2,
+                    "ticket_items": [
+                        {
+                            "created_at": "2026-06-15T11:12:00.000000Z",
+                            "deleted_at": null,
+                            "id": 9,
+                            "product": {
+                                "allows_custom_price": false,
+                                "category_id": 1,
+                                "created_at": "2026-06-14T07:07:00.000000Z",
+                                "deleted_at": null,
+                                "id": 1,
+                                "is_stockable": true,
+                                "name": "Bière",
+                                "picture": null,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-14T07:29:00.000000Z"
+                            },
+                            "product_id": 1,
+                            "quantity": 1,
+                            "subtotal": "3.00",
+                            "ticket_id": 4,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-15T11:12:00.000000Z",
+                            "voucher": null,
+                            "voucher_id": null
+                        }
+                    ],
+                    "total": "3.00",
+                    "updated_at": "2026-06-15T11:12:00.000000Z"
+                }
+            },
+            "status": 201
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 2,
+                    "quantity": 4
+                }
+            ],
+            "member_id": null,
+            "operating_day_id": 2,
+            "payment_method": "cash",
+            "sold_at": "2026-06-15T13:12:00+02:00",
+            "stock_location_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:13:00",
+                            "id": 5,
+                            "member_id": null,
+                            "operating_day_id": 2,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15 11:12:00",
+                            "stock_location_id": 1,
+                            "total_cents": 800,
+                            "updated_at": "2026-06-15 11:13:00"
+                        },
+                        "created_at": "2026-06-15 11:13:00",
+                        "id": 84,
+                        "model": "App\\Models\\Ticket",
+                        "model_id": "5",
+                        "updated_at": "2026-06-15 11:13:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:13:00",
+                            "id": 13,
+                            "product_id": 2,
+                            "quantity": -4,
+                            "reason": null,
+                            "reference_id": 5,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "sale",
+                            "updated_at": "2026-06-15 11:13:00"
+                        },
+                        "created_at": "2026-06-15 11:13:00",
+                        "id": 85,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "13",
+                        "updated_at": "2026-06-15 11:13:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "total_cash_cents": 4145,
+                            "updated_at": "2026-06-15 11:13:00"
+                        },
+                        "created_at": "2026-06-15 11:13:00",
+                        "id": 86,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:13:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "total_cash_cents": {
+                            "from": 3345,
+                            "to": 4145
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:12:00",
+                            "to": "2026-06-15 11:13:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:13:00",
+                        "id": 13,
+                        "product_id": 2,
+                        "quantity": -4,
+                        "reason": null,
+                        "reference_id": 5,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:13:00"
+                    }
+                ]
+            },
+            "ticket_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:13:00",
+                        "deleted_at": null,
+                        "id": 10,
+                        "product_id": 2,
+                        "quantity": 4,
+                        "subtotal_cents": 800,
+                        "ticket_id": 5,
+                        "unit_price_cents": 200,
+                        "updated_at": "2026-06-15 11:13:00",
+                        "voucher_id": null
+                    }
+                ]
+            },
+            "tickets": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:13:00",
+                        "deleted_at": null,
+                        "id": 5,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15 11:12:00",
+                        "stock_location_id": 1,
+                        "total_cents": 800,
+                        "updated_at": "2026-06-15 11:13:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "item_count": 1,
+                    "member_id": null,
+                    "operating_day_id": 2,
+                    "payment_method": "cash",
+                    "stock_location_id": 1,
+                    "ticket_id": 5,
+                    "total": "8.00"
+                },
+                "level": "info",
+                "message": "Ticket created"
+            }
+        ],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "data": {
+                    "created_at": "2026-06-15T11:13:00.000000Z",
+                    "id": 5,
+                    "member_id": null,
+                    "operating_day": {
+                        "cash_remark": null,
+                        "closed_at": null,
+                        "closing_balance": 179.1,
+                        "created_at": "2026-06-15T11:08:00.000000Z",
+                        "date": "2026-06-15T00:00:00.000000Z",
+                        "id": 2,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 179.1,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "100.00",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-14T07:33:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "started_at": "2026-06-15T11:08:00.000000Z",
+                        "total_cash": "33.45",
+                        "total_twint": "3.00",
+                        "updated_at": "2026-06-15T11:12:00.000000Z"
+                    },
+                    "operating_day_id": 2,
+                    "payment_method": "cash",
+                    "sold_at": "2026-06-15T11:12:00.000000Z",
+                    "stock_location": {
+                        "active": true,
+                        "created_at": "2026-06-14T07:45:00.000000Z",
+                        "description": "Rez",
+                        "id": 1,
+                        "name": "Buvette",
+                        "updated_at": "2026-06-14T07:45:00.000000Z"
+                    },
+                    "stock_location_id": 1,
+                    "ticket_items": [
+                        {
+                            "created_at": "2026-06-15T11:13:00.000000Z",
+                            "deleted_at": null,
+                            "id": 10,
+                            "product": {
+                                "allows_custom_price": false,
+                                "category_id": 1,
+                                "created_at": "2026-06-14T07:08:00.000000Z",
+                                "deleted_at": null,
+                                "id": 2,
+                                "is_stockable": true,
+                                "name": "Sirop",
+                                "picture": null,
+                                "unit_price": "2.00",
+                                "updated_at": "2026-06-14T07:29:00.000000Z"
+                            },
+                            "product_id": 2,
+                            "quantity": 4,
+                            "subtotal": "8.00",
+                            "ticket_id": 5,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-15T11:13:00.000000Z",
+                            "voucher": null,
+                            "voucher_id": null
+                        }
+                    ],
+                    "total": "8.00",
+                    "updated_at": "2026-06-15T11:13:00.000000Z"
+                }
+            },
+            "status": 201
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 1,
+                    "voucher_ids": [
+                        11
+                    ]
+                }
+            ],
+            "member_id": 1,
+            "operating_day_id": 2,
+            "payment_method": "cash",
+            "sold_at": "2026-06-15T13:13:00+02:00",
+            "stock_location_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "errors": {
+                    "items.0.voucher_ids.0": [
+                        "The voucher has already been used."
+                    ]
+                },
+                "message": "The voucher has already been used."
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 3,
+                    "quantity": 1,
+                    "voucher_ids": [
+                        6
+                    ]
+                }
+            ],
+            "member_id": 1,
+            "operating_day_id": 2,
+            "payment_method": "cash",
+            "sold_at": "2026-06-15T13:14:00+02:00",
+            "stock_location_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "errors": {
+                    "items.0.voucher_ids.0": [
+                        "The voucher does not belong to this member."
+                    ]
+                },
+                "message": "The voucher does not belong to this member."
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 1
+                }
+            ],
+            "member_id": null,
+            "operating_day_id": 1,
+            "payment_method": "cash",
+            "sold_at": "2026-06-15T13:15:00+02:00",
+            "stock_location_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "message": "The operating day is closed."
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": {
+            "items": [],
+            "member_id": null,
+            "operating_day_id": 2,
+            "payment_method": "cheque",
+            "sold_at": "2026-06-15T13:16:00+02:00",
+            "stock_location_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "errors": {
+                    "items": [
+                        "Le champ articles est obligatoire."
+                    ],
+                    "payment_method": [
+                        "Le champ payment method sélectionné n'est pas valide."
+                    ]
+                },
+                "message": "Le champ payment method sélectionné n'est pas valide. (et 1 erreur en plus)"
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:18:00",
+                            "id": 14,
+                            "product_id": 2,
+                            "quantity": 4,
+                            "reason": "Reversal of stock movement #13",
+                            "reference_id": 5,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "reversal",
+                            "updated_at": "2026-06-15 11:18:00"
+                        },
+                        "created_at": "2026-06-15 11:18:00",
+                        "id": 87,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "14",
+                        "updated_at": "2026-06-15 11:18:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-15 11:18:00",
+                        "id": 88,
+                        "model": "App\\Models\\Ticket",
+                        "model_id": "5",
+                        "updated_at": "2026-06-15 11:18:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "total_cash_cents": 3345,
+                            "updated_at": "2026-06-15 11:18:00"
+                        },
+                        "created_at": "2026-06-15 11:18:00",
+                        "id": 89,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:18:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "updated_at": {
+                            "from": "2026-06-15 11:04:00",
+                            "to": "2026-06-15 11:18:00"
+                        }
+                    },
+                    "2": {
+                        "total_cash_cents": {
+                            "from": 4145,
+                            "to": 3345
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:13:00",
+                            "to": "2026-06-15 11:18:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:18:00",
+                        "id": 14,
+                        "product_id": 2,
+                        "quantity": 4,
+                        "reason": "Reversal of stock movement #13",
+                        "reference_id": 5,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "reversal",
+                        "updated_at": "2026-06-15 11:18:00"
+                    }
+                ]
+            },
+            "ticket_items": {
+                "updated": {
+                    "10": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:18:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:13:00",
+                            "to": "2026-06-15 11:18:00"
+                        }
+                    }
+                }
+            },
+            "tickets": {
+                "updated": {
+                    "5": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:18:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:13:00",
+                            "to": "2026-06-15 11:18:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "member_id": null,
+                    "operating_day_id": 2,
+                    "payment_method": "cash",
+                    "stock_location_id": 1,
+                    "ticket_id": 5,
+                    "total": "8.00"
+                },
+                "level": "info",
+                "message": "Ticket refunded"
+            }
+        ],
+        "request": "POST api.register.tickets.refund [5]",
+        "response": {
+            "json": {
+                "message": "Ticket remboursé."
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.tickets.refund [1]",
+        "response": {
+            "json": {
+                "message": "The operating day is closed."
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:20:00",
+                            "id": 15,
+                            "product_id": 1,
+                            "quantity": 1,
+                            "reason": "Reversal of stock movement #12",
+                            "reference_id": 4,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 2,
+                            "type": "reversal",
+                            "updated_at": "2026-06-15 11:20:00"
+                        },
+                        "created_at": "2026-06-15 11:20:00",
+                        "id": 90,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "15",
+                        "updated_at": "2026-06-15 11:20:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-15 11:20:00",
+                        "id": 91,
+                        "model": "App\\Models\\Ticket",
+                        "model_id": "4",
+                        "updated_at": "2026-06-15 11:20:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "total_twint_cents": 0,
+                            "updated_at": "2026-06-15 11:20:00"
+                        },
+                        "created_at": "2026-06-15 11:20:00",
+                        "id": 92,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:20:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "updated_at": {
+                            "from": "2026-06-15 11:18:00",
+                            "to": "2026-06-15 11:20:00"
+                        }
+                    },
+                    "2": {
+                        "total_twint_cents": {
+                            "from": 300,
+                            "to": 0
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:18:00",
+                            "to": "2026-06-15 11:20:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:20:00",
+                        "id": 15,
+                        "product_id": 1,
+                        "quantity": 1,
+                        "reason": "Reversal of stock movement #12",
+                        "reference_id": 4,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "reversal",
+                        "updated_at": "2026-06-15 11:20:00"
+                    }
+                ]
+            },
+            "ticket_items": {
+                "updated": {
+                    "9": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:20:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:12:00",
+                            "to": "2026-06-15 11:20:00"
+                        }
+                    }
+                }
+            },
+            "tickets": {
+                "updated": {
+                    "4": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:20:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:12:00",
+                            "to": "2026-06-15 11:20:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "member_id": null,
+                    "operating_day_id": 2,
+                    "payment_method": "twint",
+                    "stock_location_id": 2,
+                    "ticket_id": 4,
+                    "total": "3.00"
+                },
+                "level": "info",
+                "message": "Ticket refunded"
+            }
+        ],
+        "request": "POST bo.register.tickets.refund [4]",
+        "response": {
+            "flash": {
+                "success": "Ticket remboursé."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "operating_day_id": 2,
+            "product_id": 1,
+            "quantity": 1,
+            "reason": "Bouteille cassée",
+            "stock_location_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:21:00",
+                            "id": 16,
+                            "product_id": 1,
+                            "quantity": -1,
+                            "reason": "Bouteille cassée",
+                            "reference_id": null,
+                            "reference_type": null,
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "loss",
+                            "updated_at": "2026-06-15 11:21:00"
+                        },
+                        "created_at": "2026-06-15 11:21:00",
+                        "id": 93,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "16",
+                        "updated_at": "2026-06-15 11:21:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:21:00",
+                        "id": 16,
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": "Bouteille cassée",
+                        "reference_id": null,
+                        "reference_type": null,
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "loss",
+                        "updated_at": "2026-06-15 11:21:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "product_id": 1,
+                    "quantity": 1,
+                    "season_id": 1,
+                    "stock_location_id": 1,
+                    "stock_movement_id": 16
+                },
+                "level": "info",
+                "message": "Stock loss recorded"
+            }
+        ],
+        "request": "POST api.stock.losses.store",
+        "response": {
+            "json": {
+                "data": {
+                    "created_at": "2026-06-15T11:21:00.000000Z",
+                    "id": 16,
+                    "product_id": 1,
+                    "quantity": -1,
+                    "stock_location_id": 1,
+                    "type": "loss",
+                    "updated_at": "2026-06-15T11:21:00.000000Z"
+                }
+            },
+            "status": 201
+        }
+    },
+    {
+        "body": {
+            "operating_day_id": 1,
+            "product_id": 1,
+            "quantity": 1,
+            "reason": "Bouteille cassée",
+            "stock_location_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.stock.losses.store",
+        "response": {
+            "json": {
+                "data": []
+            },
+            "status": 400
+        }
+    },
+    {
+        "body": {
+            "operating_day_id": 2
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.stock.losses.store",
+        "response": {
+            "json": {
+                "errors": {
+                    "product_id": [
+                        "Le champ identifiant du produit est obligatoire."
+                    ],
+                    "quantity": [
+                        "Le champ quantité est obligatoire."
+                    ],
+                    "reason": [
+                        "Le champ raison est obligatoire."
+                    ],
+                    "stock_location_id": [
+                        "Le champ stock location id est obligatoire."
+                    ]
+                },
+                "message": "Le champ stock location id est obligatoire. (et 3 autres erreurs)"
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": {
+            "amount": -4.5
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:24:00",
+                            "id": 6,
+                            "member_id": null,
+                            "operating_day_id": 1,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15 11:24:00",
+                            "stock_location_id": 1,
+                            "total_cents": -450,
+                            "updated_at": "2026-06-15 11:24:00"
+                        },
+                        "created_at": "2026-06-15 11:24:00",
+                        "id": 94,
+                        "model": "App\\Models\\Ticket",
+                        "model_id": "6",
+                        "updated_at": "2026-06-15 11:24:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "total_cash_cents": 350,
+                            "updated_at": "2026-06-15 11:24:00"
+                        },
+                        "created_at": "2026-06-15 11:24:00",
+                        "id": 95,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "1",
+                        "updated_at": "2026-06-15 11:24:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "1": {
+                        "closing_balance_cents": {
+                            "from": 13765,
+                            "to": 13315
+                        },
+                        "total_cash_cents": {
+                            "from": 800,
+                            "to": 350
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:20:00",
+                            "to": "2026-06-15 11:24:00"
+                        }
+                    }
+                }
+            },
+            "ticket_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:24:00",
+                        "deleted_at": null,
+                        "id": 11,
+                        "product_id": 6,
+                        "quantity": 1,
+                        "subtotal_cents": -450,
+                        "ticket_id": 6,
+                        "unit_price_cents": -450,
+                        "updated_at": "2026-06-15 11:24:00",
+                        "voucher_id": null
+                    }
+                ]
+            },
+            "tickets": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:24:00",
+                        "deleted_at": null,
+                        "id": 6,
+                        "member_id": null,
+                        "operating_day_id": 1,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15 11:24:00",
+                        "stock_location_id": 1,
+                        "total_cents": -450,
+                        "updated_at": "2026-06-15 11:24:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "item_count": 1,
+                    "member_id": null,
+                    "operating_day_id": 1,
+                    "payment_method": "cash",
+                    "stock_location_id": 1,
+                    "ticket_id": 6,
+                    "total": "-4.50"
+                },
+                "level": "info",
+                "message": "Ticket created"
+            },
+            {
+                "context": {
+                    "amount": -4.5,
+                    "operating_day_id": 1,
+                    "season_id": 1,
+                    "stock_location_id": 1
+                },
+                "level": "info",
+                "message": "Operating day correction ticket created"
+            }
+        ],
+        "request": "POST bo.register.operating-days.corrections.store [1]",
+        "response": {
+            "flash": {
+                "success": "Ticket correctif enregistré."
+            },
+            "location": "{site}/back-office/register/operating-days/1",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "amount": 0
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.operating-days.corrections.store [1]",
+        "response": {
+            "flash": [],
+            "location": "{site}/back-office/previous-page",
+            "status": 302,
+            "validation": {
+                "amount": [
+                    "Le montant ne peut pas être zéro."
+                ]
+            }
+        }
+    },
+    {
+        "body": {
+            "cash_remark": "Il manque 2 francs.",
+            "status": "closed"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "cash_remark": "Il manque 2 francs.",
+                            "closed_at": "2026-06-15 11:26:00",
+                            "closing_balance_cents": 16660,
+                            "updated_at": "2026-06-15 11:26:00"
+                        },
+                        "created_at": "2026-06-15 11:26:00",
+                        "id": 96,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:26:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "cash_remark": {
+                            "from": null,
+                            "to": "Il manque 2 francs."
+                        },
+                        "closed_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:26:00"
+                        },
+                        "closing_balance_cents": {
+                            "from": null,
+                            "to": 16660
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:20:00",
+                            "to": "2026-06-15 11:26:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [
+            {
+                "subject": "Clôture journée du 15.06.2026 — Saison 2026",
+                "text": [
+                    "Clôture de journée",
+                    "Société de tir de Lavigny",
+                    "La journée du 15.06.2026 (saison",
+                    "Saison 2026) a été clôturée.",
+                    "Total Espèces : 33,45 CHF",
+                    "Total Twint : 0,00 CHF",
+                    "Solde clôture : 166,60 CHF",
+                    "Tickets : 1",
+                    "Remarque : Il manque 2 francs.",
+                    "Cet email a été envoyé automatiquement, merci de ne pas y répondre."
+                ],
+                "to": [
+                    "remarques@example.test"
+                ]
+            }
+        ],
+        "logs": [
+            {
+                "context": {
+                    "cash_remark_present": true,
+                    "closing_balance": 166.6,
+                    "date": "2026-06-15",
+                    "operating_day_id": 2,
+                    "season_id": 1,
+                    "total_cash": "33.45",
+                    "total_twint": "0.00"
+                },
+                "level": "info",
+                "message": "Operating day closed"
+            }
+        ],
+        "request": "PATCH api.register.operating-days.update [2]",
+        "response": {
+            "json": {
+                "data": {
+                    "cash_remark": "Il manque 2 francs.",
+                    "closed_at": "2026-06-15T11:26:00.000000Z",
+                    "closing_balance": 166.6,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "total_cash": "33.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:26:00.000000Z"
+                }
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": {
+            "status": "closed"
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "PATCH api.register.operating-days.update [2]",
+        "response": {
+            "json": {
+                "message": "Cette journée est déjà fermée."
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 1
+                }
+            ],
+            "member_id": null,
+            "operating_day_id": 2,
+            "payment_method": "cash",
+            "sold_at": "2026-06-15T13:27:00+02:00",
+            "stock_location_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "message": "The operating day is closed."
+            },
+            "status": 422
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "GET api.stock.losses.index [1,2]",
+        "response": {
+            "json": {
+                "data": []
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": {
+            "status": "open"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "closed_at": null,
+                            "closing_balance_cents": null,
+                            "updated_at": "2026-06-15 11:30:00"
+                        },
+                        "created_at": "2026-06-15 11:30:00",
+                        "id": 97,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:30:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "closed_at": {
+                            "from": "2026-06-15 11:26:00",
+                            "to": null
+                        },
+                        "closing_balance_cents": {
+                            "from": 16660,
+                            "to": null
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:26:00",
+                            "to": "2026-06-15 11:30:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "date": "2026-06-15",
+                    "operating_day_id": 2,
+                    "season_id": 1
+                },
+                "level": "warning",
+                "message": "Operating day reopened"
+            }
+        ],
+        "request": "PUT bo.register.operating-days.update [2]",
+        "response": {
+            "flash": {
+                "success": "Journée rouverte."
+            },
+            "location": "{site}/back-office/register/operating-days/2",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "status": "closed"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "cash_remark": null,
+                            "closed_at": "2026-06-15 11:31:00",
+                            "closing_balance_cents": 16660,
+                            "updated_at": "2026-06-15 11:31:00"
+                        },
+                        "created_at": "2026-06-15 11:31:00",
+                        "id": 98,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:31:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "cash_remark": {
+                            "from": "Il manque 2 francs.",
+                            "to": null
+                        },
+                        "closed_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:31:00"
+                        },
+                        "closing_balance_cents": {
+                            "from": null,
+                            "to": 16660
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:30:00",
+                            "to": "2026-06-15 11:31:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "cash_remark_present": false,
+                    "closing_balance": 166.6,
+                    "date": "2026-06-15",
+                    "operating_day_id": 2,
+                    "season_id": 1,
+                    "total_cash": "33.45",
+                    "total_twint": "0.00"
+                },
+                "level": "info",
+                "message": "Operating day closed"
+            }
+        ],
+        "request": "PATCH api.register.operating-days.update [2]",
+        "response": {
+            "json": {
+                "data": {
+                    "cash_remark": null,
+                    "closed_at": "2026-06-15T11:31:00.000000Z",
+                    "closing_balance": 166.6,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "total_cash": "33.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:31:00.000000Z"
+                }
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": {
+            "status": "open"
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "PATCH api.register.operating-days.update [2]",
+        "response": {
+            "json": {
+                "message": "This action is unauthorized."
+            },
+            "status": 403
+        }
+    },
+    {
+        "body": {
+            "status": "open"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "closed_at": null,
+                            "closing_balance_cents": null,
+                            "updated_at": "2026-06-15 11:33:00"
+                        },
+                        "created_at": "2026-06-15 11:33:00",
+                        "id": 99,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:33:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "closed_at": {
+                            "from": "2026-06-15 11:31:00",
+                            "to": null
+                        },
+                        "closing_balance_cents": {
+                            "from": 16660,
+                            "to": null
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:31:00",
+                            "to": "2026-06-15 11:33:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "date": "2026-06-15",
+                    "operating_day_id": 2,
+                    "season_id": 1
+                },
+                "level": "warning",
+                "message": "Operating day reopened"
+            }
+        ],
+        "request": "PATCH api.register.operating-days.update [2]",
+        "response": {
+            "json": {
+                "data": {
+                    "cash_remark": null,
+                    "closed_at": null,
+                    "closing_balance": 166.6,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "total_cash": "33.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:33:00.000000Z"
+                }
+            },
+            "status": 200
+        }
+    },
+    {
+        "body": {
+            "cash_remark": "Compté deux fois"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "cash_remark": "Compté deux fois",
+                            "updated_at": "2026-06-15 11:34:00"
+                        },
+                        "created_at": "2026-06-15 11:34:00",
+                        "id": 100,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:34:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "cash_remark": {
+                            "from": null,
+                            "to": "Compté deux fois"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:33:00",
+                            "to": "2026-06-15 11:34:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "cash_remark_present": true,
+                    "operating_day_id": 2
+                },
+                "level": "info",
+                "message": "Operating day cash remark updated"
+            }
+        ],
+        "request": "PATCH api.register.operating-days.update [2]",
+        "response": {
+            "json": {
+                "data": {
+                    "cash_remark": "Compté deux fois",
+                    "closed_at": null,
+                    "closing_balance": 166.6,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "total_cash": "33.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:34:00.000000Z"
+                }
+            },
+            "status": 200
+        }
+    }
+]

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\BackOffice\Register;
 
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
 use App\Http\Controllers\Controller;
-use App\Models\OperatingDay;
-use App\Models\Season;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -48,29 +48,6 @@ class ReportController extends Controller implements HasMiddleware
 
         return Inertia::render('backOffice/Register/Reports/DaySummary', [
             'operatingDay' => $operatingDay,
-        ]);
-    }
-
-    public function period(Request $request): Response
-    {
-        $from = $request->input('from');
-        $to = $request->input('to');
-        $detail = $request->input('detail', 'balance');
-
-        $query = OperatingDay::query()->orderBy('date');
-
-        if ($from) {
-            $query->where('date', '>=', $from);
-        }
-        if ($to) {
-            $query->where('date', '<=', $to);
-        }
-
-        $days = $query->get();
-
-        return Inertia::render('backOffice/Register/Reports/Period', [
-            'operatingDays' => $days,
-            'filters' => ['from' => $from, 'to' => $to, 'detail' => $detail],
         ]);
     }
 

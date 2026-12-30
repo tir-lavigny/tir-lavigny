@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Http\Controllers\API\Register;
 
+use App\Domains\Catalog\Models\Category;
 use App\Http\Controllers\API\Register\CategoryController;
-use App\Models\Category;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

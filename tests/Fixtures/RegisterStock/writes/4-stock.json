@@ -1,0 +1,1088 @@
+[
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 10
+                },
+                {
+                    "product_id": 2,
+                    "quantity": 5
+                }
+            ],
+            "reason": "Réassort",
+            "to_location_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:35:00",
+                            "from_location_id": 2,
+                            "id": 1,
+                            "reason": "Réassort",
+                            "season_id": 1,
+                            "to_location_id": 1,
+                            "updated_at": "2026-06-15 11:35:00"
+                        },
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 101,
+                        "model": "App\\Models\\StockTransfer",
+                        "model_id": "1",
+                        "updated_at": "2026-06-15 11:35:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:35:00",
+                            "id": 17,
+                            "product_id": 1,
+                            "quantity": -10,
+                            "reason": "Réassort",
+                            "reference_id": 1,
+                            "reference_type": "App\\Models\\StockTransfer",
+                            "season_id": 1,
+                            "stock_location_id": 2,
+                            "type": "transfer",
+                            "updated_at": "2026-06-15 11:35:00"
+                        },
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 102,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "17",
+                        "updated_at": "2026-06-15 11:35:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:35:00",
+                            "id": 18,
+                            "product_id": 1,
+                            "quantity": 10,
+                            "reason": "Réassort",
+                            "reference_id": 1,
+                            "reference_type": "App\\Models\\StockTransfer",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "transfer",
+                            "updated_at": "2026-06-15 11:35:00"
+                        },
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 103,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "18",
+                        "updated_at": "2026-06-15 11:35:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:35:00",
+                            "id": 19,
+                            "product_id": 2,
+                            "quantity": -5,
+                            "reason": "Réassort",
+                            "reference_id": 1,
+                            "reference_type": "App\\Models\\StockTransfer",
+                            "season_id": 1,
+                            "stock_location_id": 2,
+                            "type": "transfer",
+                            "updated_at": "2026-06-15 11:35:00"
+                        },
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 104,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "19",
+                        "updated_at": "2026-06-15 11:35:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:35:00",
+                            "id": 20,
+                            "product_id": 2,
+                            "quantity": 5,
+                            "reason": "Réassort",
+                            "reference_id": 1,
+                            "reference_type": "App\\Models\\StockTransfer",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "transfer",
+                            "updated_at": "2026-06-15 11:35:00"
+                        },
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 105,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "20",
+                        "updated_at": "2026-06-15 11:35:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 17,
+                        "product_id": 1,
+                        "quantity": -10,
+                        "reason": "Réassort",
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockTransfer",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "transfer",
+                        "updated_at": "2026-06-15 11:35:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 18,
+                        "product_id": 1,
+                        "quantity": 10,
+                        "reason": "Réassort",
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockTransfer",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "transfer",
+                        "updated_at": "2026-06-15 11:35:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 19,
+                        "product_id": 2,
+                        "quantity": -5,
+                        "reason": "Réassort",
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockTransfer",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "transfer",
+                        "updated_at": "2026-06-15 11:35:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 20,
+                        "product_id": 2,
+                        "quantity": 5,
+                        "reason": "Réassort",
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockTransfer",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "transfer",
+                        "updated_at": "2026-06-15 11:35:00"
+                    }
+                ]
+            },
+            "stock_transfer_lines": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 1,
+                        "product_id": 1,
+                        "quantity": 10,
+                        "stock_transfer_id": 1,
+                        "updated_at": "2026-06-15 11:35:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:35:00",
+                        "id": 2,
+                        "product_id": 2,
+                        "quantity": 5,
+                        "stock_transfer_id": 1,
+                        "updated_at": "2026-06-15 11:35:00"
+                    }
+                ]
+            },
+            "stock_transfers": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:35:00",
+                        "from_location_id": 2,
+                        "id": 1,
+                        "reason": "Réassort",
+                        "season_id": 1,
+                        "to_location_id": 1,
+                        "updated_at": "2026-06-15 11:35:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "from_location_id": 2,
+                    "line_count": 2,
+                    "season_id": 1,
+                    "stock_transfer_id": 1,
+                    "to_location_id": 1,
+                    "total_quantity": 15
+                },
+                "level": "info",
+                "message": "Stock transfer created"
+            }
+        ],
+        "request": "POST bo.stock.transfers.store [2]",
+        "response": {
+            "flash": {
+                "success": "Transfert de stock créé."
+            },
+            "location": "{site}/back-office/stock/transfers",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 500
+                }
+            ],
+            "to_location_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.stock.transfers.store [2]",
+        "response": {
+            "flash": [],
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": {
+                "items": [
+                    "Stock insuffisant pour \"Bière\": disponible 50, demandé 500."
+                ]
+            }
+        }
+    },
+    {
+        "body": {
+            "product_id": 2,
+            "quantity": 2,
+            "reason": "Périmé"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:37:00",
+                            "id": 21,
+                            "product_id": 2,
+                            "quantity": -2,
+                            "reason": "Périmé",
+                            "reference_id": null,
+                            "reference_type": null,
+                            "season_id": 1,
+                            "stock_location_id": 2,
+                            "type": "loss",
+                            "updated_at": "2026-06-15 11:37:00"
+                        },
+                        "created_at": "2026-06-15 11:37:00",
+                        "id": 106,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "21",
+                        "updated_at": "2026-06-15 11:37:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:37:00",
+                        "id": 21,
+                        "product_id": 2,
+                        "quantity": -2,
+                        "reason": "Périmé",
+                        "reference_id": null,
+                        "reference_type": null,
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "loss",
+                        "updated_at": "2026-06-15 11:37:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "product_id": 2,
+                    "quantity": 2,
+                    "season_id": 1,
+                    "stock_location_id": 2,
+                    "stock_movement_id": 21
+                },
+                "level": "info",
+                "message": "Stock loss recorded"
+            }
+        ],
+        "request": "POST bo.stock.losses.store [2]",
+        "response": {
+            "flash": {
+                "success": "Perte de stock enregistrée."
+            },
+            "location": "{site}/back-office/stock/losses",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:38:00",
+                            "id": 1,
+                            "snapshot_at": "2026-06-15 11:38:00",
+                            "stock_location_id": 2,
+                            "updated_at": "2026-06-15 11:38:00"
+                        },
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 107,
+                        "model": "App\\Models\\StockSnapshot",
+                        "model_id": "1",
+                        "updated_at": "2026-06-15 11:38:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_archived_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 1,
+                        "original_created_at": "2026-06-14 07:52:00",
+                        "original_updated_at": "2026-06-14 07:52:00",
+                        "product_id": 1,
+                        "quantity": 60,
+                        "reason": null,
+                        "reference_id": 2,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-15 11:38:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 2,
+                        "original_created_at": "2026-06-14 07:52:00",
+                        "original_updated_at": "2026-06-14 07:52:00",
+                        "product_id": 2,
+                        "quantity": 30,
+                        "reason": null,
+                        "reference_id": 2,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-15 11:38:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 3,
+                        "original_created_at": "2026-06-15 11:12:00",
+                        "original_updated_at": "2026-06-15 11:12:00",
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 4,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:38:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 4,
+                        "original_created_at": "2026-06-15 11:20:00",
+                        "original_updated_at": "2026-06-15 11:20:00",
+                        "product_id": 1,
+                        "quantity": 1,
+                        "reason": "Reversal of stock movement #12",
+                        "reference_id": 4,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "reversal",
+                        "updated_at": "2026-06-15 11:38:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 5,
+                        "original_created_at": "2026-06-15 11:35:00",
+                        "original_updated_at": "2026-06-15 11:35:00",
+                        "product_id": 1,
+                        "quantity": -10,
+                        "reason": "Réassort",
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockTransfer",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "transfer",
+                        "updated_at": "2026-06-15 11:38:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 6,
+                        "original_created_at": "2026-06-15 11:35:00",
+                        "original_updated_at": "2026-06-15 11:35:00",
+                        "product_id": 2,
+                        "quantity": -5,
+                        "reason": "Réassort",
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockTransfer",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "transfer",
+                        "updated_at": "2026-06-15 11:38:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 7,
+                        "original_created_at": "2026-06-15 11:37:00",
+                        "original_updated_at": "2026-06-15 11:37:00",
+                        "product_id": 2,
+                        "quantity": -2,
+                        "reason": "Périmé",
+                        "reference_id": null,
+                        "reference_type": null,
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "loss",
+                        "updated_at": "2026-06-15 11:38:00"
+                    }
+                ]
+            },
+            "stock_movements": {
+                "deleted": [
+                    3,
+                    4,
+                    12,
+                    15,
+                    17,
+                    19,
+                    21
+                ]
+            },
+            "stock_snapshot_lines": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 1,
+                        "product_id": 1,
+                        "quantity": 50,
+                        "stock_snapshot_id": 1,
+                        "updated_at": "2026-06-15 11:38:00"
+                    },
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 2,
+                        "product_id": 2,
+                        "quantity": 23,
+                        "stock_snapshot_id": 1,
+                        "updated_at": "2026-06-15 11:38:00"
+                    }
+                ]
+            },
+            "stock_snapshots": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:38:00",
+                        "id": 1,
+                        "snapshot_at": "2026-06-15 11:38:00",
+                        "stock_location_id": 2,
+                        "updated_at": "2026-06-15 11:38:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "archived_movements": 7,
+                    "stock_location_id": 2,
+                    "stock_snapshot_id": 1
+                },
+                "level": "info",
+                "message": "Stock history compacted"
+            }
+        ],
+        "request": "POST bo.stock.locations.compact [2]",
+        "response": {
+            "flash": {
+                "success": "Historique du stock compacté et anciens mouvements archivés."
+            },
+            "location": "{site}/back-office/stock/locations/2",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "quantity": 2
+                }
+            ],
+            "member_id": null,
+            "operating_day_id": 2,
+            "payment_method": "cash",
+            "sold_at": "2026-06-15T13:38:00+02:00",
+            "stock_location_id": 2
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:39:00",
+                            "id": 7,
+                            "member_id": null,
+                            "operating_day_id": 2,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15 11:38:00",
+                            "stock_location_id": 2,
+                            "total_cents": 600,
+                            "updated_at": "2026-06-15 11:39:00"
+                        },
+                        "created_at": "2026-06-15 11:39:00",
+                        "id": 108,
+                        "model": "App\\Models\\Ticket",
+                        "model_id": "7",
+                        "updated_at": "2026-06-15 11:39:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:39:00",
+                            "id": 22,
+                            "product_id": 1,
+                            "quantity": -2,
+                            "reason": null,
+                            "reference_id": 7,
+                            "reference_type": "App\\Models\\Ticket",
+                            "season_id": 1,
+                            "stock_location_id": 2,
+                            "type": "sale",
+                            "updated_at": "2026-06-15 11:39:00"
+                        },
+                        "created_at": "2026-06-15 11:39:00",
+                        "id": 109,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "22",
+                        "updated_at": "2026-06-15 11:39:00",
+                        "user_id": 2
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "total_cash_cents": 3945,
+                            "updated_at": "2026-06-15 11:39:00"
+                        },
+                        "created_at": "2026-06-15 11:39:00",
+                        "id": 110,
+                        "model": "App\\Models\\OperatingDay",
+                        "model_id": "2",
+                        "updated_at": "2026-06-15 11:39:00",
+                        "user_id": 2
+                    }
+                ]
+            },
+            "operating_days": {
+                "updated": {
+                    "2": {
+                        "total_cash_cents": {
+                            "from": 3345,
+                            "to": 3945
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:34:00",
+                            "to": "2026-06-15 11:39:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:39:00",
+                        "id": 22,
+                        "product_id": 1,
+                        "quantity": -2,
+                        "reason": null,
+                        "reference_id": 7,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "sale",
+                        "updated_at": "2026-06-15 11:39:00"
+                    }
+                ]
+            },
+            "ticket_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:39:00",
+                        "deleted_at": null,
+                        "id": 12,
+                        "product_id": 1,
+                        "quantity": 2,
+                        "subtotal_cents": 600,
+                        "ticket_id": 7,
+                        "unit_price_cents": 300,
+                        "updated_at": "2026-06-15 11:39:00",
+                        "voucher_id": null
+                    }
+                ]
+            },
+            "tickets": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:39:00",
+                        "deleted_at": null,
+                        "id": 7,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15 11:38:00",
+                        "stock_location_id": 2,
+                        "total_cents": 600,
+                        "updated_at": "2026-06-15 11:39:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "item_count": 1,
+                    "member_id": null,
+                    "operating_day_id": 2,
+                    "payment_method": "cash",
+                    "stock_location_id": 2,
+                    "ticket_id": 7,
+                    "total": "6.00"
+                },
+                "level": "info",
+                "message": "Ticket created"
+            }
+        ],
+        "request": "POST api.register.tickets.store",
+        "response": {
+            "json": {
+                "data": {
+                    "created_at": "2026-06-15T11:39:00.000000Z",
+                    "id": 7,
+                    "member_id": null,
+                    "operating_day": {
+                        "cash_remark": "Compté deux fois",
+                        "closed_at": null,
+                        "closing_balance": 172.6,
+                        "created_at": "2026-06-15T11:08:00.000000Z",
+                        "date": "2026-06-15T00:00:00.000000Z",
+                        "id": 2,
+                        "season": {
+                            "created_at": "2026-06-14T07:33:00.000000Z",
+                            "deleted_at": null,
+                            "end_balance": 172.6,
+                            "end_date": "2026-12-31T00:00:00.000000Z",
+                            "id": 1,
+                            "initial_balance": "100.00",
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01T00:00:00.000000Z",
+                            "updated_at": "2026-06-14T07:33:00.000000Z"
+                        },
+                        "season_id": 1,
+                        "started_at": "2026-06-15T11:08:00.000000Z",
+                        "total_cash": "33.45",
+                        "total_twint": "0.00",
+                        "updated_at": "2026-06-15T11:34:00.000000Z"
+                    },
+                    "operating_day_id": 2,
+                    "payment_method": "cash",
+                    "sold_at": "2026-06-15T11:38:00.000000Z",
+                    "stock_location": {
+                        "active": true,
+                        "created_at": "2026-06-14T07:46:00.000000Z",
+                        "description": null,
+                        "id": 2,
+                        "name": "Cave",
+                        "updated_at": "2026-06-14T07:46:00.000000Z"
+                    },
+                    "stock_location_id": 2,
+                    "ticket_items": [
+                        {
+                            "created_at": "2026-06-15T11:39:00.000000Z",
+                            "deleted_at": null,
+                            "id": 12,
+                            "product": {
+                                "allows_custom_price": false,
+                                "category_id": 1,
+                                "created_at": "2026-06-14T07:07:00.000000Z",
+                                "deleted_at": null,
+                                "id": 1,
+                                "is_stockable": true,
+                                "name": "Bière",
+                                "picture": null,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-14T07:29:00.000000Z"
+                            },
+                            "product_id": 1,
+                            "quantity": 2,
+                            "subtotal": "6.00",
+                            "ticket_id": 7,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-15T11:39:00.000000Z",
+                            "voucher": null,
+                            "voucher_id": null
+                        }
+                    ],
+                    "total": "6.00",
+                    "updated_at": "2026-06-15T11:39:00.000000Z"
+                }
+            },
+            "status": 201
+        }
+    },
+    {
+        "body": {
+            "stock_location_id": 1,
+            "type": "adjustment"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:40:00",
+                            "id": 3,
+                            "season_id": 1,
+                            "status": "pending",
+                            "stock_location_id": 1,
+                            "type": "adjustment",
+                            "updated_at": "2026-06-15 11:40:00"
+                        },
+                        "created_at": "2026-06-15 11:40:00",
+                        "id": 111,
+                        "model": "App\\Models\\StockCount",
+                        "model_id": "3",
+                        "updated_at": "2026-06-15 11:40:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_count_lines": {
+                "inserted": [
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-15 11:40:00",
+                        "expected_quantity": 24,
+                        "id": 5,
+                        "product_id": 1,
+                        "stock_count_id": 3,
+                        "updated_at": "2026-06-15 11:40:00"
+                    },
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-15 11:40:00",
+                        "expected_quantity": 14,
+                        "id": 6,
+                        "product_id": 2,
+                        "stock_count_id": 3,
+                        "updated_at": "2026-06-15 11:40:00"
+                    }
+                ]
+            },
+            "stock_counts": {
+                "inserted": [
+                    {
+                        "completed_at": null,
+                        "created_at": "2026-06-15 11:40:00",
+                        "id": 3,
+                        "season_id": 1,
+                        "status": "pending",
+                        "stock_location_id": 1,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-15 11:40:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "line_count": 2,
+                    "season_id": 1,
+                    "stock_count_id": 3,
+                    "stock_location_id": 1,
+                    "type": "adjustment"
+                },
+                "level": "info",
+                "message": "Stock count created"
+            }
+        ],
+        "request": "POST bo.stock.counts.store",
+        "response": {
+            "flash": {
+                "success": "Inventaire créé."
+            },
+            "location": "{site}/back-office/stock/counts",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "lines": [
+                {
+                    "counted_quantity": 20,
+                    "product_id": 1
+                },
+                {
+                    "counted_quantity": 14,
+                    "product_id": 2
+                }
+            ]
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:41:00",
+                            "id": 23,
+                            "product_id": 1,
+                            "quantity": -4,
+                            "reason": null,
+                            "reference_id": 3,
+                            "reference_type": "App\\Models\\StockCount",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "adjustment",
+                            "updated_at": "2026-06-15 11:41:00"
+                        },
+                        "created_at": "2026-06-15 11:41:00",
+                        "id": 112,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "23",
+                        "updated_at": "2026-06-15 11:41:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "completed_at": "2026-06-15 11:41:00",
+                            "status": "completed",
+                            "updated_at": "2026-06-15 11:41:00"
+                        },
+                        "created_at": "2026-06-15 11:41:00",
+                        "id": 113,
+                        "model": "App\\Models\\StockCount",
+                        "model_id": "3",
+                        "updated_at": "2026-06-15 11:41:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_count_lines": {
+                "updated": {
+                    "5": {
+                        "counted_quantity": {
+                            "from": null,
+                            "to": 20
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:40:00",
+                            "to": "2026-06-15 11:41:00"
+                        }
+                    },
+                    "6": {
+                        "counted_quantity": {
+                            "from": null,
+                            "to": 14
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:40:00",
+                            "to": "2026-06-15 11:41:00"
+                        }
+                    }
+                }
+            },
+            "stock_counts": {
+                "updated": {
+                    "3": {
+                        "completed_at": {
+                            "from": null,
+                            "to": "2026-06-15 11:41:00"
+                        },
+                        "status": {
+                            "from": "pending",
+                            "to": "completed"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-15 11:40:00",
+                            "to": "2026-06-15 11:41:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-15 11:41:00",
+                        "id": 23,
+                        "product_id": 1,
+                        "quantity": -4,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-15 11:41:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "adjusted_lines": 1,
+                    "line_count": 2,
+                    "season_id": 1,
+                    "stock_count_id": 3,
+                    "stock_location_id": 1,
+                    "total_difference": -4
+                },
+                "level": "info",
+                "message": "Stock count completed"
+            }
+        ],
+        "request": "POST bo.stock.counts.complete [3]",
+        "response": {
+            "flash": {
+                "success": "Inventaire terminé."
+            },
+            "location": "{site}/back-office/stock/counts/3",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "stock_location_id": 2,
+            "type": "final"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-15 11:42:00",
+                            "id": 4,
+                            "season_id": 1,
+                            "status": "pending",
+                            "stock_location_id": 2,
+                            "type": "final",
+                            "updated_at": "2026-06-15 11:42:00"
+                        },
+                        "created_at": "2026-06-15 11:42:00",
+                        "id": 114,
+                        "model": "App\\Models\\StockCount",
+                        "model_id": "4",
+                        "updated_at": "2026-06-15 11:42:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_count_lines": {
+                "inserted": [
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-15 11:42:00",
+                        "expected_quantity": 48,
+                        "id": 7,
+                        "product_id": 1,
+                        "stock_count_id": 4,
+                        "updated_at": "2026-06-15 11:42:00"
+                    },
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-15 11:42:00",
+                        "expected_quantity": 23,
+                        "id": 8,
+                        "product_id": 2,
+                        "stock_count_id": 4,
+                        "updated_at": "2026-06-15 11:42:00"
+                    }
+                ]
+            },
+            "stock_counts": {
+                "inserted": [
+                    {
+                        "completed_at": null,
+                        "created_at": "2026-06-15 11:42:00",
+                        "id": 4,
+                        "season_id": 1,
+                        "status": "pending",
+                        "stock_location_id": 2,
+                        "type": "final",
+                        "updated_at": "2026-06-15 11:42:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "line_count": 2,
+                    "season_id": 1,
+                    "stock_count_id": 4,
+                    "stock_location_id": 2,
+                    "type": "final"
+                },
+                "level": "info",
+                "message": "Stock count created"
+            }
+        ],
+        "request": "POST bo.stock.counts.store",
+        "response": {
+            "flash": {
+                "success": "Inventaire créé."
+            },
+            "location": "{site}/back-office/stock/counts",
+            "status": 302,
+            "validation": []
+        }
+    }
+]

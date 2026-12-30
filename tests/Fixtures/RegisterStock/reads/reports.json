@@ -1,0 +1,1226 @@
+{
+    "bo.register.reports.day-detail [2]": {
+        "component": "backOffice/Register/Reports/DayDetail",
+        "props": {
+            "operatingDay": {
+                "cash_remark": "Compté deux fois",
+                "closed_at": null,
+                "closing_balance": 203.45,
+                "created_at": "2026-06-15T11:08:00.000000Z",
+                "date": "2026-06-15T00:00:00.000000Z",
+                "id": 2,
+                "season": {
+                    "created_at": "2026-06-14T07:33:00.000000Z",
+                    "deleted_at": null,
+                    "end_balance": 203.45,
+                    "end_date": "2026-12-31T00:00:00.000000Z",
+                    "id": 1,
+                    "initial_balance": "120.50",
+                    "name": "Saison 2026",
+                    "start_date": "2026-01-01T00:00:00.000000Z",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                "season_id": 1,
+                "started_at": "2026-06-15T11:08:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "member_id": 1,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:10:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 4,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.80",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:38:00.000000Z",
+                                    "deleted_at": null,
+                                    "discount_fixed": "1.20",
+                                    "discount_percent": null,
+                                    "id": 11,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:38:00.000000Z"
+                                },
+                                "voucher_id": 11
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 5,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "1.50",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": {
+                                    "created_at": "2026-06-14T07:39:00.000000Z",
+                                    "deleted_at": null,
+                                    "discount_fixed": null,
+                                    "discount_percent": "50.00",
+                                    "id": 12,
+                                    "member_id": 1,
+                                    "product_id": 1,
+                                    "season_id": 1,
+                                    "updated_at": "2026-06-14T07:39:00.000000Z"
+                                },
+                                "voucher_id": 12
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 6,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "3.00",
+                                "ticket_id": 3,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 7,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:14:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 8,
+                                    "is_stockable": false,
+                                    "name": "Pack apéro",
+                                    "picture": null,
+                                    "unit_price": "9.90",
+                                    "updated_at": "2026-06-14T07:14:00.000000Z"
+                                },
+                                "product_id": 8,
+                                "quantity": 2,
+                                "subtotal": "19.80",
+                                "ticket_id": 3,
+                                "unit_price": "9.90",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            },
+                            {
+                                "created_at": "2026-06-15T11:11:00.000000Z",
+                                "deleted_at": null,
+                                "id": 8,
+                                "product": {
+                                    "allows_custom_price": true,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:13:00.000000Z",
+                                    "deleted_at": "2026-06-15T11:51:00.000000Z",
+                                    "id": 7,
+                                    "is_stockable": false,
+                                    "name": "Don",
+                                    "picture": null,
+                                    "unit_price": "0.00",
+                                    "updated_at": "2026-06-15T11:51:00.000000Z"
+                                },
+                                "product_id": 7,
+                                "quantity": 1,
+                                "subtotal": "7.35",
+                                "ticket_id": 3,
+                                "unit_price": "7.35",
+                                "updated_at": "2026-06-15T11:11:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "33.45",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:46:00.000000Z",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14T07:46:00.000000Z"
+                        },
+                        "stock_location_id": 2,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:12:00.000000Z",
+                                "deleted_at": "2026-06-15T11:20:00.000000Z",
+                                "id": 9,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 1,
+                                "subtotal": "3.00",
+                                "ticket_id": 4,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:20:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:13:00.000000Z",
+                                "deleted_at": "2026-06-15T11:18:00.000000Z",
+                                "id": 10,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:08:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 2,
+                                    "is_stockable": true,
+                                    "name": "Sirop",
+                                    "picture": null,
+                                    "unit_price": "2.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 2,
+                                "quantity": 4,
+                                "subtotal": "8.00",
+                                "ticket_id": 5,
+                                "unit_price": "2.00",
+                                "updated_at": "2026-06-15T11:18:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:39:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:38:00.000000Z",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:46:00.000000Z",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14T07:46:00.000000Z"
+                        },
+                        "stock_location_id": 2,
+                        "ticket_items": [
+                            {
+                                "created_at": "2026-06-15T11:39:00.000000Z",
+                                "deleted_at": null,
+                                "id": 12,
+                                "product": {
+                                    "allows_custom_price": false,
+                                    "category_id": 1,
+                                    "created_at": "2026-06-14T07:07:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "is_stockable": true,
+                                    "name": "Bière",
+                                    "picture": null,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                                },
+                                "product_id": 1,
+                                "quantity": 2,
+                                "subtotal": "6.00",
+                                "ticket_id": 7,
+                                "unit_price": "3.00",
+                                "updated_at": "2026-06-15T11:39:00.000000Z",
+                                "voucher": null,
+                                "voucher_id": null
+                            }
+                        ],
+                        "total": "6.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "total_cash": "39.45",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:39:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.reports.day-summary [2]": {
+        "component": "backOffice/Register/Reports/DaySummary",
+        "props": {
+            "operatingDay": {
+                "cash_remark": "Compté deux fois",
+                "closed_at": null,
+                "closing_balance": 203.45,
+                "created_at": "2026-06-15T11:08:00.000000Z",
+                "date": "2026-06-15T00:00:00.000000Z",
+                "id": 2,
+                "season": {
+                    "created_at": "2026-06-14T07:33:00.000000Z",
+                    "deleted_at": null,
+                    "end_balance": 203.45,
+                    "end_date": "2026-12-31T00:00:00.000000Z",
+                    "id": 1,
+                    "initial_balance": "120.50",
+                    "name": "Saison 2026",
+                    "start_date": "2026-01-01T00:00:00.000000Z",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                "season_id": 1,
+                "started_at": "2026-06-15T11:08:00.000000Z",
+                "tickets": [
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "deleted_at": null,
+                        "id": 3,
+                        "member_id": 1,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:10:00.000000Z",
+                        "stock_location_id": 1,
+                        "total": "33.45",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:12:00.000000Z",
+                        "deleted_at": "2026-06-15T11:20:00.000000Z",
+                        "id": 4,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "twint",
+                        "sold_at": "2026-06-15T11:11:00.000000Z",
+                        "stock_location_id": 2,
+                        "total": "3.00",
+                        "updated_at": "2026-06-15T11:20:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "deleted_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 5,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:12:00.000000Z",
+                        "stock_location_id": 1,
+                        "total": "8.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:39:00.000000Z",
+                        "deleted_at": null,
+                        "id": 7,
+                        "member_id": null,
+                        "operating_day_id": 2,
+                        "payment_method": "cash",
+                        "sold_at": "2026-06-15T11:38:00.000000Z",
+                        "stock_location_id": 2,
+                        "total": "6.00",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "total_cash": "39.45",
+                "total_twint": "0.00",
+                "updated_at": "2026-06-15T11:39:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.reports.index": {
+        "component": "backOffice/Register/Reports/Index",
+        "props": {
+            "seasons": [
+                {
+                    "created_at": "2026-06-14T07:33:00.000000Z",
+                    "deleted_at": null,
+                    "end_balance": 203.45,
+                    "end_date": "2026-12-31T00:00:00.000000Z",
+                    "id": 1,
+                    "initial_balance": "120.50",
+                    "name": "Saison 2026",
+                    "operating_days_count": 2,
+                    "start_date": "2026-01-01T00:00:00.000000Z",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.register.reports.season [1]": {
+        "component": "backOffice/Register/Reports/Season",
+        "props": {
+            "filters": {
+                "detail": "balance"
+            },
+            "operatingDays": [
+                {
+                    "cash_remark": "Rien à signaler",
+                    "closed_at": "2026-06-15T11:04:00.000000Z",
+                    "closing_balance": 174.0,
+                    "created_at": "2026-06-14T07:55:00.000000Z",
+                    "date": "2026-06-14T00:00:00.000000Z",
+                    "id": 1,
+                    "season_id": 1,
+                    "started_at": "2026-06-14T07:55:00.000000Z",
+                    "total_cash": "3.50",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                {
+                    "cash_remark": "Compté deux fois",
+                    "closed_at": null,
+                    "closing_balance": 203.45,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season": {
+                        "created_at": "2026-06-14T07:33:00.000000Z",
+                        "deleted_at": null,
+                        "end_balance": 203.45,
+                        "end_date": "2026-12-31T00:00:00.000000Z",
+                        "id": 1,
+                        "initial_balance": "120.50",
+                        "name": "Saison 2026",
+                        "start_date": "2026-01-01T00:00:00.000000Z",
+                        "updated_at": "2026-06-15T11:46:00.000000Z"
+                    },
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "total_cash": "39.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:39:00.000000Z"
+                }
+            ],
+            "season": {
+                "created_at": "2026-06-14T07:33:00.000000Z",
+                "deleted_at": null,
+                "end_balance": 203.45,
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "initial_balance": "120.50",
+                "name": "Saison 2026",
+                "start_date": "2026-01-01T00:00:00.000000Z",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.reports.season {\"0\":1,\"detail\":\"items\"}": {
+        "component": "backOffice/Register/Reports/Season",
+        "props": {
+            "filters": {
+                "detail": "items"
+            },
+            "operatingDays": [
+                {
+                    "cash_remark": "Rien à signaler",
+                    "closed_at": "2026-06-15T11:04:00.000000Z",
+                    "closing_balance": 174.0,
+                    "created_at": "2026-06-14T07:55:00.000000Z",
+                    "date": "2026-06-14T00:00:00.000000Z",
+                    "id": 1,
+                    "season_id": 1,
+                    "started_at": "2026-06-14T07:55:00.000000Z",
+                    "tickets": [
+                        {
+                            "created_at": "2026-06-14T07:57:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "member_id": null,
+                            "operating_day_id": 1,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-14T07:56:00.000000Z",
+                            "stock_location_id": 1,
+                            "ticket_items": [
+                                {
+                                    "created_at": "2026-06-14T07:57:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 1,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:07:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 1,
+                                        "is_stockable": true,
+                                        "name": "Bière",
+                                        "picture": null,
+                                        "unit_price": "3.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 1,
+                                    "quantity": 2,
+                                    "subtotal": "6.00",
+                                    "ticket_id": 1,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-14T07:57:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                },
+                                {
+                                    "created_at": "2026-06-14T07:57:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 2,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:08:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 2,
+                                        "is_stockable": true,
+                                        "name": "Sirop",
+                                        "picture": null,
+                                        "unit_price": "2.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 2,
+                                    "quantity": 1,
+                                    "subtotal": "2.00",
+                                    "ticket_id": 1,
+                                    "unit_price": "2.00",
+                                    "updated_at": "2026-06-14T07:57:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                }
+                            ],
+                            "total": "8.00",
+                            "updated_at": "2026-06-14T07:57:00.000000Z"
+                        },
+                        {
+                            "created_at": "2026-06-14T07:58:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "member_id": 1,
+                            "operating_day_id": 1,
+                            "payment_method": "twint",
+                            "sold_at": "2026-06-14T07:57:00.000000Z",
+                            "stock_location_id": 1,
+                            "ticket_items": [
+                                {
+                                    "created_at": "2026-06-14T07:58:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 3,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 3,
+                                        "created_at": "2026-06-14T07:09:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 3,
+                                        "is_stockable": false,
+                                        "name": "Tir du jeudi",
+                                        "picture": null,
+                                        "unit_price": "20.00",
+                                        "updated_at": "2026-06-14T07:09:00.000000Z"
+                                    },
+                                    "product_id": 3,
+                                    "quantity": 1,
+                                    "subtotal": "0.00",
+                                    "ticket_id": 2,
+                                    "unit_price": "20.00",
+                                    "updated_at": "2026-06-14T07:58:00.000000Z",
+                                    "voucher": {
+                                        "created_at": "2026-06-14T07:36:00.000000Z",
+                                        "deleted_at": null,
+                                        "discount_fixed": null,
+                                        "discount_percent": "100.00",
+                                        "id": 1,
+                                        "member_id": 1,
+                                        "product_id": 3,
+                                        "season_id": 1,
+                                        "updated_at": "2026-06-14T07:36:00.000000Z"
+                                    },
+                                    "voucher_id": 1
+                                }
+                            ],
+                            "total": "0.00",
+                            "updated_at": "2026-06-14T07:58:00.000000Z"
+                        },
+                        {
+                            "created_at": "2026-06-15T11:24:00.000000Z",
+                            "deleted_at": null,
+                            "id": 6,
+                            "member_id": null,
+                            "operating_day_id": 1,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15T11:24:00.000000Z",
+                            "stock_location_id": 1,
+                            "ticket_items": [
+                                {
+                                    "created_at": "2026-06-15T11:24:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 11,
+                                    "product": {
+                                        "allows_custom_price": true,
+                                        "category_id": 2,
+                                        "created_at": "2026-06-14T07:12:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 6,
+                                        "is_stockable": false,
+                                        "name": "Correction",
+                                        "picture": null,
+                                        "unit_price": "0.00",
+                                        "updated_at": "2026-06-14T07:12:00.000000Z"
+                                    },
+                                    "product_id": 6,
+                                    "quantity": 1,
+                                    "subtotal": "-4.50",
+                                    "ticket_id": 6,
+                                    "unit_price": "-4.50",
+                                    "updated_at": "2026-06-15T11:24:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                }
+                            ],
+                            "total": "-4.50",
+                            "updated_at": "2026-06-15T11:24:00.000000Z"
+                        }
+                    ],
+                    "total_cash": "3.50",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                {
+                    "cash_remark": "Compté deux fois",
+                    "closed_at": null,
+                    "closing_balance": 203.45,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season": {
+                        "created_at": "2026-06-14T07:33:00.000000Z",
+                        "deleted_at": null,
+                        "end_balance": 203.45,
+                        "end_date": "2026-12-31T00:00:00.000000Z",
+                        "id": 1,
+                        "initial_balance": "120.50",
+                        "name": "Saison 2026",
+                        "start_date": "2026-01-01T00:00:00.000000Z",
+                        "updated_at": "2026-06-15T11:46:00.000000Z"
+                    },
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "tickets": [
+                        {
+                            "created_at": "2026-06-15T11:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "member_id": 1,
+                            "operating_day_id": 2,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15T11:10:00.000000Z",
+                            "stock_location_id": 1,
+                            "ticket_items": [
+                                {
+                                    "created_at": "2026-06-15T11:11:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 4,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:07:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 1,
+                                        "is_stockable": true,
+                                        "name": "Bière",
+                                        "picture": null,
+                                        "unit_price": "3.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 1,
+                                    "quantity": 1,
+                                    "subtotal": "1.80",
+                                    "ticket_id": 3,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-15T11:11:00.000000Z",
+                                    "voucher": {
+                                        "created_at": "2026-06-14T07:38:00.000000Z",
+                                        "deleted_at": null,
+                                        "discount_fixed": "1.20",
+                                        "discount_percent": null,
+                                        "id": 11,
+                                        "member_id": 1,
+                                        "product_id": 1,
+                                        "season_id": 1,
+                                        "updated_at": "2026-06-14T07:38:00.000000Z"
+                                    },
+                                    "voucher_id": 11
+                                },
+                                {
+                                    "created_at": "2026-06-15T11:11:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 5,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:07:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 1,
+                                        "is_stockable": true,
+                                        "name": "Bière",
+                                        "picture": null,
+                                        "unit_price": "3.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 1,
+                                    "quantity": 1,
+                                    "subtotal": "1.50",
+                                    "ticket_id": 3,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-15T11:11:00.000000Z",
+                                    "voucher": {
+                                        "created_at": "2026-06-14T07:39:00.000000Z",
+                                        "deleted_at": null,
+                                        "discount_fixed": null,
+                                        "discount_percent": "50.00",
+                                        "id": 12,
+                                        "member_id": 1,
+                                        "product_id": 1,
+                                        "season_id": 1,
+                                        "updated_at": "2026-06-14T07:39:00.000000Z"
+                                    },
+                                    "voucher_id": 12
+                                },
+                                {
+                                    "created_at": "2026-06-15T11:11:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 6,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:07:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 1,
+                                        "is_stockable": true,
+                                        "name": "Bière",
+                                        "picture": null,
+                                        "unit_price": "3.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 1,
+                                    "quantity": 1,
+                                    "subtotal": "3.00",
+                                    "ticket_id": 3,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-15T11:11:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                },
+                                {
+                                    "created_at": "2026-06-15T11:11:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 7,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:14:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 8,
+                                        "is_stockable": false,
+                                        "name": "Pack apéro",
+                                        "picture": null,
+                                        "unit_price": "9.90",
+                                        "updated_at": "2026-06-14T07:14:00.000000Z"
+                                    },
+                                    "product_id": 8,
+                                    "quantity": 2,
+                                    "subtotal": "19.80",
+                                    "ticket_id": 3,
+                                    "unit_price": "9.90",
+                                    "updated_at": "2026-06-15T11:11:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                },
+                                {
+                                    "created_at": "2026-06-15T11:11:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 8,
+                                    "product": {
+                                        "allows_custom_price": true,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:13:00.000000Z",
+                                        "deleted_at": "2026-06-15T11:51:00.000000Z",
+                                        "id": 7,
+                                        "is_stockable": false,
+                                        "name": "Don",
+                                        "picture": null,
+                                        "unit_price": "0.00",
+                                        "updated_at": "2026-06-15T11:51:00.000000Z"
+                                    },
+                                    "product_id": 7,
+                                    "quantity": 1,
+                                    "subtotal": "7.35",
+                                    "ticket_id": 3,
+                                    "unit_price": "7.35",
+                                    "updated_at": "2026-06-15T11:11:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                }
+                            ],
+                            "total": "33.45",
+                            "updated_at": "2026-06-15T11:11:00.000000Z"
+                        },
+                        {
+                            "created_at": "2026-06-15T11:39:00.000000Z",
+                            "deleted_at": null,
+                            "id": 7,
+                            "member_id": null,
+                            "operating_day_id": 2,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15T11:38:00.000000Z",
+                            "stock_location_id": 2,
+                            "ticket_items": [
+                                {
+                                    "created_at": "2026-06-15T11:39:00.000000Z",
+                                    "deleted_at": null,
+                                    "id": 12,
+                                    "product": {
+                                        "allows_custom_price": false,
+                                        "category_id": 1,
+                                        "created_at": "2026-06-14T07:07:00.000000Z",
+                                        "deleted_at": null,
+                                        "id": 1,
+                                        "is_stockable": true,
+                                        "name": "Bière",
+                                        "picture": null,
+                                        "unit_price": "3.00",
+                                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                                    },
+                                    "product_id": 1,
+                                    "quantity": 2,
+                                    "subtotal": "6.00",
+                                    "ticket_id": 7,
+                                    "unit_price": "3.00",
+                                    "updated_at": "2026-06-15T11:39:00.000000Z",
+                                    "voucher": null,
+                                    "voucher_id": null
+                                }
+                            ],
+                            "total": "6.00",
+                            "updated_at": "2026-06-15T11:39:00.000000Z"
+                        }
+                    ],
+                    "total_cash": "39.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:39:00.000000Z"
+                }
+            ],
+            "season": {
+                "created_at": "2026-06-14T07:33:00.000000Z",
+                "deleted_at": null,
+                "end_balance": 203.45,
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "initial_balance": "120.50",
+                "name": "Saison 2026",
+                "start_date": "2026-01-01T00:00:00.000000Z",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.reports.season {\"0\":1,\"detail\":\"stock\"}": {
+        "component": "backOffice/Register/Reports/Season",
+        "props": {
+            "filters": {
+                "detail": "stock"
+            },
+            "operatingDays": [
+                {
+                    "cash_remark": "Rien à signaler",
+                    "closed_at": "2026-06-15T11:04:00.000000Z",
+                    "closing_balance": 174.0,
+                    "created_at": "2026-06-14T07:55:00.000000Z",
+                    "date": "2026-06-14T00:00:00.000000Z",
+                    "id": 1,
+                    "season_id": 1,
+                    "started_at": "2026-06-14T07:55:00.000000Z",
+                    "total_cash": "3.50",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                {
+                    "cash_remark": "Compté deux fois",
+                    "closed_at": null,
+                    "closing_balance": 203.45,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season": {
+                        "created_at": "2026-06-14T07:33:00.000000Z",
+                        "deleted_at": null,
+                        "end_balance": 203.45,
+                        "end_date": "2026-12-31T00:00:00.000000Z",
+                        "id": 1,
+                        "initial_balance": "120.50",
+                        "name": "Saison 2026",
+                        "start_date": "2026-01-01T00:00:00.000000Z",
+                        "updated_at": "2026-06-15T11:46:00.000000Z"
+                    },
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "total_cash": "39.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:39:00.000000Z"
+                }
+            ],
+            "season": {
+                "created_at": "2026-06-14T07:33:00.000000Z",
+                "deleted_at": null,
+                "end_balance": 203.45,
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "initial_balance": "120.50",
+                "name": "Saison 2026",
+                "start_date": "2026-01-01T00:00:00.000000Z",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.reports.season {\"0\":1,\"detail\":\"stock-movements\"}": {
+        "component": "backOffice/Register/Reports/Season",
+        "props": {
+            "filters": {
+                "detail": "stock-movements"
+            },
+            "operatingDays": [
+                {
+                    "cash_remark": "Rien à signaler",
+                    "closed_at": "2026-06-15T11:04:00.000000Z",
+                    "closing_balance": 174.0,
+                    "created_at": "2026-06-14T07:55:00.000000Z",
+                    "date": "2026-06-14T00:00:00.000000Z",
+                    "id": 1,
+                    "season_id": 1,
+                    "started_at": "2026-06-14T07:55:00.000000Z",
+                    "total_cash": "3.50",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                {
+                    "cash_remark": "Compté deux fois",
+                    "closed_at": null,
+                    "closing_balance": 203.45,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season": {
+                        "created_at": "2026-06-14T07:33:00.000000Z",
+                        "deleted_at": null,
+                        "end_balance": 203.45,
+                        "end_date": "2026-12-31T00:00:00.000000Z",
+                        "id": 1,
+                        "initial_balance": "120.50",
+                        "name": "Saison 2026",
+                        "start_date": "2026-01-01T00:00:00.000000Z",
+                        "updated_at": "2026-06-15T11:46:00.000000Z"
+                    },
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "total_cash": "39.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:39:00.000000Z"
+                }
+            ],
+            "season": {
+                "created_at": "2026-06-14T07:33:00.000000Z",
+                "deleted_at": null,
+                "end_balance": 203.45,
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "initial_balance": "120.50",
+                "name": "Saison 2026",
+                "start_date": "2026-01-01T00:00:00.000000Z",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.register.reports.season {\"0\":1,\"detail\":\"tickets\"}": {
+        "component": "backOffice/Register/Reports/Season",
+        "props": {
+            "filters": {
+                "detail": "tickets"
+            },
+            "operatingDays": [
+                {
+                    "cash_remark": "Rien à signaler",
+                    "closed_at": "2026-06-15T11:04:00.000000Z",
+                    "closing_balance": 174.0,
+                    "created_at": "2026-06-14T07:55:00.000000Z",
+                    "date": "2026-06-14T00:00:00.000000Z",
+                    "id": 1,
+                    "season_id": 1,
+                    "started_at": "2026-06-14T07:55:00.000000Z",
+                    "tickets": [
+                        {
+                            "created_at": "2026-06-14T07:57:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "member_id": null,
+                            "operating_day_id": 1,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-14T07:56:00.000000Z",
+                            "stock_location_id": 1,
+                            "total": "8.00",
+                            "updated_at": "2026-06-14T07:57:00.000000Z"
+                        },
+                        {
+                            "created_at": "2026-06-14T07:58:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "member_id": 1,
+                            "operating_day_id": 1,
+                            "payment_method": "twint",
+                            "sold_at": "2026-06-14T07:57:00.000000Z",
+                            "stock_location_id": 1,
+                            "total": "0.00",
+                            "updated_at": "2026-06-14T07:58:00.000000Z"
+                        },
+                        {
+                            "created_at": "2026-06-15T11:24:00.000000Z",
+                            "deleted_at": null,
+                            "id": 6,
+                            "member_id": null,
+                            "operating_day_id": 1,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15T11:24:00.000000Z",
+                            "stock_location_id": 1,
+                            "total": "-4.50",
+                            "updated_at": "2026-06-15T11:24:00.000000Z"
+                        }
+                    ],
+                    "total_cash": "3.50",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:46:00.000000Z"
+                },
+                {
+                    "cash_remark": "Compté deux fois",
+                    "closed_at": null,
+                    "closing_balance": 203.45,
+                    "created_at": "2026-06-15T11:08:00.000000Z",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "id": 2,
+                    "season": {
+                        "created_at": "2026-06-14T07:33:00.000000Z",
+                        "deleted_at": null,
+                        "end_balance": 203.45,
+                        "end_date": "2026-12-31T00:00:00.000000Z",
+                        "id": 1,
+                        "initial_balance": "120.50",
+                        "name": "Saison 2026",
+                        "start_date": "2026-01-01T00:00:00.000000Z",
+                        "updated_at": "2026-06-15T11:46:00.000000Z"
+                    },
+                    "season_id": 1,
+                    "started_at": "2026-06-15T11:08:00.000000Z",
+                    "tickets": [
+                        {
+                            "created_at": "2026-06-15T11:11:00.000000Z",
+                            "deleted_at": null,
+                            "id": 3,
+                            "member_id": 1,
+                            "operating_day_id": 2,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15T11:10:00.000000Z",
+                            "stock_location_id": 1,
+                            "total": "33.45",
+                            "updated_at": "2026-06-15T11:11:00.000000Z"
+                        },
+                        {
+                            "created_at": "2026-06-15T11:39:00.000000Z",
+                            "deleted_at": null,
+                            "id": 7,
+                            "member_id": null,
+                            "operating_day_id": 2,
+                            "payment_method": "cash",
+                            "sold_at": "2026-06-15T11:38:00.000000Z",
+                            "stock_location_id": 2,
+                            "total": "6.00",
+                            "updated_at": "2026-06-15T11:39:00.000000Z"
+                        }
+                    ],
+                    "total_cash": "39.45",
+                    "total_twint": "0.00",
+                    "updated_at": "2026-06-15T11:39:00.000000Z"
+                }
+            ],
+            "season": {
+                "created_at": "2026-06-14T07:33:00.000000Z",
+                "deleted_at": null,
+                "end_balance": 203.45,
+                "end_date": "2026-12-31T00:00:00.000000Z",
+                "id": 1,
+                "initial_balance": "120.50",
+                "name": "Saison 2026",
+                "start_date": "2026-01-01T00:00:00.000000Z",
+                "updated_at": "2026-06-15T11:46:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "dashboard": {
+        "component": "backOffice/Dashboard",
+        "props": {
+            "activities": [
+                {
+                    "action": "deleted",
+                    "changes": "[]",
+                    "created_at": "2026-06-15T12:00:00.000000Z",
+                    "id": 124,
+                    "model": "App\\Models\\Voucher",
+                    "model_id": "14",
+                    "updated_at": "2026-06-15T12:00:00.000000Z",
+                    "user_id": 1
+                },
+                {
+                    "action": "deleted",
+                    "changes": "[]",
+                    "created_at": "2026-06-15T11:58:00.000000Z",
+                    "id": 123,
+                    "model": "App\\Models\\Product",
+                    "model_id": "10",
+                    "updated_at": "2026-06-15T11:58:00.000000Z",
+                    "user_id": 1
+                },
+                {
+                    "action": "updated",
+                    "changes": "{\"deleted_at\":null,\"updated_at\":\"2026-06-15 11:57:00\"}",
+                    "created_at": "2026-06-15T11:57:00.000000Z",
+                    "id": 122,
+                    "model": "App\\Models\\Category",
+                    "model_id": "4",
+                    "updated_at": "2026-06-15T11:57:00.000000Z",
+                    "user_id": 1
+                },
+                {
+                    "action": "updated",
+                    "changes": "{\"deleted_at\":null,\"updated_at\":\"2026-06-15 11:53:00\"}",
+                    "created_at": "2026-06-15T11:53:00.000000Z",
+                    "id": 121,
+                    "model": "App\\Models\\Voucher",
+                    "model_id": "14",
+                    "updated_at": "2026-06-15T11:53:00.000000Z",
+                    "user_id": 1
+                },
+                {
+                    "action": "deleted",
+                    "changes": "[]",
+                    "created_at": "2026-06-15T11:51:00.000000Z",
+                    "id": 120,
+                    "model": "App\\Models\\Product",
+                    "model_id": "7",
+                    "updated_at": "2026-06-15T11:51:00.000000Z",
+                    "user_id": 1
+                }
+            ],
+            "dailySales": [
+                {
+                    "cash": "3.50",
+                    "date": "2026-06-14T00:00:00.000000Z",
+                    "twint": "0.00"
+                },
+                {
+                    "cash": "39.45",
+                    "date": "2026-06-15T00:00:00.000000Z",
+                    "twint": "0.00"
+                }
+            ],
+            "eventsPerYear": []
+        },
+        "status": 200
+    }
+}

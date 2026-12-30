@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\Ticket;
-use App\Models\TicketItem;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use LogicException;
 use Tests\TestCase;

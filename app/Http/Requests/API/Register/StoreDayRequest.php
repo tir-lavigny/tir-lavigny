@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests\API\Register;
 
-use App\Rules\Register\DateNotDuplicate;
-use App\Rules\Register\NoOpenDayExists;
+use App\Domains\Register\Rules\DateNotDuplicate;
+use App\Domains\Register\Rules\NoOpenDayExists;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreDayRequest extends FormRequest

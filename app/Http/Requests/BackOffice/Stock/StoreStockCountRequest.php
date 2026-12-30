@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\BackOffice\Stock;
 
-use App\Enums\StockCountType;
+use App\Domains\Stock\Enums\StockCountType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -20,12 +20,20 @@ class StoreStockCountRequest extends FormRequest
             'stock_location_id' => [
                 'required',
                 'integer',
-                'exists:stock_locations,id',
+                Rule::exists('stock_locations', 'id')->where('active', true),
             ],
             'type' => [
                 'required',
                 Rule::enum(StockCountType::class),
             ],
+        ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return [
+            'stock_location_id.exists' => 'Cet emplacement n\'existe pas ou est désactivé.',
         ];
     }
 }

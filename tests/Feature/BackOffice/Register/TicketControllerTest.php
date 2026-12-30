@@ -2,13 +2,15 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Models\Category;
-use App\Models\OperatingDay;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\StockLocation;
-use App\Models\Ticket;
-use App\Models\TicketItem;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Exceptions\TicketAlreadyRefunded;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Stock\Models\StockLocation;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -307,6 +309,26 @@ class TicketControllerTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHas('error');
         $this->assertDatabaseHas('tickets', ['id' => $ticket->id, 'deleted_at' => null]);
+    }
+
+    public function test_refund_shows_a_message_when_the_ticket_was_refunded_meanwhile(): void
+    {
+        $ticket = Ticket::factory()->create();
+        $this->mock(RefundTicket::class)->shouldReceive('execute')->andThrow(TicketAlreadyRefunded::for($ticket));
+
+        $this->post(route('bo.register.tickets.refund', $ticket))
+            ->assertRedirect()
+            ->assertSessionHas('error', 'Ce ticket est déjà remboursé.');
+    }
+
+    public function test_refund_shows_a_message_when_the_ticket_is_already_refunded(): void
+    {
+        $ticket = Ticket::factory()->create();
+        $ticket->delete();
+
+        $this->post(route('bo.register.tickets.refund', $ticket))
+            ->assertRedirect()
+            ->assertSessionHas('error', 'Ce ticket est déjà remboursé.');
     }
 
     public function test_refund_cascades_closing_balances_to_later_closed_days(): void

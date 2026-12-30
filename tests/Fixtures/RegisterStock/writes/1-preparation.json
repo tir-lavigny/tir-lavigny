@@ -1,0 +1,3469 @@
+[
+    {
+        "body": {
+            "is_restricted": false,
+            "name": "Boissons"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:01:00",
+                            "id": 1,
+                            "is_restricted": false,
+                            "name": "Boissons",
+                            "updated_at": "2026-06-14 07:01:00"
+                        },
+                        "created_at": "2026-06-14 07:01:00",
+                        "id": 4,
+                        "model": "App\\Models\\Category",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:01:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "categories": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:01:00",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_restricted": 0,
+                        "name": "Boissons",
+                        "updated_at": "2026-06-14 07:01:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.categories.store",
+        "response": {
+            "flash": {
+                "success": "Catégorie créée."
+            },
+            "location": "{site}/back-office/register/categories",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "is_restricted": true,
+            "name": "Réservé"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:02:00",
+                            "id": 2,
+                            "is_restricted": true,
+                            "name": "Réservé",
+                            "updated_at": "2026-06-14 07:02:00"
+                        },
+                        "created_at": "2026-06-14 07:02:00",
+                        "id": 5,
+                        "model": "App\\Models\\Category",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:02:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "categories": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:02:00",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_restricted": 1,
+                        "name": "Réservé",
+                        "updated_at": "2026-06-14 07:02:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.categories.store",
+        "response": {
+            "flash": {
+                "success": "Catégorie créée."
+            },
+            "location": "{site}/back-office/register/categories",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "name": "Tir"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:03:00",
+                            "id": 3,
+                            "name": "Tir",
+                            "updated_at": "2026-06-14 07:03:00"
+                        },
+                        "created_at": "2026-06-14 07:03:00",
+                        "id": 6,
+                        "model": "App\\Models\\Category",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:03:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "categories": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:03:00",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_restricted": 0,
+                        "name": "Tir",
+                        "updated_at": "2026-06-14 07:03:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.categories.store",
+        "response": {
+            "flash": {
+                "success": "Catégorie créée."
+            },
+            "location": "{site}/back-office/register/categories",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "name": "Vieux articles"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:04:00",
+                            "id": 4,
+                            "name": "Vieux articles",
+                            "updated_at": "2026-06-14 07:04:00"
+                        },
+                        "created_at": "2026-06-14 07:04:00",
+                        "id": 7,
+                        "model": "App\\Models\\Category",
+                        "model_id": "4",
+                        "updated_at": "2026-06-14 07:04:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "categories": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:04:00",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_restricted": 0,
+                        "name": "Vieux articles",
+                        "updated_at": "2026-06-14 07:04:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.categories.store",
+        "response": {
+            "flash": {
+                "success": "Catégorie créée."
+            },
+            "location": "{site}/back-office/register/categories",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "name": "Boissons"
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.categories.store",
+        "response": {
+            "flash": [],
+            "location": "{site}/back-office/previous-page",
+            "status": 302,
+            "validation": {
+                "name": [
+                    "La valeur du champ nom est déjà utilisée."
+                ]
+            }
+        }
+    },
+    {
+        "body": {
+            "name": "Tirs"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "name": "Tirs",
+                            "updated_at": "2026-06-14 07:06:00"
+                        },
+                        "created_at": "2026-06-14 07:06:00",
+                        "id": 8,
+                        "model": "App\\Models\\Category",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:06:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "categories": {
+                "updated": {
+                    "3": {
+                        "name": {
+                            "from": "Tir",
+                            "to": "Tirs"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:03:00",
+                            "to": "2026-06-14 07:06:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "PUT bo.register.categories.update [3]",
+        "response": {
+            "flash": {
+                "success": "Catégorie mise à jour."
+            },
+            "location": "{site}/back-office/register/categories",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 1,
+            "is_stockable": true,
+            "name": "Bière",
+            "unit_price": 3.5
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14 07:07:00",
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "unit_price_cents": 350,
+                            "updated_at": "2026-06-14 07:07:00"
+                        },
+                        "created_at": "2026-06-14 07:07:00",
+                        "id": 9,
+                        "model": "App\\Models\\Product",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:07:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 1,
+                        "created_at": "2026-06-14 07:07:00",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": 1,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price_cents": 350,
+                        "updated_at": "2026-06-14 07:07:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 1,
+            "is_stockable": true,
+            "name": "Sirop",
+            "unit_price": 2
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14 07:08:00",
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "unit_price_cents": 200,
+                            "updated_at": "2026-06-14 07:08:00"
+                        },
+                        "created_at": "2026-06-14 07:08:00",
+                        "id": 10,
+                        "model": "App\\Models\\Product",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:08:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 1,
+                        "created_at": "2026-06-14 07:08:00",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_stockable": 1,
+                        "name": "Sirop",
+                        "picture": null,
+                        "unit_price_cents": 200,
+                        "updated_at": "2026-06-14 07:08:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 3,
+            "is_stockable": false,
+            "name": "Tir du jeudi",
+            "unit_price": 20
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14 07:09:00",
+                            "id": 3,
+                            "is_stockable": false,
+                            "name": "Tir du jeudi",
+                            "unit_price_cents": 2000,
+                            "updated_at": "2026-06-14 07:09:00"
+                        },
+                        "created_at": "2026-06-14 07:09:00",
+                        "id": 11,
+                        "model": "App\\Models\\Product",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:09:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 3,
+                        "created_at": "2026-06-14 07:09:00",
+                        "deleted_at": null,
+                        "id": 3,
+                        "is_stockable": 0,
+                        "name": "Tir du jeudi",
+                        "picture": null,
+                        "unit_price_cents": 2000,
+                        "updated_at": "2026-06-14 07:09:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 3,
+            "is_stockable": false,
+            "name": "Ouverture",
+            "unit_price": 15
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14 07:10:00",
+                            "id": 4,
+                            "is_stockable": false,
+                            "name": "Ouverture",
+                            "unit_price_cents": 1500,
+                            "updated_at": "2026-06-14 07:10:00"
+                        },
+                        "created_at": "2026-06-14 07:10:00",
+                        "id": 12,
+                        "model": "App\\Models\\Product",
+                        "model_id": "4",
+                        "updated_at": "2026-06-14 07:10:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 3,
+                        "created_at": "2026-06-14 07:10:00",
+                        "deleted_at": null,
+                        "id": 4,
+                        "is_stockable": 0,
+                        "name": "Ouverture",
+                        "picture": null,
+                        "unit_price_cents": 1500,
+                        "updated_at": "2026-06-14 07:10:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 3,
+            "is_stockable": false,
+            "name": "Challenge \"La Gouille\"",
+            "unit_price": 25
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 3,
+                            "created_at": "2026-06-14 07:11:00",
+                            "id": 5,
+                            "is_stockable": false,
+                            "name": "Challenge \"La Gouille\"",
+                            "unit_price_cents": 2500,
+                            "updated_at": "2026-06-14 07:11:00"
+                        },
+                        "created_at": "2026-06-14 07:11:00",
+                        "id": 13,
+                        "model": "App\\Models\\Product",
+                        "model_id": "5",
+                        "updated_at": "2026-06-14 07:11:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 3,
+                        "created_at": "2026-06-14 07:11:00",
+                        "deleted_at": null,
+                        "id": 5,
+                        "is_stockable": 0,
+                        "name": "Challenge \"La Gouille\"",
+                        "picture": null,
+                        "unit_price_cents": 2500,
+                        "updated_at": "2026-06-14 07:11:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": true,
+            "category_id": 2,
+            "is_stockable": false,
+            "name": "Correction",
+            "unit_price": 0
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": true,
+                            "category_id": 2,
+                            "created_at": "2026-06-14 07:12:00",
+                            "id": 6,
+                            "is_stockable": false,
+                            "name": "Correction",
+                            "unit_price_cents": 0,
+                            "updated_at": "2026-06-14 07:12:00"
+                        },
+                        "created_at": "2026-06-14 07:12:00",
+                        "id": 14,
+                        "model": "App\\Models\\Product",
+                        "model_id": "6",
+                        "updated_at": "2026-06-14 07:12:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 1,
+                        "category_id": 2,
+                        "created_at": "2026-06-14 07:12:00",
+                        "deleted_at": null,
+                        "id": 6,
+                        "is_stockable": 0,
+                        "name": "Correction",
+                        "picture": null,
+                        "unit_price_cents": 0,
+                        "updated_at": "2026-06-14 07:12:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": true,
+            "category_id": 1,
+            "is_stockable": false,
+            "name": "Don",
+            "unit_price": 0
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": true,
+                            "category_id": 1,
+                            "created_at": "2026-06-14 07:13:00",
+                            "id": 7,
+                            "is_stockable": false,
+                            "name": "Don",
+                            "unit_price_cents": 0,
+                            "updated_at": "2026-06-14 07:13:00"
+                        },
+                        "created_at": "2026-06-14 07:13:00",
+                        "id": 15,
+                        "model": "App\\Models\\Product",
+                        "model_id": "7",
+                        "updated_at": "2026-06-14 07:13:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 1,
+                        "category_id": 1,
+                        "created_at": "2026-06-14 07:13:00",
+                        "deleted_at": null,
+                        "id": 7,
+                        "is_stockable": 0,
+                        "name": "Don",
+                        "picture": null,
+                        "unit_price_cents": 0,
+                        "updated_at": "2026-06-14 07:13:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 1,
+            "is_stockable": false,
+            "name": "Pack apéro",
+            "unit_price": 9.9
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14 07:14:00",
+                            "id": 8,
+                            "is_stockable": false,
+                            "name": "Pack apéro",
+                            "unit_price_cents": 990,
+                            "updated_at": "2026-06-14 07:14:00"
+                        },
+                        "created_at": "2026-06-14 07:14:00",
+                        "id": 16,
+                        "model": "App\\Models\\Product",
+                        "model_id": "8",
+                        "updated_at": "2026-06-14 07:14:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 1,
+                        "created_at": "2026-06-14 07:14:00",
+                        "deleted_at": null,
+                        "id": 8,
+                        "is_stockable": 0,
+                        "name": "Pack apéro",
+                        "picture": null,
+                        "unit_price_cents": 990,
+                        "updated_at": "2026-06-14 07:14:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 2,
+            "is_stockable": false,
+            "name": "Licence",
+            "unit_price": 80
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 2,
+                            "created_at": "2026-06-14 07:15:00",
+                            "id": 9,
+                            "is_stockable": false,
+                            "name": "Licence",
+                            "unit_price_cents": 8000,
+                            "updated_at": "2026-06-14 07:15:00"
+                        },
+                        "created_at": "2026-06-14 07:15:00",
+                        "id": 17,
+                        "model": "App\\Models\\Product",
+                        "model_id": "9",
+                        "updated_at": "2026-06-14 07:15:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 2,
+                        "created_at": "2026-06-14 07:15:00",
+                        "deleted_at": null,
+                        "id": 9,
+                        "is_stockable": 0,
+                        "name": "Licence",
+                        "picture": null,
+                        "unit_price_cents": 8000,
+                        "updated_at": "2026-06-14 07:15:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 1,
+            "is_stockable": false,
+            "name": "Ancien produit",
+            "unit_price": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14 07:16:00",
+                            "id": 10,
+                            "is_stockable": false,
+                            "name": "Ancien produit",
+                            "unit_price_cents": 100,
+                            "updated_at": "2026-06-14 07:16:00"
+                        },
+                        "created_at": "2026-06-14 07:16:00",
+                        "id": 18,
+                        "model": "App\\Models\\Product",
+                        "model_id": "10",
+                        "updated_at": "2026-06-14 07:16:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 1,
+                        "created_at": "2026-06-14 07:16:00",
+                        "deleted_at": null,
+                        "id": 10,
+                        "is_stockable": 0,
+                        "name": "Ancien produit",
+                        "picture": null,
+                        "unit_price_cents": 100,
+                        "updated_at": "2026-06-14 07:16:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "allows_custom_price": false,
+            "category_id": 4,
+            "is_stockable": false,
+            "name": "Produit retiré",
+            "unit_price": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "allows_custom_price": false,
+                            "category_id": 4,
+                            "created_at": "2026-06-14 07:17:00",
+                            "id": 11,
+                            "is_stockable": false,
+                            "name": "Produit retiré",
+                            "unit_price_cents": 100,
+                            "updated_at": "2026-06-14 07:17:00"
+                        },
+                        "created_at": "2026-06-14 07:17:00",
+                        "id": 19,
+                        "model": "App\\Models\\Product",
+                        "model_id": "11",
+                        "updated_at": "2026-06-14 07:17:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "inserted": [
+                    {
+                        "allows_custom_price": 0,
+                        "category_id": 4,
+                        "created_at": "2026-06-14 07:17:00",
+                        "deleted_at": null,
+                        "id": 11,
+                        "is_stockable": 0,
+                        "name": "Produit retiré",
+                        "picture": null,
+                        "unit_price_cents": 100,
+                        "updated_at": "2026-06-14 07:17:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.store",
+        "response": {
+            "flash": {
+                "success": "Produit créé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "name": "Sirop",
+            "unit_price": 2.5
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "unit_price_cents": 250,
+                            "updated_at": "2026-06-14 07:18:00"
+                        },
+                        "created_at": "2026-06-14 07:18:00",
+                        "id": 20,
+                        "model": "App\\Models\\Product",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:18:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "updated": {
+                    "2": {
+                        "unit_price_cents": {
+                            "from": 200,
+                            "to": 250
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:08:00",
+                            "to": "2026-06-14 07:18:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "PUT bo.register.products.update [2]",
+        "response": {
+            "flash": {
+                "success": "Produit mis à jour."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "child_product_id": 1,
+            "quantity": 2
+        },
+        "database": {
+            "product_product": {
+                "inserted": [
+                    {
+                        "child_product_id": 1,
+                        "product_id": 8,
+                        "quantity": 2
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.attach-child [8]",
+        "response": {
+            "flash": {
+                "success": "Sous-produit ajouté."
+            },
+            "location": "{site}/back-office/register/products/8",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "child_product_id": 2,
+            "quantity": 1
+        },
+        "database": {
+            "product_product": {
+                "inserted": [
+                    {
+                        "child_product_id": 2,
+                        "product_id": 8,
+                        "quantity": 1
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.attach-child [8]",
+        "response": {
+            "flash": {
+                "success": "Sous-produit ajouté."
+            },
+            "location": "{site}/back-office/register/products/8",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "child_product_id": 9,
+            "quantity": 1
+        },
+        "database": {
+            "product_product": {
+                "inserted": [
+                    {
+                        "child_product_id": 9,
+                        "product_id": 8,
+                        "quantity": 1
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.products.attach-child [8]",
+        "response": {
+            "flash": {
+                "success": "Sous-produit ajouté."
+            },
+            "location": "{site}/back-office/register/products/8",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "product_product": {
+                "deleted": [
+                    "8-9"
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.products.detach-child [8,9]",
+        "response": {
+            "flash": {
+                "success": "Sous-produit retiré."
+            },
+            "location": "{site}/back-office/register/products/8",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-14 07:23:00",
+                        "id": 21,
+                        "model": "App\\Models\\Product",
+                        "model_id": "10",
+                        "updated_at": "2026-06-14 07:23:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "products": {
+                "updated": {
+                    "10": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-14 07:23:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:16:00",
+                            "to": "2026-06-14 07:23:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.products.destroy [10]",
+        "response": {
+            "flash": {
+                "success": "Produit supprimé."
+            },
+            "location": "{site}/back-office/register/products",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-14 07:24:00",
+                        "id": 22,
+                        "model": "App\\Models\\Category",
+                        "model_id": "4",
+                        "updated_at": "2026-06-14 07:24:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "categories": {
+                "updated": {
+                    "4": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-14 07:24:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:04:00",
+                            "to": "2026-06-14 07:24:00"
+                        }
+                    }
+                }
+            },
+            "products": {
+                "updated": {
+                    "11": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-14 07:24:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:17:00",
+                            "to": "2026-06-14 07:24:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.categories.destroy [4]",
+        "response": {
+            "flash": {
+                "success": "Catégorie supprimée."
+            },
+            "location": "{site}/back-office/register/categories",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "unit_price": 3
+                },
+                {
+                    "product_id": 2,
+                    "unit_price": 2
+                }
+            ],
+            "name": "Tarif membres",
+            "notes": "Été"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:25:00",
+                            "id": 1,
+                            "name": "Tarif membres",
+                            "notes": "Été",
+                            "updated_at": "2026-06-14 07:25:00"
+                        },
+                        "created_at": "2026-06-14 07:25:00",
+                        "id": 23,
+                        "model": "App\\Models\\PriceList",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:25:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "price_list_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:25:00",
+                        "id": 1,
+                        "price_list_id": 1,
+                        "product_id": 1,
+                        "unit_price_cents": 300,
+                        "updated_at": "2026-06-14 07:25:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:25:00",
+                        "id": 2,
+                        "price_list_id": 1,
+                        "product_id": 2,
+                        "unit_price_cents": 200,
+                        "updated_at": "2026-06-14 07:25:00"
+                    }
+                ]
+            },
+            "price_lists": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:25:00",
+                        "id": 1,
+                        "is_active": 0,
+                        "last_applied_at": null,
+                        "name": "Tarif membres",
+                        "notes": "Été",
+                        "updated_at": "2026-06-14 07:25:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "item_count": 2,
+                    "price_list_id": 1
+                },
+                "level": "info",
+                "message": "Price list created"
+            }
+        ],
+        "request": "POST bo.register.price-lists.store",
+        "response": {
+            "flash": {
+                "success": "Liste de prix créée."
+            },
+            "location": "{site}/back-office/register/price-lists",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:26:00",
+                            "id": 2,
+                            "is_active": false,
+                            "name": "Tarif membres (copie)",
+                            "notes": "Été",
+                            "updated_at": "2026-06-14 07:26:00"
+                        },
+                        "created_at": "2026-06-14 07:26:00",
+                        "id": 24,
+                        "model": "App\\Models\\PriceList",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:26:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "price_list_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:26:00",
+                        "id": 3,
+                        "price_list_id": 2,
+                        "product_id": 1,
+                        "unit_price_cents": 300,
+                        "updated_at": "2026-06-14 07:26:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:26:00",
+                        "id": 4,
+                        "price_list_id": 2,
+                        "product_id": 2,
+                        "unit_price_cents": 200,
+                        "updated_at": "2026-06-14 07:26:00"
+                    }
+                ]
+            },
+            "price_lists": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:26:00",
+                        "id": 2,
+                        "is_active": 0,
+                        "last_applied_at": null,
+                        "name": "Tarif membres (copie)",
+                        "notes": "Été",
+                        "updated_at": "2026-06-14 07:26:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "price_list_id": 2,
+                    "source_price_list_id": 1
+                },
+                "level": "info",
+                "message": "Price list duplicated"
+            }
+        ],
+        "request": "POST bo.register.price-lists.duplicate [1]",
+        "response": {
+            "flash": {
+                "success": "Liste de prix dupliquée."
+            },
+            "location": "{site}/back-office/register/price-lists/2/edit",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "items": [
+                {
+                    "product_id": 1,
+                    "unit_price": 3.5
+                }
+            ],
+            "name": "Tarif normal",
+            "notes": null
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "name": "Tarif normal",
+                            "notes": null,
+                            "updated_at": "2026-06-14 07:27:00"
+                        },
+                        "created_at": "2026-06-14 07:27:00",
+                        "id": 25,
+                        "model": "App\\Models\\PriceList",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:27:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "price_list_items": {
+                "deleted": [
+                    3,
+                    4
+                ],
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:27:00",
+                        "id": 5,
+                        "price_list_id": 2,
+                        "product_id": 1,
+                        "unit_price_cents": 350,
+                        "updated_at": "2026-06-14 07:27:00"
+                    }
+                ]
+            },
+            "price_lists": {
+                "updated": {
+                    "2": {
+                        "name": {
+                            "from": "Tarif membres (copie)",
+                            "to": "Tarif normal"
+                        },
+                        "notes": {
+                            "from": "Été",
+                            "to": null
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:26:00",
+                            "to": "2026-06-14 07:27:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "item_count": 1,
+                    "price_list_id": 2
+                },
+                "level": "info",
+                "message": "Price list updated"
+            }
+        ],
+        "request": "PUT bo.register.price-lists.update [2]",
+        "response": {
+            "flash": {
+                "success": "Liste de prix mise à jour."
+            },
+            "location": "{site}/back-office/register/price-lists",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "price_list_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:28:00",
+                        "id": 6,
+                        "price_list_id": 2,
+                        "product_id": 2,
+                        "unit_price_cents": 250,
+                        "updated_at": "2026-06-14 07:28:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:28:00",
+                        "id": 7,
+                        "price_list_id": 2,
+                        "product_id": 3,
+                        "unit_price_cents": 2000,
+                        "updated_at": "2026-06-14 07:28:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:28:00",
+                        "id": 8,
+                        "price_list_id": 2,
+                        "product_id": 4,
+                        "unit_price_cents": 1500,
+                        "updated_at": "2026-06-14 07:28:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:28:00",
+                        "id": 9,
+                        "price_list_id": 2,
+                        "product_id": 5,
+                        "unit_price_cents": 2500,
+                        "updated_at": "2026-06-14 07:28:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:28:00",
+                        "id": 10,
+                        "price_list_id": 2,
+                        "product_id": 6,
+                        "unit_price_cents": 0,
+                        "updated_at": "2026-06-14 07:28:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:28:00",
+                        "id": 11,
+                        "price_list_id": 2,
+                        "product_id": 7,
+                        "unit_price_cents": 0,
+                        "updated_at": "2026-06-14 07:28:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:28:00",
+                        "id": 12,
+                        "price_list_id": 2,
+                        "product_id": 8,
+                        "unit_price_cents": 990,
+                        "updated_at": "2026-06-14 07:28:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:28:00",
+                        "id": 13,
+                        "price_list_id": 2,
+                        "product_id": 9,
+                        "unit_price_cents": 8000,
+                        "updated_at": "2026-06-14 07:28:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "added": 8,
+                    "price_list_id": 2,
+                    "removed": 0
+                },
+                "level": "info",
+                "message": "Price list updated from catalog"
+            }
+        ],
+        "request": "POST bo.register.price-lists.sync-from-catalog [2]",
+        "response": {
+            "flash": {
+                "success": "Liste synchronisée : 8 produit(s) ajouté(s), 0 retiré(s)."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "unit_price_cents": 300,
+                            "updated_at": "2026-06-14 07:29:00"
+                        },
+                        "created_at": "2026-06-14 07:29:00",
+                        "id": 26,
+                        "model": "App\\Models\\Product",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:29:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "unit_price_cents": 200,
+                            "updated_at": "2026-06-14 07:29:00"
+                        },
+                        "created_at": "2026-06-14 07:29:00",
+                        "id": 27,
+                        "model": "App\\Models\\Product",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:29:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "is_active": true,
+                            "last_applied_at": "2026-06-14 07:29:00",
+                            "updated_at": "2026-06-14 07:29:00"
+                        },
+                        "created_at": "2026-06-14 07:29:00",
+                        "id": 28,
+                        "model": "App\\Models\\PriceList",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:29:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "price_lists": {
+                "updated": {
+                    "1": {
+                        "is_active": {
+                            "from": 0,
+                            "to": 1
+                        },
+                        "last_applied_at": {
+                            "from": null,
+                            "to": "2026-06-14 07:29:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:25:00",
+                            "to": "2026-06-14 07:29:00"
+                        }
+                    }
+                }
+            },
+            "products": {
+                "updated": {
+                    "1": {
+                        "unit_price_cents": {
+                            "from": 350,
+                            "to": 300
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:07:00",
+                            "to": "2026-06-14 07:29:00"
+                        }
+                    },
+                    "2": {
+                        "unit_price_cents": {
+                            "from": 250,
+                            "to": 200
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:18:00",
+                            "to": "2026-06-14 07:29:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "price_list_id": 1,
+                    "skipped": 0,
+                    "updated": 2
+                },
+                "level": "info",
+                "message": "Price list applied"
+            }
+        ],
+        "request": "POST bo.register.price-lists.apply [1]",
+        "response": {
+            "flash": {
+                "success": "Prix appliqués : 2 produit(s) mis à jour, 0 ignoré(s)."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "price_list_items": {
+                "updated": {
+                    "5": {
+                        "unit_price_cents": {
+                            "from": 350,
+                            "to": 300
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:27:00",
+                            "to": "2026-06-14 07:30:00"
+                        }
+                    },
+                    "6": {
+                        "unit_price_cents": {
+                            "from": 250,
+                            "to": 200
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:28:00",
+                            "to": "2026-06-14 07:30:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "price_list_id": 2,
+                    "skipped": 0,
+                    "updated": 2
+                },
+                "level": "info",
+                "message": "Price list prices synced"
+            }
+        ],
+        "request": "POST bo.register.price-lists.sync-prices [2]",
+        "response": {
+            "flash": {
+                "success": "Prix de la liste synchronisés : 2 prix mis à jour, 0 ignoré(s)."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:31:00",
+                            "id": 3,
+                            "is_active": false,
+                            "name": "Tarif membres (copie)",
+                            "notes": "Été",
+                            "updated_at": "2026-06-14 07:31:00"
+                        },
+                        "created_at": "2026-06-14 07:31:00",
+                        "id": 29,
+                        "model": "App\\Models\\PriceList",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:31:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "price_list_items": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:31:00",
+                        "id": 14,
+                        "price_list_id": 3,
+                        "product_id": 1,
+                        "unit_price_cents": 300,
+                        "updated_at": "2026-06-14 07:31:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:31:00",
+                        "id": 15,
+                        "price_list_id": 3,
+                        "product_id": 2,
+                        "unit_price_cents": 200,
+                        "updated_at": "2026-06-14 07:31:00"
+                    }
+                ]
+            },
+            "price_lists": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:31:00",
+                        "id": 3,
+                        "is_active": 0,
+                        "last_applied_at": null,
+                        "name": "Tarif membres (copie)",
+                        "notes": "Été",
+                        "updated_at": "2026-06-14 07:31:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "price_list_id": 3,
+                    "source_price_list_id": 1
+                },
+                "level": "info",
+                "message": "Price list duplicated"
+            }
+        ],
+        "request": "POST bo.register.price-lists.duplicate [1]",
+        "response": {
+            "flash": {
+                "success": "Liste de prix dupliquée."
+            },
+            "location": "{site}/back-office/register/price-lists/3/edit",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-14 07:32:00",
+                        "id": 30,
+                        "model": "App\\Models\\PriceList",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:32:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "price_list_items": {
+                "deleted": [
+                    14,
+                    15
+                ]
+            },
+            "price_lists": {
+                "deleted": [
+                    3
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "price_list_id": 3
+                },
+                "level": "info",
+                "message": "Price list deleted"
+            }
+        ],
+        "request": "DELETE bo.register.price-lists.destroy [3]",
+        "response": {
+            "flash": {
+                "success": "Liste de prix supprimée."
+            },
+            "location": "{site}/back-office/register/price-lists",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "end_date": "2026-12-31",
+            "initial_balance": 100,
+            "name": "Saison 2026",
+            "start_date": "2026-01-01"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:33:00",
+                            "end_date": "2026-12-31 00:00:00",
+                            "id": 1,
+                            "initial_balance_cents": 10000,
+                            "name": "Saison 2026",
+                            "start_date": "2026-01-01 00:00:00",
+                            "updated_at": "2026-06-14 07:33:00"
+                        },
+                        "created_at": "2026-06-14 07:33:00",
+                        "id": 31,
+                        "model": "App\\Models\\Season",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:33:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "seasons": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:33:00",
+                        "deleted_at": null,
+                        "end_balance_cents": null,
+                        "end_date": "2026-12-31",
+                        "id": 1,
+                        "initial_balance_cents": 10000,
+                        "name": "Saison 2026",
+                        "start_date": "2026-01-01",
+                        "updated_at": "2026-06-14 07:33:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.seasons.store",
+        "response": {
+            "flash": {
+                "success": "Saison créée."
+            },
+            "location": "{site}/back-office/register/seasons",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "end_date": "2027-12-31",
+            "initial_balance": 0,
+            "name": "Saison 2027",
+            "start_date": "2027-01-01"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:34:00",
+                            "end_date": "2027-12-31 00:00:00",
+                            "id": 2,
+                            "initial_balance_cents": 0,
+                            "name": "Saison 2027",
+                            "start_date": "2027-01-01 00:00:00",
+                            "updated_at": "2026-06-14 07:34:00"
+                        },
+                        "created_at": "2026-06-14 07:34:00",
+                        "id": 32,
+                        "model": "App\\Models\\Season",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:34:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "seasons": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:34:00",
+                        "deleted_at": null,
+                        "end_balance_cents": null,
+                        "end_date": "2027-12-31",
+                        "id": 2,
+                        "initial_balance_cents": 0,
+                        "name": "Saison 2027",
+                        "start_date": "2027-01-01",
+                        "updated_at": "2026-06-14 07:34:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.seasons.store",
+        "response": {
+            "flash": {
+                "success": "Saison créée."
+            },
+            "location": "{site}/back-office/register/seasons",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "end_date": "2026-12-31",
+            "initial_balance": 0,
+            "name": "Invalide",
+            "start_date": "2027-01-01"
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.seasons.store",
+        "response": {
+            "flash": [],
+            "location": "{site}/back-office/previous-page",
+            "status": 302,
+            "validation": {
+                "end_date": [
+                    "Le champ end date doit être une date postérieure ou égale au start date."
+                ]
+            }
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 1,
+                            "member_id": 1,
+                            "product_id": 3,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 33,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 2,
+                            "member_id": 1,
+                            "product_id": 3,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 34,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 3,
+                            "member_id": 1,
+                            "product_id": 3,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 35,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 4,
+                            "member_id": 1,
+                            "product_id": 4,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 36,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "4",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 5,
+                            "member_id": 1,
+                            "product_id": 5,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 37,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "5",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 6,
+                            "member_id": 2,
+                            "product_id": 3,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 38,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "6",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 7,
+                            "member_id": 2,
+                            "product_id": 3,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 39,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "7",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 8,
+                            "member_id": 2,
+                            "product_id": 3,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 40,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "8",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 9,
+                            "member_id": 2,
+                            "product_id": 4,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 41,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "9",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:36:00",
+                            "discount_fixed_cents": null,
+                            "discount_percent": 100,
+                            "id": 10,
+                            "member_id": 2,
+                            "product_id": 5,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:36:00"
+                        },
+                        "created_at": "2026-06-14 07:36:00",
+                        "id": 42,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "10",
+                        "updated_at": "2026-06-14 07:36:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 1,
+                        "member_id": 1,
+                        "product_id": 3,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 2,
+                        "member_id": 1,
+                        "product_id": 3,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 3,
+                        "member_id": 1,
+                        "product_id": 3,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 4,
+                        "member_id": 1,
+                        "product_id": 4,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 5,
+                        "member_id": 1,
+                        "product_id": 5,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 6,
+                        "member_id": 2,
+                        "product_id": 3,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 7,
+                        "member_id": 2,
+                        "product_id": 3,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 8,
+                        "member_id": 2,
+                        "product_id": 3,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 9,
+                        "member_id": 2,
+                        "product_id": 4,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:36:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "100.00",
+                        "id": 10,
+                        "member_id": 2,
+                        "product_id": 5,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:36:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "created": 10,
+                    "members_with_plan": 2,
+                    "season_id": 1
+                },
+                "level": "info",
+                "message": "Base vouchers generated"
+            }
+        ],
+        "request": "POST bo.register.seasons.generate-base-vouchers [1]",
+        "response": {
+            "flash": {
+                "success": "Bons de base générés avec succès."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": [],
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "created": 0,
+                    "members_with_plan": 0,
+                    "season_id": 1
+                },
+                "level": "info",
+                "message": "Base vouchers generated"
+            }
+        ],
+        "request": "POST bo.register.seasons.generate-base-vouchers [1]",
+        "response": {
+            "flash": {
+                "success": "Bons de base générés avec succès."
+            },
+            "location": "/back-office/previous-page",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "discount_fixed": 1.2,
+            "member_id": 1,
+            "product_id": 1,
+            "season_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:38:00",
+                            "discount_fixed_cents": 120,
+                            "id": 11,
+                            "member_id": 1,
+                            "product_id": 1,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:38:00"
+                        },
+                        "created_at": "2026-06-14 07:38:00",
+                        "id": 43,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "11",
+                        "updated_at": "2026-06-14 07:38:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:38:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": 120,
+                        "discount_percent": null,
+                        "id": 11,
+                        "member_id": 1,
+                        "product_id": 1,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:38:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.vouchers.store",
+        "response": {
+            "flash": {
+                "success": "Bon créé."
+            },
+            "location": "{site}/back-office/register/vouchers",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "discount_percent": 50,
+            "member_id": 1,
+            "product_id": 1,
+            "season_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:39:00",
+                            "discount_percent": 50,
+                            "id": 12,
+                            "member_id": 1,
+                            "product_id": 1,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:39:00"
+                        },
+                        "created_at": "2026-06-14 07:39:00",
+                        "id": 44,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "12",
+                        "updated_at": "2026-06-14 07:39:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:39:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "50.00",
+                        "id": 12,
+                        "member_id": 1,
+                        "product_id": 1,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:39:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.vouchers.store",
+        "response": {
+            "flash": {
+                "success": "Bon créé."
+            },
+            "location": "{site}/back-office/register/vouchers",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "discount_percent": 10,
+            "member_id": 1,
+            "product_id": 1,
+            "season_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:40:00",
+                            "discount_percent": 10,
+                            "id": 13,
+                            "member_id": 1,
+                            "product_id": 1,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:40:00"
+                        },
+                        "created_at": "2026-06-14 07:40:00",
+                        "id": 45,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "13",
+                        "updated_at": "2026-06-14 07:40:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:40:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "10.00",
+                        "id": 13,
+                        "member_id": 1,
+                        "product_id": 1,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:40:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.vouchers.store",
+        "response": {
+            "flash": {
+                "success": "Bon créé."
+            },
+            "location": "{site}/back-office/register/vouchers",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "discount_percent": 20,
+            "member_id": 1,
+            "product_id": 1,
+            "season_id": 1
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:41:00",
+                            "discount_percent": 20,
+                            "id": 14,
+                            "member_id": 1,
+                            "product_id": 1,
+                            "season_id": 1,
+                            "updated_at": "2026-06-14 07:41:00"
+                        },
+                        "created_at": "2026-06-14 07:41:00",
+                        "id": 46,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "14",
+                        "updated_at": "2026-06-14 07:41:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:41:00",
+                        "deleted_at": null,
+                        "discount_fixed_cents": null,
+                        "discount_percent": "20.00",
+                        "id": 14,
+                        "member_id": 1,
+                        "product_id": 1,
+                        "season_id": 1,
+                        "updated_at": "2026-06-14 07:41:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.vouchers.store",
+        "response": {
+            "flash": {
+                "success": "Bon créé."
+            },
+            "location": "{site}/back-office/register/vouchers",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "member_id": 1,
+            "product_id": 1,
+            "season_id": 1
+        },
+        "database": [],
+        "emails": [],
+        "logs": [],
+        "request": "POST bo.register.vouchers.store",
+        "response": {
+            "flash": [],
+            "location": "{site}/back-office/previous-page",
+            "status": 302,
+            "validation": {
+                "discount_fixed": [
+                    "Le champ discount fixed est obligatoire quand discount percent n'est pas présent."
+                ],
+                "discount_percent": [
+                    "Le champ discount percent est obligatoire quand discount fixed n'est pas présent."
+                ]
+            }
+        }
+    },
+    {
+        "body": {
+            "discount_percent": 15
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "discount_percent": 15,
+                            "updated_at": "2026-06-14 07:43:00"
+                        },
+                        "created_at": "2026-06-14 07:43:00",
+                        "id": 47,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "13",
+                        "updated_at": "2026-06-14 07:43:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "updated": {
+                    "13": {
+                        "discount_percent": {
+                            "from": "10.00",
+                            "to": "15.00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:40:00",
+                            "to": "2026-06-14 07:43:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "PUT bo.register.vouchers.update [13]",
+        "response": {
+            "flash": {
+                "success": "Bon mis à jour."
+            },
+            "location": "{site}/back-office/register/vouchers",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": [],
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "deleted",
+                        "changes": [],
+                        "created_at": "2026-06-14 07:44:00",
+                        "id": 48,
+                        "model": "App\\Models\\Voucher",
+                        "model_id": "14",
+                        "updated_at": "2026-06-14 07:44:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "vouchers": {
+                "updated": {
+                    "14": {
+                        "deleted_at": {
+                            "from": null,
+                            "to": "2026-06-14 07:44:00"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:41:00",
+                            "to": "2026-06-14 07:44:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [],
+        "request": "DELETE bo.register.vouchers.destroy [14]",
+        "response": {
+            "flash": {
+                "success": "Bon supprimé."
+            },
+            "location": "{site}/back-office/register/vouchers",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "active": true,
+            "description": "Rez",
+            "name": "Buvette"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "active": true,
+                            "created_at": "2026-06-14 07:45:00",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14 07:45:00"
+                        },
+                        "created_at": "2026-06-14 07:45:00",
+                        "id": 49,
+                        "model": "App\\Models\\StockLocation",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:45:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_locations": {
+                "inserted": [
+                    {
+                        "active": 1,
+                        "created_at": "2026-06-14 07:45:00",
+                        "description": "Rez",
+                        "id": 1,
+                        "name": "Buvette",
+                        "updated_at": "2026-06-14 07:45:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "active": true,
+                    "name": "Buvette",
+                    "stock_location_id": 1
+                },
+                "level": "info",
+                "message": "Stock location created"
+            }
+        ],
+        "request": "POST bo.stock.locations.store",
+        "response": {
+            "flash": {
+                "success": "Emplacement créé."
+            },
+            "location": "{site}/back-office/stock/locations/1",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "active": true,
+            "description": null,
+            "name": "Cave"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "active": true,
+                            "created_at": "2026-06-14 07:46:00",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14 07:46:00"
+                        },
+                        "created_at": "2026-06-14 07:46:00",
+                        "id": 50,
+                        "model": "App\\Models\\StockLocation",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:46:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_locations": {
+                "inserted": [
+                    {
+                        "active": 1,
+                        "created_at": "2026-06-14 07:46:00",
+                        "description": null,
+                        "id": 2,
+                        "name": "Cave",
+                        "updated_at": "2026-06-14 07:46:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "active": true,
+                    "name": "Cave",
+                    "stock_location_id": 2
+                },
+                "level": "info",
+                "message": "Stock location created"
+            }
+        ],
+        "request": "POST bo.stock.locations.store",
+        "response": {
+            "flash": {
+                "success": "Emplacement créé."
+            },
+            "location": "{site}/back-office/stock/locations/2",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "active": true,
+            "name": "Ancien"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "active": true,
+                            "created_at": "2026-06-14 07:47:00",
+                            "description": null,
+                            "id": 3,
+                            "name": "Ancien",
+                            "updated_at": "2026-06-14 07:47:00"
+                        },
+                        "created_at": "2026-06-14 07:47:00",
+                        "id": 51,
+                        "model": "App\\Models\\StockLocation",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:47:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_locations": {
+                "inserted": [
+                    {
+                        "active": 1,
+                        "created_at": "2026-06-14 07:47:00",
+                        "description": null,
+                        "id": 3,
+                        "name": "Ancien",
+                        "updated_at": "2026-06-14 07:47:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "active": true,
+                    "name": "Ancien",
+                    "stock_location_id": 3
+                },
+                "level": "info",
+                "message": "Stock location created"
+            }
+        ],
+        "request": "POST bo.stock.locations.store",
+        "response": {
+            "flash": {
+                "success": "Emplacement créé."
+            },
+            "location": "{site}/back-office/stock/locations/3",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "active": false,
+            "description": "Fermé",
+            "name": "Ancien local"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "active": false,
+                            "description": "Fermé",
+                            "name": "Ancien local",
+                            "updated_at": "2026-06-14 07:48:00"
+                        },
+                        "created_at": "2026-06-14 07:48:00",
+                        "id": 52,
+                        "model": "App\\Models\\StockLocation",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:48:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_locations": {
+                "updated": {
+                    "3": {
+                        "active": {
+                            "from": 1,
+                            "to": 0
+                        },
+                        "description": {
+                            "from": null,
+                            "to": "Fermé"
+                        },
+                        "name": {
+                            "from": "Ancien",
+                            "to": "Ancien local"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:47:00",
+                            "to": "2026-06-14 07:48:00"
+                        }
+                    }
+                }
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "active": false,
+                    "name": "Ancien local",
+                    "stock_location_id": 3
+                },
+                "level": "info",
+                "message": "Stock location updated"
+            }
+        ],
+        "request": "PUT bo.stock.locations.update [3]",
+        "response": {
+            "flash": {
+                "success": "Emplacement mis à jour."
+            },
+            "location": "{site}/back-office/stock/locations/3",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "stock_location_id": 1,
+            "type": "initial"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:49:00",
+                            "id": 1,
+                            "season_id": 1,
+                            "status": "pending",
+                            "stock_location_id": 1,
+                            "type": "initial",
+                            "updated_at": "2026-06-14 07:49:00"
+                        },
+                        "created_at": "2026-06-14 07:49:00",
+                        "id": 53,
+                        "model": "App\\Models\\StockCount",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:49:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_count_lines": {
+                "inserted": [
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-14 07:49:00",
+                        "expected_quantity": 0,
+                        "id": 1,
+                        "product_id": 1,
+                        "stock_count_id": 1,
+                        "updated_at": "2026-06-14 07:49:00"
+                    },
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-14 07:49:00",
+                        "expected_quantity": 0,
+                        "id": 2,
+                        "product_id": 2,
+                        "stock_count_id": 1,
+                        "updated_at": "2026-06-14 07:49:00"
+                    }
+                ]
+            },
+            "stock_counts": {
+                "inserted": [
+                    {
+                        "completed_at": null,
+                        "created_at": "2026-06-14 07:49:00",
+                        "id": 1,
+                        "season_id": 1,
+                        "status": "pending",
+                        "stock_location_id": 1,
+                        "type": "initial",
+                        "updated_at": "2026-06-14 07:49:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "line_count": 2,
+                    "season_id": 1,
+                    "stock_count_id": 1,
+                    "stock_location_id": 1,
+                    "type": "initial"
+                },
+                "level": "info",
+                "message": "Stock count created"
+            }
+        ],
+        "request": "POST bo.stock.counts.store",
+        "response": {
+            "flash": {
+                "success": "Inventaire créé."
+            },
+            "location": "{site}/back-office/stock/counts",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "lines": [
+                {
+                    "counted_quantity": 24,
+                    "product_id": 1
+                },
+                {
+                    "counted_quantity": 12,
+                    "product_id": 2
+                }
+            ]
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:50:00",
+                            "id": 1,
+                            "product_id": 1,
+                            "quantity": 24,
+                            "reason": null,
+                            "reference_id": 1,
+                            "reference_type": "App\\Models\\StockCount",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "adjustment",
+                            "updated_at": "2026-06-14 07:50:00"
+                        },
+                        "created_at": "2026-06-14 07:50:00",
+                        "id": 54,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:50:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:50:00",
+                            "id": 2,
+                            "product_id": 2,
+                            "quantity": 12,
+                            "reason": null,
+                            "reference_id": 1,
+                            "reference_type": "App\\Models\\StockCount",
+                            "season_id": 1,
+                            "stock_location_id": 1,
+                            "type": "adjustment",
+                            "updated_at": "2026-06-14 07:50:00"
+                        },
+                        "created_at": "2026-06-14 07:50:00",
+                        "id": 55,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:50:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "completed_at": "2026-06-14 07:50:00",
+                            "status": "completed",
+                            "updated_at": "2026-06-14 07:50:00"
+                        },
+                        "created_at": "2026-06-14 07:50:00",
+                        "id": 56,
+                        "model": "App\\Models\\StockCount",
+                        "model_id": "1",
+                        "updated_at": "2026-06-14 07:50:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_count_lines": {
+                "updated": {
+                    "1": {
+                        "counted_quantity": {
+                            "from": null,
+                            "to": 24
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:49:00",
+                            "to": "2026-06-14 07:50:00"
+                        }
+                    },
+                    "2": {
+                        "counted_quantity": {
+                            "from": null,
+                            "to": 12
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:49:00",
+                            "to": "2026-06-14 07:50:00"
+                        }
+                    }
+                }
+            },
+            "stock_counts": {
+                "updated": {
+                    "1": {
+                        "completed_at": {
+                            "from": null,
+                            "to": "2026-06-14 07:50:00"
+                        },
+                        "status": {
+                            "from": "pending",
+                            "to": "completed"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:49:00",
+                            "to": "2026-06-14 07:50:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:50:00",
+                        "id": 1,
+                        "product_id": 1,
+                        "quantity": 24,
+                        "reason": null,
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-14 07:50:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:50:00",
+                        "id": 2,
+                        "product_id": 2,
+                        "quantity": 12,
+                        "reason": null,
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-14 07:50:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "adjusted_lines": 2,
+                    "line_count": 2,
+                    "season_id": 1,
+                    "stock_count_id": 1,
+                    "stock_location_id": 1,
+                    "total_difference": 36
+                },
+                "level": "info",
+                "message": "Stock count completed"
+            }
+        ],
+        "request": "POST bo.stock.counts.complete [1]",
+        "response": {
+            "flash": {
+                "success": "Inventaire terminé."
+            },
+            "location": "{site}/back-office/stock/counts/1",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "stock_location_id": 2,
+            "type": "initial"
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:51:00",
+                            "id": 2,
+                            "season_id": 1,
+                            "status": "pending",
+                            "stock_location_id": 2,
+                            "type": "initial",
+                            "updated_at": "2026-06-14 07:51:00"
+                        },
+                        "created_at": "2026-06-14 07:51:00",
+                        "id": 57,
+                        "model": "App\\Models\\StockCount",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:51:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_count_lines": {
+                "inserted": [
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-14 07:51:00",
+                        "expected_quantity": 0,
+                        "id": 3,
+                        "product_id": 1,
+                        "stock_count_id": 2,
+                        "updated_at": "2026-06-14 07:51:00"
+                    },
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-14 07:51:00",
+                        "expected_quantity": 0,
+                        "id": 4,
+                        "product_id": 2,
+                        "stock_count_id": 2,
+                        "updated_at": "2026-06-14 07:51:00"
+                    }
+                ]
+            },
+            "stock_counts": {
+                "inserted": [
+                    {
+                        "completed_at": null,
+                        "created_at": "2026-06-14 07:51:00",
+                        "id": 2,
+                        "season_id": 1,
+                        "status": "pending",
+                        "stock_location_id": 2,
+                        "type": "initial",
+                        "updated_at": "2026-06-14 07:51:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "line_count": 2,
+                    "season_id": 1,
+                    "stock_count_id": 2,
+                    "stock_location_id": 2,
+                    "type": "initial"
+                },
+                "level": "info",
+                "message": "Stock count created"
+            }
+        ],
+        "request": "POST bo.stock.counts.store",
+        "response": {
+            "flash": {
+                "success": "Inventaire créé."
+            },
+            "location": "{site}/back-office/stock/counts",
+            "status": 302,
+            "validation": []
+        }
+    },
+    {
+        "body": {
+            "lines": [
+                {
+                    "counted_quantity": 60,
+                    "product_id": 1
+                },
+                {
+                    "counted_quantity": 30,
+                    "product_id": 2
+                }
+            ]
+        },
+        "database": {
+            "activity_logs": {
+                "inserted": [
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:52:00",
+                            "id": 3,
+                            "product_id": 1,
+                            "quantity": 60,
+                            "reason": null,
+                            "reference_id": 2,
+                            "reference_type": "App\\Models\\StockCount",
+                            "season_id": 1,
+                            "stock_location_id": 2,
+                            "type": "adjustment",
+                            "updated_at": "2026-06-14 07:52:00"
+                        },
+                        "created_at": "2026-06-14 07:52:00",
+                        "id": 58,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "3",
+                        "updated_at": "2026-06-14 07:52:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "created",
+                        "changes": {
+                            "created_at": "2026-06-14 07:52:00",
+                            "id": 4,
+                            "product_id": 2,
+                            "quantity": 30,
+                            "reason": null,
+                            "reference_id": 2,
+                            "reference_type": "App\\Models\\StockCount",
+                            "season_id": 1,
+                            "stock_location_id": 2,
+                            "type": "adjustment",
+                            "updated_at": "2026-06-14 07:52:00"
+                        },
+                        "created_at": "2026-06-14 07:52:00",
+                        "id": 59,
+                        "model": "App\\Models\\StockMovement",
+                        "model_id": "4",
+                        "updated_at": "2026-06-14 07:52:00",
+                        "user_id": 1
+                    },
+                    {
+                        "action": "updated",
+                        "changes": {
+                            "completed_at": "2026-06-14 07:52:00",
+                            "status": "completed",
+                            "updated_at": "2026-06-14 07:52:00"
+                        },
+                        "created_at": "2026-06-14 07:52:00",
+                        "id": 60,
+                        "model": "App\\Models\\StockCount",
+                        "model_id": "2",
+                        "updated_at": "2026-06-14 07:52:00",
+                        "user_id": 1
+                    }
+                ]
+            },
+            "stock_count_lines": {
+                "updated": {
+                    "3": {
+                        "counted_quantity": {
+                            "from": null,
+                            "to": 60
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:51:00",
+                            "to": "2026-06-14 07:52:00"
+                        }
+                    },
+                    "4": {
+                        "counted_quantity": {
+                            "from": null,
+                            "to": 30
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:51:00",
+                            "to": "2026-06-14 07:52:00"
+                        }
+                    }
+                }
+            },
+            "stock_counts": {
+                "updated": {
+                    "2": {
+                        "completed_at": {
+                            "from": null,
+                            "to": "2026-06-14 07:52:00"
+                        },
+                        "status": {
+                            "from": "pending",
+                            "to": "completed"
+                        },
+                        "updated_at": {
+                            "from": "2026-06-14 07:51:00",
+                            "to": "2026-06-14 07:52:00"
+                        }
+                    }
+                }
+            },
+            "stock_movements": {
+                "inserted": [
+                    {
+                        "created_at": "2026-06-14 07:52:00",
+                        "id": 3,
+                        "product_id": 1,
+                        "quantity": 60,
+                        "reason": null,
+                        "reference_id": 2,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-14 07:52:00"
+                    },
+                    {
+                        "created_at": "2026-06-14 07:52:00",
+                        "id": 4,
+                        "product_id": 2,
+                        "quantity": 30,
+                        "reason": null,
+                        "reference_id": 2,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-14 07:52:00"
+                    }
+                ]
+            }
+        },
+        "emails": [],
+        "logs": [
+            {
+                "context": {
+                    "adjusted_lines": 2,
+                    "line_count": 2,
+                    "season_id": 1,
+                    "stock_count_id": 2,
+                    "stock_location_id": 2,
+                    "total_difference": 90
+                },
+                "level": "info",
+                "message": "Stock count completed"
+            }
+        ],
+        "request": "POST bo.stock.counts.complete [2]",
+        "response": {
+            "flash": {
+                "success": "Inventaire terminé."
+            },
+            "location": "{site}/back-office/stock/counts/2",
+            "status": 302,
+            "validation": []
+        }
+    }
+]

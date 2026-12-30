@@ -2,20 +2,20 @@
 
 namespace Tests\Unit\Http\Controllers\API\Register;
 
-use App\Actions\Ticket\CreateTicketAction;
-use App\Actions\Ticket\RefundTicketAction;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Actions\Tickets\CreateTicket;
+use App\Domains\Register\Actions\Tickets\RefundTicket;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Stock\Models\StockLocation;
 use App\Http\Controllers\API\Register\TicketController;
 use App\Http\Requests\API\Register\StoreTicketRequest;
-use App\Models\Category;
-use App\Models\OperatingDay;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\StockLocation;
-use App\Models\Ticket;
-use App\Models\TicketItem;
+use App\Models\Member;
 use App\Models\User;
-use App\Models\Voucher;
-use App\Services\TicketCalculator;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -27,20 +27,17 @@ class TicketControllerTest extends TestCase
 
     private TicketController $controller;
 
-    private CreateTicketAction $createTicketAction;
+    private CreateTicket $createTicketAction;
 
-    private RefundTicketAction $refundTicketAction;
-
-    private TicketCalculator $calculator;
+    private RefundTicket $refundTicketAction;
 
     protected function setUp(): void
     {
         parent::setUp();
         $this->seed(RolesAndPermissionsSeeder::class);
         $this->controller = $this->app->make(TicketController::class);
-        $this->createTicketAction = $this->app->make(CreateTicketAction::class);
-        $this->refundTicketAction = $this->app->make(RefundTicketAction::class);
-        $this->calculator = $this->app->make(TicketCalculator::class);
+        $this->createTicketAction = $this->app->make(CreateTicket::class);
+        $this->refundTicketAction = $this->app->make(RefundTicket::class);
     }
 
     private function storeRequest(array $data = []): StoreTicketRequest
@@ -76,7 +73,7 @@ class TicketControllerTest extends TestCase
             'unit_price' => 5.00,
         ]);
 
-        $response = $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $response = $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
@@ -84,7 +81,7 @@ class TicketControllerTest extends TestCase
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 2],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertEquals(201, $response->status());
         $this->assertDatabaseHas('tickets', [
@@ -111,7 +108,7 @@ class TicketControllerTest extends TestCase
             'unit_price' => 3.50,
         ]);
 
-        $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $this->controller->store($this->storeRequest([
             'payment_method' => 'twint',
             'operating_day_id' => $day->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
@@ -119,7 +116,7 @@ class TicketControllerTest extends TestCase
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 3],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertDatabaseHas('ticket_items', [
             'product_id' => $product->id,
@@ -154,7 +151,7 @@ class TicketControllerTest extends TestCase
             'unit_price' => 3.00,
         ]);
 
-        $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
@@ -163,7 +160,7 @@ class TicketControllerTest extends TestCase
                 ['product_id' => $product1->id, 'quantity' => 2],
                 ['product_id' => $product2->id, 'quantity' => 1],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertDatabaseHas('tickets', [
             'total_cents' => 1300,
@@ -194,15 +191,16 @@ class TicketControllerTest extends TestCase
             'season_id' => $season->id,
         ]);
 
-        $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $voucher->member_id,
             'stock_location_id' => StockLocation::factory()->create()->id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertDatabaseHas('ticket_items', [
             'product_id' => $product->id,
@@ -227,26 +225,30 @@ class TicketControllerTest extends TestCase
             'category_id' => $category->id,
             'unit_price' => 10.00,
         ]);
+        $member = Member::factory()->create();
         $voucher1 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
         $voucher2 = Voucher::factory()->percent()->create([
             'discount_percent' => 100.00,
             'product_id' => $product->id,
             'season_id' => $season->id,
+            'member_id' => $member->id,
         ]);
 
-        $response = $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $response = $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $member->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 3, 'voucher_ids' => [$voucher1->id, $voucher2->id]],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertEquals(201, $response->status());
         $this->assertDatabaseHas('tickets', ['total_cents' => 1000]);
@@ -306,15 +308,16 @@ class TicketControllerTest extends TestCase
 
         $ticket->delete();
 
-        $response = $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $response = $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
+            'member_id' => $voucher->member_id,
             'stock_location_id' => StockLocation::factory()->create()->id,
             'sold_at' => now()->toDateTimeString(),
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 1, 'voucher_ids' => [$voucher->id]],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertEquals(201, $response->status());
         $this->assertDatabaseHas('ticket_items', [
@@ -340,7 +343,7 @@ class TicketControllerTest extends TestCase
             'unit_price' => 10.00,
         ]);
 
-        $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
@@ -348,7 +351,7 @@ class TicketControllerTest extends TestCase
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 1, 'custom_unit_price' => 7.50],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertDatabaseHas('ticket_items', [
             'product_id' => $product->id,
@@ -374,7 +377,7 @@ class TicketControllerTest extends TestCase
             'unit_price' => 0.00,
         ]);
 
-        $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
@@ -382,7 +385,7 @@ class TicketControllerTest extends TestCase
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 1, 'custom_unit_price' => -25.00],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertDatabaseHas('ticket_items', [
             'product_id' => $product->id,
@@ -410,7 +413,7 @@ class TicketControllerTest extends TestCase
             'unit_price' => 25.00,
         ]);
 
-        $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
@@ -418,7 +421,7 @@ class TicketControllerTest extends TestCase
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 1],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $day->refresh();
         $this->assertEquals('25.00', $day->total_cash);
@@ -436,7 +439,7 @@ class TicketControllerTest extends TestCase
         $category = Category::factory()->create(['is_restricted' => false]);
         $product = Product::factory()->create(['category_id' => $category->id]);
 
-        $response = $this->controller->store($this->createTicketAction, $this->storeRequest([
+        $response = $this->controller->store($this->storeRequest([
             'payment_method' => 'cash',
             'operating_day_id' => $day->id,
             'stock_location_id' => StockLocation::factory()->create()->id,
@@ -444,7 +447,7 @@ class TicketControllerTest extends TestCase
             'items' => [
                 ['product_id' => $product->id, 'quantity' => 1],
             ],
-        ]), $this->calculator);
+        ]), $this->createTicketAction);
 
         $this->assertEquals(422, $response->status());
     }
@@ -533,7 +536,7 @@ class TicketControllerTest extends TestCase
             'product_id' => $product->id,
         ]);
 
-        $response = $this->controller->refund($this->refundTicketAction, $ticket);
+        $response = $this->controller->refund($ticket, $this->refundTicketAction);
 
         $this->assertEquals(200, $response->status());
         $this->assertSoftDeleted('tickets', ['id' => $ticket->id]);
@@ -567,7 +570,7 @@ class TicketControllerTest extends TestCase
             'subtotal' => 5.00,
         ]);
 
-        $this->controller->refund($this->refundTicketAction, $ticket);
+        $this->controller->refund($ticket, $this->refundTicketAction);
 
         $day->refresh();
         $this->assertEquals('0.00', $day->total_cash);
@@ -590,7 +593,7 @@ class TicketControllerTest extends TestCase
             'total' => 5.00,
         ]);
 
-        $response = $this->controller->refund($this->refundTicketAction, $ticket);
+        $response = $this->controller->refund($ticket, $this->refundTicketAction);
 
         $this->assertEquals(422, $response->status());
         $this->assertDatabaseHas('tickets', ['id' => $ticket->id, 'deleted_at' => null]);

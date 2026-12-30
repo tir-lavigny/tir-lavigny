@@ -2,13 +2,13 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use App\Models\Member;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\TicketItem;
 use App\Models\User;
-use App\Models\Voucher;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;

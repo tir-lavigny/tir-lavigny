@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Mail\OperatingDayClosed;
-use App\Models\CashMovement;
-use App\Models\OperatingDay;
-use App\Models\Season;
-use App\Models\Ticket;
+use App\Domains\Register\Mail\OperatingDayClosed;
+use App\Domains\Register\Models\CashMovement;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -207,6 +207,18 @@ class OperatingDayControllerTest extends TestCase
         $this->assertNotNull($day->closed_at);
         $this->assertNotNull($day->closing_balance);
         $this->assertEquals(700.00, $day->closing_balance);
+    }
+
+    public function test_close_recalculates_totals_from_tickets(): void
+    {
+        $day = OperatingDay::factory()->create(['closed_at' => null, 'total_cash_cents' => 999, 'total_twint_cents' => 999]);
+        Ticket::factory()->create(['operating_day_id' => $day->id, 'payment_method' => 'cash', 'total_cents' => 1250]);
+        Ticket::factory()->create(['operating_day_id' => $day->id, 'payment_method' => 'twint', 'total_cents' => 700]);
+
+        $this->put(route('bo.register.operating-days.update', $day), ['status' => 'closed'])->assertSessionHas('success');
+
+        $day->refresh();
+        $this->assertSame([1250, 700], [$day->total_cash_cents, $day->total_twint_cents]);
     }
 
     public function test_closing_balance_cleared_when_day_is_reopened(): void

@@ -2,7 +2,8 @@
 
 namespace Tests\Unit\Rules\Register;
 
-use App\Rules\Register\DateNotDuplicate;
+use App\Domains\Register\Models\OperatingDay;
+use App\Domains\Register\Rules\DateNotDuplicate;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -105,7 +106,7 @@ class DateNotDuplicateTest extends TestCase
         $failed = false;
         $fail = function ($msg) use (&$failed) {
             $failed = true;
-            $this->assertStringContainsString('already exists', $msg);
+            $this->assertSame('Une journée existe déjà à cette date pour cette saison.', $msg);
         };
 
         $this->rule->validate('date', $testDate, $fail);
@@ -119,5 +120,18 @@ class DateNotDuplicateTest extends TestCase
         $fail = fn ($msg) => $this->fail('Validation should be skipped when no season_id: '.$msg);
         $this->rule->validate('date', Carbon::now()->toDateString(), $fail);
         $this->assertTrue(true);
+    }
+
+    public function test_checks_today_on_a_field_other_than_the_date(): void
+    {
+        $day = OperatingDay::factory()->create(['date' => Carbon::today('Europe/Zurich')->toDateString()]);
+        request()->merge(['season_id' => $day->season_id]);
+        $messages = [];
+
+        $this->rule->validate('season_id', $day->season_id, function (string $message) use (&$messages): void {
+            $messages[] = $message;
+        });
+
+        $this->assertSame(['Une journée existe déjà à cette date pour cette saison.'], $messages);
     }
 }

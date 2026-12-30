@@ -312,6 +312,7 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
 
     Route::middleware('permission:refund ticket')->prefix('register')->group(function () {
         Route::post('tickets/{ticket}/refund', [Register\TicketController::class, 'refund'])
+            ->withTrashed()
             ->name('bo.register.tickets.refund');
     });
 
@@ -322,8 +323,6 @@ Route::prefix('back-office')->middleware(['auth', 'verified', 'permission:access
             ->name('bo.register.reports.day-detail');
         Route::get('day/{operatingDay}/summary', [Register\ReportController::class, 'daySummary'])
             ->name('bo.register.reports.day-summary');
-        Route::get('period', [Register\ReportController::class, 'period'])
-            ->name('bo.register.reports.period');
         Route::get('season/{season}', [Register\ReportController::class, 'season'])
             ->name('bo.register.reports.season');
         Route::get('season/{season}/export', [Register\ReportExportController::class, 'export'])

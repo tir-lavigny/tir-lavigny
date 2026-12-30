@@ -2,7 +2,7 @@
 
 namespace Tests\Unit\Enums;
 
-use App\Enums\StockMovementType;
+use App\Domains\Stock\Enums\StockMovementType;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 

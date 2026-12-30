@@ -2,14 +2,14 @@
 
 namespace Tests\Feature\BackOffice\Register;
 
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
+use App\Domains\Catalog\Models\Product;
+use App\Domains\Register\Models\Season;
+use App\Domains\Register\Models\Ticket;
+use App\Domains\Register\Models\TicketItem;
+use App\Domains\Register\Models\Voucher;
 use App\Models\Member;
-use App\Models\Product;
-use App\Models\Season;
-use App\Models\Ticket;
-use App\Models\TicketItem;
 use App\Models\User;
-use App\Models\Voucher;
 use App\Services\DavServiceInterface;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -226,6 +226,34 @@ class TrashControllerTest extends TestCase
                 ['type' => 'product', 'count' => 2, 'label' => '2 produit(s) supprimé(s)'],
             ],
         ]);
+    }
+
+    public function test_restore_preview_leaves_out_the_products_already_active(): void
+    {
+        $category = Category::factory()->create();
+        $product = Product::factory()->create(['category_id' => $category->id]);
+        $category->delete();
+        $product->refresh()->restore();
+
+        $this->postJson(route('bo.register.trash.restore', ['type' => 'category', 'id' => $category->id]))
+            ->assertOk()
+            ->assertJsonPath('will_restore', []);
+    }
+
+    public function test_restore_preview_of_a_product_promises_nothing_about_its_vouchers(): void
+    {
+        $voucher = Voucher::factory()->create();
+        $product = $voucher->product;
+        $voucher->delete();
+        $product->delete();
+
+        $this->postJson(route('bo.register.trash.restore', ['type' => 'product', 'id' => $product->id]))
+            ->assertOk()
+            ->assertJsonPath('will_restore', []);
+
+        $this->post(route('bo.register.trash.restore', ['type' => 'product', 'id' => $product->id, 'confirm' => true]));
+        $this->assertNotSoftDeleted($product);
+        $this->assertSoftDeleted($voucher);
     }
 
     public function test_restore_with_confirm_restores_category_and_products(): void

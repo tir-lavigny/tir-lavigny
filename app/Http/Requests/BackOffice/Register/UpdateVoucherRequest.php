@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\BackOffice\Register;
 
+use App\Domains\Register\Models\Voucher;
+use App\Domains\Register\Rules\OnlyOneDiscountType;
 use App\Models\Member;
-use App\Models\Voucher;
-use App\Rules\Register\OnlyOneDiscountType;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;

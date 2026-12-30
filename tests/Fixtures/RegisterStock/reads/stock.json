@@ -1,0 +1,1356 @@
+{
+    "bo.stock.counts.create": {
+        "component": "backOffice/Stock/StockCounts/Create",
+        "props": {
+            "locations": [
+                {
+                    "active": true,
+                    "created_at": "2026-06-14T07:45:00.000000Z",
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette",
+                    "updated_at": "2026-06-14T07:45:00.000000Z"
+                },
+                {
+                    "active": true,
+                    "created_at": "2026-06-14T07:46:00.000000Z",
+                    "description": null,
+                    "id": 2,
+                    "name": "Cave",
+                    "updated_at": "2026-06-14T07:46:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.stock.counts.index": {
+        "component": "backOffice/Stock/StockCounts/Index",
+        "props": {
+            "counts": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "completed_at": null,
+                        "created_at": "2026-06-15T11:42:00.000000Z",
+                        "id": 4,
+                        "season_id": 1,
+                        "status": "pending",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:46:00.000000Z",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14T07:46:00.000000Z"
+                        },
+                        "stock_location_id": 2,
+                        "type": "final",
+                        "updated_at": "2026-06-15T11:42:00.000000Z"
+                    },
+                    {
+                        "completed_at": "2026-06-15T11:41:00.000000Z",
+                        "created_at": "2026-06-15T11:40:00.000000Z",
+                        "id": 3,
+                        "season_id": 1,
+                        "status": "completed",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-15T11:41:00.000000Z"
+                    },
+                    {
+                        "completed_at": "2026-06-14T07:52:00.000000Z",
+                        "created_at": "2026-06-14T07:51:00.000000Z",
+                        "id": 2,
+                        "season_id": 1,
+                        "status": "completed",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:46:00.000000Z",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14T07:46:00.000000Z"
+                        },
+                        "stock_location_id": 2,
+                        "type": "initial",
+                        "updated_at": "2026-06-14T07:52:00.000000Z"
+                    },
+                    {
+                        "completed_at": "2026-06-14T07:50:00.000000Z",
+                        "created_at": "2026-06-14T07:49:00.000000Z",
+                        "id": 1,
+                        "season_id": 1,
+                        "status": "completed",
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "type": "initial",
+                        "updated_at": "2026-06-14T07:50:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/stock/counts?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/stock/counts?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/stock/counts?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/stock/counts",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 4,
+                "total": 4
+            }
+        },
+        "status": 200
+    },
+    "bo.stock.counts.show [3]": {
+        "component": "backOffice/Stock/StockCounts/Show",
+        "props": {
+            "count": {
+                "completed_at": "2026-06-15T11:41:00.000000Z",
+                "created_at": "2026-06-15T11:40:00.000000Z",
+                "id": 3,
+                "season_id": 1,
+                "status": "completed",
+                "stock_count_lines": [
+                    {
+                        "counted_quantity": 20,
+                        "created_at": "2026-06-15T11:40:00.000000Z",
+                        "expected_quantity": 24,
+                        "id": 5,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "stock_count_id": 3,
+                        "updated_at": "2026-06-15T11:41:00.000000Z"
+                    },
+                    {
+                        "counted_quantity": 14,
+                        "created_at": "2026-06-15T11:40:00.000000Z",
+                        "expected_quantity": 14,
+                        "id": 6,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "stock_count_id": 3,
+                        "updated_at": "2026-06-15T11:41:00.000000Z"
+                    }
+                ],
+                "stock_location": {
+                    "active": true,
+                    "created_at": "2026-06-14T07:45:00.000000Z",
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette",
+                    "updated_at": "2026-06-14T07:45:00.000000Z"
+                },
+                "stock_location_id": 1,
+                "type": "adjustment",
+                "updated_at": "2026-06-15T11:41:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.stock.counts.show [4]": {
+        "component": "backOffice/Stock/StockCounts/Show",
+        "props": {
+            "count": {
+                "completed_at": null,
+                "created_at": "2026-06-15T11:42:00.000000Z",
+                "id": 4,
+                "season_id": 1,
+                "status": "pending",
+                "stock_count_lines": [
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-15T11:42:00.000000Z",
+                        "expected_quantity": 48,
+                        "id": 7,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "stock_count_id": 4,
+                        "updated_at": "2026-06-15T11:42:00.000000Z"
+                    },
+                    {
+                        "counted_quantity": null,
+                        "created_at": "2026-06-15T11:42:00.000000Z",
+                        "expected_quantity": 23,
+                        "id": 8,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "stock_count_id": 4,
+                        "updated_at": "2026-06-15T11:42:00.000000Z"
+                    }
+                ],
+                "stock_location": {
+                    "active": true,
+                    "created_at": "2026-06-14T07:46:00.000000Z",
+                    "description": null,
+                    "id": 2,
+                    "name": "Cave",
+                    "updated_at": "2026-06-14T07:46:00.000000Z"
+                },
+                "stock_location_id": 2,
+                "type": "final",
+                "updated_at": "2026-06-15T11:42:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.stock.locations.create": {
+        "component": "backOffice/Stock/StockLocations/Create",
+        "props": [],
+        "status": 200
+    },
+    "bo.stock.locations.edit [3]": {
+        "component": "backOffice/Stock/StockLocations/Edit",
+        "props": {
+            "location": {
+                "active": false,
+                "created_at": "2026-06-14T07:47:00.000000Z",
+                "description": "Fermé",
+                "id": 3,
+                "name": "Ancien local",
+                "updated_at": "2026-06-14T07:48:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.stock.locations.index": {
+        "component": "backOffice/Stock/StockLocations/Index",
+        "props": {
+            "locations": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "active": true,
+                        "created_at": "2026-06-14T07:45:00.000000Z",
+                        "description": "Rez",
+                        "id": 1,
+                        "name": "Buvette",
+                        "updated_at": "2026-06-14T07:45:00.000000Z"
+                    },
+                    {
+                        "active": true,
+                        "created_at": "2026-06-14T07:46:00.000000Z",
+                        "description": null,
+                        "id": 2,
+                        "name": "Cave",
+                        "updated_at": "2026-06-14T07:46:00.000000Z"
+                    },
+                    {
+                        "active": false,
+                        "created_at": "2026-06-14T07:47:00.000000Z",
+                        "description": "Fermé",
+                        "id": 3,
+                        "name": "Ancien local",
+                        "updated_at": "2026-06-14T07:48:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/stock/locations?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/stock/locations?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/stock/locations?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/stock/locations",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 3,
+                "total": 3
+            }
+        },
+        "status": 200
+    },
+    "bo.stock.locations.show [1]": {
+        "component": "backOffice/Stock/StockLocations/Show",
+        "props": {
+            "location": {
+                "active": true,
+                "created_at": "2026-06-14T07:45:00.000000Z",
+                "description": "Rez",
+                "id": 1,
+                "name": "Buvette",
+                "updated_at": "2026-06-14T07:45:00.000000Z"
+            },
+            "movements": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-15T11:41:00.000000Z",
+                        "id": 23,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -4,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-15T11:41:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:35:00.000000Z",
+                        "id": 18,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 10,
+                        "reason": "Réassort",
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockTransfer",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "transfer",
+                        "updated_at": "2026-06-15T11:35:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:35:00.000000Z",
+                        "id": 20,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": 5,
+                        "reason": "Réassort",
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockTransfer",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "transfer",
+                        "updated_at": "2026-06-15T11:35:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:21:00.000000Z",
+                        "id": 16,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": "Bouteille cassée",
+                        "reference_id": null,
+                        "reference_type": null,
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "loss",
+                        "updated_at": "2026-06-15T11:21:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:18:00.000000Z",
+                        "id": 14,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": 4,
+                        "reason": "Reversal of stock movement #13",
+                        "reference_id": 5,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "reversal",
+                        "updated_at": "2026-06-15T11:18:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "id": 13,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": -4,
+                        "reason": null,
+                        "reference_id": 5,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15T11:13:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "id": 7,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "id": 8,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "id": 9,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "id": 10,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -4,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:11:00.000000Z",
+                        "id": 11,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": -2,
+                        "reason": null,
+                        "reference_id": 3,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-15T11:11:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:57:00.000000Z",
+                        "id": 5,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -2,
+                        "reason": null,
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-14T07:57:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:57:00.000000Z",
+                        "id": 6,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": -1,
+                        "reason": null,
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "sale",
+                        "updated_at": "2026-06-14T07:57:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:50:00.000000Z",
+                        "id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 24,
+                        "reason": null,
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-14T07:50:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-14T07:50:00.000000Z",
+                        "id": 2,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": 12,
+                        "reason": null,
+                        "reference_id": 1,
+                        "reference_type": "App\\Models\\StockCount",
+                        "season_id": 1,
+                        "stock_location_id": 1,
+                        "type": "adjustment",
+                        "updated_at": "2026-06-14T07:50:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/stock/locations/1?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/stock/locations/1?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/stock/locations/1?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/stock/locations/1",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 15,
+                "total": 15
+            },
+            "snapshots": [],
+            "stock": [
+                {
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 1,
+                    "quantity": 20
+                },
+                {
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:08:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_stockable": true,
+                        "name": "Sirop",
+                        "picture": null,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 2,
+                    "quantity": 14
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.stock.locations.show [2]": {
+        "component": "backOffice/Stock/StockLocations/Show",
+        "props": {
+            "location": {
+                "active": true,
+                "created_at": "2026-06-14T07:46:00.000000Z",
+                "description": null,
+                "id": 2,
+                "name": "Cave",
+                "updated_at": "2026-06-14T07:46:00.000000Z"
+            },
+            "movements": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-15T11:39:00.000000Z",
+                        "id": 22,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -2,
+                        "reason": null,
+                        "reference_id": 7,
+                        "reference_type": "App\\Models\\Ticket",
+                        "season_id": 1,
+                        "stock_location_id": 2,
+                        "type": "sale",
+                        "updated_at": "2026-06-15T11:39:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/stock/locations/2?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/stock/locations/2?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/stock/locations/2?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/stock/locations/2",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            },
+            "snapshots": [
+                {
+                    "created_at": "2026-06-15T11:38:00.000000Z",
+                    "id": 1,
+                    "snapshot_at": "2026-06-15T11:38:00.000000Z",
+                    "stock_location_id": 2,
+                    "stock_snapshot_lines": [
+                        {
+                            "created_at": "2026-06-15T11:38:00.000000Z",
+                            "id": 1,
+                            "product_id": 1,
+                            "quantity": 50,
+                            "stock_snapshot_id": 1,
+                            "updated_at": "2026-06-15T11:38:00.000000Z"
+                        },
+                        {
+                            "created_at": "2026-06-15T11:38:00.000000Z",
+                            "id": 2,
+                            "product_id": 2,
+                            "quantity": 23,
+                            "stock_snapshot_id": 1,
+                            "updated_at": "2026-06-15T11:38:00.000000Z"
+                        }
+                    ],
+                    "updated_at": "2026-06-15T11:38:00.000000Z"
+                }
+            ],
+            "stock": [
+                {
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:07:00.000000Z",
+                        "deleted_at": null,
+                        "id": 1,
+                        "is_stockable": true,
+                        "name": "Bière",
+                        "picture": null,
+                        "unit_price": "3.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 1,
+                    "quantity": 48
+                },
+                {
+                    "product": {
+                        "allows_custom_price": false,
+                        "category_id": 1,
+                        "created_at": "2026-06-14T07:08:00.000000Z",
+                        "deleted_at": null,
+                        "id": 2,
+                        "is_stockable": true,
+                        "name": "Sirop",
+                        "picture": null,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-14T07:29:00.000000Z"
+                    },
+                    "product_id": 2,
+                    "quantity": 23
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.stock.losses.create": {
+        "component": "backOffice/Stock/StockLosses/Create",
+        "props": {
+            "locations": [
+                {
+                    "active": true,
+                    "created_at": "2026-06-14T07:45:00.000000Z",
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette",
+                    "updated_at": "2026-06-14T07:45:00.000000Z"
+                },
+                {
+                    "active": true,
+                    "created_at": "2026-06-14T07:46:00.000000Z",
+                    "description": null,
+                    "id": 2,
+                    "name": "Cave",
+                    "updated_at": "2026-06-14T07:46:00.000000Z"
+                }
+            ],
+            "products": [
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.stock.losses.index": {
+        "component": "backOffice/Stock/StockLosses/Index",
+        "props": {
+            "losses": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-15T11:37:00.000000Z",
+                        "id": -7,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": -2,
+                        "reason": "Périmé",
+                        "reference_id": null,
+                        "reference_type": null,
+                        "season_id": 1,
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:46:00.000000Z",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14T07:46:00.000000Z"
+                        },
+                        "stock_location_id": 2,
+                        "type": "loss",
+                        "updated_at": "2026-06-15T11:37:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:21:00.000000Z",
+                        "id": 16,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": -1,
+                        "reason": "Bouteille cassée",
+                        "reference_id": null,
+                        "reference_type": null,
+                        "season_id": 1,
+                        "stock_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "stock_location_id": 1,
+                        "type": "loss",
+                        "updated_at": "2026-06-15T11:21:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/stock/losses?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/stock/losses?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/stock/losses?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/stock/losses",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 2,
+                "total": 2
+            }
+        },
+        "status": 200
+    },
+    "bo.stock.losses.show [16]": {
+        "component": "backOffice/Stock/StockLosses/Show",
+        "props": {
+            "loss": {
+                "created_at": "2026-06-15T11:21:00.000000Z",
+                "id": 16,
+                "product": {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                "product_id": 1,
+                "quantity": -1,
+                "reason": "Bouteille cassée",
+                "reference_id": null,
+                "reference_type": null,
+                "season_id": 1,
+                "stock_location": {
+                    "active": true,
+                    "created_at": "2026-06-14T07:45:00.000000Z",
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette",
+                    "updated_at": "2026-06-14T07:45:00.000000Z"
+                },
+                "stock_location_id": 1,
+                "type": "loss",
+                "updated_at": "2026-06-15T11:21:00.000000Z"
+            }
+        },
+        "status": 200
+    },
+    "bo.stock.transfers.create": {
+        "component": "backOffice/Stock/StockTransfers/Create",
+        "props": {
+            "locations": [
+                {
+                    "active": true,
+                    "created_at": "2026-06-14T07:45:00.000000Z",
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette",
+                    "updated_at": "2026-06-14T07:45:00.000000Z"
+                },
+                {
+                    "active": true,
+                    "created_at": "2026-06-14T07:46:00.000000Z",
+                    "description": null,
+                    "id": 2,
+                    "name": "Cave",
+                    "updated_at": "2026-06-14T07:46:00.000000Z"
+                }
+            ],
+            "products": [
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:07:00.000000Z",
+                    "deleted_at": null,
+                    "id": 1,
+                    "is_stockable": true,
+                    "name": "Bière",
+                    "picture": null,
+                    "unit_price": "3.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                },
+                {
+                    "allows_custom_price": false,
+                    "category_id": 1,
+                    "created_at": "2026-06-14T07:08:00.000000Z",
+                    "deleted_at": null,
+                    "id": 2,
+                    "is_stockable": true,
+                    "name": "Sirop",
+                    "picture": null,
+                    "unit_price": "2.00",
+                    "updated_at": "2026-06-14T07:29:00.000000Z"
+                }
+            ]
+        },
+        "status": 200
+    },
+    "bo.stock.transfers.index": {
+        "component": "backOffice/Stock/StockTransfers/Index",
+        "props": {
+            "transfers": {
+                "current_page": 1,
+                "data": [
+                    {
+                        "created_at": "2026-06-15T11:35:00.000000Z",
+                        "from_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:46:00.000000Z",
+                            "description": null,
+                            "id": 2,
+                            "name": "Cave",
+                            "updated_at": "2026-06-14T07:46:00.000000Z"
+                        },
+                        "from_location_id": 2,
+                        "id": 1,
+                        "reason": "Réassort",
+                        "season_id": 1,
+                        "stock_transfer_lines": [
+                            {
+                                "created_at": "2026-06-15T11:35:00.000000Z",
+                                "id": 1,
+                                "product_id": 1,
+                                "quantity": 10,
+                                "stock_transfer_id": 1,
+                                "updated_at": "2026-06-15T11:35:00.000000Z"
+                            },
+                            {
+                                "created_at": "2026-06-15T11:35:00.000000Z",
+                                "id": 2,
+                                "product_id": 2,
+                                "quantity": 5,
+                                "stock_transfer_id": 1,
+                                "updated_at": "2026-06-15T11:35:00.000000Z"
+                            }
+                        ],
+                        "to_location": {
+                            "active": true,
+                            "created_at": "2026-06-14T07:45:00.000000Z",
+                            "description": "Rez",
+                            "id": 1,
+                            "name": "Buvette",
+                            "updated_at": "2026-06-14T07:45:00.000000Z"
+                        },
+                        "to_location_id": 1,
+                        "updated_at": "2026-06-15T11:35:00.000000Z"
+                    }
+                ],
+                "first_page_url": "{site}/back-office/stock/transfers?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "{site}/back-office/stock/transfers?page=1",
+                "links": [
+                    {
+                        "active": false,
+                        "label": "&laquo; Précédent",
+                        "page": null,
+                        "url": null
+                    },
+                    {
+                        "active": true,
+                        "label": "1",
+                        "page": 1,
+                        "url": "{site}/back-office/stock/transfers?page=1"
+                    },
+                    {
+                        "active": false,
+                        "label": "Suivant &raquo;",
+                        "page": null,
+                        "url": null
+                    }
+                ],
+                "next_page_url": null,
+                "path": "{site}/back-office/stock/transfers",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 1,
+                "total": 1
+            }
+        },
+        "status": 200
+    },
+    "bo.stock.transfers.show [1]": {
+        "component": "backOffice/Stock/StockTransfers/Show",
+        "props": {
+            "transfer": {
+                "created_at": "2026-06-15T11:35:00.000000Z",
+                "from_location": {
+                    "active": true,
+                    "created_at": "2026-06-14T07:46:00.000000Z",
+                    "description": null,
+                    "id": 2,
+                    "name": "Cave",
+                    "updated_at": "2026-06-14T07:46:00.000000Z"
+                },
+                "from_location_id": 2,
+                "id": 1,
+                "reason": "Réassort",
+                "season_id": 1,
+                "stock_transfer_lines": [
+                    {
+                        "created_at": "2026-06-15T11:35:00.000000Z",
+                        "id": 1,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:07:00.000000Z",
+                            "deleted_at": null,
+                            "id": 1,
+                            "is_stockable": true,
+                            "name": "Bière",
+                            "picture": null,
+                            "unit_price": "3.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 1,
+                        "quantity": 10,
+                        "stock_transfer_id": 1,
+                        "updated_at": "2026-06-15T11:35:00.000000Z"
+                    },
+                    {
+                        "created_at": "2026-06-15T11:35:00.000000Z",
+                        "id": 2,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": 5,
+                        "stock_transfer_id": 1,
+                        "updated_at": "2026-06-15T11:35:00.000000Z"
+                    }
+                ],
+                "to_location": {
+                    "active": true,
+                    "created_at": "2026-06-14T07:45:00.000000Z",
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette",
+                    "updated_at": "2026-06-14T07:45:00.000000Z"
+                },
+                "to_location_id": 1,
+                "updated_at": "2026-06-15T11:35:00.000000Z"
+            }
+        },
+        "status": 200
+    }
+}
