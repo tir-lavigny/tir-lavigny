@@ -26,7 +26,8 @@ class StockLossController extends Controller implements HasMiddleware
 
     public function index(): Response
     {
-        $losses = StockMovement::where('type', 'loss')
+        $losses = StockMovement::withArchived()
+            ->where('type', 'loss')
             ->with(['stockLocation', 'product'])
             ->orderBy('created_at', 'desc')
             ->paginate(15);

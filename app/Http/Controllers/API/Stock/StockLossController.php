@@ -35,7 +35,8 @@ class StockLossController extends Controller implements HasMiddleware
 
         $dayStart = $operatingDay->date->shiftTimezone('Europe/Zurich');
 
-        $losses = StockMovement::where('type', 'loss')
+        $losses = StockMovement::withArchived()
+            ->where('type', 'loss')
             ->where('created_at', '>=', $dayStart->copy()->utc())
             ->where('created_at', '<', $dayStart->copy()->addDay()->utc())
             ->where('stock_location_id', $stockLocation->id)

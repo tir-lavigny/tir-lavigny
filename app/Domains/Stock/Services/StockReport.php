@@ -5,7 +5,6 @@ namespace App\Domains\Stock\Services;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Stock\Contracts\StockMovementSource;
 use App\Domains\Stock\Enums\StockMovementType;
-use App\Domains\Stock\Models\StockArchivedMovement;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use Carbon\CarbonInterface;
@@ -136,21 +135,10 @@ class StockReport
         return $result;
     }
 
-    /**
-     * Includes the movements archived by a compaction.
-     *
-     * @return Builder<StockMovement>
-     */
+    /** @return Builder<StockMovement> */
     private function movementsBetween(CarbonInterface $firstDay, CarbonInterface $lastDay): Builder
     {
-        $columns = ['stock_location_id', 'product_id', 'quantity', 'type', 'reference_type', 'reference_id', 'reason'];
-
-        $movements = StockMovement::select([...$columns, 'created_at'])
-            ->toBase()
-            ->unionAll(StockArchivedMovement::select([...$columns, 'original_created_at'])->toBase());
-
-        return StockMovement::query()
-            ->fromSub($movements, 'stock_movements')
+        return StockMovement::withArchived()
             ->where('created_at', '>=', $firstDay->copy()->startOfDay())
             ->where('created_at', '<=', $lastDay->copy()->endOfDay());
     }

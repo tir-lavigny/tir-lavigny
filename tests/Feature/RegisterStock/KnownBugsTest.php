@@ -285,6 +285,22 @@ class KnownBugsTest extends TestCase
         $this->assertSame(1, $deleted);
     }
 
+    public function test_b22_losses_stay_listed_after_a_compaction(): void
+    {
+        app(StockLedger::class)->record($this->beer, StockLocation::factory()->create(), -1, StockMovementType::Loss);
+        $this->recordLoss()->assertCreated();
+
+        app(CompactStockHistory::class)->execute($this->location);
+
+        $dayLosses = $this->pos('GET', route('api.stock.losses.index', [$this->location, $this->day]))->json('data');
+        $this->assertCount(1, $dayLosses);
+        $this->assertSame($this->beer->id, $dayLosses[0]['product']['id']);
+
+        $allLosses = $this->office('GET', route('bo.stock.losses.index'), [])->inertiaProps('losses.data');
+        $this->assertCount(2, $allLosses);
+        $this->assertCount(2, array_unique(array_column($allLosses, 'id')), 'The pages use the id as the key of each line.');
+    }
+
     /** @param array<string, mixed> $item */
     private function sell(int $quantity = 2, array $item = []): Ticket
     {
