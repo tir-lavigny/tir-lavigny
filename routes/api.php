@@ -47,6 +47,7 @@ Route::middleware(['auth:sanctum', 'permission:access register'])->prefix('regis
     Route::post('/tickets/preview', [Register\TicketController::class, 'preview'])
         ->name('api.register.tickets.preview');
     Route::get('/tickets/{ticket}', [Register\TicketController::class, 'show'])
+        ->withTrashed()
         ->name('api.register.tickets.show');
     Route::post('/tickets/{ticket}/refund', [Register\TicketController::class, 'refund'])
         ->withTrashed()
@@ -64,6 +65,8 @@ Route::middleware(['auth:sanctum', 'permission:access register'])->prefix('regis
         ->name('api.register.members.index');
     Route::get('/members/{member}/vouchers', [Register\MemberController::class, 'vouchers'])
         ->name('api.register.members.vouchers');
+    Route::get('/members/{member}/season-vouchers', [Register\MemberController::class, 'seasonVouchers'])
+        ->name('api.register.members.season-vouchers');
 });
 
 Route::middleware(['auth:sanctum', 'permission:access register'])->prefix('stock')->group(function () {
