@@ -49,7 +49,6 @@ class DomainBoundariesTest extends TestCase
     #[TestWith([self::CATALOG, []])]
     #[TestWith([self::STOCK, []])]
     #[TestWith([self::REGISTER, [
-        'Actions/Member/DeleteMemberAction.php',
         'Actions/Member/DeleteUnusedMemberVouchersAction.php',
         'Actions/Member/OnboardMemberAction.php',
         'Http/Controllers/BackOffice/DashboardController.php',
