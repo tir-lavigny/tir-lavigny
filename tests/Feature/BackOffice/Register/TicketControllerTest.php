@@ -321,6 +321,16 @@ class TicketControllerTest extends TestCase
             ->assertSessionHas('error', 'Ce ticket est déjà remboursé.');
     }
 
+    public function test_refund_shows_a_message_when_the_ticket_is_already_refunded(): void
+    {
+        $ticket = Ticket::factory()->create();
+        $ticket->delete();
+
+        $this->post(route('bo.register.tickets.refund', $ticket))
+            ->assertRedirect()
+            ->assertSessionHas('error', 'Ce ticket est déjà remboursé.');
+    }
+
     public function test_refund_cascades_closing_balances_to_later_closed_days(): void
     {
         $season = Season::factory()->create(['initial_balance' => 1000]);
