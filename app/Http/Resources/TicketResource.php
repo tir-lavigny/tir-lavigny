@@ -26,6 +26,8 @@ class TicketResource extends JsonResource
             'deleted_at' => $this->deleted_at,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
+            'member' => new MemberResource($this->whenLoaded('member')),
+            'stockLocation' => new StockLocationResource($this->whenLoaded('stockLocation')),
             'ticketItems' => TicketItemResource::collection($this->whenLoaded('ticketItems')),
         ];
     }

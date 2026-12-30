@@ -103,6 +103,164 @@
         },
         "status": 200
     },
+    "api.register.members.season-vouchers [1] (admin)": {
+        "json": {
+            "data": [
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 1,
+                    "product_id": 3,
+                    "product_name": "Tir du jeudi",
+                    "ticket_id": 2,
+                    "used_at": "2026-06-14T07:57:00.000000Z"
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 2,
+                    "product_id": 3,
+                    "product_name": "Tir du jeudi",
+                    "ticket_id": null,
+                    "used_at": null
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 3,
+                    "product_id": 3,
+                    "product_name": "Tir du jeudi",
+                    "ticket_id": null,
+                    "used_at": null
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 4,
+                    "product_id": 4,
+                    "product_name": "Ouverture",
+                    "ticket_id": null,
+                    "used_at": null
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 5,
+                    "product_id": 5,
+                    "product_name": "Challenge \"La Gouille\"",
+                    "ticket_id": null,
+                    "used_at": null
+                },
+                {
+                    "discount_fixed": "1.20",
+                    "discount_percent": null,
+                    "id": 11,
+                    "product_id": 1,
+                    "product_name": "Bière",
+                    "ticket_id": 3,
+                    "used_at": "2026-06-15T11:10:00.000000Z"
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "50.00",
+                    "id": 12,
+                    "product_id": 1,
+                    "product_name": "Bière",
+                    "ticket_id": 3,
+                    "used_at": "2026-06-15T11:10:00.000000Z"
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "15.00",
+                    "id": 13,
+                    "product_id": 1,
+                    "product_name": "Bière",
+                    "ticket_id": null,
+                    "used_at": null
+                }
+            ]
+        },
+        "status": 200
+    },
+    "api.register.members.season-vouchers [1] (caisse)": {
+        "json": {
+            "data": [
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 1,
+                    "product_id": 3,
+                    "product_name": "Tir du jeudi",
+                    "ticket_id": 2,
+                    "used_at": "2026-06-14T07:57:00.000000Z"
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 2,
+                    "product_id": 3,
+                    "product_name": "Tir du jeudi",
+                    "ticket_id": null,
+                    "used_at": null
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 3,
+                    "product_id": 3,
+                    "product_name": "Tir du jeudi",
+                    "ticket_id": null,
+                    "used_at": null
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 4,
+                    "product_id": 4,
+                    "product_name": "Ouverture",
+                    "ticket_id": null,
+                    "used_at": null
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "100.00",
+                    "id": 5,
+                    "product_id": 5,
+                    "product_name": "Challenge \"La Gouille\"",
+                    "ticket_id": null,
+                    "used_at": null
+                },
+                {
+                    "discount_fixed": "1.20",
+                    "discount_percent": null,
+                    "id": 11,
+                    "product_id": 1,
+                    "product_name": "Bière",
+                    "ticket_id": 3,
+                    "used_at": "2026-06-15T11:10:00.000000Z"
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "50.00",
+                    "id": 12,
+                    "product_id": 1,
+                    "product_name": "Bière",
+                    "ticket_id": 3,
+                    "used_at": "2026-06-15T11:10:00.000000Z"
+                },
+                {
+                    "discount_fixed": null,
+                    "discount_percent": "15.00",
+                    "id": 13,
+                    "product_id": 1,
+                    "product_name": "Bière",
+                    "ticket_id": null,
+                    "used_at": null
+                }
+            ]
+        },
+        "status": 200
+    },
     "api.register.members.vouchers [1] (admin)": {
         "json": {
             "data": [
@@ -2145,15 +2303,24 @@
                 "created_at": "2026-06-15T11:11:00.000000Z",
                 "deleted_at": null,
                 "id": 3,
+                "member": {
+                    "first_name": "Anna",
+                    "id": 1,
+                    "last_name": "Exemple"
+                },
                 "member_id": 1,
                 "operating_day_id": 2,
                 "payment_method": "cash",
                 "sold_at": "2026-06-15T11:10:00.000000Z",
-                "stock_location_id": 1,
-                "ticket_items": [
+                "stockLocation": {
+                    "active": true,
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette"
+                },
+                "ticketItems": [
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 4,
                         "product": {
                             "allows_custom_price": false,
@@ -2175,7 +2342,6 @@
                         "updated_at": "2026-06-15T11:11:00.000000Z",
                         "voucher": {
                             "created_at": "2026-06-14T07:38:00.000000Z",
-                            "deleted_at": null,
                             "discount_fixed": "1.20",
                             "discount_percent": null,
                             "id": 11,
@@ -2188,7 +2354,6 @@
                     },
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 5,
                         "product": {
                             "allows_custom_price": false,
@@ -2210,7 +2375,6 @@
                         "updated_at": "2026-06-15T11:11:00.000000Z",
                         "voucher": {
                             "created_at": "2026-06-14T07:39:00.000000Z",
-                            "deleted_at": null,
                             "discount_fixed": null,
                             "discount_percent": "50.00",
                             "id": 12,
@@ -2223,7 +2387,6 @@
                     },
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 6,
                         "product": {
                             "allows_custom_price": false,
@@ -2248,7 +2411,6 @@
                     },
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 7,
                         "product": {
                             "allows_custom_price": false,
@@ -2273,7 +2435,6 @@
                     },
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 8,
                         "product": {
                             "allows_custom_price": true,
@@ -2309,15 +2470,24 @@
                 "created_at": "2026-06-15T11:11:00.000000Z",
                 "deleted_at": null,
                 "id": 3,
+                "member": {
+                    "first_name": "Anna",
+                    "id": 1,
+                    "last_name": "Exemple"
+                },
                 "member_id": 1,
                 "operating_day_id": 2,
                 "payment_method": "cash",
                 "sold_at": "2026-06-15T11:10:00.000000Z",
-                "stock_location_id": 1,
-                "ticket_items": [
+                "stockLocation": {
+                    "active": true,
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette"
+                },
+                "ticketItems": [
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 4,
                         "product": {
                             "allows_custom_price": false,
@@ -2339,7 +2509,6 @@
                         "updated_at": "2026-06-15T11:11:00.000000Z",
                         "voucher": {
                             "created_at": "2026-06-14T07:38:00.000000Z",
-                            "deleted_at": null,
                             "discount_fixed": "1.20",
                             "discount_percent": null,
                             "id": 11,
@@ -2352,7 +2521,6 @@
                     },
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 5,
                         "product": {
                             "allows_custom_price": false,
@@ -2374,7 +2542,6 @@
                         "updated_at": "2026-06-15T11:11:00.000000Z",
                         "voucher": {
                             "created_at": "2026-06-14T07:39:00.000000Z",
-                            "deleted_at": null,
                             "discount_fixed": null,
                             "discount_percent": "50.00",
                             "id": 12,
@@ -2387,7 +2554,6 @@
                     },
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 6,
                         "product": {
                             "allows_custom_price": false,
@@ -2412,7 +2578,6 @@
                     },
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 7,
                         "product": {
                             "allows_custom_price": false,
@@ -2437,7 +2602,6 @@
                     },
                     {
                         "created_at": "2026-06-15T11:11:00.000000Z",
-                        "deleted_at": null,
                         "id": 8,
                         "product": {
                             "allows_custom_price": true,
@@ -2469,15 +2633,101 @@
     },
     "api.register.tickets.show [5] (admin)": {
         "json": {
-            "message": "No query results for model [App\\Domains\\Register\\Models\\Ticket] 5"
+            "data": {
+                "created_at": "2026-06-15T11:13:00.000000Z",
+                "deleted_at": "2026-06-15T11:18:00.000000Z",
+                "id": 5,
+                "member": null,
+                "member_id": null,
+                "operating_day_id": 2,
+                "payment_method": "cash",
+                "sold_at": "2026-06-15T11:12:00.000000Z",
+                "stockLocation": {
+                    "active": true,
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette"
+                },
+                "ticketItems": [
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "id": 10,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": 4,
+                        "subtotal": "8.00",
+                        "ticket_id": 5,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z",
+                        "voucher": null,
+                        "voucher_id": null
+                    }
+                ],
+                "total": "8.00",
+                "updated_at": "2026-06-15T11:18:00.000000Z"
+            }
         },
-        "status": 404
+        "status": 200
     },
     "api.register.tickets.show [5] (caisse)": {
         "json": {
-            "message": "No query results for model [App\\Domains\\Register\\Models\\Ticket] 5"
+            "data": {
+                "created_at": "2026-06-15T11:13:00.000000Z",
+                "deleted_at": "2026-06-15T11:18:00.000000Z",
+                "id": 5,
+                "member": null,
+                "member_id": null,
+                "operating_day_id": 2,
+                "payment_method": "cash",
+                "sold_at": "2026-06-15T11:12:00.000000Z",
+                "stockLocation": {
+                    "active": true,
+                    "description": "Rez",
+                    "id": 1,
+                    "name": "Buvette"
+                },
+                "ticketItems": [
+                    {
+                        "created_at": "2026-06-15T11:13:00.000000Z",
+                        "id": 10,
+                        "product": {
+                            "allows_custom_price": false,
+                            "category_id": 1,
+                            "created_at": "2026-06-14T07:08:00.000000Z",
+                            "deleted_at": null,
+                            "id": 2,
+                            "is_stockable": true,
+                            "name": "Sirop",
+                            "picture": null,
+                            "unit_price": "2.00",
+                            "updated_at": "2026-06-14T07:29:00.000000Z"
+                        },
+                        "product_id": 2,
+                        "quantity": 4,
+                        "subtotal": "8.00",
+                        "ticket_id": 5,
+                        "unit_price": "2.00",
+                        "updated_at": "2026-06-15T11:18:00.000000Z",
+                        "voucher": null,
+                        "voucher_id": null
+                    }
+                ],
+                "total": "8.00",
+                "updated_at": "2026-06-15T11:18:00.000000Z"
+            }
         },
-        "status": 404
+        "status": 200
     },
     "api.stock.locations.index (admin)": {
         "json": {
