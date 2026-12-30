@@ -88,7 +88,7 @@ class NoOpenDayExistsTest extends TestCase
         $failed = false;
         $fail = function ($msg) use (&$failed) {
             $failed = true;
-            $this->assertStringContainsString('already open', $msg);
+            $this->assertSame('Une journée est déjà ouverte pour cette saison.', $msg);
         };
 
         $this->rule->validate('season_id', $seasonId, $fail);

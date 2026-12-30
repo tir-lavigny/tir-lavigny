@@ -419,11 +419,11 @@
             "json": {
                 "errors": {
                     "season_id": [
-                        "An operating day is already open for this season.",
-                        "An operating day with this date already exists for this season."
+                        "Une journée est déjà ouverte pour cette saison.",
+                        "Une journée existe déjà à cette date pour cette saison."
                     ]
                 },
-                "message": "An operating day is already open for this season. (et 1 erreur en plus)"
+                "message": "Une journée est déjà ouverte pour cette saison. (et 1 erreur en plus)"
             },
             "status": 422
         }

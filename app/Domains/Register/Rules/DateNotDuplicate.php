@@ -29,7 +29,7 @@ class DateNotDuplicate implements ValidationRule
             ->exists();
 
         if ($exists) {
-            $fail('An operating day with this date already exists for this season.');
+            $fail('Une journée existe déjà à cette date pour cette saison.');
         }
     }
 }

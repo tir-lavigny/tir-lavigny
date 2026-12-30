@@ -16,7 +16,7 @@ class NoOpenDayExists implements ValidationRule
             ->exists();
 
         if ($exists) {
-            $fail('An operating day is already open for this season.');
+            $fail('Une journée est déjà ouverte pour cette saison.');
         }
     }
 }
