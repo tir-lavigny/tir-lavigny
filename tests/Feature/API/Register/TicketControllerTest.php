@@ -69,6 +69,21 @@ class TicketControllerTest extends TestCase
             ->assertJsonPath('message', 'The voucher has already been used.');
     }
 
+    public function test_store_refuses_an_inactive_stock_location(): void
+    {
+        $this->postJson(route('api.register.tickets.store'), [
+            'payment_method' => 'cash',
+            'operating_day_id' => OperatingDay::factory()->create(['date' => Carbon::today('Europe/Zurich')->toDateString()])->id,
+            'sold_at' => now()->toDateTimeString(),
+            'stock_location_id' => StockLocation::factory()->inactive()->create()->id,
+            'items' => [['product_id' => Product::factory()->create(['allows_custom_price' => false])->id, 'quantity' => 1]],
+        ], $this->authHeaders())
+            ->assertUnprocessable()
+            ->assertOnlyJsonValidationErrors(['stock_location_id' => 'Cet emplacement n\'existe pas ou est désactivé. Choisissez-en un autre.']);
+
+        $this->assertDatabaseEmpty('tickets');
+    }
+
     public function test_store_creates_ticket_with_items(): void
     {
         $season = Season::factory()->create([
