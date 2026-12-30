@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Actions\Member\OnboardMemberAction;
-use App\Domains\Register\Actions\Vouchers\GenerateMemberBaseVouchers;
 use App\Mail\MemberRegistrationCompleted as MemberRegistrationCompletedMail;
 use App\Mail\MemberRegistrationError;
 use App\Mail\MemberRegistrationValidationRequested;
@@ -23,7 +22,7 @@ class MemberRegistrationPipelineService
     public function __construct(
         private readonly MemberSyncService $sync,
         private readonly ?MemberDavSyncFailureNotifier $davFailureNotifier = null,
-        private readonly ?GenerateMemberBaseVouchers $generateBaseVouchers = null,
+        private readonly ?MemberVouchersInterface $vouchers = null,
         private readonly ?OnboardMemberAction $onboard = null,
         private readonly ?MemberRegistrationEmailVerificationService $emailVerification = null,
     ) {}
@@ -181,7 +180,7 @@ class MemberRegistrationPipelineService
 
         $onboard = $this->onboard ?? new OnboardMemberAction(
             $this->sync,
-            $this->generateBaseVouchers ?? app(GenerateMemberBaseVouchers::class),
+            $this->vouchers ?? app(MemberVouchersInterface::class),
         );
 
         return $onboard->execute([
@@ -213,7 +212,7 @@ class MemberRegistrationPipelineService
 
     private function generateBaseVouchers(Member $member): void
     {
-        $result = ($this->generateBaseVouchers ?? app(GenerateMemberBaseVouchers::class))->execute($member);
+        $result = ($this->vouchers ?? app(MemberVouchersInterface::class))->createBaseVouchers($member);
 
         if ($result['missing'] !== []) {
             throw new \RuntimeException('Produits de base introuvables : '.implode(', ', $result['missing']).'.');

@@ -49,12 +49,9 @@ class DomainBoundariesTest extends TestCase
     #[TestWith([self::CATALOG, []])]
     #[TestWith([self::STOCK, []])]
     #[TestWith([self::REGISTER, [
-        'Actions/Member/DeleteUnusedMemberVouchersAction.php',
-        'Actions/Member/OnboardMemberAction.php',
         'Http/Controllers/BackOffice/DashboardController.php',
         'Http/Controllers/BackOffice/MemberController.php',
         'Models/Member.php',
-        'Services/MemberRegistrationPipelineService.php',
     ]])]
     public function test_the_rest_of_the_application_does_not_know_about_the_register(string $domain, array $exceptions): void
     {

@@ -2,16 +2,16 @@
 
 namespace App\Actions\Member;
 
-use App\Domains\Register\Actions\Vouchers\GenerateMemberBaseVouchers;
 use App\Models\Member;
 use App\Services\MemberSyncService;
+use App\Services\MemberVouchersInterface;
 use Illuminate\Support\Facades\DB;
 
 class OnboardMemberAction
 {
     public function __construct(
         private readonly MemberSyncService $sync,
-        private readonly GenerateMemberBaseVouchers $generateBaseVouchers,
+        private readonly MemberVouchersInterface $vouchers,
     ) {}
 
     /**
@@ -33,7 +33,7 @@ class OnboardMemberAction
             $member = Member::create($data);
 
             $voucherResult = $generateVouchers
-                ? $this->generateBaseVouchers->execute($member)
+                ? $this->vouchers->createBaseVouchers($member)
                 : ['created' => 0, 'missing' => []];
 
             return [$member, $voucherResult];
