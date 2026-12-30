@@ -375,6 +375,32 @@ class ReportExportControllerTest extends TestCase
         $this->assertEquals(0, $rows[1]['Ventes']);
     }
 
+    public function test_stock_rows_include_the_deleted_products_that_moved_or_are_in_stock(): void
+    {
+        $season = Season::factory()->create([
+            'start_date' => Carbon::parse('2026-01-01'),
+            'end_date' => Carbon::parse('2026-03-31'),
+        ]);
+        $location = StockLocation::factory()->create(['active' => true]);
+        $soldOut = Product::factory()->create(['name' => 'Bière', 'is_stockable' => true]);
+        $leftOver = Product::factory()->create(['name' => 'Cidre', 'is_stockable' => true]);
+        $neverStocked = Product::factory()->create(['name' => 'Soda', 'is_stockable' => true]);
+        $movement = ['stock_location_id' => $location->id, 'season_id' => $season->id];
+
+        StockMovement::factory()->create($movement + ['product_id' => $soldOut->id, 'quantity' => 10, 'type' => 'purchase', 'created_at' => Carbon::parse('2026-02-01')]);
+        StockMovement::factory()->sale()->create($movement + ['product_id' => $soldOut->id, 'quantity' => -10, 'created_at' => Carbon::parse('2026-02-15')]);
+        StockMovement::factory()->create($movement + ['product_id' => $leftOver->id, 'quantity' => 4, 'type' => 'purchase', 'created_at' => Carbon::parse('2025-12-01')]);
+        $soldOut->delete();
+        $leftOver->delete();
+        $neverStocked->delete();
+
+        $rows = iterator_to_array($this->controller->getRows($season, 'stock'));
+
+        $this->assertSame(['Bière (supprimé)', 'Cidre (supprimé)'], array_column($rows, 'Produit'));
+        $this->assertSame([0, 4], array_column($rows, 'Stock actuel'));
+        $this->assertSame([10, 0], array_column($rows, 'Ventes'));
+    }
+
     public function test_stock_rows_excludes_non_stockable_products(): void
     {
         $season = Season::factory()->create([
