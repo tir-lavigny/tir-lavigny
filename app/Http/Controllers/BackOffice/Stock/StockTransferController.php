@@ -27,7 +27,7 @@ class StockTransferController extends Controller implements HasMiddleware
 
     public function index(): Response
     {
-        $transfers = StockTransfer::with(['fromLocation', 'toLocation'])
+        $transfers = StockTransfer::with(['fromLocation', 'toLocation', 'stockTransferLines'])
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 

@@ -8,10 +8,12 @@ use App\Domains\Stock\Enums\StockMovementType;
 use App\Domains\Stock\Models\StockLocation;
 use App\Domains\Stock\Models\StockMovement;
 use App\Domains\Stock\Models\StockTransfer;
+use App\Domains\Stock\Models\StockTransferLine;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia;
 use Tests\TestCase;
 
 class StockTransferControllerTest extends TestCase
@@ -53,6 +55,14 @@ class StockTransferControllerTest extends TestCase
         $response = $this->get(route('bo.stock.transfers.index'));
 
         $response->assertOk();
+    }
+
+    public function test_index_includes_the_lines_of_each_transfer(): void
+    {
+        StockTransfer::factory()->has(StockTransferLine::factory()->count(2))->create();
+
+        $this->get(route('bo.stock.transfers.index'))
+            ->assertInertia(fn (AssertableInertia $page) => $page->has('transfers.data.0.stock_transfer_lines', 2));
     }
 
     public function test_create_requires_permission(): void
