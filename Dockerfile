@@ -1,4 +1,4 @@
-FROM php:8.4.29-fpm-alpine AS php-base
+FROM php:8.6.1-fpm-alpine AS php-base
 
 RUN apk upgrade --no-cache
 
