@@ -140,7 +140,6 @@ class DavControllerTest extends TestCase
     {
         $reflection = new \ReflectionClass($response);
         $propsProperty = $reflection->getProperty('props');
-        $propsProperty->setAccessible(true);
 
         return $propsProperty->getValue($response);
     }

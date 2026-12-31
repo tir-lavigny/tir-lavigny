@@ -121,7 +121,7 @@ class AppServiceProvider extends ServiceProvider
 
         Sanctum::$accessTokenRetrievalCallback = function ($request) {
             if (! $request->routeIs('api.refresh')) {
-                return str_replace('Bearer ', '', $request->headers->get('Authorization'));
+                return str_replace('Bearer ', '', (string) $request->headers->get('Authorization'));
             }
 
             return $request->cookie('refreshToken') ?? '';
