@@ -301,6 +301,7 @@ class RecordedBehaviourTest extends TestCase
             'api.register.categories.index' => [[]], 'api.register.operating-days.current' => [[]],
             'api.register.operating-days.previous-unclosed' => [[]], 'api.register.operating-days.show' => [[1], [2]],
             'api.register.members.index' => [[]], 'api.register.members.vouchers' => [[1]],
+            'api.register.members.season-vouchers' => [[1]],
             'api.register.products.index' => [[]], 'api.register.products.show' => [[self::PACK]],
             'api.register.seasons.current' => [[]], 'api.register.tickets.show' => [[3], [5]],
             'api.stock.locations.index' => [[]], 'api.stock.losses.index' => [[self::BAR, 2], [self::CELLAR, 2]],

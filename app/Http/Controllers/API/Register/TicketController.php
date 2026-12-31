@@ -13,6 +13,7 @@ use App\Domains\Register\Services\TicketCalculator;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\Register\StoreTicketPreviewRequest;
 use App\Http\Requests\API\Register\StoreTicketRequest;
+use App\Http\Resources\TicketResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -53,9 +54,9 @@ class TicketController extends Controller implements HasMiddleware
             ->with(['product', 'voucher'])
             ->get();
 
-        $ticket->setRelation('ticketItems', $allItems);
+        $ticket->load(['member', 'stockLocation'])->setRelation('ticketItems', $allItems);
 
-        return response()->json(['data' => $ticket]);
+        return response()->json(['data' => new TicketResource($ticket)]);
     }
 
     public function preview(StoreTicketPreviewRequest $request, TicketCalculator $calculator): JsonResponse

@@ -553,7 +553,31 @@ class TicketControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertJsonPath('data.id', $ticket->id);
-        $response->assertJsonCount(1, 'data.ticket_items');
+        $response->assertJsonCount(1, 'data.ticketItems');
+    }
+
+    public function test_show_returns_the_member_and_the_stock_location(): void
+    {
+        $member = Member::factory()->create(['first_name' => 'Anna', 'last_name' => 'Exemple']);
+        $location = StockLocation::factory()->create(['name' => 'Bar']);
+        $ticket = Ticket::factory()->create(['member_id' => $member->id, 'stock_location_id' => $location->id]);
+
+        $this->getJson(route('api.register.tickets.show', $ticket), $this->authHeaders())
+            ->assertOk()
+            ->assertJsonPath('data.member', ['id' => $member->id, 'first_name' => 'Anna', 'last_name' => 'Exemple'])
+            ->assertJsonPath('data.stockLocation.name', 'Bar');
+    }
+
+    public function test_show_returns_a_refunded_ticket_with_its_items(): void
+    {
+        $ticket = Ticket::factory()->create();
+        $item = TicketItem::factory()->create(['ticket_id' => $ticket->id]);
+        $ticket->delete();
+
+        $this->getJson(route('api.register.tickets.show', $ticket), $this->authHeaders())
+            ->assertOk()
+            ->assertJsonPath('data.member', null)
+            ->assertJsonPath('data.ticketItems.0.id', $item->id);
     }
 
     public function test_show_returns_404_for_nonexistent_ticket(): void

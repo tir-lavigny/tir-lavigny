@@ -379,6 +379,55 @@
                 }
             }
         },
+        "/register/members/{member}/season-vouchers": {
+            "get": {
+                "operationId": "register.members.season-vouchers",
+                "summary": "Every voucher of the member for the current season, used or not. A refunded ticket frees its vouchers",
+                "tags": [
+                    "Member"
+                ],
+                "parameters": [
+                    {
+                        "name": "member",
+                        "in": "path",
+                        "required": true,
+                        "description": "The member ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/MemberVoucherResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/register/days": {
             "post": {
                 "operationId": "register.operating-days.store",
@@ -1191,7 +1240,18 @@
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/components/schemas/Ticket"
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/TicketResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "member",
+                                                        "stockLocation"
+                                                    ]
+                                                }
+                                            ]
                                         }
                                     },
                                     "required": [
@@ -1440,6 +1500,55 @@
                     "last_name"
                 ],
                 "title": "MemberResource"
+            },
+            "MemberVoucherResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "discount_percent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "discount_fixed": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "product_id": {
+                        "type": "integer"
+                    },
+                    "product_name": {
+                        "type": "string"
+                    },
+                    "ticket_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "used_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "id",
+                    "discount_percent",
+                    "discount_fixed",
+                    "product_id",
+                    "product_name",
+                    "ticket_id",
+                    "used_at"
+                ],
+                "title": "MemberVoucherResource"
             },
             "OperatingDayResource": {
                 "type": "object",
@@ -2203,6 +2312,19 @@
                             "null"
                         ],
                         "format": "date-time"
+                    },
+                    "member": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/MemberResource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "stockLocation": {
+                        "$ref": "#/components/schemas/StockLocationResource"
                     },
                     "ticketItems": {
                         "type": "array",

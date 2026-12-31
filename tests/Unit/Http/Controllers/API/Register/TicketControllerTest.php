@@ -481,8 +481,8 @@ class TicketControllerTest extends TestCase
 
         $this->assertEquals(200, $response->status());
         $this->assertEquals($ticket->id, $data['data']['id']);
-        $this->assertCount(1, $data['data']['ticket_items']);
-        $this->assertEquals($product->name, $data['data']['ticket_items'][0]['product']['name']);
+        $this->assertCount(1, $data['data']['ticketItems']);
+        $this->assertEquals($product->name, $data['data']['ticketItems'][0]['product']['name']);
     }
 
     public function test_show_includes_refunded_ticket_items(): void
@@ -508,7 +508,7 @@ class TicketControllerTest extends TestCase
         $data = json_decode($response->getContent(), true);
 
         $this->assertEquals(200, $response->status());
-        $this->assertCount(1, $data['data']['ticket_items']);
+        $this->assertCount(1, $data['data']['ticketItems']);
     }
 
     // --- refund() ---
