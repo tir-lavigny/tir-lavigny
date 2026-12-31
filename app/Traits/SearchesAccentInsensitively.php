@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\Expression;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use Pdo\Sqlite;
 
 trait SearchesAccentInsensitively
 {
@@ -95,11 +96,15 @@ trait SearchesAccentInsensitively
             return;
         }
 
-        $connection->getPdo()->sqliteCreateFunction(
-            'unaccent',
-            fn (?string $value): ?string => $value === null ? null : Str::lower(Str::ascii($value)),
-            1,
-        );
+        $pdo = $connection->getPdo();
+
+        if ($pdo instanceof Sqlite) {
+            $pdo->createFunction(
+                'unaccent',
+                fn (?string $value): ?string => $value === null ? null : Str::lower(Str::ascii($value)),
+                1,
+            );
+        }
     }
 
     /**

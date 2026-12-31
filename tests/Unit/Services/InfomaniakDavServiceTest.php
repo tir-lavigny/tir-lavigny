@@ -21,7 +21,6 @@ class InfomaniakDavServiceTest extends TestCase
         $service = new InfomaniakDavService;
         $reflection = new ReflectionClass($service);
         $method = $reflection->getMethod('buildAddress');
-        $method->setAccessible(true);
 
         return $method->invoke($service, $data);
     }
@@ -31,7 +30,6 @@ class InfomaniakDavServiceTest extends TestCase
         $service = new InfomaniakDavService;
         $reflection = new ReflectionClass($service);
         $method = $reflection->getMethod('categoryForMember');
-        $method->setAccessible(true);
 
         return $method->invoke($service, $member);
     }
@@ -41,7 +39,6 @@ class InfomaniakDavServiceTest extends TestCase
         $service = new InfomaniakDavService;
         $reflection = new ReflectionClass($service);
         $method = $reflection->getMethod('extractFirstProperty');
-        $method->setAccessible(true);
 
         return $method->invoke($service, Reader::read(trim($vcard)), $property);
     }
@@ -51,7 +48,6 @@ class InfomaniakDavServiceTest extends TestCase
         $service = new InfomaniakDavService;
         $reflection = new ReflectionClass($service);
         $method = $reflection->getMethod('mergeCategories');
-        $method->setAccessible(true);
 
         return $method->invoke($service, $existing, $desired);
     }
@@ -67,7 +63,6 @@ class InfomaniakDavServiceTest extends TestCase
 
         $reflection = new ReflectionClass($service);
         $property = $reflection->getProperty('client');
-        $property->setAccessible(true);
         $property->setValue($service, $client);
 
         return $service;
@@ -110,11 +105,9 @@ class InfomaniakDavServiceTest extends TestCase
 
         $reflection = new ReflectionClass($service);
         $property = $reflection->getProperty('client');
-        $property->setAccessible(true);
         $property->setValue($service, $client);
 
         $method = $reflection->getMethod('updateContact');
-        $method->setAccessible(true);
         $method->invoke($service, $url, [
             'fn' => 'Dupont Jean',
             'n_first' => 'Jean',

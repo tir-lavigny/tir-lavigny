@@ -258,27 +258,19 @@ class BuildResponsiveImages extends Command
             throw new \RuntimeException("Unable to read image: {$source}");
         }
 
-        try {
-            imagepalettetotruecolor($image);
+        imagepalettetotruecolor($image);
 
-            $scaled = imagescale($image, $width, -1, IMG_BICUBIC);
+        $scaled = imagescale($image, $width, -1, IMG_BICUBIC);
 
-            if ($scaled === false) {
-                throw new \RuntimeException("Unable to resize image: {$source}");
-            }
+        if ($scaled === false) {
+            throw new \RuntimeException("Unable to resize image: {$source}");
+        }
 
-            try {
-                imagealphablending($scaled, false);
-                imagesavealpha($scaled, true);
+        imagealphablending($scaled, false);
+        imagesavealpha($scaled, true);
 
-                if (! imagewebp($scaled, $destination, (int) config('images.quality'))) {
-                    throw new \RuntimeException("Unable to write image: {$destination}");
-                }
-            } finally {
-                imagedestroy($scaled);
-            }
-        } finally {
-            imagedestroy($image);
+        if (! imagewebp($scaled, $destination, (int) config('images.quality'))) {
+            throw new \RuntimeException("Unable to write image: {$destination}");
         }
     }
 
