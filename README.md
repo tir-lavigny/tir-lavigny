@@ -6,7 +6,7 @@ Laravel + Inertia (Vue 3 + TypeScript) application.
 
 ## Stack
 
-PHP 8.4 · Laravel 13 · Inertia (Vue 3 + TS) · MariaDB (production) / SQLite (local) · Sanctum (register API) · Spatie permission (RBAC) · Docker (multi-stage build)
+PHP 8.6 · Laravel 13 · Inertia (Vue 3 + TS) · MariaDB (production) / SQLite (local) · Sanctum (register API) · Spatie permission (RBAC) · Docker (multi-stage build)
 
 ## Local development
 
