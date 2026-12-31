@@ -32,7 +32,6 @@ class TrashControllerTest extends TestCase
     private function callProtected(string $method, array $args = []): mixed
     {
         $method = $this->reflection->getMethod($method);
-        $method->setAccessible(true);
 
         return $method->invokeArgs($this->controller, $args);
     }
