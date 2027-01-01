@@ -2,7 +2,7 @@
 title: Tir de clôture
 description: Programme et règles du tir de clôture de la saison.
 published_at: 2026-12-04
-updated_at: 2026-12-04
+updated_at: 2027-01-01
 order: 55
 ---
 
@@ -22,6 +22,10 @@ Une seule passe est autorisée, à effectuer lors du tir de clôture.
 ### Participation
 
 Il suffit d'acheter la passe auprès du chef de stand et d'effectuer le programme. Aucune inscription séparée n'est nécessaire.
+
+### Tir des moyens
+
+Le même jour, tu peux aussi participer au [tir des moyens](/guide/becoming-independent/competitions/average-shooting), un concours convivial indépendant de la passe de clôture.
 
 ### Classement du Roi du Tir
 

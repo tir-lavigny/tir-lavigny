@@ -2,7 +2,7 @@
 title: La vie de la société
 description: Découvre les événements et les activités qui rythment l'année à la Société de Tir de Lavigny.
 published_at: 2026-12-04
-updated_at: 2026-12-04
+updated_at: 2027-01-01
 order: 60
 ---
 
@@ -47,6 +47,8 @@ La société participe également, selon les occasions, à des tirs organisés p
 ### Dernier jour de la saison
 
 La saison se termine lors d'une dernière journée de tir, organisée un samedi. C'est l'occasion de se retrouver une dernière fois au stand avant la pause hivernale.
+
+Ce jour-là, le [tir des moyens](/guide/becoming-independent/competitions/average-shooting) récompense le tireur le plus moyen, dans une ambiance conviviale.
 
 ### Soirée palmarès
 

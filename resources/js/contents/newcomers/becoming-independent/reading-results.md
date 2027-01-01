@@ -3,7 +3,7 @@ title: Comprendre ses résultats de tir
 description: Apprendre à lire le ticket de résultats imprimé à la fin de chaque passe et les feuilles de stand des tirs extérieurs.
 published_at: 2026-12-14
 updated_at: 2026-12-14
-order: 57
+order: 59
 ---
 
 ## Comprendre ses résultats de tir
