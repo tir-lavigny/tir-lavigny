@@ -53,6 +53,8 @@ Deux compétitions ont lieu ce jour-là :
 - Le [tir de clôture](/guide/becoming-independent/competitions/closing-shooting), qui compte pour le classement du Roi du Tir.
 - Le [tir des moyens](/guide/becoming-independent/competitions/average-shooting), un concours convivial qui récompense le tireur le plus moyen.
 
+Tu peux aussi profiter de cette journée pour effectuer les programmes qui ne sont pas liés à une date précise, comme le [tir du jeudi](/guide/becoming-independent/competitions/thursday-shooting).
+
 ### Soirée palmarès
 
 La soirée palmarès clôture l'année sportive. Les membres s'y retrouvent pour découvrir les résultats des [différentes compétitions](/guide/becoming-independent/competitions) et recevoir les prix remportés durant la saison.
