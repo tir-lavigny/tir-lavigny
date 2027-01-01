@@ -48,7 +48,12 @@ La société participe également, selon les occasions, à des tirs organisés p
 
 La saison se termine lors d'une dernière journée de tir, organisée un samedi. C'est l'occasion de se retrouver une dernière fois au stand avant la pause hivernale.
 
-Ce jour-là, le [tir des moyens](/guide/becoming-independent/competitions/average-shooting) récompense le tireur le plus moyen, dans une ambiance conviviale.
+Deux compétitions ont lieu ce jour-là :
+
+- Le [tir de clôture](/guide/becoming-independent/competitions/closing-shooting), qui compte pour le classement du Roi du Tir.
+- Le [tir des moyens](/guide/becoming-independent/competitions/average-shooting), un concours convivial qui récompense le tireur le plus moyen.
+
+Tu peux aussi profiter de cette journée pour effectuer les programmes qui ne sont pas liés à une date précise, comme le [tir du jeudi](/guide/becoming-independent/competitions/thursday-shooting).
 
 ### Soirée palmarès
 
