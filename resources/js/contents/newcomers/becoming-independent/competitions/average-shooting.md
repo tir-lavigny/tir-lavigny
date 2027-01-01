@@ -8,7 +8,7 @@ order: 56
 
 ## Tir des moyens
 
-Le tir des moyens est un programme convivial, organisé uniquement le samedi du [tir de clôture](/guide/becoming-independent/competitions/closing-shooting). Ici, le but n'est pas d'être le meilleur, mais le tireur **le plus moyen** !
+Le tir des moyens est un programme convivial, organisé uniquement le [dernier samedi de la saison](/guide/society-life#dernier-jour-de-la-saison). Ici, le but n'est pas d'être le meilleur, mais le tireur **le plus moyen** !
 
 ### Programme
 
@@ -51,4 +51,4 @@ Les trois finalistes reçoivent un prix.
 
 ### Participation
 
-Les inscriptions se font auprès du chef de stand, le jour du tir de clôture.
+Les inscriptions se font auprès du chef de stand, le jour même.

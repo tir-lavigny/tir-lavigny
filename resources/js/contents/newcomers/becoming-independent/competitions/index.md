@@ -65,7 +65,7 @@ Organisé en fin de saison, ce tir se déroule selon un programme spécifique et
 
 #### Tir des moyens
 
-Un concours convivial en plusieurs manches, organisé le jour du tir de clôture. Les meilleurs et les moins bons sont éliminés à chaque manche, et le tireur le plus moyen l'emporte.
+Un concours convivial en plusieurs manches, organisé le dernier samedi de la saison. Les meilleurs et les moins bons sont éliminés à chaque manche, et le tireur le plus moyen l'emporte.
 
 [Découvrir le programme et les règles](/guide/becoming-independent/competitions/average-shooting)
 
