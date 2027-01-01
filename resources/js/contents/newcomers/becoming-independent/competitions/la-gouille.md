@@ -36,7 +36,7 @@ Tu dois tirer les 4 coups d'essai avant de commencer les 6 coups comptés.
 
 ### Désignation du vainqueur
 
-Une fois tous les tireurs passés, un dé est lancé (de 1 à 6). Le chiffre obtenu désigne le coup qui sert à établir le classement.
+Le vainqueur n'est pas connu le jour de ton tir. Le dé (de 1 à 6) est lancé une fois la saison terminée, et le chiffre obtenu désigne le coup qui sert à établir le classement. Le résultat est révélé lors de la [soirée palmarès](/guide/society-life#soiree-palmares).
 
 1. Le dé est lancé une seule fois.
 2. On compare tous les tireurs sur le coup portant ce numéro.
