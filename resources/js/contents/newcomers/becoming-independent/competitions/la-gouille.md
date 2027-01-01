@@ -3,7 +3,7 @@ title: Challenge La Gouille
 description: Programme et règles du Challenge La Gouille, le tir sportif du meilleur coup.
 published_at: 2026-12-15
 updated_at: 2026-12-15
-order: 56
+order: 57
 ---
 
 ## Challenge La Gouille

@@ -3,7 +3,7 @@ title: Classements et distinctions
 description: Comprendre les classements annuels et les distinctions de la Société de Tir de Lavigny.
 published_at: 2026-12-04
 updated_at: 2026-12-04
-order: 57
+order: 58
 ---
 
 ## Classements et distinctions

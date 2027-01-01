@@ -2,7 +2,7 @@
 title: Les compétitions de la société
 description: Découvrir les différents programmes de tir et compétitions proposés par la Société de Tir de Lavigny.
 published_at: 2026-12-04
-updated_at: 2026-12-04
+updated_at: 2027-01-01
 order: 51
 ---
 
@@ -14,15 +14,16 @@ Tout au long de la saison, la Société de Tir de Lavigny organise différentes 
 
 Voici les principales compétitions organisées au cours de la saison :
 
-| Compétition                       | Description                                |
-| --------------------------------- | ------------------------------------------ |
-| **Tir du jeudi**                  | Compétition régulière sur cible A10.       |
-| **Tirs militaires**               | Différents exercices sur plusieurs cibles. |
-| **Tir fédéral en campagne**       | Programme de tir fédéral sur cible B4.     |
-| **Championnat suisse de groupes** | Compétition par équipes, avec deux tours.  |
-| **Tir d'ouverture**               | Première compétition de la saison.         |
-| **Tir de clôture**                | Dernière compétition de la saison.         |
-| **Challenge La Gouille**          | Tir du meilleur coup, désigné par un dé.   |
+| Compétition                       | Description                                 |
+| --------------------------------- | ------------------------------------------- |
+| **Tir du jeudi**                  | Compétition régulière sur cible A10.        |
+| **Tirs militaires**               | Différents exercices sur plusieurs cibles.  |
+| **Tir fédéral en campagne**       | Programme de tir fédéral sur cible B4.      |
+| **Championnat suisse de groupes** | Compétition par équipes, avec deux tours.   |
+| **Tir d'ouverture**               | Première compétition de la saison.          |
+| **Tir de clôture**                | Dernière compétition de la saison.          |
+| **Tir des moyens**                | Concours convivial du tireur le plus moyen. |
+| **Challenge La Gouille**          | Tir du meilleur coup, désigné par un dé.    |
 
 ### Les compétitions
 
@@ -61,6 +62,12 @@ Organisé au début de la saison, ce tir permet aux membres de participer à plu
 Organisé en fin de saison, ce tir se déroule selon un programme spécifique et contribue au classement du Roi du Tir.
 
 [Découvrir le programme et les règles](/guide/becoming-independent/competitions/closing-shooting)
+
+#### Tir des moyens
+
+Un concours convivial en plusieurs manches, organisé le jour du tir de clôture. Les meilleurs et les moins bons sont éliminés à chaque manche, et le tireur le plus moyen l'emporte.
+
+[Découvrir le programme et les règles](/guide/becoming-independent/competitions/average-shooting)
 
 #### Challenge La Gouille
 
