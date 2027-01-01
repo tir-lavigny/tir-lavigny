@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: tir-lavigny/ci/.github/workflows/build-images.yml@02698e7a767fd009b8ccc5e6a893836d99e0bdd9 # v3.1.1
+    uses: tir-lavigny/ci/.github/workflows/build-images.yml@55dd7494c4b8c6756ae5a1981257359b3cb75812 # v3.2.0
     with:
       version: ${{ inputs.version || github.ref_name }}
       app: app
