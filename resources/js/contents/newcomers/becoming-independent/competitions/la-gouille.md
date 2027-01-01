@@ -2,13 +2,13 @@
 title: Challenge La Gouille
 description: Programme et règles du Challenge La Gouille, le tir sportif du meilleur coup.
 published_at: 2026-12-15
-updated_at: 2026-12-15
+updated_at: 2027-01-01
 order: 57
 ---
 
 ## Challenge La Gouille
 
-Le Challenge La Gouille est un tir sportif organisé en 2026. Ici, pas de total de points : c'est le **meilleur coup** qui compte, et c'est un dé qui désigne quel coup est retenu.
+Le Challenge La Gouille est un tir sportif organisé chaque année. Ici, pas de total de points : c'est le **meilleur coup** qui compte, et c'est un dé qui désigne quel coup est retenu.
 
 ### Programme
 
